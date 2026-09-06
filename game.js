@@ -8638,7 +8638,7 @@ const STRINGS = {
     visibleReward:"A visible reward for Sausage.", unlockedAndEquipped:"unlocked and equipped!",
     earnedOnlyLocked:"🏆 Defeat the Arctic Storm on Arctic Champion to unlock.",
     // P14: body zones — the closet's slots are now parts of the seal.
-    zone_head:"Head", zone_face:"Face", zone_neck:"Neck", zone_back:"Back", zone_pet:"Pet",
+    zone_head:"Head", zone_face:"Face", zone_neck:"Neck", zone_back:"Back", zone_body:"Body", zone_pet:"Pet",
     zoneEmpty:"free", wornOn:"Worn on", buyInRewards:"Buy in Rewards for {cost} coins.",
     guardianTitle:"🏆 Guardian of the Arctic!",
     guardianBody:"You braved every island and calmed the Great Arctic Storm. Sausage is now the Guardian of the Arctic — and earned an exclusive Guardian Cape, found only here. Go equip it in My Seal!",
@@ -8814,7 +8814,7 @@ const STRINGS = {
     ownedTapToEquip:"Куплено. Нажми, чтобы надеть.",
     visibleReward:"Заметная награда для Тюленя.", unlockedAndEquipped:"открыт и надет!",
     earnedOnlyLocked:"🏆 Открывается за победу над Великой Арктической Бурей на острове Arctic Champion.",
-    zone_head:"Голова", zone_face:"Лицо", zone_neck:"Шея", zone_back:"Спина", zone_pet:"Питомец",
+    zone_head:"Голова", zone_face:"Лицо", zone_neck:"Шея", zone_back:"Спина", zone_body:"Тело", zone_pet:"Питомец",
     zoneEmpty:"свободно", wornOn:"Надевается на", buyInRewards:"Купить в «Наградах» за {cost} монет.",
     guardianTitle:"🏆 Хранитель Арктики!",
     guardianBody:"Ты прошёл все острова и успокоил Великую Арктическую Бурю. Колбаска теперь Хранитель Арктики — и получил эксклюзивный Плащ Хранителя, который больше нигде не получить. Надень его в разделе «Мой Тюлень»!",
