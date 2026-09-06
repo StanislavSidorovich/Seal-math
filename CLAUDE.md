@@ -160,15 +160,29 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   under a crown is the whole point of the v2.1 zones, and a set claiming
   head+face+body would take that back. The cost is a longer shop grid; group it
   only if the real grid on a phone actually breaks, not before.
+- **The `body` zone exists in the rig but is not sold.** The Striped Shirt was
+  built, tested and then pulled before release: on the v2 seal the art reads as
+  a panel painted onto the flank, not as a garment — no collar, no shoulder
+  line, no edge where cloth meets fur. Everything under it survives and stays
+  under test (`SEAL_RIG.v2.body`, the `costume-telnyashka` part,
+  `ITEM_ZONES.telnyashka`, the `zone_body` strings); what came out is the
+  `shop` row and `"body"` from `EQUIP_ZONES`. **Both go back together** — the
+  closet draws one chip per zone, so a zone with nothing to put in it shows a
+  permanent empty "Тело: свободно" slot the child can never fill. Whoever
+  redraws the shirt should draw it *for v2* (`authored:"v2"`, no `k`) and give
+  it the outline a garment needs before re-listing it.
 
 ## Current state
 
 **v2.4** (`versionCode 17`, `CACHE_VERSION v14`, `manifest.json` 2.4). In
-**open testing** on Google Play, latest uploaded release 2.0 (13). The web
-build on GitHub Pages is updated by pushing to `main`; testers only see a
-change once a new AAB is uploaded.
+**open testing** on Google Play, latest uploaded release **2.3 (16)**,
+published 30 Aug 2026 (Submission 14). The listing is a normal public store
+page — a stranger following the link gets a plain Install button, no "join
+the beta" step — but it is not in Play search, so the link is the only way in.
+The web build on GitHub Pages is updated by pushing to `main`; testers only
+see a change once a new AAB is uploaded.
 
-Four fixes are stacked since 2.0, none released yet:
+Four fixes are stacked since 2.0; **2.1–2.3 are live, only 2.4 is unreleased**:
 
 - **v2.1 — multi-clothing.** The owner's daughter asked why the seal could
   only wear one thing. It could in fact wear three (one per type slot), but
@@ -183,7 +197,11 @@ Four fixes are stacked since 2.0, none released yet:
   screen: the quest panel ran ~740px, so the button landed at the fold and
   the bonus-game button below it. Both are a fixed bottom bar on phones now.
 - **v2.4 — hats read again on the v2 seal.** No new art: an optical `k` on the
-  head-anchored overlays, described with the equipment convention below.
+  head-anchored overlays, described with the equipment convention below. The
+  Striped Shirt built alongside it is **not** in this release — the owner saw
+  it on the seal and it did not read as clothing; it is unlisted, not deleted
+  (see the `body`-zone convention above). The missing `zone_body` label it
+  exposed is fixed either way.
 
 Store artwork is ready and committed: the launcher icon is the game's own
 seal on a night-aurora backdrop (all `mipmap-*` densities), and
@@ -228,14 +246,37 @@ The fix is `git pull` → `npm run release` → `npx cap sync android` → rebui
   pack was regenerated into `screenshots/store-2026-08/` (EN+RU x phone /
   tablet7 / tablet10 x 8 shots) — **gitignored**, so it lives only on the
   owner's machine and is reproducible from the Playwright script. It shows
-  2.0, so reshoot after 2.3 ships if the changed screens are in the pack.
-  Capture at **1080×1920** — Playwright can drive the real app and take the
-  title screen, map, a mission, the town, Sea School and the parent dashboard,
-  in both languages. To seed a state, write
-  `sausage-profiles-v1` + `sausage-active-profile` in `localStorage`, reload,
-  then click `#titlePlayBtn` and the profile card **via `evaluate`** — both
-  animate, so Playwright's stability check never lets a real `.click()` land.
-  The bundled Chromium is at `/opt/pw-browsers/chromium-1194/chrome-linux/chrome`.
+  2.0, and **the screenshots on the live listing are older still** — their
+  mission shot repeats the mission name in the eyebrow, the pre-2.2 marker —
+  so this is now the first thing anyone following a link to the store sees.
+  Capture at **1080×1920**.
+
+  Two traps, both hit while shooting the 2.3 pack:
+
+  - **Headless Chrome's `--window-size` is not the viewport on Windows.**
+    Windows display scaling makes `--window-size=360,640` produce a 486 CSS px
+    viewport while the PNG is still 1080 wide, so the image shows only ~74% of
+    the layout and every screen looks cut off on the right. Drive the viewport
+    through Playwright's `setViewportSize` instead, which is exact.
+  - **Playwright here has `deviceScaleFactor` 1**, so a 360-wide viewport gives
+    a 360-wide PNG. To get 1080 without losing the phone layout, load the app
+    in an iframe fixed at `360×640` and put **`zoom: 3`** on the iframe (not
+    `transform: scale`, which clips the rasterised iframe to a third of its
+    box, and not `zoom` on the app's own root, which does not move the media
+    query). The inner viewport stays 360 CSS px, the mobile CSS matches, and
+    text renders as vectors at 3x.
+
+  To seed a state, inject a small `shot.js` **before** `game.js` in a throwaway
+  copy of the tree: it writes `sausage-profiles-v1` + `sausage-active-profile`
+  synchronously (so `init()` finds a profile), then on `load` hides
+  `#titleScreen`, calls `initProfiles()` + `bootIntoProfileOrGame()`, and jumps
+  with `switchView(id)` / `openSchool()` / `startMission(false)`. Beats clicking:
+  the title screen and profile cards both animate, so Playwright's stability
+  check never lets a real `.click()` land. Watch three details — `state.buildings`
+  holds building **ids** (`[0,1,2,3,4]`), not names, or the town renders empty;
+  set `solved`/`correct`/`wrong` to the sums of the seeded `topics` or the
+  parent dashboard shows 0% next to 94% bars; and hide `#welcomeBackOverlay`,
+  which opens whenever `solved > 0`.
 - Confirm **Families policy / target audience / Data Safety** are filled in
   Play Console. Easy case: no ads, no IAP, no analytics, no accounts, nothing
   leaves the device.

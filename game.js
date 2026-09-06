@@ -256,15 +256,18 @@ const shop = [
   // thing to save for even after owning everything above.
   ["Wizard Seal",   55,"costume","wizard"],
   ["Bow Tie",       14,"accessory","bowtie"],
-  ["Snow Owl Pet",  32,"pet","owlpet"],
-  // P15: the first body-anchored garment. Costume pieces are sold separately
-  // rather than bundled into a set, so a pirate shirt can be worn under a
-  // crown — the whole point of the v2.1 zones.
-  ["Striped Shirt", 22,"costume","telnyashka"]
+  ["Snow Owl Pet",  32,"pet","owlpet"]
+  // P15: the Striped Shirt — the first body-anchored garment — is built and
+  // tested but NOT sold. On the v2 seal it reads as a painted-on panel rather
+  // than as something the seal is wearing: no collar, no shoulder line, no
+  // edge where cloth meets fur. The rig side of it (SEAL_RIG.v2.body, the
+  // costume-telnyashka part, ITEM_ZONES.telnyashka, the zone_body strings) is
+  // all still here and still under test — put this row back and re-add
+  // "body" to EQUIP_ZONES once the art is redrawn to read as a garment.
 ].map((s,i) => ({ id:i, name:s[0], cost:s[1], type:s[2], className:s[3], earnedOnly:!!s[4] }));
 // RU shop names, same order/index as `shop`. Used everywhere a costume/pet
 // name is shown (shop grid, My Seal closet badges, buy toast).
-const shopNamesRu = ["Тюлень-пират","Тюлень-космонавт","Тюлень-король","Тюлень-супергерой","Летняя шляпа","Звёздный шарф","Снежные очки","Рыбка-питомец","Плащ Хранителя","Тюлень-волшебник","Галстук-бабочка","Полярная сова","Тельняшка"];
+const shopNamesRu = ["Тюлень-пират","Тюлень-космонавт","Тюлень-король","Тюлень-супергерой","Летняя шляпа","Звёздный шарф","Снежные очки","Рыбка-питомец","Плащ Хранителя","Тюлень-волшебник","Галстук-бабочка","Полярная сова"];
 function shopName(item) { return currentLang === "ru" ? (shopNamesRu[item.id] || item.name) : item.name; }
 
 // P9: economy expansion — Town Decorations, a second coin sink alongside
@@ -5069,7 +5072,11 @@ function overlayTransform(symbol) {
 // An item lists every zone its art occupies. The Guardian Cape is a crown
 // plus a cape, so it takes `head` and `back`; the astronaut helmet wraps the
 // face as well as the skull, so goggles cannot go under it.
-const EQUIP_ZONES = ["head", "face", "neck", "back", "body", "pet"];
+// "body" is deliberately absent while the Striped Shirt is unsold: the closet
+// draws one chip per zone, so a zone with nothing to put in it would show a
+// permanent empty "Body" slot the player can never fill. Re-add it together
+// with the shop row.
+const EQUIP_ZONES = ["head", "face", "neck", "back", "pet"];
 
 const ITEM_ZONES = {
   pirate: ["head"], astronaut: ["head", "face"], king: ["head"], wizard: ["head"],
