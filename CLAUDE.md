@@ -176,8 +176,10 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 ## Current state
 
 **v2.5** (`versionCode 18`, `CACHE_VERSION v15`, `manifest.json` 2.5). In
-**open testing** on Google Play, latest uploaded release **2.3 (16)**,
-published 30 Aug 2026 (Submission 14). The listing is a normal public store
+**open testing** on Google Play. **2.5 (18)** AAB + the 2026-09 screenshot
+pack uploaded 26 Sep 2026 (App content: nothing needs attention; Data safety
+"no data collected", Families committed, ages 6–8 + 9–12, IARC 3+). Before
+that, 2.3 (16) published 30 Aug 2026 (Submission 14). The listing is a normal public store
 page — a stranger following the link gets a plain Install button, no "join
 the beta" step — but it is not in Play search, so the link is the only way in.
 The web build on GitHub Pages is updated by pushing to `main`; testers only

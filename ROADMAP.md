@@ -40,9 +40,9 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 
 ## Phase 0 — ship what is already queued
 
-- [ ] Release 2.4 (versionCode 17) AAB to open testing.
-- [ ] New store screenshots at 1080×1920 (recipe in `CLAUDE.md`).
-- [ ] Confirm Families / target audience / Data Safety in Play Console.
+- [x] Release to open testing: shipped as **2.5 (18)**, uploaded 26 Sep 2026.
+- [x] New store screenshots: `scripts/store-shots.mjs`, 2026-09 pack uploaded.
+- [x] Families / target audience / Data Safety: all green, 26 Sep 2026.
 
 ## Phase 1 — foundations (Opus, high effort)
 
