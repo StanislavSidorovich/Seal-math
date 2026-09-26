@@ -1,0 +1,195 @@
+# Arctic Math Rescue — quality roadmap (v3)
+
+Written 26 Sep 2026, after an Opus 5.5 review of the whole game against Seal
+Hospital (`D:\docs\2. study\Claude\0. Claude code\15. threejs`,
+github.com/StanislavSidorovich/SealHospital), which Sabrina already loves.
+Short-term release chores (store screenshots, Play Console declarations, final
+screen artwork) stay in `CLAUDE.md` → Roadmap. This file is the longer plan.
+
+Mark items `[x]` as they land. One phase per release, not two: tester saves
+live on phones, and a release that changes rules *and* adds a mechanic makes it
+impossible to tell which one a bug report is about.
+
+## The diagnosis in one paragraph
+
+The code and the art are not the main problem. **The maths sits next to the
+game instead of inside it.** A mission is `16 - 12 = ?` + four buttons + a
+marker sliding along a strip; nothing in the world responds to the maths.
+Seal Hospital feels like a game because the child *does* things with their
+hands — drags a magnifier, pulls a blanket, reels a fish. Every phase below
+either removes an obstacle to fixing that (phase 1), fixes it (phases 2–3), or
+makes the result look and feel as good as Seal Hospital (phases 4–5).
+
+## Guard rails (apply to every phase)
+
+- Positioning stays **private, offline, bilingual, no ads / IAP / analytics /
+  accounts**. Nothing in this plan may cost the Play "No data collected" badge.
+- Keep maths at the core of every screen, so the store listing stays accurate
+  as the game changes. Play does not reject an update for changing a lot. It
+  does reject a listing, content rating or Data Safety form that no longer
+  matches the app. Update screenshots and declarations with each big release.
+- No guilt loops: nothing decays while the child is away (the decaying hunger
+  counter was rejected on 13 Aug 2026 for this reason; see memory).
+- Verify on a 360×640 phone, in Russian, with the worst-case content. Sabrina
+  is the play-tester: any new mechanic is a prototype until she has played it.
+- Models: Opus for new mechanics, layout, art direction, copy taste and
+  native plugins. Sonnet at medium for data, strings, SVG execution, and
+  anything `npm test` or a live DOM measurement can verify.
+
+---
+
+## Phase 0 — ship what is already queued
+
+- [ ] Release 2.4 (versionCode 17) AAB to open testing.
+- [ ] New store screenshots at 1080×1920 (recipe in `CLAUDE.md`).
+- [ ] Confirm Families / target audience / Data Safety in Play Console.
+
+## Phase 1 — foundations (Opus, high effort)
+
+Nothing visible. It makes phases 2–5 safe to build.
+
+- [ ] **Split `game.js` (9,055 lines, 235 functions) into `js/*.js` plain
+      scripts**, same rules as Seal Hospital: no bundler, no ES modules,
+      ordered `<script>` tags, shared globals. Suggested cut: `state.js`
+      (profiles/save), `i18n.js` (STRINGS), `problems.js` (generators +
+      distractors), `mission.js`, `map.js`, `scenes.js` (ISLAND_SCENES SVGs),
+      `seal.js` (rig/overlays), `town.js`, `shop.js`, `minigames.js`,
+      `school.js`, `audio.js`, `main.js`. Update `sw.js` precache,
+      `scripts/build-www.mjs` FILES, `CACHE_VERSION`.
+- [ ] **Versioned save migrations**: `SAVE_VERSION` + `MIGRATIONS[]` +
+      `sanitize()` with a default for every field. This is Seal Hospital's
+      `data.js` pattern. It replaces one-off repairs such as `normalizeEquipped()`.
+- [ ] **Tests for saves and economy**: load every historical save shape
+      (1.x, 2.0, 2.1 zones) and assert nothing is lost; simulate a campaign
+      and assert currency earned vs sinks (catches the fish flood).
+- [ ] Untranslated strings: the level-up toast (`game.js:4719`, "Level N!")
+      and the answer buttons' `aria-label="Answer: …"` (`game.js:4077`).
+
+## Phase 2 — learning feedback (Opus, medium)
+
+The moment after a wrong answer is where learning happens, and it is the
+thinnest part today: the child gets "Ответ: 4" plus one generic hint line.
+
+- [ ] **Visual explanations per topic**, animated, 2–3 s, then "try a similar
+      one": number line hops (add/sub), ten-frames (make-a-ten), base-ten blocks
+      (carry/borrow), dot arrays (×), sharing into groups (÷), fraction bars
+      (fractions, fracCompare), a balance scale (equations).
+- [ ] **Voice**. `speak()` (`game.js:7613`) only writes text into a bubble, so
+      a 6-year-old who cannot read yet gets nothing. Read the question and the
+      seal's lines aloud through a native Android TTS plugin
+      (`@capacitor-community/text-to-speech`; WebView `speechSynthesis` is
+      unreliable), RU + EN, with a mute toggle. Already on the old roadmap as
+      item 5.
+- [ ] **Re-ask what was missed**: a missed fact comes back 2 and 5 questions
+      later (a small spaced-repetition queue per profile), rather than relying
+      only on topic-level `weakness()`.
+- [ ] Use answer time (already recorded in `topics[t].time/fast`) for fluency:
+      fast and correct lets difficulty rise; slow and correct does not.
+- [ ] Smarter distractors per topic: typical mistakes (off-by-ten on carry,
+      digit swap 42↔24, "added instead of multiplied"), so a wrong pick tells
+      the explanation which misconception to show.
+
+## Phase 3 — maths inside the action (Opus, high: new mechanic)
+
+Prototype on **one island** first, give it to Sabrina, and only then roll out.
+
+- [ ] **Port the Seal Hospital seal + penguin** (procedural Three.js,
+      `15. threejs/js/seal.js`, toon material + back-face outline). Same owner,
+      so there is no licensing question. Three.js r128 is vendored (~600 KB), fine for
+      the APK and the service worker.
+- [ ] **Performance gate**: measure FPS on a cheap Android phone in the
+      WebView. Keep the current 2D SVG path as a fallback (`USE_3D` flag +
+      auto-fallback when WebGL is missing or frames are slow).
+- [ ] **Answer = action** mechanics, one per topic family, e.g.:
+  - add/sub: the seal hops along an ice-floe number line to the answer floe;
+  - ×: arrange fish in rows × columns on a tray (arrays);
+  - ÷: share fish equally between hungry pups;
+  - measurement/number line: read the thermometer (borrowed from the hospital);
+  - comparison/fractions: cut the fish pie so both friends get the same;
+  - catch game: reel in only the fish carrying the right answer (the
+    hospital's fishing reel).
+- [ ] The strip scene becomes a place where things happen: the rescued friend
+      reacts to each answer, the storm visibly recedes, and so on.
+
+## Phase 4 — rewards and economy (Opus direction, Sonnet execution)
+
+Measured 13 Aug 2026: every correct answer pays fish + coins + stars + XP at
+once (`gainRewards()`, `game.js:4702`). That is ~122 fish per island against a
+2-fish feeding sink.
+
+- [ ] "I'm full" feeding cap: the already agreed fix for the fish flood.
+- [ ] **Island super-prize**: closing an island currently only unlocks the
+      next one. Give a ceremony plus something unique: a friend moves into the
+      town, a costume piece, a building.
+- [ ] Simplify what a correct answer pays: fewer currencies per tap, with a
+      clear purpose for each (fish = care for friends, stars = build the town,
+      coins = shop). Pay mostly at mission end, not a shower on every tap.
+- [ ] **Letters from rescued friends**: one short letter a day, adapted from
+      Seal Hospital's Dad's mail (`15. threejs/js/mail.js`, `letters.js`).
+      It gives the child a reason to come back without any guilt loop.
+- [ ] **Friends who live somewhere**: rescued animals appear in the town and
+      react when visited, like Ping moving in next door in the hospital.
+- [ ] Holidays: New Year / Halloween / birthday decorations and a gift once a
+      year (`15. threejs/js/holidays.js` pattern).
+
+## Phase 5 — map, scenes, characters: visual pass (Opus direction → Sonnet SVG)
+
+Aim for one visual language. Today there are three: a painted title screen,
+flat vector game screens, and emoji avatars on the profile picker.
+
+- [ ] **Map audit** (`renderMap()` `game.js:1742`, island path, travel seal):
+      clean up busy decoration, keep paths legible at 360 px, clear locked
+      and done states, and a "you are here" marker that is always visible.
+- [ ] **Overlap audit** at 360×640, 390×844, 412×915, and tablet 800×1280
+      portrait and landscape, RU and EN: map labels vs islands, town buildings vs
+      ghost badges vs fish, friends vs seal in every `ISLAND_SCENES` entry,
+      toasts vs the fixed quest bar, topbar currency pills vs buttons. The
+      Aug 2026 scene-collision audit (`e8a9761`) covered only the seal landing,
+      so this is the full version. Automate it: a Playwright script that
+      compares the bounding boxes of named elements and reports overlaps.
+- [ ] **Character check**: each friend in a scene must match `ANIMAL_SVGS[id]`
+      (silhouette, colours); check readability at phone scale; one consistent
+      outline weight. If Phase 3 lands, redraw the friends in the Seal Hospital
+      toon style so the 2D and 3D characters read as one family.
+- [ ] Replace the emoji avatars with small drawings of the game's own animals.
+- [ ] Scene declutter (the old roadmap item 7): fewer props, stronger silhouettes,
+      less detail behind the question area.
+- [ ] Topbar on phones: 3 currency pills + avatar + language + menu + sound + info
+      is dense at 375 px. Move settings into the menu and show only the
+      currency the current screen uses.
+- [ ] "Juice" (old Sprint 2): the seal's wake trail, an arrival beat, friend
+      reactions, and shorter dead-air pauses such as the 860 ms ones.
+
+## Future options (not scheduled)
+
+- **Co-op.** Parked on 26 Sep 2026: remote play needs a relay whatever store
+  the game is in. Being on Google Play gives no networking. Google's real-time
+  multiplayer service closed in 2020. Ordered by cost:
+  1. *Same device*: two children on one tablet, taking turns or with a parent
+     helping. No network, no Play changes.
+  2. *Same room, Android↔Android*: Google Nearby Connections (Bluetooth/Wi-Fi,
+     no internet or server). Needs a native Capacitor plugin.
+  3. *Online*: signalling + TURN, as in Seal Hospital (PeerJS + Metered). This
+     changes the content rating (players interact) and Data Safety. **Never
+     voice or free text**: microphone + audio leaving the device in a kids'
+     app loses "No data collected" and draws COPPA scrutiny. Do not ship
+     TURN credentials in plain text: Seal Hospital's `js/net.js:18` shows them
+     in a public repo, and anyone can drain the 0.5 GB quota.
+- Teacher Approved submission once v3 settles (see `CLAUDE.md`).
+- Final screen (blocked on artwork, see `CLAUDE.md`).
+
+## Inspirations: what to borrow and from whom
+
+Play each for 10 minutes on a phone before borrowing; these notes are from
+general knowledge, not a fresh play-through.
+
+| Game | Borrow | Avoid |
+| --- | --- | --- |
+| **DragonBox** (Numbers / Algebra) | Maths *is* the game rule: objects you manipulate *are* the numbers; symbols fade in later | — |
+| **Slice Fractions** | Fractions as physical puzzles (cutting ice to drop onto a target), no text needed | — |
+| **Todo Math** | Manipulatives (ten-frames, number lines) inside tasks; left-handed/dyslexia options; a calm parent view | — |
+| **Khan Academy Kids** | Everything narrated; gentle characters; no fail states | Breadth race: not our niche |
+| **Duolingo (ABC / Math)** | A clear path map with review nodes; short sessions; a celebratory end screen | Streak pressure, guilt notifications |
+| **Prodigy** | Motivation from a world and pets | Maths as a toll gate before the "real" game; upsell pressure |
+| **Toca Boca** | A toy-like world with no instructions and no failure; tactile animations | — |
+| **Seal Hospital** (ours) | Toon 3D seal/penguin, hands-on mini-games, letters, pet growth, holidays | Online voice (see Co-op) |

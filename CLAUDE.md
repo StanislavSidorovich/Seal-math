@@ -17,6 +17,7 @@ via Capacitor.
 | `scripts/build-www.mjs` | Assembles `www/` for Capacitor. |
 | `android/` | Capacitor Android project. |
 | `AUDIT.md`, `FIXES.md` | Pre-publish audit and the fixes that answered it. |
+| `ROADMAP.md` | The v3 quality plan, in phases. |
 
 There is no bundler and no transpile step. What you edit is what ships.
 
@@ -229,6 +230,12 @@ fix: `www/` is gitignored, so `npx cap sync android` without a preceding
 The fix is `git pull` → `npm run release` → `npx cap sync android` → rebuild.
 
 ## Roadmap
+
+The long-term quality plan (v3: split `game.js`, learning feedback + voice,
+maths inside the action with the Seal Hospital toon seal, rewards/economy,
+map/scene/character visual pass, co-op as a parked future option) lives in
+**[ROADMAP.md](ROADMAP.md)**. Check its current phase before starting larger
+work and tick items there. Below are only the near-term release chores.
 
 ### Blocked on the owner
 
