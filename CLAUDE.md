@@ -249,7 +249,12 @@ work and tick items there. Below are only the near-term release chores.
 
 ### Before the production release
 
-- **Store screenshots.** The old `screenshots/` pack was 720×1600 = 2.22:1
+- **Store screenshots — `node scripts/store-shots.mjs`.** One command
+  writes all 48 (EN+RU x phone 1080×1920 / tablet7 1920×1200 / tablet10
+  2560×1600 x 8 screens) to `screenshots/store-<yyyy-mm>/` from a seeded
+  mid-game save, no server needed. The 2.5 pack is `screenshots/store-2026-09/`.
+  Everything below is the history of *why* the script works the way it does.
+  The old `screenshots/` pack was 720×1600 = 2.22:1
   against Google Play's 2:1 limit and predates the current UI. A Play-legal
   pack was regenerated into `screenshots/store-2026-08/` (EN+RU x phone /
   tablet7 / tablet10 x 8 shots) — **gitignored**, so it lives only on the
