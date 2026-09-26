@@ -175,7 +175,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Current state
 
-**v2.4** (`versionCode 17`, `CACHE_VERSION v14`, `manifest.json` 2.4). In
+**v2.5** (`versionCode 18`, `CACHE_VERSION v15`, `manifest.json` 2.5). In
 **open testing** on Google Play, latest uploaded release **2.3 (16)**,
 published 30 Aug 2026 (Submission 14). The listing is a normal public store
 page — a stranger following the link gets a plain Install button, no "join
@@ -183,7 +183,8 @@ the beta" step — but it is not in Play search, so the link is the only way in.
 The web build on GitHub Pages is updated by pushing to `main`; testers only
 see a change once a new AAB is uploaded.
 
-Four fixes are stacked since 2.0; **2.1–2.3 are live, only 2.4 is unreleased**:
+Fixes stacked since 2.0; **2.1–2.3 are live; 2.4 was never uploaded and ships
+as 2.5** (same content plus the body-zone groundwork, bumped 26 Sep 2026):
 
 - **v2.1 — multi-clothing.** The owner's daughter asked why the seal could
   only wear one thing. It could in fact wear three (one per type slot), but
@@ -197,7 +198,7 @@ Four fixes are stacked since 2.0; **2.1–2.3 are live, only 2.4 is unreleased**
 - **v2.3 — Start Mission above the fold.** Same class of bug on the adventure
   screen: the quest panel ran ~740px, so the button landed at the fold and
   the bonus-game button below it. Both are a fixed bottom bar on phones now.
-- **v2.4 — hats read again on the v2 seal.** No new art: an optical `k` on the
+- **v2.4 → shipped as 2.5 — hats read again on the v2 seal.** No new art: an optical `k` on the
   head-anchored overlays, described with the equipment convention below. The
   Striped Shirt built alongside it is **not** in this release — the owner saw
   it on the seal and it did not read as clothing; it is unlisted, not deleted
