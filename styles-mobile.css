@@ -138,6 +138,18 @@
   #app { padding: 6px; }
   .topbar { padding: 8px; gap: 5px; }
   .resources span { padding: 4px 7px; font-size: .7rem; }
+  /* At 360px "86 рыбок 58 монет 14 звёзд" ran ~32px past the strip, and the
+     strip scrolls sideways, so the stars pill sat off the edge where a child
+     would never find it. Icons instead of words: the label stays in the DOM,
+     visually hidden, so screen readers still hear "86 fish". */
+  .resources > span > span[data-i18n] {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; padding: 0; border: 0;
+  }
+  .resources > span::before { margin-right: 3px; }
+  .resources > span:nth-child(1)::before { content: "🐟"; }
+  .resources > span:nth-child(2)::before { content: "🪙"; }
+  .resources > span:nth-child(3)::before { content: "⭐"; }
   .tab { min-height: 44px; padding: 0 10px; font-size: .78rem; }
   .island { width: min(100%, 120px); }
   .seal-svg { width: min(140px, 50%); }

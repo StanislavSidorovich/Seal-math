@@ -2705,12 +2705,21 @@ body.learning-mode .problem-box h2 {
 }
 
 /* ── Topbar: add column for profile button ── */
+/* Seven children: profile, lang, menu, brand, resources, mute, about. The
+   About button came last and had no column of its own, so on tablets and
+   desktop it wrapped onto a second row by itself. */
 .topbar {
-  grid-template-columns: auto auto auto 1fr auto auto !important;
+  grid-template-columns: auto auto auto 1fr auto auto auto !important;
 }
 @media (max-width: 900px) {
   .topbar { grid-template-columns: auto auto auto 1fr auto auto !important; }
   .resources { grid-column: 1 / -1; }
+  /* Auto-placement put mute + about after the full-width resources row, so
+     on a portrait tablet (769-900px) they sat alone on a third row. Row 1
+     has room for them next to the brand. Phones (<=768px) place both
+     explicitly in styles-mobile.css, which loads later and wins. */
+  #muteBtn  { grid-row: 1; grid-column: 5; }
+  #aboutBtn { grid-row: 1; grid-column: 6; }
 }
 @media (max-width: 560px) {
   .topbar { grid-template-columns: auto auto auto 1fr auto auto !important; }
@@ -3182,7 +3191,16 @@ body.learning-mode .problem-box h2 {
 .equip-badge .equip-slot { color: var(--muted); font-weight: 700; margin-right: 3px; }
 
 /* Seal closet: wrap .seal-preview in position:relative so overlay sits inside */
-.seal-preview { position: relative; }
+.seal-preview { position: relative; align-self: start; }
+/* Two-column closet (tablet/desktop): the grid row is as tall as the whole
+   shop list (~1250px at 1280x800), and a stretched preview centred the seal
+   in it — i.e. below the fold, with an empty white card on screen. Pinned to
+   the top and sticky, the seal stays in view while the list scrolls past.
+   Only while there are two columns (the closet stacks at <=900px, see the
+   max-width:900px block): stacked, a sticky box would slide over the items. */
+@media (min-width: 901px) {
+  .seal-preview { position: sticky; top: 12px; }
+}
 
 /* Equipment summary row in My Seal tab */
 .equipped-summary {

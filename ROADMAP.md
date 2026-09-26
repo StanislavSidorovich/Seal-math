@@ -147,6 +147,21 @@ flat vector game screens, and emoji avatars on the profile picker.
       Aug 2026 scene-collision audit (`e8a9761`) covered only the seal landing,
       so this is the full version. Automate it: a Playwright script that
       compares the bounding boxes of named elements and reports overlaps.
+- [ ] **Already found** while shooting the 2.5 store pack (26 Sep 2026):
+  - map: the travel seal covers the label of the island it stands on
+    ("4. Острова пингвинов") on phone and tablet;
+  - town, RU at 360px: "🎣 Рыбалка (15 🐟)" wraps, and the 🐟 lands alone
+    on a second line;
+  - mission at 360×640: the short-screen trim leaves the scene about 2/3
+    wide, pinned to the left, and "← Карта" covers the seal's head;
+  - shop and closet cards still preview the **v1** seal head, while the
+    seal itself is v2;
+  - RU dialogue shows character names in Latin ("Professor Octo:",
+    "Pebble:"). The friends keep English names on purpose, but "Professor"
+    is a title and should read «Профессор Окто».
+  - Fixed in 2.5 on the way: the stars pill clipped off the topbar at 360px
+    (icons now), the About button wrapping to its own row on tablets, the
+    closet seal centred below the fold on tablets, and "build the the town".
 - [ ] **Character check**: each friend in a scene must match `ANIMAL_SVGS[id]`
       (silhouette, colours); check readability at phone scale; one consistent
       outline weight. If Phase 3 lands, redraw the friends in the Seal Hospital

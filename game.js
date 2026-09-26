@@ -3853,7 +3853,11 @@ function dialogFor(world, mission) {
   // stranded, then a grateful companion — closing the loop with the
   // "storm scattered everyone" premise from onboarding.
   const nb = nextBuilding();
-  const buildLabel = nb ? buildingName(nb) : (currentLang === "ru" ? "город" : "the town");
+  // The EN line already says "build the …", so the fallback is "town", not
+  // "the town" (it read "build the the town" once every building was up).
+  // RU quotes a building's name but not the plain word «город».
+  const buildLabel = nb ? buildingName(nb) : (currentLang === "ru" ? "город" : "town");
+  const buildLabelRu = nb ? `«${buildLabel}»` : buildLabel;
   const linesEn = [
     `${world.character}: I hear something out there, Sausage — almost like a tiny cry on the wind. Let's follow the clues.`,
     `${world.character}: Over here! I'm stuck and so cold... three good answers and that sled will reach me!`,
@@ -3864,7 +3868,7 @@ function dialogFor(world, mission) {
   const linesRu = [
     `${world.character}: Я что-то слышу, Тюлень — будто тихий зов на ветру. Пойдём по следам.`,
     `${world.character}: Я тут! Застрял и так замёрз... три верных ответа — и нарты доберутся до меня!`,
-    `${world.character}: Уф, спасибо! Поможем построить «${buildLabel}» для тех, кого буря разбросала вслед за мной.`,
+    `${world.character}: Уф, спасибо! Поможем построить ${buildLabelRu} для тех, кого буря разбросала вслед за мной.`,
     `${world.character}: Я заметил что-то блестящее, пока ждал спасения. Давай выкопаем это вместе!`,
     `${world.character}: Ещё немного, Тюлень. После этого буря, что разбросала всех нас, наконец утихнет.`
   ];
