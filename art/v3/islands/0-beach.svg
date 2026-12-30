@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Snow Beach">
+<defs>
+<linearGradient id="v3beach-t" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#dff3fc"/>
+</linearGradient>
+<linearGradient id="v3beach-s" x2="0" y2="1">
+<stop stop-color="#a5dcf0"/>
+<stop offset="1" stop-color="#4f9fca"/>
+</linearGradient>
+<radialGradient id="v3beach-y" cx=".38" cy=".25" r=".85">
+<stop stop-color="#fff3b0"/>
+<stop offset="0.6" stop-color="#ffd45a"/>
+<stop offset="1" stop-color="#f5a93a"/>
+</radialGradient>
+<linearGradient id="v3beach-g" x2="0" y2="1">
+<stop stop-color="#fff0c2"/>
+<stop offset="1" stop-color="#eec07c"/>
+</linearGradient>
+<linearGradient id="v3beach-c" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#ffd9b0"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#17324f">
+<path d="M128 6V12M157 18L152 23M99 18L104 23M169 46H163" fill="none" stroke-width="10"/>
+<path d="M128 6V12M157 18L152 23M99 18L104 23M169 46H163" fill="none" stroke="#ffc83f" stroke-width="4"/>
+</g>
+<circle cx="128" cy="46" r="26" fill="url(#v3beach-y)"/>
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#2b9fc0" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3beach-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3beach-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#fff" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M20 106C30 88 56 72 92 74C126 74 148 88 160 104C148 114 122 118 88 118C56 118 34 114 20 106Z" fill="url(#v3beach-g)"/>
+<path d="M112 104Q120 100 128 104M136 97Q141 94 147 97" fill="none" stroke="#c98f4b" stroke-width="3"/>
+<path d="M46 104L38 91C16 72 28 36 68 32C108 36 120 72 98 91L90 104Z" fill="url(#v3beach-c)"/>
+<path d="M68 98V46M59 97L44 53M77 97L92 53M52 97L31 70M84 97L105 70" fill="none" stroke="#f08a4a" stroke-width="4.500"/>
+<path d="M44 104C44 96 92 96 92 104C92 111 44 111 44 104Z" fill="#ffb98a"/>
+<g transform="translate(134 104)">
+<path d="M0-13L4-4L14-4L6 2L9 12L0 6L-9 12L-6 2L-14-4L-4-4Z" fill="#ff7f6b" stroke-width="3"/>
+</g>
+</g>
+</svg>

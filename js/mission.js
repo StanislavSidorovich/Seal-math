@@ -155,29 +155,6 @@ function startMission(daily, resumeTrip = null) {
   if (scene) {
     scene.style.background = `linear-gradient(${w.palette[0]} 0 45%, ${w.palette[1]} 45% 100%)`;
     setupIslandScene(scene, w.id);
-    // P15: faint per-island emblem watermark — cheap reuse of the existing
-    // map-icon art, just enough to make the challenge screen feel like it
-    // belongs to this specific island instead of only the background color.
-    let wm = scene.querySelector(".challenge-watermark");
-    if (!wm) {
-      wm = document.createElement("div");
-      wm.className = "challenge-watermark";
-      scene.appendChild(wm);
-    }
-    wm.innerHTML = islandWatermarkSvg(w.id);
-    // P5 (lite): ground-level themed accent (footprints, bubbles, etc.) —
-    // inserted right after .iceberg in DOM order (not appended at the end)
-    // and given no z-index, so it naturally paints above the plain
-    // background but below the seal/fish-stream/storm layers that follow it.
-    let ga = scene.querySelector(".challenge-ground-accent");
-    if (!ga) {
-      ga = document.createElement("div");
-      ga.className = "challenge-ground-accent";
-      const icebergEl = scene.querySelector(".iceberg");
-      if (icebergEl) icebergEl.insertAdjacentElement("afterend", ga);
-      else scene.prepend(ga);
-    }
-    ga.innerHTML = islandGroundAccentSvg(w.id);
   }
   react("swim");
   syncPlayMode();

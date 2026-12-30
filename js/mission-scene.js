@@ -1,50 +1,6 @@
 // The moving picture above the question: placing the island scene, the seal
 // swimming, the trail with its goal, the storm, the fish.
 
-// P5 (lite): small ground-level details for the mission scene, tied to each
-// island's theme — the corner watermark above already carries the island's
-// "emblem", this is the cheap, low-opacity texture at snow/water level that
-// was missing (footprints, bubbles, a wave line...). Same budget as the
-// watermark: a handful of simple shapes, no new art assets.
-const ISLAND_GROUND_ACCENT = [
-  // 0 Snow Beach — a trail of paw prints + a tiny shell
-  `<g fill="#d9a35c" opacity=".85">
-     <ellipse cx="35" cy="52" rx="7" ry="9"/><circle cx="29" cy="42" r="3"/><circle cx="38" cy="40" r="3"/>
-     <ellipse cx="62" cy="38" rx="7" ry="9"/><circle cx="56" cy="28" r="3"/><circle cx="65" cy="26" r="3"/>
-     <ellipse cx="89" cy="24" rx="7" ry="9"/><circle cx="83" cy="14" r="3"/><circle cx="92" cy="12" r="3"/>
-   </g>
-   <path d="M250 56Q250 40 262 36Q274 40 274 56Z" fill="#fff" stroke="#ffb74d" stroke-width="2"/>
-   <path d="M262 36V56M256 38V54M268 38V54" stroke="#ffb74d" stroke-width="1.5"/>`,
-  // 1 Fish Bay — rising bubbles + a glinting fish
-  `<circle cx="60" cy="50" r="5" fill="#fff" opacity=".55"/><circle cx="75" cy="32" r="3.5" fill="#fff" opacity=".5"/><circle cx="50" cy="22" r="2.5" fill="#fff" opacity=".45"/>
-   <ellipse cx="240" cy="46" rx="14" ry="8" fill="#ff9f4a" opacity=".75"/><path d="M226 46 214 38 218 46 214 54Z" fill="#ff9f4a" opacity=".75"/>`,
-  // 2 Whale Coast — a gentle waterline + a faint spout
-  `<path d="M0 58Q20 46 40 58T80 58T120 58T160 58T200 58T240 58T280 58T320 58" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
-   <circle cx="250" cy="30" r="3" fill="#fff" opacity=".5"/><circle cx="256" cy="20" r="2" fill="#fff" opacity=".4"/>`,
-  // 3 Penguin Islands — a trail of webbed footprints
-  `<path d="M38 52l-5 9h10z" fill="#274263" opacity=".65"/><path d="M55 42l-5 9h10z" fill="#274263" opacity=".65"/>
-   <path d="M72 32l-5 9h10z" fill="#274263" opacity=".65"/><path d="M89 22l-5 9h10z" fill="#274263" opacity=".65"/>`,
-  // 4 Octopus Cave — bubbles + a small starfish
-  `<circle cx="40" cy="40" r="4" fill="#fff" opacity=".5"/><circle cx="55" cy="24" r="3" fill="#fff" opacity=".45"/>
-   <path d="M250 50 255 36 260 50 274 45 262 56 268 70 255 60 242 70 248 56 236 45Z" fill="#ff8a73" opacity=".7"/>`,
-  // 5 Polar Academy — drifting snowflakes
-  `<g stroke="#fff" stroke-width="2.5" opacity=".75"><path d="M250 28v22M239 39h22M242 32l14 14M256 32l-14 14"/></g>
-   <g stroke="#fff" stroke-width="2" opacity=".55"><path d="M55 50v16M47 58h16M50 53l10 10M60 53l-10 10"/></g>`,
-  // 6 Northern Kingdom — a string of royal bunting
-  `<path d="M20 20h280" stroke="#fff" stroke-width="2" opacity=".45"/>
-   <path d="M40 20l10 18 10-18Z" fill="#ff5a7a" opacity=".7"/>
-   <path d="M80 20l10 18 10-18Z" fill="#ffd45a" opacity=".7"/>
-   <path d="M240 20l10 18 10-18Z" fill="#b78cff" opacity=".7"/>
-   <path d="M280 20l10 18 10-18Z" fill="#ffd45a" opacity=".7"/>`,
-  // 7 Arctic Champion — aurora ribbon + sparkles
-  `<path d="M0 50Q40 20 80 50T160 50T240 50T320 50" fill="none" stroke="#7af0c0" stroke-width="3" opacity=".4"/>
-   <path d="M250 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#ffd45a" opacity=".8"/>
-   <path d="M50 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#fff" opacity=".7"/>`
-];
-function islandGroundAccentSvg(worldId) {
-  return `<svg viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true">${ISLAND_GROUND_ACCENT[worldId] || ""}</svg>`;
-}
-
 // Mounts/unmounts the bespoke scene in #challengeCustomBg. Islands with no
 // entry in ISLAND_SCENES just get the container hidden/cleared — no behavior
 // change for them, they keep using the existing gradient + generic watermark.
@@ -75,17 +31,8 @@ function setupIslandScene(scene, worldId) {
   // missing. Only applied when bespoke art is active — the generic
   // fallback's absolutely-positioned iceberg/watermark are tuned for the
   // old fixed height and shouldn't be touched.
-  // The generic per-island layers (iceberg, emblem watermark, ground accent)
-  // would otherwise sit on top of — and visually clash with — the bespoke art,
-  // so this class hides them; the rule lives in styles.css.
-  //
-  // It has to be a CSS rule rather than the inline display juggling that used
-  // to be here: startMission() CREATES .challenge-watermark and
-  // .challenge-ground-accent lazily, and it does that AFTER calling this
-  // function. On the first mission of a session they simply did not exist yet
-  // when we tried to hide them, so the emblem and the footprints/bubbles layer
-  // were painted straight over the bespoke scene on every one of these
-  // islands until the player happened to start a second mission.
+  // The generic iceberg would otherwise sit on top of the bespoke art, so this
+  // class hides it; the rule lives in styles.css.
   scene.classList.toggle("has-custom-bg", !!svg);
 }
 
@@ -117,16 +64,8 @@ function setupIslandScene(scene, worldId) {
 //   • missions 1-2 (index 0-1): -12% → 14%, arriving AT the friend exactly
 //     when mission 2 completes — matches dialogFor()'s "...that sled will
 //     reach me!" line landing on mission index 1.
-//   • missions 3-5 (index 2-4): 14% → 60%, continuing on together — by the
-//     time the island is fully cleared, the rig has swum roughly half the
-//     scene width, well clear of every island's right-side geometry (cave
-//     wall, sea arch, academy building) checked by hand against all 6 of
-//     the built scenes. 60% isn't arbitrary either: it lands the rig right
-//     at Snow Beach's driftwood shelter/lantern, which only works out
-//     because all the islands share the same friend position (~14%) and
-//     roughly comparable scene layout — if a future island's geometry
-//     turns out tighter, give it its own override here rather than
-//     reshuffling this for everyone.
+//   • missions 3-5 (index 2-4): 14% → 32%, a little way on towards the
+//     friend. Any further and the seal covers them (60% did, in missions 4-5).
 // Mission count and the "reached the friend" mission are pulled from the
 // same values used elsewhere (startMission's needed formula, dialogFor's
 // 5-line arc) rather than re-guessed here.
@@ -137,7 +76,7 @@ const SEAL_SWIM_START_LEFT_PCT  = -12; // just entering frame from the left edge
                                        // repacks onto v1's exact footprint, so the
                                        // original hand-tuned value is right again.
 const SEAL_SWIM_FRIEND_LEFT_PCT = 14;  // arrived, at the friend's side
-const SEAL_SWIM_FINAL_LEFT_PCT  = 60;  // island fully cleared, swum on together
+const SEAL_SWIM_FINAL_LEFT_PCT  = 32;  // island fully cleared, beside the friend
 const SEAL_SWIM_MISSION_COUNT   = 5;   // missions per island (0-indexed 0..4)
 const SEAL_SWIM_FRIEND_AT_MISSION = 2; // friend reached after this many completed missions (i.e. at the end of mission index 1)
 

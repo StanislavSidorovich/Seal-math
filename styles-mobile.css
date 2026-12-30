@@ -43,6 +43,7 @@
   .map { min-height: 300px; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, auto); gap: 8px; padding: 10px; }
   .island { width: min(100%, 140px); }
   .island span { font-size: .72rem; padding: 3px 5px; }
+  .island-level { font-size: .68rem; padding: 1px 6px; }
   .travel-seal { width: 55px; }
   .quest-panel { gap: 12px; padding: 14px; border-radius: 18px; }
   .seal-svg { width: min(160px, 55%); }

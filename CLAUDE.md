@@ -145,6 +145,15 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 - **Friends in scenes** must match their `ANIMAL_SVGS[id]` silhouette and
   colours — that is the picture the child already met on the rescue card, and
   deviating from it makes them unrecognisable at phone scale.
+- **The art lives twice**: sources in `art/v3/` (not shipped), inline copies in
+  `js/friends.js`, `js/map.js` (islands, sea) and `js/scenes.js` (scenes add a
+  `<style>` with their motion). Change both.
+- **Friend and island drawings go on the page through `freshIds()`**: their
+  gradient ids start with `v3`, the same drawing is there many times, and a
+  gradient inside a hidden copy stops painting the visible ones. Fish Bay's
+  `ANIMAL_SVGS[0]` is the only raw use.
+- **The map is laid out from the real island positions** (`islandArtBox`): the
+  route, the seal beside the selected island. No fixed percentages.
 - **i18n**: `t(key)` + `STRINGS.en` / `STRINGS.ru`; static markup uses
   `data-i18n`. Every new user-facing string needs both languages.
 - **Back navigation**: one shared `handleBackRequest()` drives both the

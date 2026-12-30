@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новый вид друзей и островов — эскизы 3.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf5fb;color:#17324f;font:17px/1.5 "Trebuchet MS","Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 60px}h1{font-size:32px;line-height:1.2;margin:0 0 10px}h2{font-size:25px;margin:44px 0 6px}h3{font-size:19px;margin:0}p{margin:6px 0 12px;max-width:70ch}
+.hero{width:100%;height:230px;object-fit:cover;object-position:50% 62%;border-radius:18px;display:block;margin:16px 0 8px}.cap{font-size:15px;color:#46627c}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}nav a{background:#17324f;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:16px;margin-top:16px}.card{background:#fff;border-radius:18px;padding:16px;min-width:0}.card p{font-size:16px;margin:4px 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.t{display:block;font-size:14px;margin-bottom:4px;color:#5b7288}.t.new{color:#0b7a5c}
+.tri{border:1px solid #cfe0ea;border-radius:12px;overflow:hidden}.bg{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 4px}.bg svg,.bg img{display:block;flex:none;height:auto}.w{background:#fff}.b{background:#bdeefc}.d{background:#0c2440}
+.locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;background:linear-gradient(#77d5ec,#3bb9d9);border-radius:18px;padding:16px;text-align:center}
+.phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:14px}.map{position:relative;width:328px;height:580px;border:4px solid #fff;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:124px 130px 156px 156px;background:linear-gradient(#a8edff,#d8f8ff 48%,#77d5ec 49%,#3bb9d9)}
+.path{position:absolute;inset:0;width:100%;height:100%}.is{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px}.is img{display:block;height:auto;margin-bottom:-6px}
+.is span{position:relative;background:#fff;border-radius:12px;padding:3px 9px;font-weight:700;line-height:1.25;text-align:center;max-width:124px}.is small{display:table;margin:3px auto 2px;background:#24527a;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px}
+.map.old{height:480px;grid-template-rows:repeat(4,118px)}.bgi{position:absolute;inset:0;width:100%;height:100%}.sw{overflow-x:auto}.wide{position:relative;min-width:860px;aspect-ratio:960/610;border:4px solid #fff;border-radius:22px;overflow:hidden;margin-top:18px}.wide .is{position:absolute;transform:translate(-50%,-50%);width:17%}.wide .is img{width:100%}.wide .is span{max-width:none}.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}.scenes img{width:100%;display:block;border-radius:18px}.phs{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:16px}.phs img{width:250px;max-width:100%;border-radius:18px;display:block}.list{padding-left:22px;max-width:80ch}.list li{margin:8px 0}.old .is.lock{filter:grayscale(.8) opacity(.65)}.old .is svg{display:block}.old .is span{position:absolute;bottom:12px;background:rgba(255,255,255,.9);width:104px}.old .is small{background:none;color:#5f7487;font-size:11px;padding:0}
+@media(max-width:420px){.card{padding:12px}.bg{gap:4px;flex-direction:column}}
+</style></head><body><main>
+<h1>Новый вид друзей и островов</h1>
+<p>Эскизы для версии 3.0. Все рисунки сделаны по образцу заставки: тёмно-синий контур, мягкие тени и блик в глазах. В игру пока ничего не перенесено.</p>
+<img class="hero" src="../../sealhor.jpeg" alt="Заставка игры"><div class="cap">Заставка игры, по которой подобраны контур и цвета.</div>
+<nav><a href="#map">Карта целиком</a><a href="#scenes">Фоны миссий</a><a href="#friends">10 друзей</a><a href="#islands">8 островов</a><a href="#closed">Закрытые острова</a></nav>
+<h2 id="map">Карта на телефоне</h2><p>Первые четыре острова открыты, остальные закрыты. Рядом снимок нынешней карты и макет с новыми рисунками. Подпись стоит под островом и не закрывает его, поэтому карта стала выше примерно на 100 точек.</p>
+<div class="phones"><div><b class="t">Было (снимок игры)</b><img src="shots/old-map-phone.jpg" width="328" alt=""></div><div><b class="t new">Стало</b><div class="map "><img class="bgi" src="map/map-phone.svg" alt=""><img class="bgi" src="map/route-phone.svg" alt=""><div class="is "><img src="islands/0-beach.svg" width="96" alt=""><span>1. Снежный пляж</span></div><div class="is "><img src="islands/1-fishbay.svg" width="96" alt=""><span>2. Рыбная бухта</span></div><div class="is "><img src="islands/2-whale.svg" width="96" alt=""><span>3. Китовый берег</span></div><div class="is "><img src="islands/3-penguins.svg" width="96" alt=""><span>4. Острова пингвинов</span></div><div class="is lock"><img src="islands/4-cave-locked.svg" width="96" alt=""><span>5. Пещера осьминога<small>Уровень 10</small></span></div><div class="is lock"><img src="islands/5-academy-locked.svg" width="96" alt=""><span>6. Полярная академия<small>Уровень 12</small></span></div><div class="is lock"><img src="islands/6-kingdom-locked.svg" width="96" alt=""><span>7. Северное королевство<small>Уровень 15</small></span></div><div class="is lock"><img src="islands/7-champion-locked.svg" width="96" alt=""><span>8. Арктический чемпион<small>Уровень 18</small></span></div></div></div></div>
+<p style="margin-top:28px"><b>Та же карта на планшете.</b> Море и небо здесь одно пространство: сверху горы на горизонте, ниже вода становится глубже. Яркий пунктир ведёт по открытым островам, мелкие точки по закрытым. На телефоне этот макет можно листать вбок.</p>
+<div class="sw"><div class="wide"><img class="bgi" src="map/map-wide.svg" alt=""><img class="bgi" src="map/route-wide.svg" alt=""><div class="is" style="left:13%;top:30%"><img src="islands/0-beach.svg" width="150" alt=""><span>1. Снежный пляж</span></div><div class="is" style="left:37.5%;top:30%"><img src="islands/1-fishbay.svg" width="150" alt=""><span>2. Рыбная бухта</span></div><div class="is" style="left:62.5%;top:30%"><img src="islands/2-whale.svg" width="150" alt=""><span>3. Китовый берег</span></div><div class="is" style="left:87%;top:30%"><img src="islands/3-penguins.svg" width="150" alt=""><span>4. Острова пингвинов</span></div><div class="is" style="left:13%;top:76%"><img src="islands/4-cave-locked.svg" width="150" alt=""><span>5. Пещера осьминога<small>Уровень 10</small></span></div><div class="is" style="left:37.5%;top:76%"><img src="islands/5-academy-locked.svg" width="150" alt=""><span>6. Полярная академия<small>Уровень 12</small></span></div><div class="is" style="left:62.5%;top:76%"><img src="islands/6-kingdom-locked.svg" width="150" alt=""><span>7. Северное королевство<small>Уровень 15</small></span></div><div class="is" style="left:87%;top:76%"><img src="islands/7-champion-locked.svg" width="150" alt=""><span>8. Арктический чемпион<small>Уровень 18</small></span></div></div></div>
+<h2 id="scenes">Фоны миссий: семь сцен</h2><p>Это снимки запущенной игры с настоящим тюленем, кнопкой и полосой пути. Новый фон подставлен только для снимка. В каждой сцене одна линия берега, три плана и один главный герой: друг, который ждёт помощи. Небо и свет у островов разные. «Рыбной бухты» здесь нет, её фон решим отдельно.</p>
+<section class="card" style="margin-top:16px"><h3>Снежный пляж</h3><p>Пип на льдине у самого берега: тюленю остаётся до него добраться. Бревно и ракушка, следы бури, лежат рядом на песке. Обломки, следы, краб, бочонок и птицы убраны.</p><div class="scenes"><div><b class="t">Было, телефон</b><img src="shots/old-0-phone-0.jpg" alt=""></div><div><b class="t new">Стало, телефон</b><img src="shots/new-0-phone-0.jpg" alt=""></div><div><b class="t">Было, планшет</b><img src="shots/old-0-tablet-0.jpg" alt=""></div><div><b class="t new">Стало, планшет</b><img src="shots/new-0-tablet-0.jpg" alt=""></div></div></section><section class="card" style="margin-top:16px"><h3>Острова пингвинов</h3><p>Лёд треснул: Пебл остался на льдине, а парад с флажком ждёт его на другой стороне. Следы ведут к трещине. Барабан и отдельная лужа с рыбой убраны.</p><div class="scenes"><div><b class="t">Было, телефон</b><img src="shots/old-3-phone-0.jpg" alt=""></div><div><b class="t new">Стало, телефон</b><img src="shots/new-3-phone-0.jpg" alt=""></div><div><b class="t">Было, планшет</b><img src="shots/old-3-tablet-0.jpg" alt=""></div><div><b class="t new">Стало, планшет</b><img src="shots/new-3-tablet-0.jpg" alt=""></div></div></section><section class="card" style="margin-top:16px"><h3>Китовый берег</h3><p>Ясный синий день. Блюбелл заперта льдинами у берега, а за ними зовёт её семья: виден хвост. Арка ушла вдаль и стала частью скалы.</p><div class="scenes"><div><b class="t">Было, телефон</b><img src="shots/old-2-phone-0.jpg" alt=""></div><div><b class="t new">Стало, телефон</b><img src="shots/new-2-phone-0.jpg" alt=""></div><div><b class="t">Было, планшет</b><img src="shots/old-2-tablet-0.jpg" alt=""></div><div><b class="t new">Стало, планшет</b><img src="shots/new-2-tablet-0.jpg" alt=""></div></div></section><section class="card" style="margin-top:16px"><h3>Пещера осьминога</h3><p>Зелёный полумрак под водой. Окто сидит на дне, его щупальце придавил камень с фигурами-загадками. Свет из входа падает в его сторону.</p><div class="scenes"><div><b class="t">Было, телефон</b><img src="shots/old-4-phone-0.jpg" alt=""></div><div><b class="t new">Стало, телефон</b><img src="shots/new-4-phone-0.jpg" alt=""></div><div><b class="t">Было, планшет</b><img src="shots/old-4-tablet-0.jpg" alt=""></div><div><b class="t new">Стало, планшет</b><img src="shots/new-4-tablet-0.jpg" alt=""></div></div></section><section class="card" style="margin-top:16px"><h3>Полярная академия</h3><p>Звёздная ночь. В школе горят окна, от двери идёт тропинка, а рядом с ней Миска застрял в сугробе. Книжка выпала на снег.</p><div class="scenes"><div><b class="t">Было, телефон</b><img src="shots/old-5-phone-0.jpg" alt=""></div><div><b class="t new">Стало, телефон</b><img src="shots/new-5-phone-0.jpg" alt=""></div><div><b class="t">Было, планшет</b><img src="shots/old-5-tablet-0.jpg" alt=""></div><div><b class="t new">Стало, планшет</b><img src="shots/new-5-tablet-0.jpg" alt=""></div></div></section><section class="card" style="margin-top:16px"><h3>Северное королевство</h3><p>Розовый закат. Нова вёз припасы к замку по воде, но путь закрыли льдины. Ящики стоят на плоту, который он тянул.</p><div class="scenes"><div><b class="t">Было, телефон</b><img src="shots/old-6-phone-0.jpg" alt=""></div><div><b class="t new">Стало, телефон</b><img src="shots/new-6-phone-0.jpg" alt=""></div><div><b class="t">Было, планшет</b><img src="shots/old-6-tablet-0.jpg" alt=""></div><div><b class="t new">Стало, планшет</b><img src="shots/new-6-tablet-0.jpg" alt=""></div></div></section><section class="card" style="margin-top:16px"><h3>Арктический чемпион</h3><p>Золотой свет на зелёном небе. Мостик к пьедесталу оборвался, и Тамбл остался один на ледяном столбе. Гирлянда теперь висит на двух столбиках.</p><div class="scenes"><div><b class="t">Было, телефон</b><img src="shots/old-7-phone-0.jpg" alt=""></div><div><b class="t new">Стало, телефон</b><img src="shots/new-7-phone-0.jpg" alt=""></div><div><b class="t">Было, планшет</b><img src="shots/old-7-tablet-0.jpg" alt=""></div><div><b class="t new">Стало, планшет</b><img src="shots/new-7-tablet-0.jpg" alt=""></div></div></section>
+<h3 style="margin-top:26px">Конец пути тюленя</h3><p>Сейчас в миссиях 4–5 тюлень проплывает дальше и закрывает друга. Если остановить его раньше, на 32% ширины вместо 60%, друг виден во всех семи сценах.</p><div class="phs"><img src="shots/end-0-phone.jpg" alt="Снежный пляж"><img src="shots/end-3-phone.jpg" alt="Острова пингвинов"><img src="shots/end-2-phone.jpg" alt="Китовый берег"><img src="shots/end-4-phone.jpg" alt="Пещера осьминога"><img src="shots/end-5-phone.jpg" alt="Полярная академия"><img src="shots/end-6-phone.jpg" alt="Северное королевство"><img src="shots/end-7-phone.jpg" alt="Арктический чемпион"></div>
+<h3 style="margin-top:26px">Экран миссии целиком, телефон 360×640</h3><div class="phs"><img src="shots/full-new-0-phone-1.jpg" alt="Снежный пляж"><img src="shots/full-new-3-phone-1.jpg" alt="Острова пингвинов"></div>
+<h3 style="margin-top:26px">Что мешает в нынешних восьми сценах игры</h3><ol class="list"><li><b>Снежный пляж.</b> Бревно, доски, ракушки, краб и следы разложены по всему песку на равном расстоянии и без тени. Бочонок и рыба висят в воде сами по себе.</li><li><b>Рыбная бухта.</b> Причал уходит за левый край, и его закрывают кнопка и тюлень. Большая рыба, поплавки и бутылка раскиданы по воде, рыба почти с лодку. Нори прячется за тюленем.</li><li><b>Китовый берег.</b> Серая арка стоит в море без берега и тяжелее всего в кадре, а Блюбелл маленькая. Ноты, водоросли и рыба не связаны с её песней.</li><li><b>Острова пингвинов.</b> Парад стоит строем в пустоте у нижнего края. Лужа справа обрезана прямым углом, барабан и рыба прижаты к краю. Небо, вода и снег лежат полосами.</li><li><b>Пещера осьминога.</b> Окто висит посреди темноты и ни на что не опирается, камень, который его держит, не виден. Свет падает мимо него на водоросль.</li><li><b>Полярная академия.</b> Школа, снег и небо одного голубого цвета. Школа стоит выше линии снега, флаг оторван от крыши, а сосульки растут из земли внизу.</li><li><b>Северное королевство.</b> Замок хорошо держит сцену. Но дорога не доходит до ворот, сани спрятаны за тюленем, а флажки стоят вокруг Новы без причины.</li><li><b>Арктический чемпион.</b> Гирлянда ни к чему не привязана, звёзды висят в воздухе. Жёлтые лучи ярче Тамбла и спорят с полосой пути.</li></ol>
+<h2 id="friends">Друзья</h2><p>Каждый друг показан в двух размерах телефона, 92 и 48 точек, на белом, голубом и тёмном фоне.</p>
+<div class="grid"><section class="card"><h3>Нори, тюленёнок</h3><p>Контур и голубая тень: белый зверёк больше не пропадает на белой карточке. Розовый нос тот же.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="36" ry="26" fill="#e0f2f8"/>
+   <path d="M27 75 Q15 80 18 92 Q30 94 34 82Z" fill="#cce8f4"/>
+   <path d="M93 75 Q105 80 102 92 Q90 94 86 82Z" fill="#cce8f4"/>
+   <ellipse cx="60" cy="52" rx="26" ry="22" fill="#eaf6fb"/>
+   <circle cx="50" cy="50" r="5" fill="#1a2e3e"/><circle cx="51.5" cy="48.5" r="1.5" fill="#fff"/>
+   <circle cx="70" cy="50" r="5" fill="#1a2e3e"/><circle cx="71.5" cy="48.5" r="1.5" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="7" ry="5" fill="#e8a0aa"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#b07080" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="36" ry="26" fill="#e0f2f8"/>
+   <path d="M27 75 Q15 80 18 92 Q30 94 34 82Z" fill="#cce8f4"/>
+   <path d="M93 75 Q105 80 102 92 Q90 94 86 82Z" fill="#cce8f4"/>
+   <ellipse cx="60" cy="52" rx="26" ry="22" fill="#eaf6fb"/>
+   <circle cx="50" cy="50" r="5" fill="#1a2e3e"/><circle cx="51.5" cy="48.5" r="1.5" fill="#fff"/>
+   <circle cx="70" cy="50" r="5" fill="#1a2e3e"/><circle cx="71.5" cy="48.5" r="1.5" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="7" ry="5" fill="#e8a0aa"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#b07080" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="36" ry="26" fill="#e0f2f8"/>
+   <path d="M27 75 Q15 80 18 92 Q30 94 34 82Z" fill="#cce8f4"/>
+   <path d="M93 75 Q105 80 102 92 Q90 94 86 82Z" fill="#cce8f4"/>
+   <ellipse cx="60" cy="52" rx="26" ry="22" fill="#eaf6fb"/>
+   <circle cx="50" cy="50" r="5" fill="#1a2e3e"/><circle cx="51.5" cy="48.5" r="1.5" fill="#fff"/>
+   <circle cx="70" cy="50" r="5" fill="#1a2e3e"/><circle cx="71.5" cy="48.5" r="1.5" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="7" ry="5" fill="#e8a0aa"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#b07080" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="36" ry="26" fill="#e0f2f8"/>
+   <path d="M27 75 Q15 80 18 92 Q30 94 34 82Z" fill="#cce8f4"/>
+   <path d="M93 75 Q105 80 102 92 Q90 94 86 82Z" fill="#cce8f4"/>
+   <ellipse cx="60" cy="52" rx="26" ry="22" fill="#eaf6fb"/>
+   <circle cx="50" cy="50" r="5" fill="#1a2e3e"/><circle cx="51.5" cy="48.5" r="1.5" fill="#fff"/>
+   <circle cx="70" cy="50" r="5" fill="#1a2e3e"/><circle cx="71.5" cy="48.5" r="1.5" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="7" ry="5" fill="#e8a0aa"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#b07080" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="36" ry="26" fill="#e0f2f8"/>
+   <path d="M27 75 Q15 80 18 92 Q30 94 34 82Z" fill="#cce8f4"/>
+   <path d="M93 75 Q105 80 102 92 Q90 94 86 82Z" fill="#cce8f4"/>
+   <ellipse cx="60" cy="52" rx="26" ry="22" fill="#eaf6fb"/>
+   <circle cx="50" cy="50" r="5" fill="#1a2e3e"/><circle cx="51.5" cy="48.5" r="1.5" fill="#fff"/>
+   <circle cx="70" cy="50" r="5" fill="#1a2e3e"/><circle cx="71.5" cy="48.5" r="1.5" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="7" ry="5" fill="#e8a0aa"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#b07080" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="36" ry="26" fill="#e0f2f8"/>
+   <path d="M27 75 Q15 80 18 92 Q30 94 34 82Z" fill="#cce8f4"/>
+   <path d="M93 75 Q105 80 102 92 Q90 94 86 82Z" fill="#cce8f4"/>
+   <ellipse cx="60" cy="52" rx="26" ry="22" fill="#eaf6fb"/>
+   <circle cx="50" cy="50" r="5" fill="#1a2e3e"/><circle cx="51.5" cy="48.5" r="1.5" fill="#fff"/>
+   <circle cx="70" cy="50" r="5" fill="#1a2e3e"/><circle cx="71.5" cy="48.5" r="1.5" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="7" ry="5" fill="#e8a0aa"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#b07080" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/nori.svg" width="92" alt=""><img src="friends/nori.svg" width="48" alt=""></div><div class="bg b"><img src="friends/nori.svg" width="92" alt=""><img src="friends/nori.svg" width="48" alt=""></div><div class="bg d"><img src="friends/nori.svg" width="92" alt=""><img src="friends/nori.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Пип, пингвин</h3><p>Жёлтая мордочка осталась. Добавлены клюв и лапки, тёмное тело обведено светлой каймой.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="70" rx="28" ry="32" fill="#1a2030"/>
+   <ellipse cx="60" cy="72" rx="18" ry="24" fill="#f0f4f8"/>
+   <ellipse cx="60" cy="42" rx="20" ry="18" fill="#1a2030"/>
+   <ellipse cx="60" cy="40" rx="13" ry="12" fill="#f0c060"/>
+   <circle cx="52" cy="38" r="5" fill="#1a2030"/><circle cx="53.5" cy="36.5" r="1.5" fill="#fff"/>
+   <circle cx="68" cy="38" r="5" fill="#1a2030"/><circle cx="69.5" cy="36.5" r="1.5" fill="#fff"/>
+   <path d="M55 46 Q60 50 65 46" fill="none" stroke="#c08020" stroke-width="2" stroke-linecap="round"/>
+   <path d="M32 60 Q22 70 28 84 Q36 82 38 70Z" fill="#1a2030"/>
+   <path d="M88 60 Q98 70 92 84 Q84 82 82 70Z" fill="#1a2030"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="70" rx="28" ry="32" fill="#1a2030"/>
+   <ellipse cx="60" cy="72" rx="18" ry="24" fill="#f0f4f8"/>
+   <ellipse cx="60" cy="42" rx="20" ry="18" fill="#1a2030"/>
+   <ellipse cx="60" cy="40" rx="13" ry="12" fill="#f0c060"/>
+   <circle cx="52" cy="38" r="5" fill="#1a2030"/><circle cx="53.5" cy="36.5" r="1.5" fill="#fff"/>
+   <circle cx="68" cy="38" r="5" fill="#1a2030"/><circle cx="69.5" cy="36.5" r="1.5" fill="#fff"/>
+   <path d="M55 46 Q60 50 65 46" fill="none" stroke="#c08020" stroke-width="2" stroke-linecap="round"/>
+   <path d="M32 60 Q22 70 28 84 Q36 82 38 70Z" fill="#1a2030"/>
+   <path d="M88 60 Q98 70 92 84 Q84 82 82 70Z" fill="#1a2030"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="70" rx="28" ry="32" fill="#1a2030"/>
+   <ellipse cx="60" cy="72" rx="18" ry="24" fill="#f0f4f8"/>
+   <ellipse cx="60" cy="42" rx="20" ry="18" fill="#1a2030"/>
+   <ellipse cx="60" cy="40" rx="13" ry="12" fill="#f0c060"/>
+   <circle cx="52" cy="38" r="5" fill="#1a2030"/><circle cx="53.5" cy="36.5" r="1.5" fill="#fff"/>
+   <circle cx="68" cy="38" r="5" fill="#1a2030"/><circle cx="69.5" cy="36.5" r="1.5" fill="#fff"/>
+   <path d="M55 46 Q60 50 65 46" fill="none" stroke="#c08020" stroke-width="2" stroke-linecap="round"/>
+   <path d="M32 60 Q22 70 28 84 Q36 82 38 70Z" fill="#1a2030"/>
+   <path d="M88 60 Q98 70 92 84 Q84 82 82 70Z" fill="#1a2030"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="70" rx="28" ry="32" fill="#1a2030"/>
+   <ellipse cx="60" cy="72" rx="18" ry="24" fill="#f0f4f8"/>
+   <ellipse cx="60" cy="42" rx="20" ry="18" fill="#1a2030"/>
+   <ellipse cx="60" cy="40" rx="13" ry="12" fill="#f0c060"/>
+   <circle cx="52" cy="38" r="5" fill="#1a2030"/><circle cx="53.5" cy="36.5" r="1.5" fill="#fff"/>
+   <circle cx="68" cy="38" r="5" fill="#1a2030"/><circle cx="69.5" cy="36.5" r="1.5" fill="#fff"/>
+   <path d="M55 46 Q60 50 65 46" fill="none" stroke="#c08020" stroke-width="2" stroke-linecap="round"/>
+   <path d="M32 60 Q22 70 28 84 Q36 82 38 70Z" fill="#1a2030"/>
+   <path d="M88 60 Q98 70 92 84 Q84 82 82 70Z" fill="#1a2030"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="70" rx="28" ry="32" fill="#1a2030"/>
+   <ellipse cx="60" cy="72" rx="18" ry="24" fill="#f0f4f8"/>
+   <ellipse cx="60" cy="42" rx="20" ry="18" fill="#1a2030"/>
+   <ellipse cx="60" cy="40" rx="13" ry="12" fill="#f0c060"/>
+   <circle cx="52" cy="38" r="5" fill="#1a2030"/><circle cx="53.5" cy="36.5" r="1.5" fill="#fff"/>
+   <circle cx="68" cy="38" r="5" fill="#1a2030"/><circle cx="69.5" cy="36.5" r="1.5" fill="#fff"/>
+   <path d="M55 46 Q60 50 65 46" fill="none" stroke="#c08020" stroke-width="2" stroke-linecap="round"/>
+   <path d="M32 60 Q22 70 28 84 Q36 82 38 70Z" fill="#1a2030"/>
+   <path d="M88 60 Q98 70 92 84 Q84 82 82 70Z" fill="#1a2030"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="70" rx="28" ry="32" fill="#1a2030"/>
+   <ellipse cx="60" cy="72" rx="18" ry="24" fill="#f0f4f8"/>
+   <ellipse cx="60" cy="42" rx="20" ry="18" fill="#1a2030"/>
+   <ellipse cx="60" cy="40" rx="13" ry="12" fill="#f0c060"/>
+   <circle cx="52" cy="38" r="5" fill="#1a2030"/><circle cx="53.5" cy="36.5" r="1.5" fill="#fff"/>
+   <circle cx="68" cy="38" r="5" fill="#1a2030"/><circle cx="69.5" cy="36.5" r="1.5" fill="#fff"/>
+   <path d="M55 46 Q60 50 65 46" fill="none" stroke="#c08020" stroke-width="2" stroke-linecap="round"/>
+   <path d="M32 60 Q22 70 28 84 Q36 82 38 70Z" fill="#1a2030"/>
+   <path d="M88 60 Q98 70 92 84 Q84 82 82 70Z" fill="#1a2030"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/pip.svg" width="92" alt=""><img src="friends/pip.svg" width="48" alt=""></div><div class="bg b"><img src="friends/pip.svg" width="92" alt=""><img src="friends/pip.svg" width="48" alt=""></div><div class="bg d"><img src="friends/pip.svg" width="92" alt=""><img src="friends/pip.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Пебл, тупик, полярная птица</h3><p>Глаза теперь видны: вокруг них белые щёки. Клюв и крылья по-прежнему оранжевые.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="66" rx="30" ry="28" fill="#1a1a2a"/>
+   <ellipse cx="60" cy="68" rx="18" ry="20" fill="#f0f0f0"/>
+   <ellipse cx="60" cy="46" rx="20" ry="18" fill="#1a1a2a"/>
+   <circle cx="51" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="52.5" cy="42.5" r="1.8" fill="#fff"/>
+   <circle cx="69" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="70.5" cy="42.5" r="1.8" fill="#fff"/>
+   <path d="M52 54 Q60 60 68 54 Q66 50 60 48 Q54 50 52 54Z" fill="#ff8820"/>
+   <path d="M28 70 Q16 68 20 86 Q32 88 34 74Z" fill="#ff8820"/>
+   <path d="M92 70 Q104 68 100 86 Q88 88 86 74Z" fill="#ff8820"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="66" rx="30" ry="28" fill="#1a1a2a"/>
+   <ellipse cx="60" cy="68" rx="18" ry="20" fill="#f0f0f0"/>
+   <ellipse cx="60" cy="46" rx="20" ry="18" fill="#1a1a2a"/>
+   <circle cx="51" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="52.5" cy="42.5" r="1.8" fill="#fff"/>
+   <circle cx="69" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="70.5" cy="42.5" r="1.8" fill="#fff"/>
+   <path d="M52 54 Q60 60 68 54 Q66 50 60 48 Q54 50 52 54Z" fill="#ff8820"/>
+   <path d="M28 70 Q16 68 20 86 Q32 88 34 74Z" fill="#ff8820"/>
+   <path d="M92 70 Q104 68 100 86 Q88 88 86 74Z" fill="#ff8820"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="66" rx="30" ry="28" fill="#1a1a2a"/>
+   <ellipse cx="60" cy="68" rx="18" ry="20" fill="#f0f0f0"/>
+   <ellipse cx="60" cy="46" rx="20" ry="18" fill="#1a1a2a"/>
+   <circle cx="51" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="52.5" cy="42.5" r="1.8" fill="#fff"/>
+   <circle cx="69" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="70.5" cy="42.5" r="1.8" fill="#fff"/>
+   <path d="M52 54 Q60 60 68 54 Q66 50 60 48 Q54 50 52 54Z" fill="#ff8820"/>
+   <path d="M28 70 Q16 68 20 86 Q32 88 34 74Z" fill="#ff8820"/>
+   <path d="M92 70 Q104 68 100 86 Q88 88 86 74Z" fill="#ff8820"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="66" rx="30" ry="28" fill="#1a1a2a"/>
+   <ellipse cx="60" cy="68" rx="18" ry="20" fill="#f0f0f0"/>
+   <ellipse cx="60" cy="46" rx="20" ry="18" fill="#1a1a2a"/>
+   <circle cx="51" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="52.5" cy="42.5" r="1.8" fill="#fff"/>
+   <circle cx="69" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="70.5" cy="42.5" r="1.8" fill="#fff"/>
+   <path d="M52 54 Q60 60 68 54 Q66 50 60 48 Q54 50 52 54Z" fill="#ff8820"/>
+   <path d="M28 70 Q16 68 20 86 Q32 88 34 74Z" fill="#ff8820"/>
+   <path d="M92 70 Q104 68 100 86 Q88 88 86 74Z" fill="#ff8820"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="66" rx="30" ry="28" fill="#1a1a2a"/>
+   <ellipse cx="60" cy="68" rx="18" ry="20" fill="#f0f0f0"/>
+   <ellipse cx="60" cy="46" rx="20" ry="18" fill="#1a1a2a"/>
+   <circle cx="51" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="52.5" cy="42.5" r="1.8" fill="#fff"/>
+   <circle cx="69" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="70.5" cy="42.5" r="1.8" fill="#fff"/>
+   <path d="M52 54 Q60 60 68 54 Q66 50 60 48 Q54 50 52 54Z" fill="#ff8820"/>
+   <path d="M28 70 Q16 68 20 86 Q32 88 34 74Z" fill="#ff8820"/>
+   <path d="M92 70 Q104 68 100 86 Q88 88 86 74Z" fill="#ff8820"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="66" rx="30" ry="28" fill="#1a1a2a"/>
+   <ellipse cx="60" cy="68" rx="18" ry="20" fill="#f0f0f0"/>
+   <ellipse cx="60" cy="46" rx="20" ry="18" fill="#1a1a2a"/>
+   <circle cx="51" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="52.5" cy="42.5" r="1.8" fill="#fff"/>
+   <circle cx="69" cy="44" r="5.5" fill="#1a1a2a"/><circle cx="70.5" cy="42.5" r="1.8" fill="#fff"/>
+   <path d="M52 54 Q60 60 68 54 Q66 50 60 48 Q54 50 52 54Z" fill="#ff8820"/>
+   <path d="M28 70 Q16 68 20 86 Q32 88 34 74Z" fill="#ff8820"/>
+   <path d="M92 70 Q104 68 100 86 Q88 88 86 74Z" fill="#ff8820"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/pebble.svg" width="92" alt=""><img src="friends/pebble.svg" width="48" alt=""></div><div class="bg b"><img src="friends/pebble.svg" width="92" alt=""><img src="friends/pebble.svg" width="48" alt=""></div><div class="bg d"><img src="friends/pebble.svg" width="92" alt=""><img src="friends/pebble.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Миска, белый медведь</h3><p>Та же поза сидя, кремовая шерсть с контуром. Лапы и уши читаются на белом.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="40" ry="32" fill="#f4f0e8"/>
+   <path d="M22 78 Q8 75 12 95 Q28 98 30 84Z" fill="#ece8e0"/>
+   <path d="M98 78 Q112 75 108 95 Q92 98 90 84Z" fill="#ece8e0"/>
+   <ellipse cx="60" cy="46" rx="28" ry="24" fill="#f4f0e8"/>
+   <ellipse cx="46" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <ellipse cx="74" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <circle cx="49" cy="44" r="6" fill="#1a2030"/><circle cx="51" cy="42" r="2" fill="#fff"/>
+   <circle cx="71" cy="44" r="6" fill="#1a2030"/><circle cx="73" cy="42" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="55" rx="10" ry="7" fill="#e0d8c8"/>
+   <ellipse cx="59" cy="54" rx="5" ry="3.5" fill="#2a1a14"/>
+   <path d="M52 61 Q60 67 68 61" fill="none" stroke="#8a7060" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="40" ry="32" fill="#f4f0e8"/>
+   <path d="M22 78 Q8 75 12 95 Q28 98 30 84Z" fill="#ece8e0"/>
+   <path d="M98 78 Q112 75 108 95 Q92 98 90 84Z" fill="#ece8e0"/>
+   <ellipse cx="60" cy="46" rx="28" ry="24" fill="#f4f0e8"/>
+   <ellipse cx="46" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <ellipse cx="74" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <circle cx="49" cy="44" r="6" fill="#1a2030"/><circle cx="51" cy="42" r="2" fill="#fff"/>
+   <circle cx="71" cy="44" r="6" fill="#1a2030"/><circle cx="73" cy="42" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="55" rx="10" ry="7" fill="#e0d8c8"/>
+   <ellipse cx="59" cy="54" rx="5" ry="3.5" fill="#2a1a14"/>
+   <path d="M52 61 Q60 67 68 61" fill="none" stroke="#8a7060" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="40" ry="32" fill="#f4f0e8"/>
+   <path d="M22 78 Q8 75 12 95 Q28 98 30 84Z" fill="#ece8e0"/>
+   <path d="M98 78 Q112 75 108 95 Q92 98 90 84Z" fill="#ece8e0"/>
+   <ellipse cx="60" cy="46" rx="28" ry="24" fill="#f4f0e8"/>
+   <ellipse cx="46" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <ellipse cx="74" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <circle cx="49" cy="44" r="6" fill="#1a2030"/><circle cx="51" cy="42" r="2" fill="#fff"/>
+   <circle cx="71" cy="44" r="6" fill="#1a2030"/><circle cx="73" cy="42" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="55" rx="10" ry="7" fill="#e0d8c8"/>
+   <ellipse cx="59" cy="54" rx="5" ry="3.5" fill="#2a1a14"/>
+   <path d="M52 61 Q60 67 68 61" fill="none" stroke="#8a7060" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="40" ry="32" fill="#f4f0e8"/>
+   <path d="M22 78 Q8 75 12 95 Q28 98 30 84Z" fill="#ece8e0"/>
+   <path d="M98 78 Q112 75 108 95 Q92 98 90 84Z" fill="#ece8e0"/>
+   <ellipse cx="60" cy="46" rx="28" ry="24" fill="#f4f0e8"/>
+   <ellipse cx="46" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <ellipse cx="74" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <circle cx="49" cy="44" r="6" fill="#1a2030"/><circle cx="51" cy="42" r="2" fill="#fff"/>
+   <circle cx="71" cy="44" r="6" fill="#1a2030"/><circle cx="73" cy="42" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="55" rx="10" ry="7" fill="#e0d8c8"/>
+   <ellipse cx="59" cy="54" rx="5" ry="3.5" fill="#2a1a14"/>
+   <path d="M52 61 Q60 67 68 61" fill="none" stroke="#8a7060" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="40" ry="32" fill="#f4f0e8"/>
+   <path d="M22 78 Q8 75 12 95 Q28 98 30 84Z" fill="#ece8e0"/>
+   <path d="M98 78 Q112 75 108 95 Q92 98 90 84Z" fill="#ece8e0"/>
+   <ellipse cx="60" cy="46" rx="28" ry="24" fill="#f4f0e8"/>
+   <ellipse cx="46" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <ellipse cx="74" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <circle cx="49" cy="44" r="6" fill="#1a2030"/><circle cx="51" cy="42" r="2" fill="#fff"/>
+   <circle cx="71" cy="44" r="6" fill="#1a2030"/><circle cx="73" cy="42" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="55" rx="10" ry="7" fill="#e0d8c8"/>
+   <ellipse cx="59" cy="54" rx="5" ry="3.5" fill="#2a1a14"/>
+   <path d="M52 61 Q60 67 68 61" fill="none" stroke="#8a7060" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="40" ry="32" fill="#f4f0e8"/>
+   <path d="M22 78 Q8 75 12 95 Q28 98 30 84Z" fill="#ece8e0"/>
+   <path d="M98 78 Q112 75 108 95 Q92 98 90 84Z" fill="#ece8e0"/>
+   <ellipse cx="60" cy="46" rx="28" ry="24" fill="#f4f0e8"/>
+   <ellipse cx="46" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <ellipse cx="74" cy="28" rx="10" ry="9" fill="#f4f0e8"/>
+   <circle cx="49" cy="44" r="6" fill="#1a2030"/><circle cx="51" cy="42" r="2" fill="#fff"/>
+   <circle cx="71" cy="44" r="6" fill="#1a2030"/><circle cx="73" cy="42" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="55" rx="10" ry="7" fill="#e0d8c8"/>
+   <ellipse cx="59" cy="54" rx="5" ry="3.5" fill="#2a1a14"/>
+   <path d="M52 61 Q60 67 68 61" fill="none" stroke="#8a7060" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/miska.svg" width="92" alt=""><img src="friends/miska.svg" width="48" alt=""></div><div class="bg b"><img src="friends/miska.svg" width="92" alt=""><img src="friends/miska.svg" width="48" alt=""></div><div class="bg d"><img src="friends/miska.svg" width="92" alt=""><img src="friends/miska.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Уолли, морж</h3><p>Клыки стали крупнее, появились щёки с усами и морщинки на лбу.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="74" rx="42" ry="30" fill="#9a7060"/>
+   <path d="M18 80 Q4 82 10 98 Q26 98 26 84Z" fill="#8a6050"/>
+   <path d="M102 80 Q116 82 110 98 Q94 98 94 84Z" fill="#8a6050"/>
+   <ellipse cx="60" cy="50" rx="30" ry="26" fill="#a07868"/>
+   <circle cx="47" cy="46" r="7" fill="#1a2030"/><circle cx="49" cy="44" r="2.2" fill="#fff"/>
+   <circle cx="73" cy="46" r="7" fill="#1a2030"/><circle cx="75" cy="44" r="2.2" fill="#fff"/>
+   <ellipse cx="60" cy="60" rx="14" ry="10" fill="#8a6050"/>
+   <path d="M46 64 Q40 72 44 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M74 64 Q80 72 76 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M46 66 Q60 72 74 66" fill="none" stroke="#6a4030" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="74" rx="42" ry="30" fill="#9a7060"/>
+   <path d="M18 80 Q4 82 10 98 Q26 98 26 84Z" fill="#8a6050"/>
+   <path d="M102 80 Q116 82 110 98 Q94 98 94 84Z" fill="#8a6050"/>
+   <ellipse cx="60" cy="50" rx="30" ry="26" fill="#a07868"/>
+   <circle cx="47" cy="46" r="7" fill="#1a2030"/><circle cx="49" cy="44" r="2.2" fill="#fff"/>
+   <circle cx="73" cy="46" r="7" fill="#1a2030"/><circle cx="75" cy="44" r="2.2" fill="#fff"/>
+   <ellipse cx="60" cy="60" rx="14" ry="10" fill="#8a6050"/>
+   <path d="M46 64 Q40 72 44 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M74 64 Q80 72 76 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M46 66 Q60 72 74 66" fill="none" stroke="#6a4030" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="74" rx="42" ry="30" fill="#9a7060"/>
+   <path d="M18 80 Q4 82 10 98 Q26 98 26 84Z" fill="#8a6050"/>
+   <path d="M102 80 Q116 82 110 98 Q94 98 94 84Z" fill="#8a6050"/>
+   <ellipse cx="60" cy="50" rx="30" ry="26" fill="#a07868"/>
+   <circle cx="47" cy="46" r="7" fill="#1a2030"/><circle cx="49" cy="44" r="2.2" fill="#fff"/>
+   <circle cx="73" cy="46" r="7" fill="#1a2030"/><circle cx="75" cy="44" r="2.2" fill="#fff"/>
+   <ellipse cx="60" cy="60" rx="14" ry="10" fill="#8a6050"/>
+   <path d="M46 64 Q40 72 44 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M74 64 Q80 72 76 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M46 66 Q60 72 74 66" fill="none" stroke="#6a4030" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="74" rx="42" ry="30" fill="#9a7060"/>
+   <path d="M18 80 Q4 82 10 98 Q26 98 26 84Z" fill="#8a6050"/>
+   <path d="M102 80 Q116 82 110 98 Q94 98 94 84Z" fill="#8a6050"/>
+   <ellipse cx="60" cy="50" rx="30" ry="26" fill="#a07868"/>
+   <circle cx="47" cy="46" r="7" fill="#1a2030"/><circle cx="49" cy="44" r="2.2" fill="#fff"/>
+   <circle cx="73" cy="46" r="7" fill="#1a2030"/><circle cx="75" cy="44" r="2.2" fill="#fff"/>
+   <ellipse cx="60" cy="60" rx="14" ry="10" fill="#8a6050"/>
+   <path d="M46 64 Q40 72 44 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M74 64 Q80 72 76 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M46 66 Q60 72 74 66" fill="none" stroke="#6a4030" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="74" rx="42" ry="30" fill="#9a7060"/>
+   <path d="M18 80 Q4 82 10 98 Q26 98 26 84Z" fill="#8a6050"/>
+   <path d="M102 80 Q116 82 110 98 Q94 98 94 84Z" fill="#8a6050"/>
+   <ellipse cx="60" cy="50" rx="30" ry="26" fill="#a07868"/>
+   <circle cx="47" cy="46" r="7" fill="#1a2030"/><circle cx="49" cy="44" r="2.2" fill="#fff"/>
+   <circle cx="73" cy="46" r="7" fill="#1a2030"/><circle cx="75" cy="44" r="2.2" fill="#fff"/>
+   <ellipse cx="60" cy="60" rx="14" ry="10" fill="#8a6050"/>
+   <path d="M46 64 Q40 72 44 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M74 64 Q80 72 76 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M46 66 Q60 72 74 66" fill="none" stroke="#6a4030" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="74" rx="42" ry="30" fill="#9a7060"/>
+   <path d="M18 80 Q4 82 10 98 Q26 98 26 84Z" fill="#8a6050"/>
+   <path d="M102 80 Q116 82 110 98 Q94 98 94 84Z" fill="#8a6050"/>
+   <ellipse cx="60" cy="50" rx="30" ry="26" fill="#a07868"/>
+   <circle cx="47" cy="46" r="7" fill="#1a2030"/><circle cx="49" cy="44" r="2.2" fill="#fff"/>
+   <circle cx="73" cy="46" r="7" fill="#1a2030"/><circle cx="75" cy="44" r="2.2" fill="#fff"/>
+   <ellipse cx="60" cy="60" rx="14" ry="10" fill="#8a6050"/>
+   <path d="M46 64 Q40 72 44 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M74 64 Q80 72 76 80" fill="none" stroke="#f8f0e0" stroke-width="4" stroke-linecap="round"/>
+   <path d="M46 66 Q60 72 74 66" fill="none" stroke="#6a4030" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/wally.svg" width="92" alt=""><img src="friends/wally.svg" width="48" alt=""></div><div class="bg b"><img src="friends/wally.svg" width="92" alt=""><img src="friends/wally.svg" width="48" alt=""></div><div class="bg d"><img src="friends/wally.svg" width="92" alt=""><img src="friends/wally.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Блюбелл, кит</h3><p>Тот же поворот влево и хвост справа. Добавлены светлое брюшко и фонтанчик.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="56" cy="68" rx="48" ry="26" fill="#4a9ecf"/>
+   <path d="M104 68 Q116 56 118 68 Q116 80 104 68Z" fill="#4a9ecf"/>
+   <path d="M104 62 Q112 58 108 68Z" fill="#3a8ebf"/>
+   <path d="M104 74 Q112 78 108 68Z" fill="#3a8ebf"/>
+   <ellipse cx="52" cy="70" rx="34" ry="16" fill="#7fd0f0" opacity="0.4"/>
+   <circle cx="34" cy="60" r="8" fill="#1a2030"/><circle cx="36" cy="58" r="2.5" fill="#fff"/>
+   <path d="M28 75 Q44 82 60 78" fill="none" stroke="#f0f8ff" stroke-width="2.5" stroke-linecap="round"/>
+   <ellipse cx="70" cy="48" rx="7" ry="4" fill="#4a9ecf" transform="rotate(-30 70 48)"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="56" cy="68" rx="48" ry="26" fill="#4a9ecf"/>
+   <path d="M104 68 Q116 56 118 68 Q116 80 104 68Z" fill="#4a9ecf"/>
+   <path d="M104 62 Q112 58 108 68Z" fill="#3a8ebf"/>
+   <path d="M104 74 Q112 78 108 68Z" fill="#3a8ebf"/>
+   <ellipse cx="52" cy="70" rx="34" ry="16" fill="#7fd0f0" opacity="0.4"/>
+   <circle cx="34" cy="60" r="8" fill="#1a2030"/><circle cx="36" cy="58" r="2.5" fill="#fff"/>
+   <path d="M28 75 Q44 82 60 78" fill="none" stroke="#f0f8ff" stroke-width="2.5" stroke-linecap="round"/>
+   <ellipse cx="70" cy="48" rx="7" ry="4" fill="#4a9ecf" transform="rotate(-30 70 48)"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="56" cy="68" rx="48" ry="26" fill="#4a9ecf"/>
+   <path d="M104 68 Q116 56 118 68 Q116 80 104 68Z" fill="#4a9ecf"/>
+   <path d="M104 62 Q112 58 108 68Z" fill="#3a8ebf"/>
+   <path d="M104 74 Q112 78 108 68Z" fill="#3a8ebf"/>
+   <ellipse cx="52" cy="70" rx="34" ry="16" fill="#7fd0f0" opacity="0.4"/>
+   <circle cx="34" cy="60" r="8" fill="#1a2030"/><circle cx="36" cy="58" r="2.5" fill="#fff"/>
+   <path d="M28 75 Q44 82 60 78" fill="none" stroke="#f0f8ff" stroke-width="2.5" stroke-linecap="round"/>
+   <ellipse cx="70" cy="48" rx="7" ry="4" fill="#4a9ecf" transform="rotate(-30 70 48)"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="56" cy="68" rx="48" ry="26" fill="#4a9ecf"/>
+   <path d="M104 68 Q116 56 118 68 Q116 80 104 68Z" fill="#4a9ecf"/>
+   <path d="M104 62 Q112 58 108 68Z" fill="#3a8ebf"/>
+   <path d="M104 74 Q112 78 108 68Z" fill="#3a8ebf"/>
+   <ellipse cx="52" cy="70" rx="34" ry="16" fill="#7fd0f0" opacity="0.4"/>
+   <circle cx="34" cy="60" r="8" fill="#1a2030"/><circle cx="36" cy="58" r="2.5" fill="#fff"/>
+   <path d="M28 75 Q44 82 60 78" fill="none" stroke="#f0f8ff" stroke-width="2.5" stroke-linecap="round"/>
+   <ellipse cx="70" cy="48" rx="7" ry="4" fill="#4a9ecf" transform="rotate(-30 70 48)"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="56" cy="68" rx="48" ry="26" fill="#4a9ecf"/>
+   <path d="M104 68 Q116 56 118 68 Q116 80 104 68Z" fill="#4a9ecf"/>
+   <path d="M104 62 Q112 58 108 68Z" fill="#3a8ebf"/>
+   <path d="M104 74 Q112 78 108 68Z" fill="#3a8ebf"/>
+   <ellipse cx="52" cy="70" rx="34" ry="16" fill="#7fd0f0" opacity="0.4"/>
+   <circle cx="34" cy="60" r="8" fill="#1a2030"/><circle cx="36" cy="58" r="2.5" fill="#fff"/>
+   <path d="M28 75 Q44 82 60 78" fill="none" stroke="#f0f8ff" stroke-width="2.5" stroke-linecap="round"/>
+   <ellipse cx="70" cy="48" rx="7" ry="4" fill="#4a9ecf" transform="rotate(-30 70 48)"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="56" cy="68" rx="48" ry="26" fill="#4a9ecf"/>
+   <path d="M104 68 Q116 56 118 68 Q116 80 104 68Z" fill="#4a9ecf"/>
+   <path d="M104 62 Q112 58 108 68Z" fill="#3a8ebf"/>
+   <path d="M104 74 Q112 78 108 68Z" fill="#3a8ebf"/>
+   <ellipse cx="52" cy="70" rx="34" ry="16" fill="#7fd0f0" opacity="0.4"/>
+   <circle cx="34" cy="60" r="8" fill="#1a2030"/><circle cx="36" cy="58" r="2.5" fill="#fff"/>
+   <path d="M28 75 Q44 82 60 78" fill="none" stroke="#f0f8ff" stroke-width="2.5" stroke-linecap="round"/>
+   <ellipse cx="70" cy="48" rx="7" ry="4" fill="#4a9ecf" transform="rotate(-30 70 48)"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/bluebell.svg" width="92" alt=""><img src="friends/bluebell.svg" width="48" alt=""></div><div class="bg b"><img src="friends/bluebell.svg" width="92" alt=""><img src="friends/bluebell.svg" width="48" alt=""></div><div class="bg d"><img src="friends/bluebell.svg" width="92" alt=""><img src="friends/bluebell.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Нова, нарвал, кит с бивнем</h3><p>Бивень длиннее и с полосками, чтобы легче отличать от Блюбелл.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="40" ry="24" fill="#7868c8"/>
+   <path d="M100 68 Q112 58 114 68 Q112 78 100 68Z" fill="#7868c8"/>
+   <path d="M100 62 Q108 58 106 68Z" fill="#5848a8"/>
+   <path d="M100 74 Q108 78 106 68Z" fill="#5848a8"/>
+   <ellipse cx="56" cy="68" rx="28" ry="14" fill="#a898e8" opacity="0.35"/>
+   <circle cx="30" cy="60" r="7" fill="#1a2030"/><circle cx="32" cy="58" r="2" fill="#fff"/>
+   <path d="M16 64 Q12 52 8 40 Q12 38 14 42 Q18 50 22 62Z" fill="#e0d0f8"/>
+   <path d="M16 64 L8 40" fill="none" stroke="#c0b0e0" stroke-width="1" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="40" ry="24" fill="#7868c8"/>
+   <path d="M100 68 Q112 58 114 68 Q112 78 100 68Z" fill="#7868c8"/>
+   <path d="M100 62 Q108 58 106 68Z" fill="#5848a8"/>
+   <path d="M100 74 Q108 78 106 68Z" fill="#5848a8"/>
+   <ellipse cx="56" cy="68" rx="28" ry="14" fill="#a898e8" opacity="0.35"/>
+   <circle cx="30" cy="60" r="7" fill="#1a2030"/><circle cx="32" cy="58" r="2" fill="#fff"/>
+   <path d="M16 64 Q12 52 8 40 Q12 38 14 42 Q18 50 22 62Z" fill="#e0d0f8"/>
+   <path d="M16 64 L8 40" fill="none" stroke="#c0b0e0" stroke-width="1" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="40" ry="24" fill="#7868c8"/>
+   <path d="M100 68 Q112 58 114 68 Q112 78 100 68Z" fill="#7868c8"/>
+   <path d="M100 62 Q108 58 106 68Z" fill="#5848a8"/>
+   <path d="M100 74 Q108 78 106 68Z" fill="#5848a8"/>
+   <ellipse cx="56" cy="68" rx="28" ry="14" fill="#a898e8" opacity="0.35"/>
+   <circle cx="30" cy="60" r="7" fill="#1a2030"/><circle cx="32" cy="58" r="2" fill="#fff"/>
+   <path d="M16 64 Q12 52 8 40 Q12 38 14 42 Q18 50 22 62Z" fill="#e0d0f8"/>
+   <path d="M16 64 L8 40" fill="none" stroke="#c0b0e0" stroke-width="1" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="40" ry="24" fill="#7868c8"/>
+   <path d="M100 68 Q112 58 114 68 Q112 78 100 68Z" fill="#7868c8"/>
+   <path d="M100 62 Q108 58 106 68Z" fill="#5848a8"/>
+   <path d="M100 74 Q108 78 106 68Z" fill="#5848a8"/>
+   <ellipse cx="56" cy="68" rx="28" ry="14" fill="#a898e8" opacity="0.35"/>
+   <circle cx="30" cy="60" r="7" fill="#1a2030"/><circle cx="32" cy="58" r="2" fill="#fff"/>
+   <path d="M16 64 Q12 52 8 40 Q12 38 14 42 Q18 50 22 62Z" fill="#e0d0f8"/>
+   <path d="M16 64 L8 40" fill="none" stroke="#c0b0e0" stroke-width="1" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="40" ry="24" fill="#7868c8"/>
+   <path d="M100 68 Q112 58 114 68 Q112 78 100 68Z" fill="#7868c8"/>
+   <path d="M100 62 Q108 58 106 68Z" fill="#5848a8"/>
+   <path d="M100 74 Q108 78 106 68Z" fill="#5848a8"/>
+   <ellipse cx="56" cy="68" rx="28" ry="14" fill="#a898e8" opacity="0.35"/>
+   <circle cx="30" cy="60" r="7" fill="#1a2030"/><circle cx="32" cy="58" r="2" fill="#fff"/>
+   <path d="M16 64 Q12 52 8 40 Q12 38 14 42 Q18 50 22 62Z" fill="#e0d0f8"/>
+   <path d="M16 64 L8 40" fill="none" stroke="#c0b0e0" stroke-width="1" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="68" rx="40" ry="24" fill="#7868c8"/>
+   <path d="M100 68 Q112 58 114 68 Q112 78 100 68Z" fill="#7868c8"/>
+   <path d="M100 62 Q108 58 106 68Z" fill="#5848a8"/>
+   <path d="M100 74 Q108 78 106 68Z" fill="#5848a8"/>
+   <ellipse cx="56" cy="68" rx="28" ry="14" fill="#a898e8" opacity="0.35"/>
+   <circle cx="30" cy="60" r="7" fill="#1a2030"/><circle cx="32" cy="58" r="2" fill="#fff"/>
+   <path d="M16 64 Q12 52 8 40 Q12 38 14 42 Q18 50 22 62Z" fill="#e0d0f8"/>
+   <path d="M16 64 L8 40" fill="none" stroke="#c0b0e0" stroke-width="1" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/nova.svg" width="92" alt=""><img src="friends/nova.svg" width="48" alt=""></div><div class="bg b"><img src="friends/nova.svg" width="92" alt=""><img src="friends/nova.svg" width="48" alt=""></div><div class="bg d"><img src="friends/nova.svg" width="92" alt=""><img src="friends/nova.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Фрост, песец</h3><p>Острые уши, пушистые щёки и хвост: теперь это не второй медвежонок.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="26" fill="#f0ece0"/>
+   <path d="M92 78 Q110 82 112 68 Q108 58 96 62 Q90 66 88 76Z" fill="#f0ece0"/>
+   <path d="M96 70 Q108 72 106 62 Q100 56 94 62Z" fill="#e0dcd0"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#f0ece0"/>
+   <path d="M44 36 Q40 24 48 28 Q52 36 50 42Z" fill="#f0ece0"/>
+   <path d="M76 36 Q80 24 72 28 Q68 36 70 42Z" fill="#f0ece0"/>
+   <path d="M44 36 Q42 28 48 30 Q52 36 50 40Z" fill="#f08080" opacity="0.6"/>
+   <path d="M76 36 Q78 28 72 30 Q68 36 70 40Z" fill="#f08080" opacity="0.6"/>
+   <circle cx="50" cy="48" r="6" fill="#1a2030"/><circle cx="52" cy="46" r="2" fill="#fff"/>
+   <circle cx="70" cy="48" r="6" fill="#1a2030"/><circle cx="72" cy="46" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#e0c0b0"/>
+   <path d="M53 64 Q60 70 67 64" fill="none" stroke="#a08070" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="26" fill="#f0ece0"/>
+   <path d="M92 78 Q110 82 112 68 Q108 58 96 62 Q90 66 88 76Z" fill="#f0ece0"/>
+   <path d="M96 70 Q108 72 106 62 Q100 56 94 62Z" fill="#e0dcd0"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#f0ece0"/>
+   <path d="M44 36 Q40 24 48 28 Q52 36 50 42Z" fill="#f0ece0"/>
+   <path d="M76 36 Q80 24 72 28 Q68 36 70 42Z" fill="#f0ece0"/>
+   <path d="M44 36 Q42 28 48 30 Q52 36 50 40Z" fill="#f08080" opacity="0.6"/>
+   <path d="M76 36 Q78 28 72 30 Q68 36 70 40Z" fill="#f08080" opacity="0.6"/>
+   <circle cx="50" cy="48" r="6" fill="#1a2030"/><circle cx="52" cy="46" r="2" fill="#fff"/>
+   <circle cx="70" cy="48" r="6" fill="#1a2030"/><circle cx="72" cy="46" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#e0c0b0"/>
+   <path d="M53 64 Q60 70 67 64" fill="none" stroke="#a08070" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="26" fill="#f0ece0"/>
+   <path d="M92 78 Q110 82 112 68 Q108 58 96 62 Q90 66 88 76Z" fill="#f0ece0"/>
+   <path d="M96 70 Q108 72 106 62 Q100 56 94 62Z" fill="#e0dcd0"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#f0ece0"/>
+   <path d="M44 36 Q40 24 48 28 Q52 36 50 42Z" fill="#f0ece0"/>
+   <path d="M76 36 Q80 24 72 28 Q68 36 70 42Z" fill="#f0ece0"/>
+   <path d="M44 36 Q42 28 48 30 Q52 36 50 40Z" fill="#f08080" opacity="0.6"/>
+   <path d="M76 36 Q78 28 72 30 Q68 36 70 40Z" fill="#f08080" opacity="0.6"/>
+   <circle cx="50" cy="48" r="6" fill="#1a2030"/><circle cx="52" cy="46" r="2" fill="#fff"/>
+   <circle cx="70" cy="48" r="6" fill="#1a2030"/><circle cx="72" cy="46" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#e0c0b0"/>
+   <path d="M53 64 Q60 70 67 64" fill="none" stroke="#a08070" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="26" fill="#f0ece0"/>
+   <path d="M92 78 Q110 82 112 68 Q108 58 96 62 Q90 66 88 76Z" fill="#f0ece0"/>
+   <path d="M96 70 Q108 72 106 62 Q100 56 94 62Z" fill="#e0dcd0"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#f0ece0"/>
+   <path d="M44 36 Q40 24 48 28 Q52 36 50 42Z" fill="#f0ece0"/>
+   <path d="M76 36 Q80 24 72 28 Q68 36 70 42Z" fill="#f0ece0"/>
+   <path d="M44 36 Q42 28 48 30 Q52 36 50 40Z" fill="#f08080" opacity="0.6"/>
+   <path d="M76 36 Q78 28 72 30 Q68 36 70 40Z" fill="#f08080" opacity="0.6"/>
+   <circle cx="50" cy="48" r="6" fill="#1a2030"/><circle cx="52" cy="46" r="2" fill="#fff"/>
+   <circle cx="70" cy="48" r="6" fill="#1a2030"/><circle cx="72" cy="46" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#e0c0b0"/>
+   <path d="M53 64 Q60 70 67 64" fill="none" stroke="#a08070" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="26" fill="#f0ece0"/>
+   <path d="M92 78 Q110 82 112 68 Q108 58 96 62 Q90 66 88 76Z" fill="#f0ece0"/>
+   <path d="M96 70 Q108 72 106 62 Q100 56 94 62Z" fill="#e0dcd0"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#f0ece0"/>
+   <path d="M44 36 Q40 24 48 28 Q52 36 50 42Z" fill="#f0ece0"/>
+   <path d="M76 36 Q80 24 72 28 Q68 36 70 42Z" fill="#f0ece0"/>
+   <path d="M44 36 Q42 28 48 30 Q52 36 50 40Z" fill="#f08080" opacity="0.6"/>
+   <path d="M76 36 Q78 28 72 30 Q68 36 70 40Z" fill="#f08080" opacity="0.6"/>
+   <circle cx="50" cy="48" r="6" fill="#1a2030"/><circle cx="52" cy="46" r="2" fill="#fff"/>
+   <circle cx="70" cy="48" r="6" fill="#1a2030"/><circle cx="72" cy="46" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#e0c0b0"/>
+   <path d="M53 64 Q60 70 67 64" fill="none" stroke="#a08070" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="34" ry="26" fill="#f0ece0"/>
+   <path d="M92 78 Q110 82 112 68 Q108 58 96 62 Q90 66 88 76Z" fill="#f0ece0"/>
+   <path d="M96 70 Q108 72 106 62 Q100 56 94 62Z" fill="#e0dcd0"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#f0ece0"/>
+   <path d="M44 36 Q40 24 48 28 Q52 36 50 42Z" fill="#f0ece0"/>
+   <path d="M76 36 Q80 24 72 28 Q68 36 70 42Z" fill="#f0ece0"/>
+   <path d="M44 36 Q42 28 48 30 Q52 36 50 40Z" fill="#f08080" opacity="0.6"/>
+   <path d="M76 36 Q78 28 72 30 Q68 36 70 40Z" fill="#f08080" opacity="0.6"/>
+   <circle cx="50" cy="48" r="6" fill="#1a2030"/><circle cx="52" cy="46" r="2" fill="#fff"/>
+   <circle cx="70" cy="48" r="6" fill="#1a2030"/><circle cx="72" cy="46" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#e0c0b0"/>
+   <path d="M53 64 Q60 70 67 64" fill="none" stroke="#a08070" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/frost.svg" width="92" alt=""><img src="friends/frost.svg" width="48" alt=""></div><div class="bg b"><img src="friends/frost.svg" width="92" alt=""><img src="friends/frost.svg" width="48" alt=""></div><div class="bg d"><img src="friends/frost.svg" width="92" alt=""><img src="friends/frost.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Тамбл, калан, морская выдра</h3><p>Держит в лапах золотую ракушку. Раньше на её месте была жёлтая полоска.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="36" ry="28" fill="#5c3a28"/>
+   <path d="M25 80 Q12 82 16 96 Q30 98 32 84Z" fill="#4c2a18"/>
+   <path d="M95 80 Q108 82 104 96 Q90 98 88 84Z" fill="#4c2a18"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#7a5038"/>
+   <ellipse cx="60" cy="53" rx="15" ry="12" fill="#c8a080"/>
+   <circle cx="49" cy="47" r="6" fill="#1a2030"/><circle cx="51" cy="45" r="2" fill="#fff"/>
+   <circle cx="71" cy="47" r="6" fill="#1a2030"/><circle cx="73" cy="45" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#5c3a28"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+   <rect x="48" y="78" width="24" height="14" rx="7" fill="#e8c070"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="36" ry="28" fill="#5c3a28"/>
+   <path d="M25 80 Q12 82 16 96 Q30 98 32 84Z" fill="#4c2a18"/>
+   <path d="M95 80 Q108 82 104 96 Q90 98 88 84Z" fill="#4c2a18"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#7a5038"/>
+   <ellipse cx="60" cy="53" rx="15" ry="12" fill="#c8a080"/>
+   <circle cx="49" cy="47" r="6" fill="#1a2030"/><circle cx="51" cy="45" r="2" fill="#fff"/>
+   <circle cx="71" cy="47" r="6" fill="#1a2030"/><circle cx="73" cy="45" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#5c3a28"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+   <rect x="48" y="78" width="24" height="14" rx="7" fill="#e8c070"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="36" ry="28" fill="#5c3a28"/>
+   <path d="M25 80 Q12 82 16 96 Q30 98 32 84Z" fill="#4c2a18"/>
+   <path d="M95 80 Q108 82 104 96 Q90 98 88 84Z" fill="#4c2a18"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#7a5038"/>
+   <ellipse cx="60" cy="53" rx="15" ry="12" fill="#c8a080"/>
+   <circle cx="49" cy="47" r="6" fill="#1a2030"/><circle cx="51" cy="45" r="2" fill="#fff"/>
+   <circle cx="71" cy="47" r="6" fill="#1a2030"/><circle cx="73" cy="45" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#5c3a28"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+   <rect x="48" y="78" width="24" height="14" rx="7" fill="#e8c070"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="36" ry="28" fill="#5c3a28"/>
+   <path d="M25 80 Q12 82 16 96 Q30 98 32 84Z" fill="#4c2a18"/>
+   <path d="M95 80 Q108 82 104 96 Q90 98 88 84Z" fill="#4c2a18"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#7a5038"/>
+   <ellipse cx="60" cy="53" rx="15" ry="12" fill="#c8a080"/>
+   <circle cx="49" cy="47" r="6" fill="#1a2030"/><circle cx="51" cy="45" r="2" fill="#fff"/>
+   <circle cx="71" cy="47" r="6" fill="#1a2030"/><circle cx="73" cy="45" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#5c3a28"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+   <rect x="48" y="78" width="24" height="14" rx="7" fill="#e8c070"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="36" ry="28" fill="#5c3a28"/>
+   <path d="M25 80 Q12 82 16 96 Q30 98 32 84Z" fill="#4c2a18"/>
+   <path d="M95 80 Q108 82 104 96 Q90 98 88 84Z" fill="#4c2a18"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#7a5038"/>
+   <ellipse cx="60" cy="53" rx="15" ry="12" fill="#c8a080"/>
+   <circle cx="49" cy="47" r="6" fill="#1a2030"/><circle cx="51" cy="45" r="2" fill="#fff"/>
+   <circle cx="71" cy="47" r="6" fill="#1a2030"/><circle cx="73" cy="45" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#5c3a28"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+   <rect x="48" y="78" width="24" height="14" rx="7" fill="#e8c070"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="72" rx="36" ry="28" fill="#5c3a28"/>
+   <path d="M25 80 Q12 82 16 96 Q30 98 32 84Z" fill="#4c2a18"/>
+   <path d="M95 80 Q108 82 104 96 Q90 98 88 84Z" fill="#4c2a18"/>
+   <ellipse cx="60" cy="50" rx="24" ry="20" fill="#7a5038"/>
+   <ellipse cx="60" cy="53" rx="15" ry="12" fill="#c8a080"/>
+   <circle cx="49" cy="47" r="6" fill="#1a2030"/><circle cx="51" cy="45" r="2" fill="#fff"/>
+   <circle cx="71" cy="47" r="6" fill="#1a2030"/><circle cx="73" cy="45" r="2" fill="#fff"/>
+   <ellipse cx="60" cy="58" rx="8" ry="5" fill="#5c3a28"/>
+   <path d="M53 63 Q60 68 67 63" fill="none" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+   <rect x="48" y="78" width="24" height="14" rx="7" fill="#e8c070"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/tumble.svg" width="92" alt=""><img src="friends/tumble.svg" width="48" alt=""></div><div class="bg b"><img src="friends/tumble.svg" width="92" alt=""><img src="friends/tumble.svg" width="48" alt=""></div><div class="bg d"><img src="friends/tumble.svg" width="92" alt=""><img src="friends/tumble.svg" width="48" alt=""></div></div></div></div></section>
+<section class="card"><h3>Профессор Окто, осьминог</h3><p>Щупальца закручены, видны присоски. Цвет прежний, бирюзовый.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><path d="M30 70 Q16 80 20 96 Q28 104 36 94 Q42 82 34 72Z" fill="#2aa89c"/>
+   <path d="M90 70 Q104 80 100 96 Q92 104 84 94 Q78 82 86 72Z" fill="#2aa89c"/>
+   <ellipse cx="60" cy="52" rx="34" ry="30" fill="#35c9c0"/>
+   <ellipse cx="50" cy="36" rx="17" ry="13" fill="#6fe0d4" opacity="0.55"/>
+   <path d="M44 76 Q36 90 42 104 Q50 108 53 96 Q54 84 48 76Z" fill="#35c9c0"/>
+   <path d="M76 76 Q84 90 78 104 Q70 108 67 96 Q66 84 72 76Z" fill="#35c9c0"/>
+   <ellipse cx="47" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <ellipse cx="73" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <circle cx="48" cy="48" r="7.5" fill="#1a2030"/><circle cx="50.2" cy="45.8" r="2.3" fill="#fff"/>
+   <circle cx="72" cy="48" r="7.5" fill="#1a2030"/><circle cx="74.2" cy="45.8" r="2.3" fill="#fff"/>
+   <path d="M51 62 Q60 68 69 62" fill="none" stroke="#1a8a80" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><path d="M30 70 Q16 80 20 96 Q28 104 36 94 Q42 82 34 72Z" fill="#2aa89c"/>
+   <path d="M90 70 Q104 80 100 96 Q92 104 84 94 Q78 82 86 72Z" fill="#2aa89c"/>
+   <ellipse cx="60" cy="52" rx="34" ry="30" fill="#35c9c0"/>
+   <ellipse cx="50" cy="36" rx="17" ry="13" fill="#6fe0d4" opacity="0.55"/>
+   <path d="M44 76 Q36 90 42 104 Q50 108 53 96 Q54 84 48 76Z" fill="#35c9c0"/>
+   <path d="M76 76 Q84 90 78 104 Q70 108 67 96 Q66 84 72 76Z" fill="#35c9c0"/>
+   <ellipse cx="47" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <ellipse cx="73" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <circle cx="48" cy="48" r="7.5" fill="#1a2030"/><circle cx="50.2" cy="45.8" r="2.3" fill="#fff"/>
+   <circle cx="72" cy="48" r="7.5" fill="#1a2030"/><circle cx="74.2" cy="45.8" r="2.3" fill="#fff"/>
+   <path d="M51 62 Q60 68 69 62" fill="none" stroke="#1a8a80" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg b"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><path d="M30 70 Q16 80 20 96 Q28 104 36 94 Q42 82 34 72Z" fill="#2aa89c"/>
+   <path d="M90 70 Q104 80 100 96 Q92 104 84 94 Q78 82 86 72Z" fill="#2aa89c"/>
+   <ellipse cx="60" cy="52" rx="34" ry="30" fill="#35c9c0"/>
+   <ellipse cx="50" cy="36" rx="17" ry="13" fill="#6fe0d4" opacity="0.55"/>
+   <path d="M44 76 Q36 90 42 104 Q50 108 53 96 Q54 84 48 76Z" fill="#35c9c0"/>
+   <path d="M76 76 Q84 90 78 104 Q70 108 67 96 Q66 84 72 76Z" fill="#35c9c0"/>
+   <ellipse cx="47" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <ellipse cx="73" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <circle cx="48" cy="48" r="7.5" fill="#1a2030"/><circle cx="50.2" cy="45.8" r="2.3" fill="#fff"/>
+   <circle cx="72" cy="48" r="7.5" fill="#1a2030"/><circle cx="74.2" cy="45.8" r="2.3" fill="#fff"/>
+   <path d="M51 62 Q60 68 69 62" fill="none" stroke="#1a8a80" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><path d="M30 70 Q16 80 20 96 Q28 104 36 94 Q42 82 34 72Z" fill="#2aa89c"/>
+   <path d="M90 70 Q104 80 100 96 Q92 104 84 94 Q78 82 86 72Z" fill="#2aa89c"/>
+   <ellipse cx="60" cy="52" rx="34" ry="30" fill="#35c9c0"/>
+   <ellipse cx="50" cy="36" rx="17" ry="13" fill="#6fe0d4" opacity="0.55"/>
+   <path d="M44 76 Q36 90 42 104 Q50 108 53 96 Q54 84 48 76Z" fill="#35c9c0"/>
+   <path d="M76 76 Q84 90 78 104 Q70 108 67 96 Q66 84 72 76Z" fill="#35c9c0"/>
+   <ellipse cx="47" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <ellipse cx="73" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <circle cx="48" cy="48" r="7.5" fill="#1a2030"/><circle cx="50.2" cy="45.8" r="2.3" fill="#fff"/>
+   <circle cx="72" cy="48" r="7.5" fill="#1a2030"/><circle cx="74.2" cy="45.8" r="2.3" fill="#fff"/>
+   <path d="M51 62 Q60 68 69 62" fill="none" stroke="#1a8a80" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div><div class="bg d"><svg width="92" viewBox="0 0 120 110" aria-hidden="true"><path d="M30 70 Q16 80 20 96 Q28 104 36 94 Q42 82 34 72Z" fill="#2aa89c"/>
+   <path d="M90 70 Q104 80 100 96 Q92 104 84 94 Q78 82 86 72Z" fill="#2aa89c"/>
+   <ellipse cx="60" cy="52" rx="34" ry="30" fill="#35c9c0"/>
+   <ellipse cx="50" cy="36" rx="17" ry="13" fill="#6fe0d4" opacity="0.55"/>
+   <path d="M44 76 Q36 90 42 104 Q50 108 53 96 Q54 84 48 76Z" fill="#35c9c0"/>
+   <path d="M76 76 Q84 90 78 104 Q70 108 67 96 Q66 84 72 76Z" fill="#35c9c0"/>
+   <ellipse cx="47" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <ellipse cx="73" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <circle cx="48" cy="48" r="7.5" fill="#1a2030"/><circle cx="50.2" cy="45.8" r="2.3" fill="#fff"/>
+   <circle cx="72" cy="48" r="7.5" fill="#1a2030"/><circle cx="74.2" cy="45.8" r="2.3" fill="#fff"/>
+   <path d="M51 62 Q60 68 69 62" fill="none" stroke="#1a8a80" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg><svg width="48" viewBox="0 0 120 110" aria-hidden="true"><path d="M30 70 Q16 80 20 96 Q28 104 36 94 Q42 82 34 72Z" fill="#2aa89c"/>
+   <path d="M90 70 Q104 80 100 96 Q92 104 84 94 Q78 82 86 72Z" fill="#2aa89c"/>
+   <ellipse cx="60" cy="52" rx="34" ry="30" fill="#35c9c0"/>
+   <ellipse cx="50" cy="36" rx="17" ry="13" fill="#6fe0d4" opacity="0.55"/>
+   <path d="M44 76 Q36 90 42 104 Q50 108 53 96 Q54 84 48 76Z" fill="#35c9c0"/>
+   <path d="M76 76 Q84 90 78 104 Q70 108 67 96 Q66 84 72 76Z" fill="#35c9c0"/>
+   <ellipse cx="47" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <ellipse cx="73" cy="93" rx="3" ry="2" fill="#1a8a80" opacity="0.4"/>
+   <circle cx="48" cy="48" r="7.5" fill="#1a2030"/><circle cx="50.2" cy="45.8" r="2.3" fill="#fff"/>
+   <circle cx="72" cy="48" r="7.5" fill="#1a2030"/><circle cx="74.2" cy="45.8" r="2.3" fill="#fff"/>
+   <path d="M51 62 Q60 68 69 62" fill="none" stroke="#1a8a80" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="44" ry="6" fill="rgba(0,80,120,.10)"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="friends/octo.svg" width="92" alt=""><img src="friends/octo.svg" width="48" alt=""></div><div class="bg b"><img src="friends/octo.svg" width="92" alt=""><img src="friends/octo.svg" width="48" alt=""></div><div class="bg d"><img src="friends/octo.svg" width="92" alt=""><img src="friends/octo.svg" width="48" alt=""></div></div></div></div></section></div>
+<h2 id="islands">Острова</h2><p>Размеры 90 и 60 точек. Вместо холма у каждого острова льдина с собственной сценкой.</p>
+<div class="grid"><section class="card"><h3>1. Снежный пляж</h3><p>Та же ракушка и солнце, но на песке и на льдине.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff7cf"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#9eeeff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="40" r="13" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M70 84Q70 56 90 50Q110 56 110 84Z" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M90 50V84M80 53V82M100 53V82" stroke="#ffb74d" stroke-width="2.5"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff7cf"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#9eeeff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="40" r="13" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M70 84Q70 56 90 50Q110 56 110 84Z" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M90 50V84M80 53V82M100 53V82" stroke="#ffb74d" stroke-width="2.5"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff7cf"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#9eeeff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="40" r="13" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M70 84Q70 56 90 50Q110 56 110 84Z" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M90 50V84M80 53V82M100 53V82" stroke="#ffb74d" stroke-width="2.5"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff7cf"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#9eeeff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="40" r="13" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M70 84Q70 56 90 50Q110 56 110 84Z" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M90 50V84M80 53V82M100 53V82" stroke="#ffb74d" stroke-width="2.5"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff7cf"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#9eeeff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="40" r="13" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M70 84Q70 56 90 50Q110 56 110 84Z" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M90 50V84M80 53V82M100 53V82" stroke="#ffb74d" stroke-width="2.5"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff7cf"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#9eeeff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="40" r="13" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M70 84Q70 56 90 50Q110 56 110 84Z" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M90 50V84M80 53V82M100 53V82" stroke="#ffb74d" stroke-width="2.5"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/0-beach.svg" width="90" alt=""><img src="islands/0-beach.svg" width="60" alt=""></div><div class="bg b"><img src="islands/0-beach.svg" width="90" alt=""><img src="islands/0-beach.svg" width="60" alt=""></div><div class="bg d"><img src="islands/0-beach.svg" width="90" alt=""><img src="islands/0-beach.svg" width="60" alt=""></div></div></div></div></section>
+<section class="card"><h3>2. Рыбная бухта</h3><p>Рыбка та же, рядом вода и причал, который чинит ребёнок.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#d8fff1"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#24bdd2"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="92" cy="55" rx="26" ry="15" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M66 55 42 40 48 55 42 70Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="110" cy="50" r="3.5" fill="#1d3a4a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#d8fff1"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#24bdd2"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="92" cy="55" rx="26" ry="15" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M66 55 42 40 48 55 42 70Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="110" cy="50" r="3.5" fill="#1d3a4a"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#d8fff1"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#24bdd2"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="92" cy="55" rx="26" ry="15" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M66 55 42 40 48 55 42 70Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="110" cy="50" r="3.5" fill="#1d3a4a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#d8fff1"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#24bdd2"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="92" cy="55" rx="26" ry="15" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M66 55 42 40 48 55 42 70Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="110" cy="50" r="3.5" fill="#1d3a4a"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#d8fff1"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#24bdd2"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="92" cy="55" rx="26" ry="15" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M66 55 42 40 48 55 42 70Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="110" cy="50" r="3.5" fill="#1d3a4a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#d8fff1"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#24bdd2"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="92" cy="55" rx="26" ry="15" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M66 55 42 40 48 55 42 70Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="110" cy="50" r="3.5" fill="#1d3a4a"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/1-fishbay.svg" width="90" alt=""><img src="islands/1-fishbay.svg" width="60" alt=""></div><div class="bg b"><img src="islands/1-fishbay.svg" width="90" alt=""><img src="islands/1-fishbay.svg" width="60" alt=""></div><div class="bg d"><img src="islands/1-fishbay.svg" width="90" alt=""><img src="islands/1-fishbay.svg" width="60" alt=""></div></div></div></div></section>
+<section class="card"><h3>3. Китовый берег</h3><p>Хвост теперь уходит в воду, поэтому понятно, что это кит, а не галочка.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#e3f0ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#5ca6e8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 88C73 60 53 44 43 24c20 10 35 25 47 41 12-16 27-31 47-41-10 20-30 36-47 64Z" fill="#2c4a63" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#e3f0ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#5ca6e8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 88C73 60 53 44 43 24c20 10 35 25 47 41 12-16 27-31 47-41-10 20-30 36-47 64Z" fill="#2c4a63" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#e3f0ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#5ca6e8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 88C73 60 53 44 43 24c20 10 35 25 47 41 12-16 27-31 47-41-10 20-30 36-47 64Z" fill="#2c4a63" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#e3f0ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#5ca6e8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 88C73 60 53 44 43 24c20 10 35 25 47 41 12-16 27-31 47-41-10 20-30 36-47 64Z" fill="#2c4a63" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#e3f0ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#5ca6e8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 88C73 60 53 44 43 24c20 10 35 25 47 41 12-16 27-31 47-41-10 20-30 36-47 64Z" fill="#2c4a63" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#e3f0ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#5ca6e8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 88C73 60 53 44 43 24c20 10 35 25 47 41 12-16 27-31 47-41-10 20-30 36-47 64Z" fill="#2c4a63" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/2-whale.svg" width="90" alt=""><img src="islands/2-whale.svg" width="60" alt=""></div><div class="bg b"><img src="islands/2-whale.svg" width="90" alt=""><img src="islands/2-whale.svg" width="60" alt=""></div><div class="bg d"><img src="islands/2-whale.svg" width="90" alt=""><img src="islands/2-whale.svg" width="60" alt=""></div></div></div></div></section>
+<section class="card"><h3>4. Острова пингвинов</h3><p>Пингвин стоит на льду среди сиреневых скал.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f7f7ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#7c8fe8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="62" rx="20" ry="28" fill="#26364a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="90" cy="66" rx="11" ry="20" fill="#fff"/>
+   <path d="M82 38 90 29 98 38Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="85" cy="42" r="2" fill="#fff"/><circle cx="95" cy="42" r="2" fill="#fff"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f7f7ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#7c8fe8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="62" rx="20" ry="28" fill="#26364a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="90" cy="66" rx="11" ry="20" fill="#fff"/>
+   <path d="M82 38 90 29 98 38Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="85" cy="42" r="2" fill="#fff"/><circle cx="95" cy="42" r="2" fill="#fff"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f7f7ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#7c8fe8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="62" rx="20" ry="28" fill="#26364a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="90" cy="66" rx="11" ry="20" fill="#fff"/>
+   <path d="M82 38 90 29 98 38Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="85" cy="42" r="2" fill="#fff"/><circle cx="95" cy="42" r="2" fill="#fff"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f7f7ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#7c8fe8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="62" rx="20" ry="28" fill="#26364a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="90" cy="66" rx="11" ry="20" fill="#fff"/>
+   <path d="M82 38 90 29 98 38Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="85" cy="42" r="2" fill="#fff"/><circle cx="95" cy="42" r="2" fill="#fff"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f7f7ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#7c8fe8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="62" rx="20" ry="28" fill="#26364a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="90" cy="66" rx="11" ry="20" fill="#fff"/>
+   <path d="M82 38 90 29 98 38Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="85" cy="42" r="2" fill="#fff"/><circle cx="95" cy="42" r="2" fill="#fff"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f7f7ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#7c8fe8"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="62" rx="20" ry="28" fill="#26364a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <ellipse cx="90" cy="66" rx="11" ry="20" fill="#fff"/>
+   <path d="M82 38 90 29 98 38Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="85" cy="42" r="2" fill="#fff"/><circle cx="95" cy="42" r="2" fill="#fff"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/3-penguins.svg" width="90" alt=""><img src="islands/3-penguins.svg" width="60" alt=""></div><div class="bg b"><img src="islands/3-penguins.svg" width="90" alt=""><img src="islands/3-penguins.svg" width="60" alt=""></div><div class="bg d"><img src="islands/3-penguins.svg" width="90" alt=""><img src="islands/3-penguins.svg" width="60" alt=""></div></div></div></div></section>
+<section class="card"><h3>5. Пещера осьминога</h3><p>Осьминог сидит в пещере и стал бирюзовым, как Профессор Окто (раньше был коралловым).</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f4e8ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#35c9c0"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="48" rx="24" ry="20" fill="#ff8a73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M68 60q-10 10-4 20M79 64q-6 14 2 20M90 66q0 16 0 22M101 64q6 14-2 20M112 60q10 10 4 20"
+         fill="none" stroke="#ff8a73" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="82" cy="44" r="3" fill="#1d3a4a"/><circle cx="98" cy="44" r="3" fill="#1d3a4a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f4e8ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#35c9c0"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="48" rx="24" ry="20" fill="#ff8a73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M68 60q-10 10-4 20M79 64q-6 14 2 20M90 66q0 16 0 22M101 64q6 14-2 20M112 60q10 10 4 20"
+         fill="none" stroke="#ff8a73" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="82" cy="44" r="3" fill="#1d3a4a"/><circle cx="98" cy="44" r="3" fill="#1d3a4a"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f4e8ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#35c9c0"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="48" rx="24" ry="20" fill="#ff8a73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M68 60q-10 10-4 20M79 64q-6 14 2 20M90 66q0 16 0 22M101 64q6 14-2 20M112 60q10 10 4 20"
+         fill="none" stroke="#ff8a73" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="82" cy="44" r="3" fill="#1d3a4a"/><circle cx="98" cy="44" r="3" fill="#1d3a4a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f4e8ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#35c9c0"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="48" rx="24" ry="20" fill="#ff8a73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M68 60q-10 10-4 20M79 64q-6 14 2 20M90 66q0 16 0 22M101 64q6 14-2 20M112 60q10 10 4 20"
+         fill="none" stroke="#ff8a73" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="82" cy="44" r="3" fill="#1d3a4a"/><circle cx="98" cy="44" r="3" fill="#1d3a4a"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f4e8ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#35c9c0"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="48" rx="24" ry="20" fill="#ff8a73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M68 60q-10 10-4 20M79 64q-6 14 2 20M90 66q0 16 0 22M101 64q6 14-2 20M112 60q10 10 4 20"
+         fill="none" stroke="#ff8a73" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="82" cy="44" r="3" fill="#1d3a4a"/><circle cx="98" cy="44" r="3" fill="#1d3a4a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#f4e8ff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#35c9c0"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="90" cy="48" rx="24" ry="20" fill="#ff8a73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M68 60q-10 10-4 20M79 64q-6 14 2 20M90 66q0 16 0 22M101 64q6 14-2 20M112 60q10 10 4 20"
+         fill="none" stroke="#ff8a73" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="82" cy="44" r="3" fill="#1d3a4a"/><circle cx="98" cy="44" r="3" fill="#1d3a4a"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/4-cave.svg" width="90" alt=""><img src="islands/4-cave.svg" width="60" alt=""></div><div class="bg b"><img src="islands/4-cave.svg" width="90" alt=""><img src="islands/4-cave.svg" width="60" alt=""></div><div class="bg d"><img src="islands/4-cave.svg" width="90" alt=""><img src="islands/4-cave.svg" width="60" alt=""></div></div></div></div></section>
+<section class="card"><h3>6. Полярная академия</h3><p>Шапочка выпускника на ледяном доме: сразу видно, что это школа.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffffff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#8bd5ff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 38 130 52 90 66 50 52Z" fill="#274b73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="84" y="66" width="12" height="16" rx="2" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="38" r="3" fill="#ffd45a"/>
+   <path d="M122 54v13q0 5-8 5t-8-5v-9" fill="none" stroke="#ffd45a" stroke-width="2.5"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffffff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#8bd5ff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 38 130 52 90 66 50 52Z" fill="#274b73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="84" y="66" width="12" height="16" rx="2" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="38" r="3" fill="#ffd45a"/>
+   <path d="M122 54v13q0 5-8 5t-8-5v-9" fill="none" stroke="#ffd45a" stroke-width="2.5"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffffff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#8bd5ff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 38 130 52 90 66 50 52Z" fill="#274b73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="84" y="66" width="12" height="16" rx="2" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="38" r="3" fill="#ffd45a"/>
+   <path d="M122 54v13q0 5-8 5t-8-5v-9" fill="none" stroke="#ffd45a" stroke-width="2.5"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffffff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#8bd5ff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 38 130 52 90 66 50 52Z" fill="#274b73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="84" y="66" width="12" height="16" rx="2" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="38" r="3" fill="#ffd45a"/>
+   <path d="M122 54v13q0 5-8 5t-8-5v-9" fill="none" stroke="#ffd45a" stroke-width="2.5"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffffff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#8bd5ff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 38 130 52 90 66 50 52Z" fill="#274b73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="84" y="66" width="12" height="16" rx="2" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="38" r="3" fill="#ffd45a"/>
+   <path d="M122 54v13q0 5-8 5t-8-5v-9" fill="none" stroke="#ffd45a" stroke-width="2.5"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffffff"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#8bd5ff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 38 130 52 90 66 50 52Z" fill="#274b73" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="84" y="66" width="12" height="16" rx="2" fill="#fff" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="38" r="3" fill="#ffd45a"/>
+   <path d="M122 54v13q0 5-8 5t-8-5v-9" fill="none" stroke="#ffd45a" stroke-width="2.5"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/5-academy.svg" width="90" alt=""><img src="islands/5-academy.svg" width="60" alt=""></div><div class="bg b"><img src="islands/5-academy.svg" width="90" alt=""><img src="islands/5-academy.svg" width="60" alt=""></div><div class="bg d"><img src="islands/5-academy.svg" width="90" alt=""><img src="islands/5-academy.svg" width="60" alt=""></div></div></div></div></section>
+<section class="card"><h3>7. Северное королевство</h3><p>Под короной появился замок с башнями.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffe5ee"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#b78cff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M55 80 65 45 80 65 90 35 100 65 115 45 125 80Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="55" y="78" width="70" height="10" rx="3" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="35" r="4" fill="#ff5a7a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffe5ee"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#b78cff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M55 80 65 45 80 65 90 35 100 65 115 45 125 80Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="55" y="78" width="70" height="10" rx="3" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="35" r="4" fill="#ff5a7a"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffe5ee"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#b78cff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M55 80 65 45 80 65 90 35 100 65 115 45 125 80Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="55" y="78" width="70" height="10" rx="3" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="35" r="4" fill="#ff5a7a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffe5ee"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#b78cff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M55 80 65 45 80 65 90 35 100 65 115 45 125 80Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="55" y="78" width="70" height="10" rx="3" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="35" r="4" fill="#ff5a7a"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffe5ee"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#b78cff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M55 80 65 45 80 65 90 35 100 65 115 45 125 80Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="55" y="78" width="70" height="10" rx="3" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="35" r="4" fill="#ff5a7a"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#ffe5ee"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#b78cff"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M55 80 65 45 80 65 90 35 100 65 115 45 125 80Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="55" y="78" width="70" height="10" rx="3" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="90" cy="35" r="4" fill="#ff5a7a"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/6-kingdom.svg" width="90" alt=""><img src="islands/6-kingdom.svg" width="60" alt=""></div><div class="bg b"><img src="islands/6-kingdom.svg" width="90" alt=""><img src="islands/6-kingdom.svg" width="60" alt=""></div><div class="bg d"><img src="islands/6-kingdom.svg" width="90" alt=""><img src="islands/6-kingdom.svg" width="60" alt=""></div></div></div></div></section>
+<section class="card"><h3>8. Арктический чемпион</h3><p>Звезда стала наградой с лентой на зелёных горах.</p><div class="pair"><div><b class="t">Было</b><div class="tri"><div class="bg w"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff8b8"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#2dd6a6"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 28 100 52 126 54 106 70 114 96 90 80 66 96 74 70 54 54 80 52Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff8b8"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#2dd6a6"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 28 100 52 126 54 106 70 114 96 90 80 66 96 74 70 54 54 80 52Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="bg b"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff8b8"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#2dd6a6"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 28 100 52 126 54 106 70 114 96 90 80 66 96 74 70 54 54 80 52Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff8b8"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#2dd6a6"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 28 100 52 126 54 106 70 114 96 90 80 66 96 74 70 54 54 80 52Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="bg d"><svg width="90" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff8b8"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#2dd6a6"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 28 100 52 126 54 106 70 114 96 90 80 66 96 74 70 54 54 80 52Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg width="60" viewBox="0 0 180 160" aria-hidden="true"><ellipse cx="90" cy="116" rx="72" ry="30" fill="#fff8b8"/><path d="M28 112c22-52 50-72 84-60 22 8 38 28 48 60z" fill="#2dd6a6"/><path d="M47 101h86" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M90 28 100 52 126 54 106 70 114 96 90 80 66 96 74 70 54 54 80 52Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div></div><div><b class="t new">Стало</b><div class="tri"><div class="bg w"><img src="islands/7-champion.svg" width="90" alt=""><img src="islands/7-champion.svg" width="60" alt=""></div><div class="bg b"><img src="islands/7-champion.svg" width="90" alt=""><img src="islands/7-champion.svg" width="60" alt=""></div><div class="bg d"><img src="islands/7-champion.svg" width="90" alt=""><img src="islands/7-champion.svg" width="60" alt=""></div></div></div></div></section></div>
+<h2 id="closed">Закрытые острова</h2><p>Остров «замёрз»: рисунок в холодных синих тонах, но не прозрачный. Жёлтый замок сразу говорит, что он закрыт. Рекомендуемый уровень написан белым на синем.</p>
+<div class="locks"><div class="is"><img src="islands/0-beach-locked.svg" width="96" alt=""><span>Снежный пляж<small>Уровень 1</small></span></div><div class="is"><img src="islands/1-fishbay-locked.svg" width="96" alt=""><span>Рыбная бухта<small>Уровень 3</small></span></div><div class="is"><img src="islands/2-whale-locked.svg" width="96" alt=""><span>Китовый берег<small>Уровень 6</small></span></div><div class="is"><img src="islands/3-penguins-locked.svg" width="96" alt=""><span>Острова пингвинов<small>Уровень 8</small></span></div><div class="is"><img src="islands/4-cave-locked.svg" width="96" alt=""><span>Пещера осьминога<small>Уровень 10</small></span></div><div class="is"><img src="islands/5-academy-locked.svg" width="96" alt=""><span>Полярная академия<small>Уровень 12</small></span></div><div class="is"><img src="islands/6-kingdom-locked.svg" width="96" alt=""><span>Северное королевство<small>Уровень 15</small></span></div><div class="is"><img src="islands/7-champion-locked.svg" width="96" alt=""><span>Арктический чемпион<small>Уровень 18</small></span></div></div>
+</main></body></html>

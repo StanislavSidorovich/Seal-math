@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Whale Coast, locked">
+<defs>
+<linearGradient id="v3whaleL-t" x2="0" y2="1">
+<stop stop-color="#e0f2fc"/>
+<stop offset="1" stop-color="#d4e8f5"/>
+</linearGradient>
+<linearGradient id="v3whaleL-s" x2="0" y2="1">
+<stop stop-color="#bfd7e8"/>
+<stop offset="1" stop-color="#94b3cf"/>
+</linearGradient>
+<linearGradient id="v3whaleL-w" x2="0" y2="1">
+<stop stop-color="#a9c5db"/>
+<stop offset="1" stop-color="#7ca0c0"/>
+</linearGradient>
+<radialGradient id="v3whaleL-f" cx=".38" cy=".25" r=".85">
+<stop stop-color="#95b5d0"/>
+<stop offset="0.5" stop-color="#759abc"/>
+<stop offset="1" stop-color="#628bb1"/>
+</radialGradient>
+<linearGradient id="v3whaleL-r" x2="0" y2="1">
+<stop stop-color="#dceffa"/>
+<stop offset="1" stop-color="#b0cadf"/>
+</linearGradient>
+<linearGradient id="v3whaleL-k" x2="0" y2="1">
+<stop stop-color="#ffe28a"/>
+<stop offset="1" stop-color="#f0a92e"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#8cadca" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#e0f2fc" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3whaleL-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3whaleL-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#e0f2fc" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#e0f2fc" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M128 104L134 66L146 52L158 72L166 104C156 112 138 112 128 104Z" fill="url(#v3whaleL-r)"/>
+<path d="M146 52L143 78L150 108L134 106L136 68Z" fill="#e0f2fc" opacity=".7" stroke="none"/>
+<path d="M16 104L22 82L32 74L42 88L46 106C36 112 24 111 16 104Z" fill="url(#v3whaleL-r)"/>
+<path d="M36 107C44 96 64 93 90 93C116 93 138 97 142 107C138 117 116 121 90 121C62 121 40 117 36 107Z" fill="url(#v3whaleL-w)"/>
+<path d="M90 48C81 34 60 22 38 19C40 38 56 54 77 60C82 74 80 92 72 107C84 112 98 112 108 107C100 92 98 74 103 60C124 54 140 38 142 19C120 22 99 34 90 48Z" fill="url(#v3whaleL-f)"/>
+<path d="M48 27C60 32 74 42 82 54M132 27C120 32 106 42 98 54" fill="none" stroke="#b8d1e4" stroke-width="3" opacity=".8"/>
+<path d="M60 108C64 98 74 104 78 101C82 97 88 105 92 101C97 97 104 104 108 101C114 98 120 103 120 109C112 116 68 116 60 108Z" fill="#e0f2fc" stroke-width="3"/>
+<path d="M46 108H52M128 108H134" fill="none" stroke="#d1e6f3" stroke-width="3"/>
+<g transform="translate(66 34) scale(.86)">
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#17324f" stroke-width="15"/>
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#dcecf5" stroke-width="7"/>
+<rect x="63" y="58" width="54" height="42" rx="10" fill="url(#v3whaleL-k)"/>
+<path d="M71 65H100" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<circle cx="90" cy="76" r="5.500" fill="#17324f" stroke="none"/>
+<path d="M90 78V88" fill="none" stroke-width="5"/>
+</g>
+</g>
+</svg>

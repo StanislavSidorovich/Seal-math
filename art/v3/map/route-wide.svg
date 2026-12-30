@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Route between the islands">
+<g fill="none" stroke-linecap="round">
+<g class="route-open">
+<path d="M124 170C190 130 290 130 362 176C430 220 530 220 598 174C660 130 760 130 836 176" stroke="#14608f" stroke-width="10.5" opacity=".28"/>
+<path d="M124 170C190 130 290 130 362 176C430 220 530 220 598 174C660 130 760 130 836 176" stroke="#fff" stroke-width="6" stroke-dasharray="13.5 13.5"/>
+</g>
+<path class="route-closed" d="M836 176C920 250 860 316 640 316C420 316 60 300 60 372C60 420 90 440 124 452C200 490 290 490 362 452C430 410 530 410 598 452C670 490 770 490 836 452" stroke="#d7f0fa" stroke-width="6" stroke-dasharray=".1 16.5" opacity=".8"/>
+</g>
+</svg>

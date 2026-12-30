@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Octopus Cave, locked">
+<defs>
+<linearGradient id="v3caveL-t" x2="0" y2="1">
+<stop stop-color="#e0f2fc"/>
+<stop offset="1" stop-color="#d4e8f5"/>
+</linearGradient>
+<linearGradient id="v3caveL-s" x2="0" y2="1">
+<stop stop-color="#bfd7e8"/>
+<stop offset="1" stop-color="#94b3cf"/>
+</linearGradient>
+<radialGradient id="v3caveL-r" cx=".38" cy=".25" r=".85">
+<stop stop-color="#c1d8e9"/>
+<stop offset="0.6" stop-color="#9cbad3"/>
+<stop offset="1" stop-color="#749abc"/>
+</radialGradient>
+<linearGradient id="v3caveL-d" x2="0" y2="1">
+<stop stop-color="#517da7"/>
+<stop offset="1" stop-color="#648cb2"/>
+</linearGradient>
+<radialGradient id="v3caveL-o" cx=".38" cy=".25" r=".85">
+<stop stop-color="#c4dbeb"/>
+<stop offset="0.6" stop-color="#9ebcd5"/>
+<stop offset="1" stop-color="#7b9fc0"/>
+</radialGradient>
+<linearGradient id="v3caveL-k" x2="0" y2="1">
+<stop stop-color="#ffe28a"/>
+<stop offset="1" stop-color="#f0a92e"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#8cadca" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#e0f2fc" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3caveL-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3caveL-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#e0f2fc" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#e0f2fc" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M16 107C16 84 22 72 34 64C32 40 48 26 64 26C76 8 108 8 118 24C138 24 150 42 146 60C160 70 164 88 164 106C150 118 118 121 90 121C58 121 30 117 16 107Z" fill="url(#v3caveL-r)"/>
+<path d="M40 58Q44 50 52 48M112 34Q122 32 128 40M140 78Q148 82 150 92M28 92Q30 84 36 80" fill="none" stroke="#7197ba" stroke-width="3"/>
+<path d="M66 36Q78 22 96 24" fill="none" stroke="#e0f2fc" stroke-width="4" opacity=".6"/>
+<path d="M48 114C42 74 60 46 90 46C120 46 138 74 132 114C118 120 62 120 48 114Z" fill="url(#v3caveL-d)"/>
+<path d="M68 106C56 104 48 112 42 118M112 106C124 104 132 112 138 118M80 108C78 118 70 122 64 124M100 108C102 118 110 122 116 124" fill="none" stroke-width="16"/>
+<path d="M68 106C56 104 48 112 42 118M112 106C124 104 132 112 138 118M80 108C78 118 70 122 64 124M100 108C102 118 110 122 116 124" fill="none" stroke="#95b5d0" stroke-width="8.500"/>
+<path d="M90 58C110 58 122 72 122 88C122 104 110 113 90 113C70 113 58 104 58 88C58 72 70 58 90 58Z" fill="url(#v3caveL-o)"/>
+<circle cx="78" cy="86" r="6.500" fill="#2b4a68" stroke="none"/>
+<circle cx="102" cy="86" r="6.500" fill="#2b4a68" stroke="none"/>
+<circle cx="80.500" cy="83.500" r="2.400" fill="#e0f2fc" stroke="none"/>
+<circle cx="104.500" cy="83.500" r="2.400" fill="#e0f2fc" stroke="none"/>
+<path d="M83 98Q90 104 97 98" fill="none" stroke-width="3.500"/>
+<g transform="translate(66 34) scale(.86)">
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#17324f" stroke-width="15"/>
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#dcecf5" stroke-width="7"/>
+<rect x="63" y="58" width="54" height="42" rx="10" fill="url(#v3caveL-k)"/>
+<path d="M71 65H100" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<circle cx="90" cy="76" r="5.500" fill="#17324f" stroke="none"/>
+<path d="M90 78V88" fill="none" stroke-width="5"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Penguin Islands">
+<defs>
+<linearGradient id="v3penguins-t" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#e6e9fd"/>
+</linearGradient>
+<linearGradient id="v3penguins-s" x2="0" y2="1">
+<stop stop-color="#c3cbfa"/>
+<stop offset="1" stop-color="#7c8fe8"/>
+</linearGradient>
+<linearGradient id="v3penguins-r" x2="0" y2="1">
+<stop stop-color="#eef0ff"/>
+<stop offset="1" stop-color="#8b9bec"/>
+</linearGradient>
+<radialGradient id="v3penguins-b" cx=".38" cy=".25" r=".85">
+<stop stop-color="#5b76a4"/>
+<stop offset="0.5" stop-color="#34496f"/>
+<stop offset="1" stop-color="#1b2742"/>
+</radialGradient>
+<radialGradient id="v3penguins-w" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#f3f8fc"/>
+<stop offset="1" stop-color="#bcd3e4"/>
+</radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#2b9fc0" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3penguins-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3penguins-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#fff" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M18 106L26 62L44 44L60 66L70 106C54 114 32 114 18 106Z" fill="url(#v3penguins-r)"/>
+<path d="M44 44L41 74L48 111C38 111 27 110 19 106L28 64Z" fill="#fff" opacity=".6" stroke="none"/>
+<path d="M122 106L128 78L144 64L156 82L164 104C152 112 134 112 122 106Z" fill="url(#v3penguins-r)"/>
+<path d="M144 64L141 86L146 110C137 110 128 109 122 106L129 80Z" fill="#fff" opacity=".6" stroke="none"/>
+<ellipse cx="94" cy="112" rx="38" ry="6" fill="#5b6cc4" opacity=".4" stroke="none"/>
+<path d="M66 58C54 66 48 82 54 94C64 92 70 82 72 70ZM120 58C132 66 138 82 132 94C122 92 116 82 114 70Z" fill="url(#v3penguins-b)"/>
+<path d="M76 106C66 105 62 111 66 114C74 117 86 116 90 111ZM110 106C120 105 124 111 120 114C112 117 100 116 96 111Z" fill="#ff9a3c"/>
+<path d="M93 12C114 12 124 28 124 46V78C124 100 112 110 93 110C74 110 62 100 62 78V46C62 28 72 12 93 12Z" fill="url(#v3penguins-b)"/>
+<path d="M93 36C97 26 116 26 115 42C114 50 110 53 110 60C114 70 114 78 113 84C111 98 104 104 93 104C82 104 75 98 73 84C72 78 72 70 76 60C76 53 72 50 71 42C70 26 89 26 93 36Z" fill="url(#v3penguins-w)" stroke="none"/>
+<circle cx="83" cy="42" r="5" fill="#17324f" stroke="none"/>
+<circle cx="103" cy="42" r="5" fill="#17324f" stroke="none"/>
+<circle cx="85" cy="40" r="1.900" fill="#fff" stroke="none"/>
+<circle cx="105" cy="40" r="1.900" fill="#fff" stroke="none"/>
+<path d="M84 51Q93 45 102 51Q98 61 93 61Q88 61 84 51Z" fill="#ffa52e" stroke-width="3"/>
+</g>
+</svg>
