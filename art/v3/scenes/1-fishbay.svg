@@ -49,6 +49,7 @@
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#2388c4"/>
 <path d="M0 0H800V230H0Z" fill="url(#v3s1-sky)"/>
 <path d="M330 92C330 82 342 78 350 82C354 70 376 68 382 80C394 76 406 82 404 92ZM628 126C628 118 638 114 645 118C650 107 668 108 672 117C683 114 692 119 690 126Z" fill="#fff" opacity=".85"/>
 <path d="M150 218L196 168L226 184L262 150L312 192L334 184L366 218Z" fill="url(#v3s1-m)"/>

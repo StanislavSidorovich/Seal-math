@@ -55,6 +55,11 @@ const mission = `switchView("adventure"); selectedWorld = 2; renderMap(); render
 const game = fn => `switchView("adventure"); $("miniGame").hidden = false; $("challenge").hidden = true;
   document.querySelector(".hero").hidden = true; stopMiniGame(); syncPlayMode(); ${fn}()`;
 
+// The smart hint as it comes after two mistakes in a row, with the longest texts.
+const TIP = `_consecutiveMistakes = 1; maybeShowSmartHint(Object.keys(smartHintsFor("add10") && (currentLang === "ru" ? SMART_HINTS_RU : SMART_HINTS))
+  .sort((a, b) => (h => h.title + h.example)(smartHintsFor(b)).length - (h => h.title + h.example)(smartHintsFor(a)).length)[0])`;
+
+// `clear` = a card that may touch nothing of `need` (its own buttons aside).
 // `need` = what the child taps (or must read) on that screen.
 const SCREENS = {
   map:       { run: `switchView("adventure")`, need: "#startChallengeBtn, #miniGameBtn" },
@@ -72,7 +77,9 @@ const SCREENS = {
   lastslide: { run: `showOnboarding(); advanceOnboarding(); advanceOnboarding(); advanceOnboarding()`, need: ".onboard-next, .onboard-skip" },
   briefing:  { run: `switchView("adventure"); showIslandBriefing(3)`, need: "#briefingSkip, #briefingNext" },
   welcome:   { run: `showWelcomeBack()`, need: "#welcomeBackOverlay button" },
-  tip:       { run: `${mission}; maybeShowSmartHint("add10"); maybeShowSmartHint("add10")`, need: "#smartHintClose" },
+  tip:       { run: `${mission}; ${LONGEST}; ${TIP}`, need: "#backToMapBtn, #smartHintClose, #problemText, .answer, #hintBtn", clear: "#smartHintPanel" },
+  tipreveal: { run: `${mission}; ${LONGEST}; ${TIP}; currentProblem.answer = 118; currentProblem.attempts = 1; answer(109)`,
+               need: "#backToMapBtn, #smartHintClose, #correctReveal, #continueBtn", clear: "#smartHintPanel" },
   newplayer: { run: `showProfileScreen(); $("profileAddBtn").click()`, need: "#profileNameInput, #pmCreate, #profileModalCancel" },
   parentgate:{ run: `document.querySelector('[data-view="parent"]').click()`, need: "#parentGateInput, #parentGateSubmit, #parentGateCancel" },
   players:   { run: `showProfileScreen()`, need: ".profile-play-btn, #profileAddBtn, .profile-lang-btn" },
@@ -107,9 +114,11 @@ function serve() {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Runs in the page.
-function inspect(need) {
+function inspect([need, clear]) {
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
   const bad = [], seen = [];
+  const card = clear && document.querySelector(clear), c = card?.getBoundingClientRect();
+  if (clear && !c?.height) bad.push(`${clear} not shown`);
   for (const el of document.querySelectorAll(need)) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
@@ -117,6 +126,7 @@ function inspect(need) {
     const name = (el.id ? "#" + el.id : "." + el.classList[0]) + ` ${Math.round(r.width)}x${Math.round(r.height)}@${Math.round(r.bottom)}`;
     seen.push(name);
     if (x < 0 || x > vw || r.top < -1 || r.bottom > vh + 1) { bad.push(`${name} off screen`); continue; }
+    if (c && !card.contains(el) && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top) bad.push(`${name} under ${clear}`);
     const top = document.elementFromPoint(x, y);
     if (!(el === top || el.contains(top))) bad.push(`${name} covered by ${top?.id || top?.getAttribute("class")}`);
     else if (vw > vh && el.matches("button") && !el.matches(".pairs-card, .profile-lang-btn, .school-tab, .speed-btn, #schoolClose, #luckyCatchClose") && r.height < 43.5)
@@ -165,7 +175,7 @@ for (const name of names) {
       window.scrollTo(0, 0); document.activeElement?.blur();
     });
     await sleep(700);
-    const res = await page.evaluate(inspect, shot.need);
+    const res = await page.evaluate(inspect, [shot.need, shot.clear]);
     (report[name] ||= {})[size] = res;
     const file = path.join(OUT, `${name}-${size}${SUFFIX}.png`);
     await page.screenshot({ path: file });

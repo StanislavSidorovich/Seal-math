@@ -30,6 +30,7 @@
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#1668b8"/>
 <path d="M0 0H800V220H0Z" fill="url(#v3s2-sky)"/>
 <path d="M330 142C340 124 366 124 374 136C392 126 414 136 412 150H322C318 146 322 142 330 142Z" fill="#fff" opacity=".75"/>
 <path d="M0 214V176L60 160L120 172L190 190L250 214Z" fill="#8fb6d8"/>

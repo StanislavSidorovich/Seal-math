@@ -48,7 +48,7 @@ function feedAnimal(id) {
   react("excited");
   toast(milestone
     ? `${charName(a.name)} ${currentLang === "ru" ? milestone.ru : milestone.en}`
-    : (currentLang === "ru" ? `${charName(a.name)} рад рыбке! 🐟` : `${a.name} enjoyed the fish! 🐟`));
+    : (currentLang === "ru" ? `${charName(a.name)} ${ruGender(a.name, "рад", "рада")} рыбке! 🐟` : `${a.name} enjoyed the fish! 🐟`));
   checkAchievements();
   save();
   renderAlbum();

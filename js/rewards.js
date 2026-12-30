@@ -25,7 +25,7 @@ function showReward(animal, building, rare, extra = {}) {
   const finale = !!extra.finale;
   const friend = animal ? charName(animal.name) : "";
   $("rewardTitle").textContent = finale ? t("guardianTitle")
-    : animal ? `${friend} ${t("rescued")}` : (rare ? t("rareTreasure") : t("missionComplete"));
+    : animal ? `${friend} ${t(ruGender(animal.name, "rescued", "rescuedShe"))}` : (rare ? t("rareTreasure") : t("missionComplete"));
 
   let html = "";
   if (finale) {

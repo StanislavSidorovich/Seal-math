@@ -511,10 +511,10 @@ button { font: inherit; color: inherit; }
    .mission-seal-rig is carried along the scene by js/mission-scene.js (place,
    lean and the turn to the right in one transform: the art faces left), the
    svg plays reactions, and the groups inside it breathe and turn the head. */
-.small-seal { width: 150px; display: block; overflow: visible; }
+.small-seal { width: 100%; display: block; overflow: visible; }
 .mission-seal-rig {
   position: absolute;
-  left: 0; top: 0;
+  left: 0; top: 0; width: 27%;   /* js/mission-scene.js sets it from the art's scale */
   z-index: 1;
   transform-origin: 50% 88%;
   will-change: transform;
@@ -559,16 +559,20 @@ button { font: inherit; color: inherit; }
   .challenge-scene.met .mission-seal-rig .seal-head,
   .challenge-scene.met #islandFriendSpot { animation: none; }
 }
-.fish {
-  position: absolute;
-  width: 32px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--sun);
-  animation: swim 1.4s ease-out forwards;
+/* The fish that leap after a right answer: animateFish(). Behind the seal. */
+.seal-fish {
+  position: absolute; top: 34%; z-index: -1;
+  width: 15%; aspect-ratio: 44 / 26; opacity: 0;
+  animation: fishLeap .8s linear both;
 }
-.fish:after { content: ""; position: absolute; right: -9px; top: 3px; border-left: 11px solid var(--sun); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-@keyframes swim { to { transform: translate(160px, -95px) rotate(20deg); opacity: 0; } }
+.seal-fish svg { display: block; width: 100%; height: 100%; }
+@keyframes fishLeap {
+  0%   { transform: translate(-30%, 0) rotate(50deg); opacity: 0; animation-timing-function: cubic-bezier(.2,.7,.5,1); }
+  15%  { opacity: 1; }
+  50%  { transform: translate(0, var(--rise)) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.8,.3); }
+  85%  { opacity: 1; }
+  100% { transform: translate(30%, 0) rotate(-50deg); opacity: 0; }
+}
 .problem-box { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .back-to-map-btn {
   position: absolute;
@@ -2983,30 +2987,31 @@ body.learning-mode .problem-box h2 {
 .briefing-actions button { flex: 1; min-height: 48px; }
 
 /* ── Smart Hint Panel ───────────────────────────────── */
+/* Over the picture, under the "Map" button: the answers stay free. */
 .smart-hint-panel {
-  position: fixed;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  width: min(92vw, 520px);
+  position: absolute;
+  left: 8px; right: 8px; bottom: 8px;
+  z-index: 7;
+  max-width: 520px;
+  max-height: calc(100% - 62px);
+  margin: 0 auto;
+  overflow-y: auto;
   background: linear-gradient(135deg,#fffbe8,#fff8d0);
   border: 3px solid #ffe066;
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(180,140,0,.18);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(23,50,79,.25);
   animation: hint-slide-up .35s cubic-bezier(.34,1.56,.64,1);
 }
 .smart-hint-panel[hidden] { display: none !important; pointer-events: none !important; }
 
 @keyframes hint-slide-up {
-  from { transform: translateX(-50%) translateY(24px); opacity: 0; }
-  to   { transform: translateX(-50%) translateY(0);   opacity: 1; }
+  from { transform: translateY(24px); opacity: 0; }
 }
 .smart-hint-inner {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 8px;
+  padding: 8px 6px 8px 12px;
 }
 .smart-hint-icon { font-size: 1.6rem; flex: 0 0 auto; line-height: 1.2; }
 .smart-hint-content { flex: 1; }
@@ -3036,8 +3041,10 @@ body.learning-mode .problem-box h2 {
   background: transparent;
   font-size: 1.1rem;
   cursor: pointer;
-  color: #a08020;
-  padding: 2px 4px;
+  color: #7a5a00;
+  padding: 0;
+  min-width: 44px; min-height: 44px;
+  position: sticky; top: 0;
   line-height: 1;
   flex: 0 0 auto;
 }

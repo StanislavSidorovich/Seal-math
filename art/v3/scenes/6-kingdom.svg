@@ -51,6 +51,7 @@
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#6d2a78"/>
 <path d="M0 0H800V260H0Z" fill="url(#v3s6-sky)"/>
 <circle cx="470" cy="216" r="150" fill="url(#v3s6-l)"/>
 <path d="M0 250V196L70 148L132 194L188 168L300 250ZM600 250L680 176L724 200L770 168L800 188V250Z" fill="#c987b8"/>
