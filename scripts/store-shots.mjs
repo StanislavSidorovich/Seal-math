@@ -2,6 +2,7 @@
 //
 //   node scripts/store-shots.mjs            -> screenshots/store-<yyyy-mm>/
 //   node scripts/store-shots.mjs out/dir    -> custom output folder
+//   SHOTS_ONLY=1-mission,4-seal             -> only these screens (to try one)
 //
 // Output: {en,ru} x {phone 1080x1920, tablet7 1920x1200, tablet10 2560x1600}
 // x 8 screens. The folder is gitignored (screenshots/), this script is not.
@@ -33,9 +34,10 @@ const DEVICES = {
   tablet10: { w: 1280, h: 800, zoom: 2   }, // 2560 x 1600
 };
 const LANGS = ["en", "ru"];
+const ONLY = process.env.SHOTS_ONLY?.split(",");
 
 // A believable late-game save: seven islands done, the eighth under way, every
-// friend a child can bring home, the whole town built and decorated, the seal
+// friend home, the whole town built and decorated, the seal
 // dressed in all five zones at once. Every topic has been played, so the parent
 // screen has no 0% and no empty row.
 const today = new Date().toISOString().slice(0, 10);   // the game's todayKey()
@@ -59,8 +61,8 @@ function seededState() {
     solved: correct + wrong, correct, wrong, timePlayed: 19800,
     topics,
     buildings: [0, 1, 2, 3, 4, 5, 6, 7],          // ids, not names
-    animals: [1, 0, 5, 2, 9, 3, 6, 8],            // the islands' friends; no way yet to get 4 and 7
-    animalFeeds: { 0: 6, 1: 4, 2: 2, 3: 3, 5: 5, 6: 1 },
+    animals: [1, 0, 5, 2, 9, 3, 4, 6, 7, 8],      // all ten, in the order they come home
+    animalFeeds: { 0: 6, 1: 4, 2: 2, 3: 3, 4: 1, 5: 5, 6: 1, 7: 2 },
     shop: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11],
     decorations: [0, 1, 2, 3, 4],
     // King crown, goggles, bow tie, superhero cape, snow owl.
@@ -95,9 +97,10 @@ function seedScript(lang) {
 // Each shot: what to run once the game has booted; `then` runs after `wait` ms,
 // for a screen that needs a second step.
 const SHOTS = [
-  // Whale Coast, third answer of five: the seal is on the way to Bluebell.
+  // Polar Academy, third answer of five: the seal is on the way to Miska. Its
+  // sky has stars and an aurora, so a tall tablet box is not bare blue.
   { name: "1-mission", run: `
-      selectedWorld = 2; state.missions.w2 = 1;
+      selectedWorld = 5; state.missions.w5 = 1;
       startMission(false); trip.solved = 3; makeProblem()`, settle: 2500 },
   // Fish Bay, 47 + 36 missed twice: the picture takes over. One tap on "Next"
   // gives the step where ten fish are found. It turns by itself after about
@@ -111,12 +114,18 @@ const SHOTS = [
     settle: 1500 },
   { name: "3-town",    run: `switchView("town")`, settle: 1500 },
   // A phone scrolls past the header so the subject fills the screen; where the
-  // whole screen already fits, nothing moves.
-  { name: "4-seal",    run: `switchView("seal"); if (innerWidth < 768) { document.getElementById("seal").scrollIntoView({ block: "start" }); scrollBy(0, -40); }` },
+  // whole screen already fits, nothing moves. This one is shot on a larger
+  // phone (still 1080x1920), so that the seal and his things are both in it.
+  { name: "4-seal",    phone: { w: 450, h: 800, zoom: 2.4 },
+    run: `switchView("seal"); if (innerWidth < 768) { document.getElementById("seal").scrollIntoView({ block: "start" }); scrollBy(0, -12); }` },
   { name: "5-map",     run: `selectedWorld = 2; switchView("adventure"); renderMap(); renderQuest();
                             document.getElementById("worldMap").scrollIntoView({ block: "start" })`, settle: 1500 },
   { name: "6-album",   run: `switchView("album"); if (innerWidth < 768) document.getElementById("albumGrid").scrollIntoView({ block: "start" })` },
-  { name: "7-school",  run: `openSchool()` },
+  // The seven-day path is drawn on wide screens only; a phone shows the win
+  // window of a mission that brought a friend home instead.
+  { name: "7-reward",  run: `switchView("daily")`, settle: 1500,
+    phone: { run: `switchView("adventure");
+      showReward(animals[4], buildings[5], false, { earned: { fish: 28, coins: 14, stars: 7 } })` } },
   { name: "8-parent",  run: `parentGateVerified = true; switchView("parent")` },
 ];
 
@@ -166,15 +175,17 @@ for (const lang of LANGS) {
   await Promise.all(Object.entries(DEVICES).map(async ([dev, d]) => {
     const dir = path.join(OUT, lang, dev);
     fs.mkdirSync(dir, { recursive: true });
-    for (const shot of SHOTS) {
+    for (const shot of SHOTS.filter(x => !ONLY || ONLY.includes(x.name))) {
+      const own  = dev === "phone" ? shot.phone : undefined;   // what a phone does differently
+      const size = { ...d, ...own };
       const context = await browser.newContext({
-        viewport: { width: Math.round(d.w * d.zoom), height: Math.round(d.h * d.zoom) },
+        viewport: { width: Math.round(size.w * size.zoom), height: Math.round(size.h * size.zoom) },
         deviceScaleFactor: 1,
         serviceWorkers: "block",
       });
       await context.addInitScript(seedScript(lang));
       const page = await context.newPage();
-      await page.goto(`${base}/__frame?w=${d.w}&h=${d.h}&z=${d.zoom}`);
+      await page.goto(`${base}/__frame?w=${size.w}&h=${size.h}&z=${size.zoom}`);
       const frame = await (await page.waitForSelector("iframe")).contentFrame();
       await frame.waitForFunction(() => typeof bootIntoProfileOrGame === "function"
         && document.readyState === "complete");
@@ -193,7 +204,7 @@ for (const lang of LANGS) {
         }
         try { endTour(); } catch (e) {}
         window.scrollTo(0, 0);
-        ${shot.run};
+        ${own?.run || shot.run};
         const brief = document.getElementById("briefingModal");
         if (brief && !brief.hidden) try { closeBriefing(); } catch (e) {}
       })()`);
@@ -211,7 +222,7 @@ for (const lang of LANGS) {
       count++;
       await context.close();
     }
-    console.log(`${lang}/${dev}: ${SHOTS.length} shots`);
+    console.log(`${lang}/${dev} done`);
   }));
 }
 
