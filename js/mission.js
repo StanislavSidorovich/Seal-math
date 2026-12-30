@@ -68,6 +68,7 @@ function confirmExitMission() {
   const modal = $("exitMissionModal");
   if (modal) modal.hidden = true;
   leaveMissionScreen();
+  stopSounds();
   state.activeTrip = heldBack(trip);
   save(true);
   if (trip.proto) renderMap();
@@ -269,10 +270,9 @@ function answer(value, btn) {
     const comboMsg = comboCelebration(trip.combo);
     animateFish();
     react("happy");
-    playSound("correct");
+    playSound(comboMsg ? "achievement" : "correct");
     speak("correct");
-    if (comboMsg) { toast(comboMsg); playSound("achievement"); }
-    else           toast(encouragement(reward));
+    toast(comboMsg || encouragement(reward));
     announceResult(true, currentProblem.answer, currentProblem.topic);
     if (trip.mission === 4) {
       adjustStorm(-18);
@@ -439,7 +439,6 @@ function clearStorm() {
   const cloudsEl = $("stormClouds");
   if (el) { el.classList.add("calm-flash"); }
   if (cloudsEl) { cloudsEl.style.opacity = "0"; }
-  playSound("perfect");
   toast(currentLang === "ru" ? "Буря стихла! ☀️" : "The storm has calmed! ☀️");
   missionStep(() => {
     if (el)      { el.hidden = true; el.classList.remove("calm-flash"); }

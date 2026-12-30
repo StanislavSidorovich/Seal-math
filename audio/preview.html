@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звуки 3.0 — послушать</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 16px/1.45 system-ui, "Segoe UI", sans-serif; background: #eef6fb; color: #10324a; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 24px 0 8px; }
+  p { margin: 4px 0 12px; }
+  .card { background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 3px #0002; }
+  .card b { display: block; }
+  .card small { display: block; color: #4a6678; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button { min-height: 52px; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  button { border: 2px solid #1d6fa5; background: #1d6fa5; color: #fff; padding: 8px 12px; }
+  button.old { background: #fff; color: #1d6fa5; }
+  button:disabled { border-color: #c3d2dc; background: #eef2f5; color: #5d7282; cursor: default; }
+  label { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+  input[type=range] { flex: 1; min-height: 48px; }
+  input[type=checkbox] { width: 28px; height: 28px; }
+  #status { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Звуки для версии 3.0</h1>
+  <p>«Было» — как звучит игра сейчас. «Стало» — новый вариант. «Ещё раз» на той же кнопке может дать другой вариант звука. Новые звуки уже в игре (кроме крышки ящика).</p>
+  <p id="status">Нажмите любую кнопку, чтобы включить звук.</p>
+
+  <div class="card">
+    <label>Громкость <input id="volume" type="range" min="0" max="100" value="100"></label>
+    <label><input id="sfxOn" type="checkbox" checked> Звуки действий включены</label>
+  </div>
+
+  <h2>Действия</h2>
+  <div id="list"></div>
+
+</main>
+
+<script src="../js/sound-engine.js"></script>
+<script src="preview-old.js"></script>
+<script>
+(function () {
+  "use strict";
+  const ACTIONS = [
+    ["correct", "Верный ответ", "Три варианта по очереди, чтобы не надоедало.", "correct"],
+    ["wrong", "Ошибка", "Два мягких низких тона вместо жужжания.", "wrong"],
+    ["coin", "Монета", "", "coin"],
+    ["achievement", "Награда", "", "achievement"],
+    ["level", "Новый уровень", "", "level"],
+    ["build", "Постройка", "Три стука по дереву и звон.", "build"],
+    ["perfect", "Победа в миссии", "", "perfect"],
+    ["tap", "Касание", "", "tap"],
+    ["lid", "Крышка ящика", "Новый звук, раньше его не было.", null],
+    ["fish", "Рыбка", "Новый звук, раньше его не было.", null]
+  ];
+  const $ = id => document.getElementById(id);
+
+  for (const [name, title, note, old] of ACTIONS) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = "<b></b><small></small><div class='row'><button class='old'></button><button></button></div>";
+    card.querySelector("b").textContent = title;
+    card.querySelector("small").textContent = note;
+    const [before, after] = card.querySelectorAll("button");
+    before.textContent = old ? "Было" : "Было: тишина";
+    before.disabled = !old;
+    before.dataset.old = old || "";
+    after.textContent = "Стало";
+    after.dataset.name = name;
+    if (old) before.addEventListener("click", () => OldAudio.play(old));
+    after.addEventListener("click", () => SealAudio.play(name));
+    $("list").appendChild(card);
+  }
+
+  $("volume").addEventListener("input", e => {
+    SealAudio.setVolume(e.target.value / 100);
+    OldAudio.setVolume(e.target.value / 100);
+  });
+  $("sfxOn").addEventListener("change", e => SealAudio.sfx.setEnabled(e.target.checked));
+
+  document.addEventListener("click", () => {
+    SealAudio.load().then(r => {
+      $("status").textContent = r.failed.length
+        ? "Не загрузились файлы: " + r.failed.join(", ") + " (вместо них играет запасной звук)."
+        : "Звук включён.";
+    });
+  });
+})();
+</script>
+</body>
+</html>

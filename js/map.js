@@ -43,12 +43,11 @@ function chooseIsland(id) {
     save(true);
   }
   selectedWorld = id;
-  startWorldMusic(id);
   react("swim");
   renderMap();
   renderQuest();
   speak("before");
-  playIslandSound();
+  playSound("tap");
   // S5: show island briefing on first visit
   if (!state.missions[`brief_${id}`]) {
     showIslandBriefing(id);
