@@ -12,7 +12,7 @@
 //   - the v1 transform drifting off identity → regresses the shipped seal
 //   - two head items stacking → the zone check is what prevents that
 //
-// All of it is asserted against the real game.js loaded in the vm harness.
+// All of it is asserted against the real scripts loaded in the vm harness.
 
 const { createGame } = require("./harness");
 const { check } = require("./lib");

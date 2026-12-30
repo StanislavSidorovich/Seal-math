@@ -3,7 +3,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { createGame, makeElement } = require("./harness");
+const { createGame, makeElement, SCRIPTS } = require("./harness");
 const { check } = require("./lib");
 
 // ── 1. A backup made by an old version restores without losses or crashes ────
@@ -71,7 +71,7 @@ for (const setup of [
 
 // ── 3. The hero is Сосиска everywhere in Russian ─────────────────────────────
 {
-  for (const f of ["game.js", "index.html", "manifest.json"]) {
+  for (const f of [...SCRIPTS, "index.html", "manifest.json"]) {
     const text = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
     check(`${f}: no «Колбаска»`, !/колбас/i.test(text));
   }

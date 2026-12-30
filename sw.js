@@ -11,7 +11,7 @@
 // (e.g. a new icon or CSS file is added) — the activate handler below
 // deletes any cache that doesn't match the current version, so a bumped
 // version is what actually clears out old cached files.
-const CACHE_VERSION = "v16";
+const CACHE_VERSION = "v17";
 const CACHE_NAME = `sausage-seal-${CACHE_VERSION}`;
 
 // NOTE: cache.addAll() below is all-or-nothing — ONE missing file rejects the
@@ -20,9 +20,33 @@ const CACHE_NAME = `sausage-seal-${CACHE_VERSION}`;
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
-  "./game.js",
   "./styles.css",
   "./styles-mobile.css",
+  "./js/core.js",
+  "./js/strings.js",
+  "./js/i18n.js",
+  "./js/data.js",
+  "./js/dialogue.js",
+  "./js/problems.js",
+  "./js/saves.js",
+  "./js/audio.js",
+  "./js/friends.js",
+  "./js/seal.js",
+  "./js/scenes.js",
+  "./js/map.js",
+  "./js/mission-scene.js",
+  "./js/mission.js",
+  "./js/rewards.js",
+  "./js/town.js",
+  "./js/album.js",
+  "./js/shop.js",
+  "./js/school.js",
+  "./js/minigames.js",
+  "./js/onboarding.js",
+  "./js/parent.js",
+  "./js/profiles.js",
+  "./js/ui.js",
+  "./js/main.js",
   "./js/fishbay.js",
   "./css/fishbay.css",
   "./manifest.json",
