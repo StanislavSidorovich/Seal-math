@@ -122,11 +122,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined }); // CHROME_PATH: use an already installed browser
 let count = 0;
 
 for (const lang of LANGS) {
-  for (const [dev, d] of Object.entries(DEVICES)) {
+  // The three devices are independent, so they are shot side by side.
+  await Promise.all(Object.entries(DEVICES).map(async ([dev, d]) => {
     const dir = path.join(OUT, lang, dev);
     fs.mkdirSync(dir, { recursive: true });
     for (const shot of SHOTS) {
@@ -164,13 +165,17 @@ for (const lang of LANGS) {
         })()`);
       }
       await sleep(shot.settle || 900);
-      await frame.evaluate(() => document.querySelectorAll("#toastStack > *").forEach(t => t.remove()));
+      await frame.evaluate(() => {
+        document.querySelectorAll("#toastStack > *").forEach(t => t.remove());
+        // Desktop-only keyboard focus would ring the first answer as if chosen.
+        document.activeElement?.blur();
+      });
       await page.screenshot({ path: path.join(dir, `${shot.name}.png`) });
       count++;
       await context.close();
     }
     console.log(`${lang}/${dev}: ${SHOTS.length} shots`);
-  }
+  }));
 }
 
 await browser.close();
