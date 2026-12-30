@@ -191,6 +191,9 @@
             </div>
           </div>
           <aside class="quest-panel">
+            <!-- Scrolls inside the panel on a wide screen, so the two buttons below
+                 stay in view; everywhere else it is display:contents. -->
+            <div class="quest-scroll">
             <div class="seal-card">
               <div class="seal-svg-wrap seal-idle">
                 <svg class="seal-svg seal-avatar idle" id="heroSeal" viewBox="0 0 260 220" aria-label="Sausage the seal" data-i18n-aria="sealName">
@@ -217,6 +220,7 @@
               <span><span data-i18n="level">Level</span> <b id="levelNumber">1</b></span>
               <div class="meter"><i id="xpMeter"></i></div>
             </div>
+            </div><!-- /quest-scroll -->
             <!-- P19: on phones this pair becomes a fixed bar pinned to the
                  bottom of the screen (see styles-mobile.css). It has to be a
                  wrapper rather than two loose buttons so both travel together,
