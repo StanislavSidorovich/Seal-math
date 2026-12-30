@@ -180,6 +180,8 @@
     display: grid; justify-items: center; line-height: 1.25; white-space: nowrap; font-weight: 800;
   }
   .floe-label em { font-style: normal; color: #7a4b00; }
+  /* English badge names («Seven Day Streak») are wider than a floe: two lines. */
+  :lang(en) .floe-label em { white-space: normal; text-align: center; }
   .floe.done .floe-label { background: #c9ffd9; }
   .floe.today .floe-label { background: var(--sun); }
   .floe.special .floe-label { box-shadow: 0 0 0 3px var(--sun); }

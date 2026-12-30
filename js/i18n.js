@@ -167,6 +167,7 @@ function setLang(lang) {
 }
 
 function applyLangToDOM() {
+  document.documentElement.lang = currentLang === "ru" ? "ru" : "en"; // css and screen readers
   document.body.classList.toggle("learning-mode", currentLang === "learn");
 
   // Update static tab labels

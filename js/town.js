@@ -229,8 +229,14 @@ function buyDecoration(id) {
 }
 
 // ─── Surprise events ──────────────────────────────────────────────────────────
+// Not while the child is playing or nobody is looking: then only wait again.
+function surpriseCanCome() {
+  return !(trip.active || _onPlayersScreen || document.hidden || !$("miniGame").hidden || !$("luckyCatchModal").hidden);
+}
+
 function randomSurprise() {
   setTimeout(() => {
+    if (!surpriseCanCome()) return randomSurprise();
     const roll = Math.random();
     if      (roll < .18) { state.doubleRewardsUntil = Date.now()+120000; toast(t("surpriseDoubleRewards")); react("surprised"); }
     else if (roll < .34) { state.coins+=18; state.rareTreasures++; toast(t("surpriseChest")); confetti(); }
