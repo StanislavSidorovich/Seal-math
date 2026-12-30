@@ -84,8 +84,8 @@
 <path d="M640 436L646 510M720 434L712 510" fill="none" stroke="#1d8571" stroke-width="3"/>
 <path d="M566 414L590 398L650 388L716 392L764 406L774 422L756 450L762 510H586L592 458Z" fill="none"/>
 <g id="islandFriendSpot">
-<ellipse cx="672" cy="417" rx="68.16" ry="11.36" fill="#14796d" opacity=".35" stroke="none"/>
-<g transform="translate(582.8 272.6) scale(1.42)">
+<ellipse cx="648" cy="417" rx="68.16" ry="11.36" fill="#14796d" opacity=".35" stroke="none"/>
+<g transform="translate(558.8 272.6) scale(1.42)">
 <g class="scn-tumble">
 <g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <path d="M42 93C31 91 24 99 29 103C37 106 51 105 54 99Z" fill="url(#v3s7-fa)"/>
