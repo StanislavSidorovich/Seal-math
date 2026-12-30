@@ -15,6 +15,7 @@ function showAboutModal() {
       volSlider.dataset.bound = "1";
       volSlider.addEventListener("input", () => {
         state.volume = Number(volSlider.value) / 100;
+        syncSound();
         save();
       });
     }
@@ -109,7 +110,6 @@ function attachEvents() {
     if (ov && !ov.hidden) showTourStep();
   });
   document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
-  document.addEventListener("pointerdown", initAudio, { once:true });
   // S5: Island briefing buttons
   const briefingNext = $("briefingNext");
   const briefingSkip = $("briefingSkip");
@@ -283,8 +283,6 @@ function switchView(id) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === id));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
   if (id === "town") speak("town");
-  if (id === "adventure") startWorldMusic(selectedWorld);
-  else stopWorldMusic();
   renderHeader();
   const renderer = SECTION_RENDERERS[id];
   if (renderer) renderer();
@@ -316,6 +314,7 @@ function renderHeader() {
   $("xpMeter").style.width   = `${state.xp % 100}%`;
   $("muteBtn").title          = state.muted ? t("soundOff") : t("soundOn");
   $("muteBtn").style.opacity  = state.muted ? ".55" : "1";
+  syncSound();
   const badge = $("guardianBadge");
   if (badge) badge.hidden = !state.guardianCrowned;
 }

@@ -37,11 +37,20 @@ const problem = scripts => {
   let game;
   try { game = createGame({ scripts }); } catch (e) { return e.message; }
   const gone = declared.filter(n => { try { game.run(`void ${n}`); return false; } catch { return true; } });
+  // The engine hangs its one global on window, so the scan above cannot see it.
+  if (!game.run("window.SealAudio")) gone.push("window.SealAudio");
   return gone.length ? `not defined: ${gone.slice(0, 5).join(", ")}` : null;
 };
 check("no name is declared in two files", new Set(declared).size === declared.length, declared.filter((n, i) => declared.indexOf(n) !== i).join());
 check("the page's list defines everything and starts", declared.length > 350 && problem(SCRIPTS) === null, problem(SCRIPTS));
 for (const f of SCRIPTS.slice(0, -1)) check(`the page without ${f} is caught`, problem(SCRIPTS.filter(x => x !== f)) !== null);
 check("a start before the rest is caught", problem(["js/main.js", ...SCRIPTS.slice(0, -1)]) !== null);
+
+// The sounds: a file forgotten in a list is silent offline or on the phone only.
+const sounds = fs.readdirSync(path.join(ROOT, "audio", "sfx")).filter(f => f.endsWith(".wav")).map(f => `audio/sfx/${f}`).sort();
+const soundsIn = list => list.filter(f => f.startsWith("audio/")).sort();
+check("there are sound files", sounds.length > 0);
+check("sw.js caches every sound and nothing else from audio/", same(soundsIn(cache), sounds), soundsIn(cache).join());
+check("build-www.mjs copies every sound and nothing else from audio/", same(soundsIn(build), sounds), soundsIn(build).join());
 
 check("the build reads the version from where it is", /GAME_VERSION\s*=\s*"[^"]+"/.test(read(read("scripts/build-www.mjs").match(/join\(root, "([^"]+)"\), "utf8"\)\)\s*\.match\(\/GAME_VERSION/)[1])));

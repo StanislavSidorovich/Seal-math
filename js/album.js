@@ -44,7 +44,7 @@ function feedAnimal(id) {
   state.animalFeeds[id] = (state.animalFeeds[id] || 0) + 1;
   const count     = state.animalFeeds[id];
   const milestone = FEED_MILESTONES[count];
-  playSound("coin");
+  playSound("fish");
   react("excited");
   toast(milestone
     ? `${charName(a.name)} ${currentLang === "ru" ? milestone.ru : milestone.en}`

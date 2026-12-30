@@ -278,7 +278,7 @@ function startCatchFish() {
         fish.style.opacity = "0";
         fish.style.pointerEvents = "none";
         state.fish += 2;
-        playSound("coin");
+        playSound("fish");
         toast(currentLang === "ru" ? `+2 рыбки! (${caught}/5)` : `+2 fish! (${caught}/5)`);
         renderHeader();
         if (caught >= 5 || resolved >= TOTAL) finish();
@@ -492,7 +492,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
       if (correct) {
         correctTotal++;
         state.fish += 2;
-        playSound("coin");
+        playSound("correct");
         react("excited");
       } else {
         playSound("wrong");
@@ -632,10 +632,12 @@ function handleLuckyCatchTap(fishEl) {
     fishEl.dataset.resolved = "1";
     _luckyCatchResolved = true;
     fishEl.classList.add("hooked");
+    playSound("fish");
     setTimeout(() => finishLuckyCatch(true), 650);
   } else {
     fishEl.dataset.resolved = "1";
     fishEl.classList.add("escaped");
+    playSound("wrong");
     react("sad");
     setTimeout(() => { fishEl.remove(); checkLuckyCatchAllGone(); }, 260);
   }
@@ -1080,7 +1082,6 @@ function startMatchPairs() {
             const bonus = Math.max(5, 20 - Math.floor(moves * 0.3));
             state.coins += bonus;
             state.stars += 2;
-            playSound("level");
             confetti();
             toast(`${t("matchPairs_win")} +${currentLang === "ru" ? ruN(bonus,"coin") : `${bonus} coins`} ⭐`);
             save();

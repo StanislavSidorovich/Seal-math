@@ -13,10 +13,14 @@ require("./i18n.test");
 require("./seal-rig.test");
 require("./release26.test");
 require("./saves.test");
-const later = require("./sw.test");   // the only asynchronous suite
+const later = require("./sw.test");   // this one and audio are asynchronous
+const sound = require("./audio.test");
 require("./fishbay.test");
 
-later.catch(e => lib.check("sw.test.js runs to its end", false, e.stack)).then(() => {
+Promise.all([
+  later.catch(e => lib.check("sw.test.js runs to its end", false, e.stack)),
+  sound.catch(e => lib.check("audio.test.js runs to its end", false, e.stack)),
+]).then(() => {
   const { pass, fail } = lib.counts;
   console.log(`\n─────────────────────────────────────`);
   console.log(`TOTAL: ${pass} passed, ${fail} failed`);

@@ -34,6 +34,7 @@ const FILES = [
   "js/dialogue.js",
   "js/problems.js",
   "js/saves.js",
+  "js/sound-engine.js",
   "js/audio.js",
   "js/friends.js",
   "js/seal.js",
@@ -60,6 +61,13 @@ const FILES = [
   "icon-512.png",
   "sealvert.jpeg",
   "sealhor.jpeg",
+  "audio/sfx/coin.wav",
+  "audio/sfx/correct-1.wav",
+  "audio/sfx/correct-2.wav",
+  "audio/sfx/correct-3.wav",
+  "audio/sfx/fish-1.wav",
+  "audio/sfx/fish-2.wav",
+  "audio/sfx/tap.wav",
 ];
 
 const exists = async (p) => access(p).then(() => true, () => false);
