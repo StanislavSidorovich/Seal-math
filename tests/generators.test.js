@@ -269,4 +269,14 @@ for (const lang of ["en", "ru"]) {
   }
 }
 
+// The champion island picks the weakest kinds of problem; "mixed" and "adaptive"
+// only pick among the others, so they are not kinds themselves.
+{
+  setLevel(20);
+  run(`Object.keys(state.topics).forEach(k => state.topics[k] = { correct: 20, wrong: 0, time: 0, fast: 0 });
+       state.topics.mixed.wrong = state.topics.adaptive.wrong = 99; state.topics.mixed.correct = state.topics.adaptive.correct = 0;`);
+  const picked = run(`Array.from({ length: 500 }, () => chooseTopic(["adaptive"]))`);
+  check("weak topics: never mixed or adaptive", picked.every(x => x !== "mixed" && x !== "adaptive"), [...new Set(picked)].join(","));
+}
+
 module.exports = { evalExpr, derive };

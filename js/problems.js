@@ -93,6 +93,8 @@ function chooseTopic(topics) {
   if (topics.includes("adaptive")) {
     const eligible = Object.keys(state.topics)
       .filter(t => {
+        // not kinds of problem of their own: both only pick among the others
+        if (t === "adaptive" || t === "mixed") return false;
         if (state.level >= 10 && (t === "add10" || t === "add20")) return false;
         if (state.level >= 8  && t === "add3") return false;
         // only include advanced topics if player has reached appropriate level
