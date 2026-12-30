@@ -28,7 +28,9 @@ some topic-aware distractors, friends shown in the town).
    has been proven by Sabrina.
    **Built and checked 30 Dec 2026** (`35efe4b`): missions 1-2, off by default,
    `?proto=bay` turns it on.
-3. **Now:** Sabrina plays it: old version or new?
+3. Sabrina plays it: old version or new? Not before about 6 Jan 2027. Meanwhile
+   the owner checks split + art + small fixes personally, then that goes to GitHub
+   and Google Play with the prototype still off (decision of 30 Dec, HUB.md 10).
 4. Phase 1 (save migrations, split `game.js`) starts now, moved up on 30 Dec: it
    does not depend on her choice. Then art, small fixes and sounds in parallel;
    the full session plan is in HUB.md section 6. After her choice: the rest of phase 3,
