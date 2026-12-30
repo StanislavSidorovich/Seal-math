@@ -145,7 +145,7 @@ function renderDashboard() {
   // Stat overview cards
   const buyable = shop.filter(s => !s.earnedOnly);   // the prize cape is not for sale
   const statCards = [
-    [t("playerLabel") || "Player",         prof ? `${prof.emoji} ${escapeHtml(prof.name)}` : "—"],
+    [t("playerLabel") || "Player",         prof ? `${escapeHtml(prof.emoji)} ${escapeHtml(prof.name)}` : "—"],
     [t("languageLabel") || "Language",     langDisplay],
     [t("currentLevel"),                    state.level],
     [t("missionProgress"),                 `${missionTotal}/40`],

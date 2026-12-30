@@ -2,7 +2,13 @@
 // localStorage belongs to an address, so the page left there (seal-redirect/)
 // sends every "sausage-…" key in the URL fragment, which never reaches a server:
 //   https://math.simexio.com/#move=<encodeURIComponent({ v:1, k:{ key: text } })>
-// Loaded first: it has to run before anything reads the saves.
+// init() calls importMovedProgress() before anything reads the saves.
+//
+// ANYONE can make such a link, so nothing in it is trusted: every player is
+// rebuilt field by field from what the game itself writes (movedCleanProfile).
+// A field that does not fit is left out and the game's default takes its place;
+// the original stays on the old address. A new field in defaultState() or in a
+// nested shape needs its line here, or it does not survive the move.
 //
 // The old data stays on the old address and arrives again with every visit
 // through it, so a merge must be repeatable and must never lose a player:
@@ -43,17 +49,114 @@ function movedCovers(a, b) {
     && Object.keys(missions).every(m => n(x.missions?.[m]) >= n(missions[m]));
 }
 
+// ─── What may arrive ─────────────────────────────────────────────────────────
+// Each check returns the value, or undefined to leave it out.
+const movedNum  = v => typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : undefined;
+const movedBool = v => typeof v === "boolean" ? v : undefined;
+// A position in one of the lists of data.js. Ones this version does not know
+// (the pulled Striped Shirt) are kept: saves.js sets them aside, and a number
+// cannot carry markup.
+const movedIndex = v => Number.isInteger(v) && v >= 0 && v < 1000 ? v : undefined;
+const movedMatch = pattern => v => typeof v === "string" && pattern.test(v) ? v : undefined;
+const movedWord  = movedMatch(/^[\p{L}\p{N} .,:'\-]{0,40}$/u);     // names of prizes, dates
+const movedLine  = v => typeof v === "string" && v.length <= 400 && !/[<>]/.test(v) ? v : undefined;
+const movedId    = movedMatch(/^[A-Za-z0-9_-]{1,40}$/);
+const movedOneOf = (...values) => v => values.includes(v) ? v : undefined;
+const movedList  = (check, max = 500) => v => Array.isArray(v)
+  ? v.slice(0, max).map(check).filter(x => x !== undefined) : undefined;
+// An object with these fields only.
+const movedShape = shape => v => movedObject(v)
+  ? Object.fromEntries(Object.keys(v).filter(k => Object.hasOwn(shape, k))
+      .map(k => [k, shape[k](v[k])]).filter(([, x]) => x !== undefined))
+  : undefined;
+// An object with any keys of one pattern.
+const movedMap = (pattern, check) => v => movedObject(v)
+  ? Object.fromEntries(Object.entries(v).filter(([k]) => pattern.test(k))
+      .map(([k, x]) => [k, check(x)]).filter(([, x]) => x !== undefined))
+  : undefined;
+const movedShapeOf = (keys, check) => movedShape(Object.fromEntries(keys.map(k => [k, check])));
+
+const movedZones = () => movedShapeOf([...EQUIP_ZONES, "body", "costume", "accessory", "pet"],
+  v => v === null ? null : movedIndex(v));
+
+function movedTrip(v, inner = false) {
+  if (v === null) return null;
+  const n = movedNum, b = movedBool;
+  return movedShape({
+    active:b, world:n, mission:n, solved:n, needed:n, correct:n, daily:b, mistakes:n, stormIntensity:n, combo:n,
+    earned: movedShape({ fish:n, coins:n, stars:n }),
+    practice:b, finished:b, fromBay:b, proto:b,
+    shown: x => movedNum(x) ?? movedBool(x) ?? movedList(movedNum)(x),
+    ...(inner ? {} : { held: x => movedTrip(x, true) }),
+  })(v);
+}
+
+function movedState(v) {
+  const base = defaultState();
+  const shape = {};
+  // Plain numbers and switches: whatever defaultState() says they are.
+  Object.entries(base).forEach(([k, def]) => {
+    if (typeof def === "number") shape[k] = movedNum;
+    else if (typeof def === "boolean") shape[k] = movedBool;
+  });
+  const lists = { buildings:movedList(movedIndex), animals:movedList(movedIndex), shop:movedList(movedIndex),
+    achievements:movedList(movedIndex), decorations:movedList(movedIndex) };
+  Object.assign(shape, lists, {
+    topics:   movedShapeOf(Object.keys(base.topics), movedShapeOf(["correct","wrong","time","fast"], movedNum)),
+    streak:   movedShape({ count:movedNum, last:movedWord, days:movedList(movedWord), freezeTokens:movedNum, longestStreak:movedNum }),
+    daily:    movedShape({ date:movedWord, solved:movedNum, claimed:movedBool }),
+    missions: movedMap(/^w\d{1,2}$/, movedNum),
+    animalFeeds: movedMap(/^\d{1,3}$/, movedNum),
+    equipped: movedZones(),
+    visitors: movedList(x => movedIndex(x) ?? movedWord(x)),
+    specialCosmetics: movedList(movedWord),
+    dailySpecial: movedWord,
+    gameVersion: movedMatch(/^[\d.]{1,12}$/),
+    dialogueHistory: movedMap(/^[A-Za-z]\w{0,30}$/, movedList(movedLine, 100)),
+    comeBack: movedList(movedShape({ topic:movedOneOf(...Object.keys(base.topics)), kind:movedLine, text:movedLine,
+      answer: x => Number.isFinite(x) ? x : undefined, when:movedOneOf("now","rest","next"), wait:movedNum }), 3),
+    activeTrip: x => movedTrip(x),
+    setAside: movedShape({ ...lists, unlockedWorld:movedIndex, equipped:movedZones() }),
+  });
+  return movedShape(shape)(v) || {};
+}
+
+// `v` as a player the game could have written itself.
+function movedCleanProfile(v, i) {
+  const name = typeof v.name === "string"
+    ? Array.from(v.name.replace(/[\u0000-\u001f\u007f]/g, "")).slice(0, 40).join("").trim() : "";
+  const out = {
+    id:    movedId(String(v.id)) && v.id ? String(v.id) : `seal-${i}`,
+    name:  name || "Player",
+    emoji: PROFILE_EMOJIS.includes(v.emoji) ? v.emoji : "🦭",
+  };
+  ["createdAt", "lastPlayed"].forEach(k => { if (movedNum(v[k]) !== undefined) out[k] = v[k]; });
+  if (movedOneOf("en", "ru")(v.lang)) out.lang = v.lang;
+  out.state = movedState(v.state);
+  return out;
+}
+
+// The other keys that are taken, and what each may hold.
+const MOVE_OTHER_KEYS = {
+  "sausage-active-profile":        movedId,
+  "sausage-app-lang":              movedOneOf("en", "ru"),
+  "sausage-proto":                 movedOneOf("bay"),
+  // Text the game only ever stores, never reads back.
+  "sausage-profiles-damaged":      v => v,
+  "sausage-profiles-damaged-last": v => v,
+};
+
 // The players in what arrived; null when there is no readable list.
 function movedProfiles(keys) {
   const text = keys["sausage-profiles-v1"];
   if (text !== undefined) {
     const list = movedParse(text);
     if (!Array.isArray(list)) return null;
-    return list.map((p, i) => movedObject(p) ? { ...p, id: String(p.id || `seal-${i}`) } : null).filter(Boolean);
+    return list.slice(0, 2 * MAX_PROFILES).map((p, i) => movedObject(p) ? movedCleanProfile(p, i) : null).filter(Boolean);
   }
   // A visitor who has not opened the game since before there were players.
   const single = movedParse(keys["sausage-arctic-math-save-v1"]);
-  return movedObject(single) ? [{ id: "seal-single", name: "Player 1", emoji: "🦭", state: single }] : null;
+  return movedObject(single) ? [{ id: "seal-single", name: "Player 1", emoji: "🦭", state: movedState(single) }] : null;
 }
 
 // One arriving player joins the list, which is changed in place.
@@ -103,15 +206,19 @@ function mergeMovedKeys(keys) {
     }
   }
 
-  Object.entries(keys).forEach(([key, value]) => {
-    if (key === "sausage-profiles-v1" || key.startsWith("sausage-profiles-damaged")) return;
-    if (movedRead(key) === null) localStorage.setItem(key, value);
+  Object.entries(MOVE_OTHER_KEYS).forEach(([key, check]) => {
+    if (keys[key] !== undefined && check(keys[key]) !== undefined && movedRead(key) === null) localStorage.setItem(key, keys[key]);
   });
 }
 
 // Reads the fragment, clears it from the address bar, merges. Anything that
 // is not what seal-redirect/ sends is ignored; the game starts either way.
 function importMovedProgress() {
+  receiveMoved();
+  try { movedSeen = localStorage.getItem(MOVE_DONE_KEY); } catch {}
+}
+
+function receiveMoved() {
   const at = window.location;
   if (!at || !String(at.hash || "").startsWith(MOVE_PREFIX) || !MOVE_HOSTS.includes(at.hostname)) return;
   const text = at.hash.slice(MOVE_PREFIX.length);
@@ -136,6 +243,3 @@ function movedSinceLoad() {
     return true;
   } catch { return false; }
 }
-
-importMovedProgress();
-try { movedSeen = localStorage.getItem(MOVE_DONE_KEY); } catch {}

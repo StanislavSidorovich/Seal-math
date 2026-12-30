@@ -6,6 +6,7 @@
 function init() {
   // Before any seal is drawn — picks the art and the rig applySealLook() uses.
   setSealArt(window.USE_SEAL_V2 ? "v2" : "v1");
+  importMovedProgress();   // saves sent from the old address, js/move.js
   // Seed the language from the remembered app-level choice so the profile
   // screen greets the user in their language before any profile is picked.
   currentLang = getAppLang();
