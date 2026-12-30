@@ -15,6 +15,7 @@ require("./seal-rig.test");
 require("./seal-trip.test");
 require("./release26.test");
 require("./daily-path.test");
+require("./minigames.test");
 require("./saves.test");
 const later = require("./sw.test");   // this one and audio are asynchronous
 const sound = require("./audio.test");
