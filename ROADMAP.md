@@ -33,8 +33,9 @@ some topic-aware distractors, friends shown in the town).
    and Google Play with the prototype still off (decision of 30 Dec, HUB.md 10).
 4. Phase 1 (save migrations, split `game.js`): **done 30 Dec.** New art, small
    fixes, recorded sounds, landscape layout, seal motion, Fish Bay scene: **done
-   and live 30 Dec** (cache v21). In progress: calm music, picture explanations
-   of mistakes. Together they ship as **2.7**, to Google Play as well.
+   and live 30 Dec** (cache v22), calm music too, also at seal.simexio.com. In
+   progress: picture explanations of mistakes, laptop screens, new town; then
+   costumes and rewards. Together they ship as **2.7**, to Google Play as well.
 5. **3.0** is what waits for Sabrina: hands-on Fish Bay missions 3-5 and Whale
    Coast, plus narration.
 6. Idea, not approved: one entrance for this game and Seal Island (HUB.md 12).

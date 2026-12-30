@@ -77,6 +77,11 @@ seed a profile there and reload rather than playing through.
 
 ## Release checklist
 
+The web game has two addresses: GitHub Pages (updated by a push to `main`) and
+https://seal.simexio.com (Cloudflare Worker `seal-math`, `wrangler.jsonc`,
+updated only by `npm run deploy:web`). Publish to both together. Progress is
+kept per address.
+
 The web build and the Android build are **not** the same thing. Pushing to
 `main` updates GitHub Pages only; Play testers stay on the old APK until a new
 AAB is uploaded.
