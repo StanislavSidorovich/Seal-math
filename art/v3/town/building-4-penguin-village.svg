@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" aria-hidden="true">
+<defs>
+<linearGradient id="v3t-stone" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#b6c8de"/>
+</linearGradient>
+<linearGradient id="v3t-snow" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#d3e9f7"/>
+</linearGradient>
+<linearGradient id="v3t-violet" x2="0" y2="1">
+<stop stop-color="#ab97f5"/>
+<stop offset="1" stop-color="#5b44b8"/>
+</linearGradient>
+<linearGradient id="v3t-yellow" x2="0" y2="1">
+<stop stop-color="#fff0a3"/>
+<stop offset="1" stop-color="#ffb93c"/>
+</linearGradient>
+<linearGradient id="v3t-navy" x2="0" y2="1">
+<stop stop-color="#4d6c9c"/>
+<stop offset="1" stop-color="#1f3558"/>
+</linearGradient>
+<linearGradient id="v3t-orange" x2="0" y2="1">
+<stop stop-color="#ffb65c"/>
+<stop offset="1" stop-color="#ee7a1a"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse class="town-shade" cx="60" cy="104" rx="56" ry="5" fill="#2c5f8c" opacity=".28" stroke="none"/>
+<path d="M76 34V18H86V44Z" fill="url(#v3t-stone)"/>
+<path d="M36 48H84V102H36Z" fill="url(#v3t-snow)"/>
+<path d="M28 52L60 14L92 52Z" fill="url(#v3t-violet)"/>
+<path d="M60 14L74 31Q68 30 66 35Q61 29 56 35Q52 30 46 31Z" fill="#fff" stroke="none"/>
+<path d="M28 52L60 14L92 52Z" fill="none"/>
+<circle cx="60" cy="43" r="5" fill="url(#v3t-yellow)" stroke-width="2.400"/>
+<path d="M8 72H42V102H8Z" fill="url(#v3t-snow)"/>
+<path d="M2 74L25 46L48 74Z" fill="url(#v3t-violet)"/>
+<path d="M25 46L35 58Q31 57 29 62Q25 57 21 62Q18 57 15 58Z" fill="#fff" stroke="none"/>
+<path d="M2 74L25 46L48 74Z" fill="none"/>
+<path d="M78 72H112V102H78Z" fill="url(#v3t-snow)"/>
+<path d="M72 74L95 46L118 74Z" fill="url(#v3t-violet)"/>
+<path d="M95 46L105 58Q101 57 99 62Q95 57 91 62Q88 57 85 58Z" fill="#fff" stroke="none"/>
+<path d="M72 74L95 46L118 74Z" fill="none"/>
+<path d="M15 102V90C15 82 29 82 29 90V102ZM91 102V90C91 82 105 82 105 90V102Z" fill="url(#v3t-yellow)" stroke-width="2.600"/>
+<g transform="translate(15 26) scale(.75)">
+<path d="M52 104H56M64 104H68" stroke="#ff9a3c" stroke-width="5"/>
+<path d="M60 58C71 58 75 67 75 78V90C75 99 69 103 60 103C51 103 45 99 45 90V78C45 67 49 58 60 58Z" fill="url(#v3t-navy)"/>
+<path d="M60 70C66 63 72 69 69 77C73 86 70 99 60 99C50 99 47 86 51 77C48 69 54 63 60 70Z" fill="#fff" stroke="none"/>
+<circle cx="55" cy="73" r="2.400" fill="#17324f" stroke="none"/>
+<circle cx="65" cy="73" r="2.400" fill="#17324f" stroke="none"/>
+<path d="M55.500 77H64.500L60 83Z" fill="url(#v3t-orange)" stroke-width="2"/>
+</g>
+</g>
+</svg>

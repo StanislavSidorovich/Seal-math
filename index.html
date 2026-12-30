@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles-mobile.css">
   <link rel="stylesheet" href="css/fishbay.css">
   <link rel="stylesheet" href="css/explain.css">
+  <link rel="stylesheet" href="css/town.css">
   <style>
     /* Fallback: ensure profile screen is usable even if styles.css fails to load */
     body { margin:0; font-family:"Trebuchet MS",Arial,sans-serif; }
@@ -314,21 +315,23 @@
       </section>
 
       <section class="view" id="town">
-        <div class="section-head">
-          <h2 data-i18n="arcticTown">Arctic Town</h2>
-          <p data-i18n="townDesc">Buildings appear as Sausage earns stars and rescues friends.</p>
-        </div>
+        <h2 class="town-title" data-i18n="arcticTown">Arctic Town</h2>
+        <div class="town-main">
         <div class="town-scene" id="townScene"></div>
+        <div class="town-card" id="townCard" role="status" hidden></div>
         <div class="town-entry-row">
           <button class="secondary lucky-catch-entry-btn" id="luckyCatchEntryBtn" data-i18n="goFishing">🎣 Go Fishing</button>
           <button class="secondary school-entry-btn" id="schoolEntryBtn" data-i18n="openSchool">🎓 Sea School</button>
         </div>
-        <div class="town-grid" id="townGrid"></div>
-        <div class="section-head compact">
-          <h2 data-i18n="townDecorations">Town Decorations</h2>
-          <p data-i18n="townDecorationsDesc">Spend coins on cosy props for Arctic Town.</p>
         </div>
-        <div class="decor-grid" id="decorGrid"></div>
+        <div class="town-side">
+          <div class="town-tabs" role="tablist">
+            <button class="town-tab active" id="townTabBuildings" role="tab" aria-selected="true" aria-controls="townGrid">Buildings</button>
+            <button class="town-tab" id="townTabDecor" role="tab" aria-selected="false" aria-controls="decorGrid">Decorations</button>
+          </div>
+          <div class="town-list" id="townGrid" role="tabpanel" aria-labelledby="townTabBuildings"></div>
+          <div class="town-list" id="decorGrid" role="tabpanel" aria-labelledby="townTabDecor" hidden></div>
+        </div>
       </section>
 
       <section class="view" id="album">

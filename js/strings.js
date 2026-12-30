@@ -157,9 +157,10 @@ const STRINGS = {
     guardianTitle:"🏆 Guardian of the Arctic!",
     guardianBody:"You braved every island and calmed the Great Arctic Storm. Sausage is now the Guardian of the Arctic — and earned an exclusive Guardian Cape, found only here. Go equip it in My Seal!",
     // Town
-    arcticTown:"Arctic Town", townDesc:"Buildings appear as Sausage earns stars and rescues friends.",
-    townDecorations:"Town Decorations", townDecorationsDesc:"Spend coins on cosy props for Arctic Town.",
-    decorPlaced:"placed in your town!", decorOwned:"Placed in your town.", decorAvailable:"A cosy prop for Arctic Town.", buyFor:"Buy for",
+    arcticTown:"Arctic Town", townTabBuildings:"Buildings", townTabDecor:"Decorations",
+    townSchoolTag:"🎓 School", townFishingTag:"🎣 Fishing", townBuilt:"✓ Built", townCosts:"Costs", townNext:"Enough stars, play a mission",
+    townReady:"Ready!", townFirst:"Next in line:", townEarn:"Missions bring stars.",
+    decorPlaced:"placed in your town!", decorOwned:"Placed in your town.", buyFor:"Buy for",
     // Album
     rescueAlbum:"Rescue Album", albumDesc:"Every rescued friend brings a fun Arctic fact.",
     hiddenFriend:"Hidden Friend", completeStory:"Complete story missions to discover this friend.",
@@ -217,7 +218,6 @@ const STRINGS = {
     surpriseVisitor:"Mystery visitor waved from the snow! 👋",
     surpriseWhale:"Bonus whale splash! +2 stars 🐋",
     // Town buildings, achievements, daily, parent dashboard
-    buildingOpen:"Open, animated, and part of Arctic Town.",
     buildingLocked:"Keep completing missions to unlock.",
     achUnlocked:"Unlocked!",
     achLocked:"Keep adventuring to discover this badge.",
@@ -432,9 +432,10 @@ const STRINGS = {
     guardianTitle:"🏆 Хранитель Арктики!",
     guardianBody:"Ты прошёл все острова и успокоил Великую Арктическую Бурю. Сосиска теперь Хранитель Арктики — и получил особый Плащ Хранителя, который больше нигде не получить. Надень его в разделе «Мой Тюлень»!",
     // Town
-    arcticTown:"Арктический город", townDesc:"Здания появляются по мере зарабатывания звёзд и спасения друзей.",
-    townDecorations:"Украшения города", townDecorationsDesc:"Трать монеты на уютные мелочи для Арктического города.",
-    decorPlaced:"теперь стоит в твоём городе!", decorOwned:"Стоит в твоём городе.", decorAvailable:"Уютная мелочь для Арктического города.", buyFor:"Купить за",
+    arcticTown:"Арктический город", townTabBuildings:"Здания", townTabDecor:"Украшения",
+    townSchoolTag:"🎓 Школа", townFishingTag:"🎣 Рыбалка", townBuilt:"✓ Построено", townCosts:"Стоит", townNext:"Звёзд хватает, пройди миссию",
+    townReady:"Можно строить!", townFirst:"Сначала построим", townEarn:"Звёзды дают за миссии.",
+    decorPlaced:"теперь стоит в твоём городе!", decorOwned:"Стоит в твоём городе.", buyFor:"Купить за",
     // Album
     rescueAlbum:"Альбом спасений", albumDesc:"Каждый спасённый друг приносит интересный факт об Арктике.",
     hiddenFriend:"Скрытый друг", completeStory:"Выполняй миссии, чтобы найти этого друга.",
@@ -492,7 +493,6 @@ const STRINGS = {
     surpriseVisitor:"Таинственный гость помахал из снега! 👋",
     surpriseWhale:"Бонусный всплеск кита! +2 звезды 🐋",
     // Town buildings, achievements, daily, parent dashboard
-    buildingOpen:"Теперь это часть Арктического города.",
     buildingLocked:"Проходи миссии, чтобы открыть.",
     achUnlocked:"Открыто!",
     achLocked:"Продолжай приключение, чтобы открыть этот значок.",

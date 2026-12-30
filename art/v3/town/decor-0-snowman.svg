@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" aria-hidden="true">
+<defs>
+<linearGradient id="v3t-snow" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#d3e9f7"/>
+</linearGradient>
+<linearGradient id="v3t-red" x2="0" y2="1">
+<stop stop-color="#ff8d82"/>
+<stop offset="1" stop-color="#dc434b"/>
+</linearGradient>
+<linearGradient id="v3t-navy" x2="0" y2="1">
+<stop stop-color="#4d6c9c"/>
+<stop offset="1" stop-color="#1f3558"/>
+</linearGradient>
+<linearGradient id="v3t-orange" x2="0" y2="1">
+<stop stop-color="#ffb65c"/>
+<stop offset="1" stop-color="#ee7a1a"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse class="town-shade" cx="60" cy="104" rx="36" ry="5" fill="#2c5f8c" opacity=".28" stroke="none"/>
+<path d="M34 60L12 46M18 50L12 56M86 60L108 44M102 48L109 53" fill="none" stroke="#17324f" stroke-width="5"/>
+<circle cx="60" cy="80" r="25" fill="url(#v3t-snow)"/>
+<circle cx="60" cy="42" r="19" fill="url(#v3t-snow)"/>
+<path d="M42 54Q60 66 78 54L80 62Q60 74 40 62Z" fill="url(#v3t-red)"/>
+<path d="M70 64L78 84L68 86L62 67Z" fill="url(#v3t-red)"/>
+<path d="M36 27H84V32H36Z" fill="url(#v3t-navy)"/>
+<path d="M44 27V8H76V27Z" fill="url(#v3t-navy)"/>
+<path d="M44 21H76" stroke="#ff7b7b" stroke-width="5"/>
+<circle cx="53" cy="40" r="3" fill="#17324f" stroke="none"/>
+<circle cx="67" cy="40" r="3" fill="#17324f" stroke="none"/>
+<path d="M59 43L82 48L59 51Z" fill="url(#v3t-orange)" stroke-width="2.200"/>
+<circle cx="54" cy="82" r="2.800" fill="#17324f" stroke="none"/>
+<circle cx="54" cy="93" r="2.800" fill="#17324f" stroke="none"/>
+</g>
+</svg>

@@ -1,0 +1,226 @@
+/* Arctic Town: the scene, the card of a building, the two lists beside it.
+   Loaded after styles-mobile.css. The places of things are in TOWN_SPOTS in
+   js/town.js; here they are only read. */
+
+.town-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.town-main { position: relative; min-width: 0; }
+
+/* ── The scene ── */
+.town-scene {
+  position: relative; overflow: hidden; box-sizing: border-box;
+  width: 100%; aspect-ratio: 800 / 485;
+  border: 4px solid #fff; border-radius: 24px;
+  background: linear-gradient(#101f52 0 50%, #0f6e96 50%);   /* the ends of the drawn sky and sea */
+  box-shadow: var(--shadow);
+}
+/* The stage keeps the shape of the drawing and stands on the bottom of the box;
+   the drawing goes on past it on every side. Everything in it is in percent. */
+.town-stage { position: absolute; inset: 0; }
+.town-back, .town-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.town-layer { overflow: visible; }
+.town-back-phone { display: none; }
+
+/* Placed by centre and ground line. Centring is margin-left: transform belongs
+   to the animations. */
+.town-thing {
+  --x: var(--xw); --y: var(--yw); --w: var(--ww);
+  position: absolute; left: var(--x); bottom: var(--y); width: var(--w);
+  margin: 0 0 0 calc(var(--w) / -2);
+  padding: 0; border: 0; background: none; font: inherit; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.town-thing > svg, .town-thing > i { display: block; width: 100%; }
+.town-thing > i > svg { display: block; width: 100%; }
+button.town-thing { cursor: pointer; border-radius: 14px; }
+button.town-thing:focus-visible { outline: 3px solid #ffd45a; outline-offset: 2px; }
+.town-building > svg, .town-school > svg, .town-fishing > svg { transition: transform .2s ease; transform-origin: 50% 95%; }
+.town-building.is-picked > svg { transform: scale(1.06); }
+@media (hover: hover) {
+  .town-building:hover > svg, .town-school:hover > svg, .town-fishing:hover > svg { transform: scale(1.05); }
+}
+
+/* Not built yet: the same drawing as a pale plan, lines and no paint. */
+.is-plan > svg [fill]:not([fill="none"]) { fill: #f1f8fe; }
+.is-plan > svg [stroke]:not([stroke="none"]) { stroke: #6f97be; }
+.is-plan > svg [fill][fill="#17324f"] { fill: #6f97be; }
+.is-plan > svg .town-shade, .is-plan > svg .town-beam { display: none; }
+.town-building.is-plan > svg { opacity: .75; }
+.town-building.is-plan.is-next > svg { opacity: 1; }
+.is-plan.is-next > svg [stroke]:not([stroke="none"]) { stroke: #3f74a8; }
+.town-sign {
+  position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%);
+  box-sizing: border-box; width: max-content; max-width: 100%; padding: 3px 8px;
+  border-radius: 10px; background: #ffd45a; color: #5b3200;
+  font-size: .78rem; font-weight: 800; line-height: 1.15; text-align: center;
+  box-shadow: 0 2px 0 #c98a00;
+}
+.town-building:not(.is-next) .town-sign { background: #e3f0fb; color: #2f5679; box-shadow: none; }
+
+.town-tag {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 1;
+  padding: 1px 8px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  background: #ffd45a; color: #5b3200; font-size: .74rem; font-weight: 900; line-height: 1.35;
+}
+.town-school .town-tag  { bottom: 97%; }
+.town-fishing .town-tag { top: 93%; }
+
+.town-decor { pointer-events: none; }
+.town-decor.is-new { animation: town-pop .5s ease both; }
+@keyframes town-pop { from { transform: translateY(18px) scale(.7); opacity: 0; } }
+
+/* ── Friends: seven on the snow, three in the water ── */
+.town-friend > i { animation: town-waddle 4s ease-in-out infinite; transform-origin: 50% 92%; }
+.town-friend.is-swimming > i { animation-name: town-bob; }
+.town-friend:disabled { cursor: default; }
+/* A finger is wider than an otter. */
+.town-friend::before { content: ""; position: absolute; inset: -5px -3px; }
+.town-friend-badge {
+  position: absolute; right: -4%; bottom: 0; padding: 0 4px; border-radius: 999px;
+  background: #fff; color: #17324f; font-size: .66rem; font-weight: 800; line-height: 1.45;
+  white-space: nowrap; pointer-events: none; box-shadow: 0 1px 3px rgba(23, 50, 79, .35);
+}
+.feed-disabled .town-friend-badge { filter: grayscale(1); opacity: .75; }
+/* The water in front of a swimmer. */
+.town-friend .town-foam { position: absolute; left: -4%; bottom: -7%; width: 108%; }
+@keyframes town-waddle { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes town-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5%); } }
+
+/* ── What moves in the place itself: transform and opacity only ── */
+.town-aurora { animation: town-aurora 14s ease-in-out infinite; }
+.town-ripples { animation: town-ripples 9s ease-in-out infinite; }
+@keyframes town-aurora { 0%, 100% { opacity: .6; transform: translateX(-2%); } 50% { opacity: 1; transform: translateX(2%); } }
+@keyframes town-ripples { 0%, 100% { transform: translateX(-.8%); } 50% { transform: translateX(.8%); } }
+/* A lane as wide as the stage carries the fish along; it rests at --rest. */
+.town-swim { position: absolute; left: 0; width: 100%; bottom: var(--y); height: 0; pointer-events: none; transform: translateX(var(--rest)); animation: town-swim linear infinite; }
+.town-swim > i { position: absolute; left: 0; bottom: 0; width: 4%; transform: translateY(50%); }
+.town-swim.is-back { animation-direction: reverse; }
+.town-swim.is-back > i { transform: translateY(50%) scaleX(-1); }
+.town-swim svg, .town-leap svg { display: block; width: 100%; }
+@keyframes town-swim { from { transform: translateX(-40%); } to { transform: translateX(140%); } }
+/* Out of the water and back in, then a long pause under it. */
+.town-leap { position: absolute; left: var(--xw); bottom: var(--yw); width: var(--ww); pointer-events: none; }
+.town-leap > i { display: block; opacity: 0; animation: town-leap 11s linear infinite; }
+@keyframes town-leap {
+  0%, 86%  { transform: translate(-70%, 90%) rotate(-50deg); opacity: 0; }
+  88%      { opacity: 1; }
+  93%      { transform: translate(0, -45%) rotate(0); opacity: 1; }
+  98%      { opacity: 1; }
+  100%     { transform: translate(70%, 90%) rotate(50deg); opacity: 0; }
+}
+.town-snow { position: absolute; inset: 0; pointer-events: none; }
+.town-flake { position: absolute; top: -100%; height: 100%; width: 6px; animation: town-fall linear infinite; }
+.town-flake::before { content: ""; position: absolute; bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: .8; }
+@keyframes town-fall { from { transform: translateY(0); } to { transform: translate(20px, 82%); } }
+
+/* ── The card of a building: over the sea, where nothing stands ── */
+.town-card {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5;
+  box-sizing: border-box; width: min(500px, calc(100% - 20px)); padding: 8px 48px 8px 10px;
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 3px solid #17324f; border-radius: 16px; color: var(--deep);
+}
+.town-card[hidden] { display: none; }
+.town-card > svg { flex: none; width: 62px; }
+.town-card b { font-size: 1.05rem; }
+.town-card p { margin: 1px 0 0; font-size: .92rem; line-height: 1.25; }
+.town-card-close {
+  position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0;
+  background: none; color: inherit; font-size: 1.1rem; font-weight: 900; cursor: pointer;
+}
+
+/* ── Buttons and lists ── */
+.town-entry-row { display: flex; gap: 10px; margin: 10px 0 14px; }
+.town-entry-row .secondary { flex: 1 1 0; min-width: 0; min-height: 48px; margin: 0; padding: 0 8px; white-space: nowrap; }
+.town-entry-row .secondary:disabled { opacity: .7; cursor: default; }
+.town-tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+.town-tab {
+  flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; border: 0; border-radius: 14px; cursor: pointer;
+  background: #e2f5fc; color: var(--deep); font: inherit; font-size: .92rem; font-weight: 800; white-space: nowrap;
+}
+.town-tab.active { background: #ffd45a; }
+.town-list { display: grid; gap: 6px; }
+.town-list[hidden] { display: none; }
+.town-row {
+  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 52px; box-sizing: border-box;
+  padding: 3px 10px; border: 2px solid transparent; border-radius: 14px;
+  background: rgba(255, 255, 255, .92); color: var(--deep); font: inherit; text-align: left;
+}
+button.town-row { cursor: pointer; }
+.town-row.is-next { border-color: #ffc53d; background: #fffaeb; }
+.town-row.is-picked { border-color: #27a7cc; }
+.town-row > svg { flex: none; width: 48px; }
+#townGrid .town-row:not(.is-done) > svg { opacity: .5; }
+.town-row-text { flex: 1 1 0; min-width: 0; line-height: 1.2; }
+.town-row-text b { display: block; font-size: .95rem; }
+.town-row-text span { font-size: .82rem; color: #46596b; }
+.town-buy {
+  flex: none; min-width: 74px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; cursor: pointer;
+  background: #ffd45a; color: #5b3200; font: inherit; font-size: .9rem; font-weight: 900;
+}
+.town-buy:disabled { background: #d6e4ea; color: #4a5d6d; cursor: default; }
+
+@media (min-width: 600px) {
+  .town-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The sky over the outer buildings is empty: the two buttons live there. */
+  .town-entry-row { position: absolute; top: 12px; left: 14px; right: 14px; margin: 0; justify-content: space-between; pointer-events: none; }
+  .town-entry-row .secondary { flex: 0 1 auto; min-height: 44px; padding: 0 14px; font-size: .92rem; pointer-events: auto; }
+  .town-main { margin-bottom: 12px; }
+}
+
+/* ── Phones held upright: a tall stage, three buildings in a row ── */
+@media (max-width: 599px) {
+  /* A strip of sky shorter than the drawing: all of it fits a 640px screen. */
+  .town-scene { aspect-ratio: 400 / 562; border-width: 3px; border-radius: 18px; }
+  .town-stage { inset: auto 0 0; aspect-ratio: 400 / 580; }
+  .town-back-wide { display: none; }
+  .town-back-phone { display: block; }
+  .town-thing { --x: var(--xp); --y: var(--yp); --w: var(--wp); }
+  .town-leap { left: var(--xp); bottom: var(--yp); width: var(--wp); }
+  .town-swim > i { width: 8%; }
+  .town-tag, .town-sign { font-size: .66rem; padding: 1px 6px; }
+  .town-friend-badge { font-size: .58rem; padding: 0 3px; }
+  .town-card { bottom: 6px; padding: 6px 42px 6px 8px; }
+  .town-card.is-high { bottom: auto; top: 6px; }
+  .town-card > svg { width: 50px; }
+}
+
+/* ── Sideways: the scene is never taller than the screen ── */
+@media (orientation: landscape) and (min-width: 600px) {
+  .town-scene { container-type: size; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+  .town-stage {
+    inset: auto auto 0 50%; aspect-ratio: 800 / 485;
+    --stage: min(100cqw, 100cqh * 800 / 485);
+    width: var(--stage); margin-left: calc(var(--stage) / -2);
+  }
+}
+
+/* ── Laptop: the scene and the lists side by side, exactly one screen ── */
+@media (orientation: landscape) and (min-width: 960px) and (min-height: 540px) {
+  #app:has(#town.active) { box-sizing: border-box; display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  #app:has(#town.active) main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  #town.active {
+    flex: 1 1 0; min-height: 0; display: grid; gap: 12px;
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 25%, 400px); grid-template-rows: minmax(0, 1fr);
+  }
+  .town-main { min-height: 0; margin: 0; }
+  .town-scene { height: 100%; aspect-ratio: auto; max-height: none; }
+  .town-side { min-height: 0; display: flex; flex-direction: column; }
+  .town-list { flex: 1 1 0; min-height: 0; gap: 5px; overflow-y: auto; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(min-content, 1fr); }
+  #decorGrid { grid-auto-rows: minmax(min-content, 88px); }
+  .town-row { min-height: 44px; padding-block: 0; }
+  .town-row > svg { width: auto; height: min(100%, 72px); max-height: clamp(38px, 6.4vh, 72px); aspect-ratio: 120 / 110; }
+}
+@media (orientation: landscape) and (min-width: 1600px) and (min-height: 800px) {
+  .town-row-text b, .town-tab, .town-buy { font-size: 1.15rem; }
+  .town-row-text span { font-size: 1rem; }
+  .town-tag, .town-sign, .town-friend-badge { font-size: 1rem; }
+  .town-card { width: min(640px, 100%); }
+  .town-card b { font-size: 1.3rem; }
+  .town-card p { font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .town-aurora, .town-ripples, .town-swim, .town-leap > i, .town-flake, .town-friend > i, .town-decor.is-new { animation: none; }
+  .town-snow { display: none; }
+  .town-building > svg, .town-school > svg, .town-fishing > svg { transition: none; }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" aria-hidden="true">
+<defs>
+<linearGradient id="v3t-yellow" x2="0" y2="1">
+<stop stop-color="#fff0a3"/>
+<stop offset="1" stop-color="#ffb93c"/>
+</linearGradient>
+<linearGradient id="v3t-red" x2="0" y2="1">
+<stop stop-color="#ff8d82"/>
+<stop offset="1" stop-color="#dc434b"/>
+</linearGradient>
+<linearGradient id="v3t-teal" x2="0" y2="1">
+<stop stop-color="#6be0cb"/>
+<stop offset="1" stop-color="#1a9890"/>
+</linearGradient>
+<linearGradient id="v3t-violet" x2="0" y2="1">
+<stop stop-color="#ab97f5"/>
+<stop offset="1" stop-color="#5b44b8"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse class="town-shade" cx="10" cy="104" rx="10" ry="3" fill="#2c5f8c" opacity=".28" stroke="none"/>
+<ellipse class="town-shade" cx="110" cy="104" rx="10" ry="3" fill="#2c5f8c" opacity=".28" stroke="none"/>
+<path d="M10 104V16M110 104V16" stroke-width="9"/>
+<path d="M10 102V18M110 102V18" stroke="#d99a5b" stroke-width="4"/>
+<circle cx="10" cy="11" r="6" fill="url(#v3t-yellow)"/>
+<circle cx="110" cy="11" r="6" fill="url(#v3t-yellow)"/>
+<g stroke-width="2.600">
+<path d="M17 24L37 31L22 47Z" fill="url(#v3t-red)"/>
+<path d="M38 31L58 34L46 53Z" fill="url(#v3t-yellow)"/>
+<path d="M62 34L82 31L74 53Z" fill="url(#v3t-teal)"/>
+<path d="M83 31L103 24L98 47Z" fill="url(#v3t-violet)"/>
+</g>
+<path d="M10 20Q60 48 110 20" fill="none" stroke-width="3.500"/>
+</g>
+</svg>

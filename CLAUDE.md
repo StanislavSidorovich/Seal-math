@@ -11,6 +11,7 @@ via Capacitor.
 | `index.html` | Every screen's markup. All views/modals live here and are shown/hidden. |
 | `js/*.js` | The game, as plain scripts sharing globals. `index.html` lists them in load order; see "Script files" below. |
 | `styles.css` | Main stylesheet. |
+| `css/town.css` | The town, loaded after both stylesheets. |
 | `styles-mobile.css` | Loaded *after* styles.css — phone overrides win on source order. |
 | `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
 | `tests/` | Node test suite, no DOM. `npm test`. |
@@ -143,12 +144,17 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Conventions that are load-bearing
 
-- **Town layout** (`renderTown`): objects are positioned by *centre* + *ground
-  line* (`left` + `bottom`), and every width is a **percentage of the scene**
-  with a matching negative `margin-left`. Widths in `vw` or px drift against the
-  percentage positions and the rows collide at other viewport widths — this has
-  already happened once. Centring uses `margin-left`, not `transform`, because
-  these elements animate `transform`.
+- **Town layout** (`TOWN_SPOTS` in `js/town.js`, rules in `css/town.css`): every
+  thing has a place of its own, `[centre, ground line, width]` by id, in the
+  units of a stage: wide 800×485 and phone 400×580 (under 600px wide). They
+  reach the page as percentages of the stage, so place and size change
+  together; never px or `vw`, or the rows collide. Centring is `margin-left`,
+  not `transform`, which belongs to the animations. The stage stands on the
+  bottom of the scene box and the drawing (`townBack`) goes on past it, so a
+  wider or taller box shows more sky and sea. Order is sky, snow, sea: fish
+  and the three swimming friends (`TOWN_SWIMMERS`) only in the sea. After
+  moving anything run `node scripts/fit-check.mjs --only=town,townempty,townfull,towncard`:
+  it reports overlaps. From 960×540 sideways the town takes exactly one screen.
 - **Island scene SVGs** live inline in `js/scenes.js`, keyed by world id in
   `ISLAND_SCENES`. Canvas is `0 0 800 500`, `preserveAspectRatio="xMidYMid slice"`.
   Put the animated class on an **inner** `<g>` with no `transform` attribute: a
@@ -158,7 +164,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   colours — that is the picture the child already met on the rescue card, and
   deviating from it makes them unrecognisable at phone scale.
 - **The art lives twice**: sources in `art/v3/` (not shipped), inline copies in
-  `js/friends.js`, `js/map.js` (islands, sea) and `js/scenes.js` (scenes add a
+  `js/friends.js`, `js/map.js` (islands, sea), `js/town.js` (from "Town art" on) and `js/scenes.js` (scenes add a
   `<style>` with their motion). Change both.
 - **Friend and island drawings go on the page through `freshIds()`**: their
   gradient ids start with `v3`, the same drawing is there many times, and a

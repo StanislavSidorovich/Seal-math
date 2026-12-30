@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" aria-hidden="true">
+<defs>
+<linearGradient id="v3t-water" x2="0" y2="1">
+<stop stop-color="#4cc4d6"/>
+<stop offset="1" stop-color="#14779c"/>
+</linearGradient>
+<linearGradient id="v3t-wood" x2="0" y2="1">
+<stop stop-color="#d99a5b"/>
+<stop offset="1" stop-color="#8a5530"/>
+</linearGradient>
+<linearGradient id="v3t-wall" x2="0" y2="1">
+<stop stop-color="#fff6e2"/>
+<stop offset="1" stop-color="#f1cf9a"/>
+</linearGradient>
+<linearGradient id="v3t-blue" x2="0" y2="1">
+<stop stop-color="#7db9f0"/>
+<stop offset="1" stop-color="#2f69b8"/>
+</linearGradient>
+<linearGradient id="v3t-snow" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#d3e9f7"/>
+</linearGradient>
+<linearGradient id="v3t-yellow" x2="0" y2="1">
+<stop stop-color="#fff0a3"/>
+<stop offset="1" stop-color="#ffb93c"/>
+</linearGradient>
+<linearGradient id="v3t-red" x2="0" y2="1">
+<stop stop-color="#ff8d82"/>
+<stop offset="1" stop-color="#dc434b"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M4 95Q14 86 28 91T58 91T88 91T116 95Q112 108 60 108Q8 108 4 95Z" fill="url(#v3t-water)" stroke="none"/>
+<path d="M10 76V98M30 76V98M50 76V98" stroke-width="7"/>
+<path d="M10 78V96M30 78V96M50 78V96" stroke="#a8693c" stroke-width="3"/>
+<path d="M2 70H58V79H2Z" fill="url(#v3t-wood)"/>
+<path d="M8 38H46V70H8Z" fill="url(#v3t-wall)"/>
+<path d="M1 40L27 14L53 40Z" fill="url(#v3t-blue)"/>
+<path d="M27 14L39 26Q34 25 32 30Q27 25 22 30Q19 25 15 26Z" fill="#fff" stroke="none"/>
+<path d="M1 40L27 14L53 40Z" fill="none"/>
+<path d="M27 47V63M21 51H33M17 57Q19 65 27 65Q35 65 37 57" fill="none" stroke-width="3.600"/>
+<circle cx="27" cy="45" r="3" fill="#fff" stroke-width="2.600"/>
+<path d="M84 84V6" stroke-width="5"/>
+<path d="M89 12Q112 40 114 70H89Z" fill="url(#v3t-snow)"/>
+<path d="M95 41H108Q111 49 112 57H95Z" fill="#ff7b7b" stroke="none"/>
+<path d="M89 12Q112 40 114 70H89Z" fill="none"/>
+<path d="M79 24V70H60Q62 44 79 24Z" fill="url(#v3t-yellow)"/>
+<path d="M84 7L98 2V12L84 13Z" fill="url(#v3t-red)" stroke-width="2.400"/>
+<path d="M54 78H118Q115 96 104 99H68Q57 96 54 78Z" fill="url(#v3t-red)"/>
+<path d="M57 85H116" stroke="#fff" stroke-width="3.500"/>
+<path d="M54 78H118Q115 96 104 99H68Q57 96 54 78Z" fill="none"/>
+<path d="M3 100Q14 95 25 100T48 100T71 100T94 100T117 99" fill="none" stroke="#e4fbff" stroke-width="3"/>
+</g>
+</svg>

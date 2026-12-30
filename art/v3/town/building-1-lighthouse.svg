@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" aria-hidden="true">
+<defs>
+<linearGradient id="v3t-ice" x2="0" y2="1">
+<stop stop-color="#c4ecfa"/>
+<stop offset="1" stop-color="#5fa9d3"/>
+</linearGradient>
+<linearGradient id="v3t-snow" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#d3e9f7"/>
+</linearGradient>
+<linearGradient id="v3t-red" x2="0" y2="1">
+<stop stop-color="#ff8d82"/>
+<stop offset="1" stop-color="#dc434b"/>
+</linearGradient>
+<linearGradient id="v3t-navy" x2="0" y2="1">
+<stop stop-color="#4d6c9c"/>
+<stop offset="1" stop-color="#1f3558"/>
+</linearGradient>
+<linearGradient id="v3t-yellow" x2="0" y2="1">
+<stop stop-color="#fff0a3"/>
+<stop offset="1" stop-color="#ffb93c"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="town-beam" stroke="none" fill="#ffe27a" opacity=".6">
+<path d="M50 19L4 6V38L50 27Z"/>
+<path d="M70 19L116 6V38L70 27Z"/>
+</g>
+<ellipse class="town-shade" cx="60" cy="104" rx="46" ry="5" fill="#2c5f8c" opacity=".28" stroke="none"/>
+<path d="M16 104L24 90L42 82H82L98 90L106 104Z" fill="url(#v3t-ice)"/>
+<path d="M24 90L42 82H82L98 90L84 95L66 91L44 96Z" fill="#fff" stroke="none"/>
+<path d="M16 104L24 90L42 82H82L98 90L106 104Z" fill="none"/>
+<path d="M42 90L48 34H72L78 90Z" fill="url(#v3t-snow)"/>
+<path d="M46.900 44H73.100L74.500 57H45.500ZM44.100 70H75.900L77.300 83H42.700Z" fill="url(#v3t-red)"/>
+<path d="M54 91V80C54 72 66 72 66 80V91Z" fill="url(#v3t-navy)"/>
+<path d="M41 31H79V38H41Z" fill="url(#v3t-navy)"/>
+<path d="M49 15H71V31H49Z" fill="url(#v3t-yellow)"/>
+<path d="M60 15V31" stroke-width="2"/>
+<path d="M44 16L60 3L76 16Z" fill="url(#v3t-red)"/>
+</g>
+</svg>
