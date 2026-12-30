@@ -309,6 +309,9 @@ function renderHeader() {
   $("fishCount").textContent  = state.fish;
   $("coinCount").textContent  = state.coins;
   $("starCount").textContent  = state.stars;
+  // Russian needs the word to agree with the number: 1 рыбка, 22 монеты.
+  if (currentLang === "ru") [["fishCount", state.fish, "fish"], ["coinCount", state.coins, "coin"], ["starCount", state.stars, "star"]]
+    .forEach(([id, n, noun]) => { const word = $(id).nextElementSibling; if (word) word.textContent = ruForm(n, RU_NOUNS[noun]); });
   $("levelNumber").textContent= state.level;
   $("xpMeter").style.width   = `${state.xp % 100}%`;
   $("muteBtn").title          = state.muted ? t("soundOff") : t("soundOn");

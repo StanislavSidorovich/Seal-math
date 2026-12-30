@@ -583,7 +583,7 @@ function encouragement(reward) {
     ? rewardBits(reward).join(", ")
     : (currentLang === "ru" ? "+4 рыбки, +2 монеты, +1 звезда" : "+4 fish, +2 coins, +1 star");
   const lines = currentLang === "ru"
-    ? ["Тюлень плывёт вперёд!","Отличный спасательный ход!", rewardLine, "Остров становится светлее!","Отличная мысль!"]
+    ? ["Сосиска плывёт вперёд!","Отличный спасательный ход!", rewardLine, "Остров становится светлее!","Отличная мысль!"]
     : ["Sausage splashes ahead!","Great rescue move!", rewardLine, "The island gets brighter!","Nice thinking!"];
   return lines[Math.floor(Math.random()*lines.length)];
 }
