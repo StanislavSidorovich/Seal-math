@@ -362,6 +362,8 @@ function generateTwoStep() {
   } else {
     a = rand(40)+15; b = rand(15)+3; c = rand(20)+3;
   }
+  // Nobody can give away more than there is: the first step always leaves something.
+  b = Math.min(b, a - 1);
 
   // For multiply templates, keep factors reasonable
   const mulA = rand(5)+2, mulB = rand(8)+2, mulC = rand(10)+1;
