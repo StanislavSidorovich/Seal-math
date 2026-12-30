@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Fish Bay, locked">
+<defs>
+<linearGradient id="v3fishbayL-t" x2="0" y2="1">
+<stop stop-color="#e0f2fc"/>
+<stop offset="1" stop-color="#d4e8f5"/>
+</linearGradient>
+<linearGradient id="v3fishbayL-s" x2="0" y2="1">
+<stop stop-color="#bfd7e8"/>
+<stop offset="1" stop-color="#94b3cf"/>
+</linearGradient>
+<linearGradient id="v3fishbayL-w" x2="0" y2="1">
+<stop stop-color="#a9c5db"/>
+<stop offset="1" stop-color="#7fa3c3"/>
+</linearGradient>
+<radialGradient id="v3fishbayL-f" cx=".38" cy=".25" r=".85">
+<stop stop-color="#c5dbec"/>
+<stop offset="0.6" stop-color="#adc8dd"/>
+<stop offset="1" stop-color="#92b2ce"/>
+</radialGradient>
+<linearGradient id="v3fishbayL-d" x2="0" y2="1">
+<stop stop-color="#a4c1d9"/>
+<stop offset="1" stop-color="#85a7c6"/>
+</linearGradient>
+<linearGradient id="v3fishbayL-k" x2="0" y2="1">
+<stop stop-color="#ffe28a"/>
+<stop offset="1" stop-color="#f0a92e"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#8cadca" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#e0f2fc" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3fishbayL-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3fishbayL-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#e0f2fc" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#e0f2fc" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M26 107C34 96 60 91 92 92C126 93 148 101 147 108C144 118 108 123 74 121C44 119 24 113 26 107Z" fill="url(#v3fishbayL-w)"/>
+<path d="M38 107Q46 102 54 107M72 114Q80 109 88 114" fill="none" stroke="#d1e6f3" stroke-width="3"/>
+<path d="M54 97Q50 84 40 80M74 95Q75 86 71 80M88 96Q96 90 98 82" fill="none" stroke="#e0f2fc" stroke-width="5"/>
+<path d="M54 97Q50 84 40 80M74 95Q75 86 71 80M88 96Q96 90 98 82" fill="none" stroke="#b0cbe0" stroke-width="2.500"/>
+<path d="M99 106V117M117 113V124M138 107V118" fill="none" stroke-width="11"/>
+<path d="M99 104V117M117 111V124M138 105V118" fill="none" stroke="#91b1cd" stroke-width="4.500"/>
+<path d="M92 98L146 84L166 93V99L114 115L92 104Z" fill="#789dbe"/>
+<path d="M92 98L146 84L166 93L114 109Z" fill="url(#v3fishbayL-d)"/>
+<path d="M103 95L125 106M116 92L138 102M130 88L152 97" fill="none" stroke="#7096b9" stroke-width="2.200"/>
+<g transform="rotate(-24 78 46)">
+<path d="M44 46C32 42 22 32 17 22C15 36 18 42 22 47C17 52 14 60 16 72C24 63 34 53 44 49Z" fill="url(#v3fishbayL-f)"/>
+<path d="M66 27C72 14 88 12 98 18C96 24 94 27 92 30Z" fill="#b6cfe3"/>
+<path d="M36 47C50 25 82 17 106 28C120 34 128 42 129 47C126 55 116 63 102 67C78 73 50 66 36 47Z" fill="url(#v3fishbayL-f)"/>
+<path d="M102 29C94 40 94 56 101 66" fill="none" stroke="#87a9c7" stroke-width="3"/>
+<path d="M52 50C70 64 90 65 98 64" fill="none" stroke="#cee3f1" stroke-width="5" opacity=".9"/>
+<path d="M66 40Q71 45 66 50M78 36Q84 43 79 50" fill="none" stroke="#99b7d2" stroke-width="3"/>
+<path d="M82 52C74 56 72 64 76 70C84 69 90 63 90 56Z" fill="#b6cfe3" stroke-width="3"/>
+<circle cx="110" cy="41" r="7" fill="#e0f2fc" stroke-width="2.500"/>
+<circle cx="111.500" cy="41" r="4" fill="#2b4a68" stroke="none"/>
+<path d="M116 54Q121 58 126 51" fill="none" stroke-width="3"/>
+</g>
+<g transform="translate(66 34) scale(.86)">
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#17324f" stroke-width="15"/>
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#dcecf5" stroke-width="7"/>
+<rect x="63" y="58" width="54" height="42" rx="10" fill="url(#v3fishbayL-k)"/>
+<path d="M71 65H100" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<circle cx="90" cy="76" r="5.500" fill="#17324f" stroke="none"/>
+<path d="M90 78V88" fill="none" stroke-width="5"/>
+</g>
+</g>
+</svg>

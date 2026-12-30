@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" role="img" aria-label="Whale">
+<defs>
+<radialGradient id="v3bluebell-a" cx=".38" cy=".25" r=".85">
+<stop stop-color="#8fd3f2"/>
+<stop offset="0.6" stop-color="#4a9ecf"/>
+<stop offset="1" stop-color="#2468a0"/>
+</radialGradient>
+<linearGradient id="v3bluebell-b" x2="0" y2="1">
+<stop stop-color="#eefaff"/>
+<stop offset="1" stop-color="#a9dcf2"/>
+</linearGradient>
+</defs>
+<ellipse cx="60" cy="100" rx="44" ry="6" fill="#0b4a70" opacity=".16"/>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M44 34C44 27 41 23 35 22M44 34C44 27 47 23 53 22" fill="none" stroke-width="7.500"/>
+<path d="M44 34C44 27 41 23 35 22M44 34C44 27 47 23 53 22" fill="none" stroke="#8fe0f5" stroke-width="3.500"/>
+<path d="M7 66C7 47 25 37 48 37C70 37 82 50 95 55C96 47 100 39 111 36C117 45 114 54 107 59C114 62 118 69 116 77C107 79 100 76 96 72C88 88 70 97 46 97C22 97 7 84 7 66Z" fill="url(#v3bluebell-a)"/>
+<path d="M9 72C22 81 48 84 76 86C67 92 57 95 46 95.500C25 95.500 11 85 9 72Z" fill="url(#v3bluebell-b)" stroke="none"/>
+<path d="M20 86Q36 91 58 91M15 80Q34 86 66 87" fill="none" stroke="#7fb9d8" stroke-width="1.800"/>
+<path d="M9 72Q18 78 32 73" fill="none" stroke-width="2.500"/>
+<path d="M50 74C48 85 55 96 68 97C73 90 70 79 62 73Z" fill="url(#v3bluebell-a)"/>
+<path d="M66 41C72 32 79 31 83 33C80 38 81 43 84 48Z" fill="#3a8ebf" stroke-width="3"/>
+<ellipse cx="36" cy="70" rx="4.500" ry="2.800" fill="#f7a9c0" opacity=".7" stroke="none"/>
+<path d="M20 49Q25 45 30 47" fill="none" stroke="#2a6d9f" stroke-width="2.600"/>
+<g stroke="none">
+<ellipse cx="27" cy="60" rx="6.4" ry="7.3" fill="#14233a"/>
+<circle cx="29" cy="57.3" r="2.4" fill="#fff"/>
+<circle cx="24.8" cy="62.9" r="1.2" fill="#fff"/>
+</g>
+</g>
+</svg>

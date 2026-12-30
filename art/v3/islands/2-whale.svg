@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Whale Coast">
+<defs>
+<linearGradient id="v3whale-t" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#dff3fc"/>
+</linearGradient>
+<linearGradient id="v3whale-s" x2="0" y2="1">
+<stop stop-color="#a5dcf0"/>
+<stop offset="1" stop-color="#4f9fca"/>
+</linearGradient>
+<linearGradient id="v3whale-w" x2="0" y2="1">
+<stop stop-color="#6fc0f0"/>
+<stop offset="1" stop-color="#2c74bd"/>
+</linearGradient>
+<radialGradient id="v3whale-f" cx=".38" cy=".25" r=".85">
+<stop stop-color="#6d97bd"/>
+<stop offset="0.5" stop-color="#3b6288"/>
+<stop offset="1" stop-color="#24425f"/>
+</radialGradient>
+<linearGradient id="v3whale-r" x2="0" y2="1">
+<stop stop-color="#f4fbff"/>
+<stop offset="1" stop-color="#8fc3e6"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#2b9fc0" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3whale-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3whale-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#fff" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M128 104L134 66L146 52L158 72L166 104C156 112 138 112 128 104Z" fill="url(#v3whale-r)"/>
+<path d="M146 52L143 78L150 108L134 106L136 68Z" fill="#fff" opacity=".7" stroke="none"/>
+<path d="M16 104L22 82L32 74L42 88L46 106C36 112 24 111 16 104Z" fill="url(#v3whale-r)"/>
+<path d="M36 107C44 96 64 93 90 93C116 93 138 97 142 107C138 117 116 121 90 121C62 121 40 117 36 107Z" fill="url(#v3whale-w)"/>
+<path d="M90 48C81 34 60 22 38 19C40 38 56 54 77 60C82 74 80 92 72 107C84 112 98 112 108 107C100 92 98 74 103 60C124 54 140 38 142 19C120 22 99 34 90 48Z" fill="url(#v3whale-f)"/>
+<path d="M48 27C60 32 74 42 82 54M132 27C120 32 106 42 98 54" fill="none" stroke="#a9cbe6" stroke-width="3" opacity=".8"/>
+<path d="M60 108C64 98 74 104 78 101C82 97 88 105 92 101C97 97 104 104 108 101C114 98 120 103 120 109C112 116 68 116 60 108Z" fill="#fff" stroke-width="3"/>
+<path d="M46 108H52M128 108H134" fill="none" stroke="#d6efff" stroke-width="3"/>
+</g>
+</svg>

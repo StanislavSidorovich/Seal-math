@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" role="img" aria-label="Arctic fox">
+<defs>
+<radialGradient id="v3frost-a" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#f4f3ee"/>
+<stop offset="1" stop-color="#b9c9d8"/>
+</radialGradient>
+<linearGradient id="v3frost-b" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#c3d3e1"/>
+</linearGradient>
+</defs>
+<ellipse cx="60" cy="100" rx="44" ry="6" fill="#0b4a70" opacity=".16"/>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M82 92C102 100 119 88 116 68C114 54 103 47 92 51C99 58 95 68 84 74Z" fill="url(#v3frost-a)"/>
+<path d="M116 66C113 55 103 48 92 51C96 55 96 60 94 64C100 60 108 61 116 66Z" fill="#cfe0ec" stroke="none"/>
+<path d="M116 68C114 54 103 47 92 51C99 58 95 68 84 74" fill="none"/>
+<path d="M60 48C80 48 90 64 90 80C90 94 78 100 60 100C42 100 30 94 30 80C30 64 40 48 60 48Z" fill="url(#v3frost-a)"/>
+<path d="M40 64L48 74L53 70L60 80L67 70L72 74L80 64Z" fill="#a9bed0" opacity=".6" stroke="none"/>
+<path d="M44 80C37 82 34 90 37 98C43 102 53 102 56 97C57 88 52 80 44 80Z" fill="url(#v3frost-b)"/>
+<path d="M43 95V100M49 95V100" fill="none" stroke-width="1.800"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M44 80C37 82 34 90 37 98C43 102 53 102 56 97C57 88 52 80 44 80Z" fill="url(#v3frost-b)"/>
+<path d="M43 95V100M49 95V100" fill="none" stroke-width="1.800"/>
+</g>
+<path d="M34 40C29 26 30 14 34 8C44 12 52 20 55 30Z" fill="url(#v3frost-a)"/>
+<path d="M38 31C35 23 35 18 37 15C43 19 46 23 48 28Z" fill="#f59aa0" stroke="none"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M34 40C29 26 30 14 34 8C44 12 52 20 55 30Z" fill="url(#v3frost-a)"/>
+<path d="M38 31C35 23 35 18 37 15C43 19 46 23 48 28Z" fill="#f59aa0" stroke="none"/>
+</g>
+<path d="M60 23C76 23 86 31 88 43L96 52L88 54L90 61L80 62C74 69 67 72 60 72C53 72 46 69 40 62L30 61L32 54L24 52L32 43C34 31 44 23 60 23Z" fill="url(#v3frost-a)"/>
+<path d="M60 48C67 48 76 54 78 61C72 68 66 70.500 60 70.500C54 70.500 48 68 42 61C44 54 53 48 60 48Z" fill="#fff" stroke="none"/>
+<ellipse cx="41" cy="55" rx="4.200" ry="2.800" fill="#f7a9b4" opacity=".7" stroke="none"/>
+<path d="M43 36Q47 33 51 35" fill="none" stroke="#8aa2b6" stroke-width="2.400"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<ellipse cx="41" cy="55" rx="4.200" ry="2.800" fill="#f7a9b4" opacity=".7" stroke="none"/>
+<path d="M43 36Q47 33 51 35" fill="none" stroke="#8aa2b6" stroke-width="2.400"/>
+</g>
+<g stroke="none">
+<ellipse cx="48" cy="46" rx="5.6" ry="6.4" fill="#14233a"/>
+<circle cx="49.8" cy="43.6" r="2.1" fill="#fff"/>
+<circle cx="46" cy="48.5" r="1" fill="#fff"/>
+</g>
+<g stroke="none">
+<ellipse cx="72" cy="46" rx="5.6" ry="6.4" fill="#14233a"/>
+<circle cx="73.8" cy="43.6" r="2.1" fill="#fff"/>
+<circle cx="70" cy="48.5" r="1" fill="#fff"/>
+</g>
+<path d="M54.500 55Q60 52.500 65.500 55Q64 60 60 60.500Q56 60 54.500 55Z" fill="#2b2430" stroke="none"/>
+<path d="M53 62Q57 66 60 62Q63 66 67 62" fill="none" stroke-width="2.200"/>
+</g>
+</svg>

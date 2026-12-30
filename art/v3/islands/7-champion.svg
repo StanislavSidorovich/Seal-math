@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Arctic Champion">
+<defs>
+<linearGradient id="v3champion-t" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#e0fbf0"/>
+</linearGradient>
+<linearGradient id="v3champion-s" x2="0" y2="1">
+<stop stop-color="#a5ecd4"/>
+<stop offset="1" stop-color="#35b898"/>
+</linearGradient>
+<linearGradient id="v3champion-m" x2="0" y2="1">
+<stop stop-color="#c8fbe8"/>
+<stop offset="1" stop-color="#2dbf9a"/>
+</linearGradient>
+<radialGradient id="v3champion-y" cx=".38" cy=".25" r=".85">
+<stop stop-color="#fff6b8"/>
+<stop offset="0.6" stop-color="#ffd45a"/>
+<stop offset="1" stop-color="#f09a2a"/>
+</radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#2b9fc0" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3champion-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3champion-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#fff" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M18 107L44 74L60 84L90 52L118 82L136 70L162 106C146 117 116 121 90 121C62 121 34 117 18 107Z" fill="url(#v3champion-m)"/>
+<path d="M90 52L74 118C52 118 32 114 20 107L44 76L60 86Z" fill="#fff" opacity=".45" stroke="none"/>
+<path d="M44 76L50 94M136 72L130 94" fill="none" stroke="#17846c" stroke-width="3"/>
+<path d="M66 72L52 108L66 102L74 114L88 78ZM114 72L128 108L114 102L106 114L92 78Z" fill="#ff5f73"/>
+<path d="M90 4L103 32L134 36L111 57L117 88L90 73L63 88L69 57L46 36L77 32Z" fill="url(#v3champion-y)"/>
+<path d="M90 14L90 50L78 34ZM90 50L56 39L76 55ZM90 50L70 78L90 67Z" fill="#fff" opacity=".5" stroke="none"/>
+<path d="M80 50V54M100 50V54M82 61Q90 67 98 61" fill="none" stroke-width="4"/>
+</g>
+</svg>
