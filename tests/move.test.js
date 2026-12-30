@@ -57,12 +57,16 @@ function arrive(ls, url, hostname = "math.simexio.com") {
   const { SCRIPTS } = require("./harness");
   for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), g.sandbox, { filename: f });
   return {
-    ls: own, cleared, run: g.run,
+    ls: own, cleared, run: g.run, sandbox: g.sandbox,
     get reloads() { return reloads; },
     players: () => JSON.parse(own.getItem(PROFILES) || "null"),
   };
 }
 
+// Equal whatever the order of the fields.
+const sameData = (a, b) => a && typeof a === "object" && b && typeof b === "object"
+  ? Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => sameData(a[k], b[k]))
+  : a === b;
 const player = (id, name, state, extra = {}) => ({ id, name, emoji: "🦭", lastPlayed: 1, lang: "ru", state: { saveVersion: 2, ...state }, ...extra });
 const link = keys => `https://math.simexio.com/#move=${encodeURIComponent(JSON.stringify({ v: 1, k: keys }))}`;
 
@@ -140,6 +144,66 @@ module.exports = (async () => {
   open.ls.setItem("sausage-moved-v1", '["a1"]');
   open.run("saveProfiles(profiles)");
   check("move: an older open tab reloads instead of saving over", open.players().length === 2 && open.reloads === 1);
+
+  // A link anybody could make: markup in every place a value can be.
+  const X = '<img src=x onerror="hit()">', Q = 'a"><img src=x onerror=hit()>';
+  const fixtures = require("./fixtures/old-saves.json");
+  const spoil = (v, mode) => Array.isArray(v) ? [...v.map(x => spoil(x, mode)), X]
+    : v && typeof v === "object" ? { ...Object.fromEntries(Object.entries(v).map(([k, x]) => [k, spoil(x, mode)])), [X]: X }
+    : mode === "all" || typeof v === mode ? X : v;
+  const trip = fixtures["2.6-trip"][0].state.activeTrip;
+  const rich = { ...fixtures["2.6"][0].state,
+    activeTrip: { ...trip, extra: X, held: { ...trip, shown: [1, X] } },
+    comeBack: [{ topic: "word", kind: "k", text: "t", answer: 1, when: "now", wait: 1 }],
+    setAside: { fields: { coins: X }, shop: [X, 99], equipped: { head: X }, unlockedWorld: X },
+    visitors: [1], deep: { er: X } };
+  const hostile = ["all", "string", "number"].map((mode, i) => ({ id: i ? "h" + i : Q, name: X, emoji: X, createdAt: X, lastPlayed: X, lang: X, extra: X, state: spoil(rich, mode) }));
+  hostile.push({ id: Q, name: 5, state: X }, { id: "h9", name: "  " + "n".repeat(300), state: { level: -1, coins: 1e999, fish: "7", saveVersion: X } });
+  const bad = arrive(storage(), link({ [PROFILES]: JSON.stringify(hostile), [ACTIVE]: Q, [LANG]: X, "sausage-proto": X, "sausage-arctic-math-save-v1": X, "sausage-new-key": X }));
+  const took = bad.ls.getItem(PROFILES);
+  check("move hostile: the players arrive", bad.players().length === 5, took);
+  // The one "<" left is the player's name, which the game escapes wherever it writes it.
+  const noNames = JSON.stringify(bad.players().map(p => ({ ...p, name: "" })));
+  check("move hostile: no markup in anything but names", !noNames.includes("<") && !noNames.includes("onerror"), noNames.match(/.{80}(<|onerror).{80}/)?.[0]);
+  check("move hostile: id and emoji are replaced, the name is cut", bad.players()[0].id === "seal-0" && bad.players().every(p => p.emoji === "🦭" && p.name.length <= 40) && bad.players()[3].name === "Player");
+  check("move hostile: numbers are numbers or left out", JSON.stringify(bad.players()[4].state) === "{}", JSON.stringify(bad.players()[4].state));
+  check("move hostile: no other key arrives", [ACTIVE, LANG, "sausage-proto", "sausage-arctic-math-save-v1", "sausage-new-key"].every(k => bad.ls.getItem(k) === null));
+  check("move proto key: stays an ordinary object", arrive(storage(), link({ [PROFILES]: '[{"id":"p","name":"n","state":{"__proto__":{"coins":5},"missions":{"__proto__":1},"dialogueHistory":{"__proto__":["a"]}}}]' })).players()[0].state.coins === undefined);
+
+  // What the screens write with those players, and with ones stored before any check.
+  const screens = (g, what) => {
+    const made = {};
+    const element = id => made[id] || (made[id] = { ...require("./harness").makeElement() });
+    g.sandbox.documentStub.getElementById = element;
+    for (const p of g.run("profiles")) {
+      g.run(`switchToProfile(${JSON.stringify(p.id)}); currentLang = "en";`);
+      for (const f of ["renderProfileList", "renderDashboard", "renderDaily", "renderRewards", "renderAlbum", "renderTown", "renderCloset", "renderMap", "renderAll", "showWelcomeBack", "openSchool", "startMission", "openMiniGame"])
+        g.run(`try { parentGateVerified = true; ${f}(); } catch {}`);
+    }
+    const html = Object.values(made).map(e => String(e.innerHTML)).join("\n");
+    check(`${what}: the screens were written`, html.includes("profile-card") && html.includes("stat-card"));
+    check(`${what}: no markup from a save on any screen`, !html.includes("<img"), html.match(/.{80}<img.{40}/)?.[0]);
+  };
+  screens(bad, "move hostile");
+  const raw = arrive(storage({ [PROFILES]: [{ id: Q, name: X, emoji: X, state: { level: X, specialCosmetics: [X], dailySpecial: X } }] }), null);
+  screens(raw, "stored hostile");
+
+  // Real saves of every version pass the check unchanged.
+  for (const [version, value] of Object.entries(fixtures)) {
+    if (version === "single") {
+      const g = arrive(storage(), link({ "sausage-arctic-math-save-v1": JSON.stringify(value) }));
+      check("move lossless: single save", sameData(g.players()[0].state, value), JSON.stringify(g.players()[0].state));
+      continue;
+    }
+    const list = [].concat(value);
+    const g = arrive(storage(), link({ [PROFILES]: JSON.stringify(list) }));
+    check(`move lossless: ${version}`, sameData(g.players(), list), JSON.stringify(g.players()).slice(0, 300));
+  }
+
+  // A field added to the game without its line in move.js would be lost.
+  const blank = arrive(storage(), null);
+  const fieldsLost = JSON.parse(blank.run(`(() => { const a = defaultState(), b = movedState(a); return JSON.stringify(Object.keys(a).filter(k => !(k in b))); })()`));
+  check("move: every field of defaultState() is let through", fieldsLost.length === 0, fieldsLost.join());
 
   // Too much for an address.
   const huge = await leave(storage({ [PROFILES]: [player("a1", "Маша", { dialogueHistory: { x: ["я".repeat(200000)] } })] }));

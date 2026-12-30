@@ -62,15 +62,16 @@ function renderProfileList() {
   list.innerHTML = profiles.map(p => {
     const last = p.lastPlayed ? formatLastPlayed(p.lastPlayed) : t("lastNever");
     const safeName = escapeHtml(p.name);
-    return `<div class="profile-card" data-pid="${p.id}">
-      <button class="profile-play-btn" data-pid="${p.id}" aria-label="${t("playAs")} ${safeName}">
-        <span class="profile-card-emoji">${p.emoji}</span>
+    const safeId = escapeHtml(p.id);
+    return `<div class="profile-card" data-pid="${safeId}">
+      <button class="profile-play-btn" data-pid="${safeId}" aria-label="${t("playAs")} ${safeName}">
+        <span class="profile-card-emoji">${escapeHtml(p.emoji)}</span>
         <div class="profile-card-info">
           <strong class="profile-card-name">${safeName}</strong>
-          <span class="profile-card-sub">${t("profLevel")} ${p.state?.level||1} · ${(p.state?.animals?.length||0) + bonusFriendsDue(p.state).length}/${animals.length} ${t("profFriends")} · ${last}</span>
+          <span class="profile-card-sub">${t("profLevel")} ${Number(p.state?.level)||1} · ${(p.state?.animals?.length||0) + bonusFriendsDue(p.state).length}/${animals.length} ${t("profFriends")} · ${last}</span>
         </div>
       </button>
-      <button class="profile-edit-btn" data-pid="${p.id}" aria-label="${t("editLabel")} ${safeName}">✏️</button>
+      <button class="profile-edit-btn" data-pid="${safeId}" aria-label="${t("editLabel")} ${safeName}">✏️</button>
     </div>`;
   }).join("");
 

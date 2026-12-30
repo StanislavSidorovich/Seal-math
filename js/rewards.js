@@ -138,7 +138,7 @@ function renderDaily() {
   if (collectedEl) {
     if (state.specialCosmetics.length > 0) {
       collectedEl.innerHTML = `<p class="daily-collected-label">${t("yourCollection")} (${state.specialCosmetics.length}):</p>
-        <div class="daily-collected-grid">${state.specialCosmetics.map(n=>`<span class="daily-badge" title="${dailySpecialDisplay(n)}">${DAILY_SPECIAL_ICONS[n]||"✨"} <span>${dailySpecialDisplay(n)}</span></span>`).join("")}</div>`;
+        <div class="daily-collected-grid">${state.specialCosmetics.map(n=>`<span class="daily-badge" title="${escapeHtml(dailySpecialDisplay(n))}">${DAILY_SPECIAL_ICONS[n]||"✨"} <span>${escapeHtml(dailySpecialDisplay(n))}</span></span>`).join("")}</div>`;
       collectedEl.hidden = false;
     } else {
       collectedEl.hidden = true;
@@ -213,7 +213,7 @@ function renderStreakPath() {
     const prize = `+${d.coins} 🪙 +${d.fish} 🐟`;
     const extra = [d.badge !== null ? `🏆 ${achievementName(d.badge)}` : "", d.freeze ? `❄️ ${t("streakFreezeOne")}` : ""].filter(Boolean).join(" ");
     const name = d.when === "today" ? t("lastToday") : `${t("dayWord")} ${d.day}`;
-    const words = d.done ? t("streakDone") : `${dailySpecialDisplay(d.treasure)}, ${ru ? `${ruN(d.coins, "coin")}, ${ruN(d.fish, "fish")}` : `${d.coins} coins, ${d.fish} fish`}${extra ? ", " + extra : ""}`;
+    const words = d.done ? t("streakDone") : `${escapeHtml(dailySpecialDisplay(d.treasure))}, ${ru ? `${ruN(d.coins, "coin")}, ${ruN(d.fish, "fish")}` : `${d.coins} coins, ${d.fish} fish`}${extra ? ", " + extra : ""}`;
     return `<li class="floe ${d.when} ${d.done ? "done" : ""} ${extra && !d.done ? "special" : ""}" style="left:${FLOES[i][0]}%;top:${FLOES[i][1]}%"
         aria-label="${name}: ${words}" title="${words}" ${d.when === "today" ? 'aria-current="date"' : ""}>
       <svg class="floe-ice" viewBox="-60 -20 120 44" aria-hidden="true"><path d="M-54 0L-38-12L4-16L42-11L56 2L48 14L8 20L-40 15Z" fill="#8cc9e4"/><path d="M-54 0L-38-12L4-16L42-11L56 2L10 9L-30 8Z" fill="#f4fbff"/></svg>
