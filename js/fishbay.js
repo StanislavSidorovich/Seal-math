@@ -45,6 +45,14 @@
     return { op: "-", a, b, answer: a - b, crossing };
   }
 
+  // The same sum never comes twice in one mission; 47 + 36 and 36 + 47 are one.
+  const sumKey = k => k.op === "+" ? `+${Math.min(k.a, k.b)},${Math.max(k.a, k.b)}` : `-${k.a},${k.b}`;
+  function newTask(mission, step, shown, rnd) {
+    let task = makeTask(mission, step, rnd);
+    for (let i = 0; i < 60 && shown.includes(sumKey(task)); i++) task = makeTask(mission, step, rnd);
+    return task;
+  }
+
   function startWork(task) {
     const ta = Math.floor(task.a / 10), oa = task.a % 10;
     const tb = Math.floor(task.b / 10), ob = task.b % 10;
@@ -166,7 +174,10 @@
   // Called by makeProblem(). True = the prototype shows this problem itself.
   function show() {
     if (!trip.proto) { hide(); return false; }
-    const task = makeTask(trip.mission, trip.solved);
+    if (!Array.isArray(trip.shown)) trip.shown = [];
+    const task = newTask(trip.mission, trip.solved, trip.shown);
+    trip.shown.push(sumKey(task));
+    if (state.activeTrip?.proto) { state.activeTrip.shown = trip.shown; save(); }   // also after a restart
     currentProblem = {
       topic: topicFor(task), answer: task.answer, started: Date.now(),
       text: `${task.a} ${task.op === "+" ? "+" : "−"} ${task.b} = ?`, hint: ""
@@ -233,8 +244,13 @@
   const q = sel => root.querySelector(sel);
   function add(parent, html) { parent.insertAdjacentHTML("beforeend", html); return parent.lastElementChild; }
 
-  function hide() {
+  function stopTimers() {
     timers.forEach(clearTimeout); timers = [];
+    if (V) clearTimeout(V.hintTimer);
+  }
+  // Also called by game.js when a mission is left or won.
+  function hide() {
+    stopTimers();
     V = null;
     $("challenge").classList.remove("bay-on");
   }
@@ -268,9 +284,10 @@
     // Digits react on touch-down: with two thumbs the second finger never gets a
     // click. The click that follows is skipped; a keyboard one has no touch.
     root.querySelectorAll(".bay-key").forEach(b => {
-      let touched = 0;
-      b.addEventListener("pointerdown", e => { if (!e.button) { touched = Date.now(); typeDigit(Number(b.dataset.n)); } });
-      b.addEventListener("click", () => { if (Date.now() - touched > 1000) typeDigit(Number(b.dataset.n)); });
+      let released = 0;   // counted from the release: a finger may rest on the key
+      b.addEventListener("pointerdown", e => { if (!e.button) typeDigit(Number(b.dataset.n)); });
+      ["pointerup", "pointercancel"].forEach(type => b.addEventListener(type, () => { released = Date.now(); }));
+      b.addEventListener("click", () => { if (Date.now() - released > 700) typeDigit(Number(b.dataset.n)); });
     });
     root.querySelectorAll(".bay-slot").forEach(b => b.addEventListener("click", () => { if (V && V.phase === "answer") { V.cur = Number(b.dataset.slot); drawEntry(); } }));
     q(".bay-ok").addEventListener("click", submit);
@@ -438,7 +455,7 @@
   // ── One problem ───────────────────────────────────────────────────────────
   function draw(task) {
     if (!root) build();
-    timers.forEach(clearTimeout); timers = [];
+    stopTimers();
     $("challenge").classList.add("bay-on");
     root.setAttribute("aria-label", t("bayName"));
     const back = $("backToMapBtn");
@@ -488,11 +505,12 @@
       `<i class="${i < trip.solved ? "is-done" : i === trip.solved ? "is-now" : ""}"></i>`).join("");
   }
 
+  const asksLine = n => t("bayAsks").replace("{n}", currentLang === "ru" ? ruN(n, "fishAcc") : `${n} fish`);
   function sayNow() {
     const w = V.work;
     if (w.op === "+") return t({ sweep: "baySweep", lid: "bayLid", stow: "bayStow" }[w.stage]);
-    if (mustOpen(w)) return t(V.told ? "bayOpen" : "bayAsks").replace("{n}", V.task.b);
-    if (w.needFish) return t(w.opened ? "bayEnough" : "bayAsks").replace("{n}", V.task.b);
+    if (mustOpen(w)) return V.told ? t("bayOpen") : asksLine(V.task.b);
+    if (w.needFish) return w.opened ? t("bayEnough") : asksLine(V.task.b);
     return t("bayCratesToo");
   }
 
@@ -849,7 +867,7 @@
   // What is left to count: crates on the deck and loose fish.
   const mine = () => ({
     crates: V.crates.filter(c => c.place.startsWith("stack")),
-    fish: V.fish.filter(f => ["pile0", "pile1", "box", "loose", "over"].includes(f.place))
+    fish: V.fish.filter(f => ["pile0", "pile1", "box", "loose", "over", "asked"].includes(f.place))
   });
   function mark(r) {
     const m = mine();
@@ -901,8 +919,8 @@
   }
 
   const api = window.FishBay = {
-    onLaunch, prepareTrip, show, afterWin, start, draw,
+    onLaunch, prepareTrip, show, hide, afterWin, asksLine, start, draw,
     get on() { return on; },
-    logic: { makeTask, startWork, sweep, closeLid, stowCrate, mustOpen, openCrate, giveFish, giveCrates, onDeck, checkDigits, topicFor }
+    logic: { makeTask, newTask, sumKey, startWork, sweep, closeLid, stowCrate, mustOpen, openCrate, giveFish, giveCrates, onDeck, checkDigits, topicFor }
   };
 })();

@@ -141,3 +141,58 @@ const win = g => { for (let i = 0; i < 4; i++) { g.run("answer(currentProblem.an
   g.run(`state.activeTrip = { world:1, mission:0, solved:2, needed:4, proto:true, practice:false, held:null };`);
   check("switched off half-way: a counted one goes on as ordinary", g.run("window.FishBay.onLaunch() === false && !state.activeTrip.proto && state.activeTrip.needed === 5 && state.activeTrip.solved === 2"));
 }
+
+// ── 5. An ordinary mission put aside for the prototype ───────────────────────
+{
+  const half = (extra = "") => {
+    const g = boot({ search: "?proto=bay" });
+    g.run(`state.missions.w0 = 5; state.unlockedWorld = 1; selectedWorld = 1; ${extra}`);
+    return g;
+  };
+  const aside = `{ active:true, world:0, mission:1, solved:3, needed:5, correct:3, daily:false, mistakes:0, stormIntensity:100, combo:0 }`;
+  let g = half(`state.missions.w0 = 1; state.unlockedWorld = 0; selectedWorld = 0; state.activeTrip = ${aside};`);
+  g.run("window.FishBay.onLaunch(); confirmExitMission(); startMission(false);");
+  check("after the bay: the same island goes on, not from zero", g.run("trip.world === 0 && trip.mission === 1 && trip.solved === 3 && !trip.proto && !trip.fromBay && !state.activeTrip.fromBay"));
+  g.run("confirmExitMission(); startMission(false);");
+  check("left the ordinary way: starts anew, as always", g.run("trip.solved === 0 && !trip.held"));
+
+  g = half(`state.missions.w0 = 1; state.activeTrip = ${aside};`);
+  g.run("window.FishBay.onLaunch(); confirmExitMission(); selectedWorld = 1; startMission(false); confirmExitMission();");
+  check("after the bay: another island's mission does not wipe it", g.run("state.activeTrip && state.activeTrip.world === 0 && state.activeTrip.solved === 3"));
+
+  g = half("startMission(true); trip.solved = 2; state.activeTrip = { ...trip }; window.FishBay.onLaunch();");
+  win(g);
+  check("counted bay mission keeps a half-done daily of the same island", g.run("state.missions.w1 === 1 && state.activeTrip && state.activeTrip.daily && state.activeTrip.solved === 2"));
+  g = half("startMission(false); delete trip.proto; trip.needed = 5; trip.solved = 2; state.activeTrip = { ...trip }; window.FishBay.onLaunch();");
+  win(g);
+  check("counted bay mission drops the same island's story mission", g.run("state.missions.w1 === 1 && state.activeTrip === null"));
+}
+
+// ── 6. No sum comes twice; the search always ends ────────────────────────────
+{
+  const g = boot({ search: "?proto=bay" });
+  const B = g.sandbox.window.FishBay.logic;
+  let twice = null;
+  for (let m = 0; m < 300 && !twice; m++) {
+    const shown = [];
+    // every example missed once: eight sums in a mission
+    for (let i = 0; i < 8; i++) { const k = B.newTask(m % 2, i >> 1, shown); if (shown.includes(B.sumKey(k))) twice = plain([shown, k]); shown.push(B.sumKey(k)); }
+  }
+  check("no sum twice in a mission, also after a shown solution", !twice, twice);
+  check("36 + 47 is the same sum as 47 + 36", B.sumKey({ op: "+", a: 36, b: 47 }) === B.sumKey({ op: "+", a: 47, b: 36 }));
+  const only = B.sumKey(B.makeTask(0, 1, () => 0));
+  check("nothing new left: still gives a sum", B.newTask(0, 1, [only], () => 0).answer > 0);
+  g.run("window.FishBay.onLaunch(); makeProblem(); state = loadProfileState({ state: JSON.parse(JSON.stringify(state)) }); window.FishBay.onLaunch();");
+  check("shown sums survive a restart", g.run("trip.shown.length === 3 && new Set(trip.shown).size === 3"));
+}
+
+// ── 7. Nori asks in proper Russian ───────────────────────────────────────────
+{
+  const g = boot();
+  const ask = n => g.run(`window.FishBay.asksLine(${n})`);
+  g.setLang("ru");
+  for (const [n, words] of [[11, "11 рыбок"], [14, "14 рыбок"], [21, "21 рыбку"], [22, "22 рыбки"], [31, "31 рыбку"], [39, "39 рыбок"]])
+    check(`Nori asks for ${words}`, ask(n).includes(`просит ${words}.`), ask(n));
+  g.setLang("en");
+  check("Nori asks in English", ask(21) === "Nori needs 21 fish. Give them to her!", ask(21));
+}

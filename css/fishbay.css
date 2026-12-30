@@ -19,7 +19,7 @@
 .bay-top { display: flex; align-items: stretch; gap: 8px; padding: 6px 8px; background: #eafdff; }
 .bay-back { display: flex; align-items: center; }
 .bay .back-to-map-btn { position: static; min-height: 50px; min-width: 50px; margin: 0; padding: 0 12px; }
-.bay-sign { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; background: #fff6e0; border: 3px solid #8a5a30; border-radius: 14px; padding: 13px 6px 5px; }
+.bay-sign { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; background: #fff6e0; border: 3px solid #8a5a30; border-radius: 14px; padding: 25px 6px 5px; }
 .bay-eq { display: flex; align-items: baseline; gap: 8px; font-size: 30px; line-height: 1; font-weight: 900; }
 .bay-num { display: inline-flex; }
 .bay-num > span { position: relative; }
@@ -28,8 +28,8 @@
 .bay-num.n { color: #8c2f55; }
 .bay-eq b { min-width: 1.1em; text-align: center; }
 .bay-eq b.is-in { color: #0e6b4c; animation: bay-pop .3s ease-out; }
-.bay-chip { position: absolute; left: 50%; top: -11px; transform: translateX(-50%); font-size: 12px; font-style: normal; line-height: 13px; padding: 0 3px; border-radius: 6px; color: #fff; background: #5d3717; animation: bay-pop .35s ease-out; }
-.bay-num > span + span > .bay-chip { transform: translateX(-15%); }
+.bay-chip { position: absolute; right: 0; top: -22px; font-size: 18px; font-style: normal; line-height: 20px; padding: 0 5px; border-radius: 6px; color: #fff; background: #5d3717; animation: bay-pop .35s ease-out; }
+.bay-num > span + span > .bay-chip { right: auto; left: 3px; }
 .bay-dots { display: flex; gap: 6px; }
 .bay-dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #8a5a30; background: #fff; }
 .bay-dots i.is-done { background: #ff9f4a; }
@@ -104,7 +104,8 @@
 }
 @media (min-width: 900px) and (min-height: 600px) {
   .bay-eq { font-size: 40px; }
-  .bay-chip { font-size: 15px; line-height: 16px; top: -12px; }
+  .bay-chip { font-size: 22px; line-height: 24px; top: -26px; }
+  .bay-sign { padding-top: 30px; }
   .bay-line, .bay-say { font-size: 24px; }
   .bay-slot { height: 72px; }
   .bay-key { height: 64px; font-size: 30px; }

@@ -3987,6 +3987,7 @@ function backToOpenIsland() {
 function leaveMissionScreen() {
   cancelMissionStep();
   trip.active = false;
+  window.FishBay?.hide();
   backToOpenIsland();
   $("challenge").hidden = true;
   const heroEl = document.querySelector(".hero");
@@ -4023,7 +4024,7 @@ function confirmExitMission() {
   const modal = $("exitMissionModal");
   if (modal) modal.hidden = true;
   leaveMissionScreen();
-  state.activeTrip = trip.held || null;
+  state.activeTrip = heldBack(trip);
   save(true);
   if (trip.proto) renderMap();
   renderQuest();
@@ -4035,7 +4036,22 @@ function closeExitMissionModal() {
   if (modal) modal.hidden = true;
 }
 
+// An ordinary mission put aside for the Fish Bay prototype. It comes back marked
+// `fromBay`, which nothing in the ordinary game ever sets.
+function heldBack(done) {
+  const held = done.held;
+  if (!held) return null;
+  // Once this island's story mission is counted, its half-done copy would count
+  // the next one unplayed. A daily one never counts, so it is always kept.
+  const counted = done.finished && !done.practice && !done.daily;
+  if (counted && !held.daily && held.world === done.world) return null;
+  return { ...held, fromBay: true };
+}
+
 function startMission(daily, resumeTrip = null) {
+  const kept = !resumeTrip && state.activeTrip?.fromBay ? state.activeTrip : null;
+  // Same island, same kind: go on where the child stopped.
+  if (kept && kept.world === selectedWorld && !!kept.daily === !!daily) resumeTrip = kept;
   if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
   cancelMissionStep();
   switchView("adventure");
@@ -4049,9 +4065,11 @@ function startMission(daily, resumeTrip = null) {
   } else {
     const mission = daily ? 0 : nextMission();
     trip = { active:true, world:selectedWorld, mission, solved:0, needed:5+(mission>2?2:0), correct:0, daily, mistakes:0, stormIntensity:100, combo:0 };
+    if (kept) trip.held = kept;   // another mission first: keep it for later
     window.FishBay?.prepareTrip(trip);
     _missionNews = [];
   }
+  delete trip.fromBay;
   // What this mission has really paid out; the win window shows exactly this.
   trip.earned = { fish:0, coins:0, stars:0, ...(trip.earned || {}) };
   // Killed between the last right answer and the win screen: finish it now.
@@ -4924,9 +4942,8 @@ function completeMission() {
   // being accurate) and a completed mission's snapshot lingered in
   // state.activeTrip, which would wrongly resume it on the next app launch.
   trip.active = false;
-  // `held` (prototype only) is an ordinary mission left half-way. The same
-  // island's one is dropped once its mission is counted, or it would count twice.
-  state.activeTrip = trip.held && (trip.practice || trip.held.world !== trip.world) ? trip.held : null;
+  window.FishBay?.hide();
+  state.activeTrip = heldBack({ ...trip, finished: true });
   backToOpenIsland();
   syncPlayMode();
   if (trip.mistakes === 0 && !trip.practice) state.perfectTrips++;
@@ -8798,7 +8815,7 @@ const STRINGS = {
     baySweep:"Sweep the fish into the crate!",
     bayLid:"Exactly 10! Shut the lid.",
     bayStow:"Put the crate with the others.",
-    bayAsks:"Nori needs {n} fish. Give them to her!",
+    bayAsks:"Nori needs {n}. Give them to her!",
     bayOpen:"Not enough fish. Open a crate!",
     bayEnough:"Now there are enough. Give Nori the fish!",
     bayCratesToo:"Now give her the crates!",
@@ -9075,7 +9092,7 @@ const STRINGS = {
     baySweep:"Сгреби рыбок в ящик!",
     bayLid:"Ровно 10! Закрой крышку.",
     bayStow:"Поставь ящик к остальным.",
-    bayAsks:"Нори просит {n}. Отдай ей рыбок!",
+    bayAsks:"Нори просит {n}. Поделись с ней!",
     bayOpen:"Рыбок не хватает. Открой ящик!",
     bayEnough:"Теперь хватит. Отдай Нори рыбок!",
     bayCratesToo:"Теперь отдай ей ящики!",
