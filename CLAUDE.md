@@ -174,6 +174,17 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   `styles-mobile.css` trims the scene and the island eyebrow so a 360x640
   phone still shows every answer. Check the **worst case** — the longest word
   problem, in Russian — not a `3 + 4 = ?`, and measure at 640/720/800 tall.
+- **Wide and low screens have their own layout**, all of it at the end of
+  `styles-mobile.css` inside `(orientation: landscape)`, so upright phones and
+  tablets are not touched. A mission is two columns (scene left, question
+  right) exactly as tall as the screen; the scene picture keeps its right side,
+  where the friend stands. From 769px wide the map stands beside the quest
+  panel and `.quest-scroll` scrolls so the two buttons stay in view. Header and
+  tabs leave during a mission or mini-game up to 820px tall. After changing any
+  layout run `node scripts/fit-check.mjs`: ten sizes, every screen a child
+  taps, fails when a control is off screen or covered. index.html has fallback
+  `<style>` rules after both stylesheets, so overriding `.profile-*` needs a
+  more specific selector.
 - **Equipment slots are body zones, not item types.** `state.equipped` is keyed
   by `EQUIP_ZONES` (`head` / `face` / `neck` / `back` / `pet`), so a hat,
   goggles, a scarf, a cape and a pet are all worn at once and only genuine
