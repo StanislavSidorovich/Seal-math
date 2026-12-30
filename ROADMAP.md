@@ -77,7 +77,7 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 
 Nothing visible. It makes phases 2–5 safe to build.
 
-- [ ] **Split `game.js` (9,055 lines, 235 functions) into `js/*.js` plain
+- [x] **Done 30 Dec 2026** (25 files, table in CLAUDE.md). **Split `game.js` (9,055 lines, 235 functions) into `js/*.js` plain
       scripts**, same rules as Seal Hospital: no bundler, no ES modules,
       ordered `<script>` tags, shared globals. Suggested cut: `state.js`
       (profiles/save), `i18n.js` (STRINGS), `problems.js` (generators +
@@ -85,10 +85,10 @@ Nothing visible. It makes phases 2–5 safe to build.
       `seal.js` (rig/overlays), `town.js`, `shop.js`, `minigames.js`,
       `school.js`, `audio.js`, `main.js`. Update `sw.js` precache,
       `scripts/build-www.mjs` FILES, `CACHE_VERSION`.
-- [ ] **Versioned save migrations**: `SAVE_VERSION` + `MIGRATIONS[]` +
+- [x] **Done 30 Dec 2026** (`js/saves.js`). **Versioned save migrations**: `SAVE_VERSION` + `MIGRATIONS[]` +
       `sanitize()` with a default for every field. This is Seal Hospital's
       `data.js` pattern. It replaces one-off repairs such as `normalizeEquipped()`.
-- [ ] **Tests for saves and economy**: load every historical save shape
+- [x] **Done 30 Dec 2026** (`tests/saves.test.js`). **Tests for saves and economy**: load every historical save shape
       (1.x, 2.0, 2.1 zones) and assert nothing is lost; simulate a campaign
       and assert currency earned vs sinks (catches the fish flood).
 - [ ] Untranslated strings: the level-up toast (`game.js:4723`, "Level N!")
