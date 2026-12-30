@@ -151,7 +151,6 @@
   .daily-collected-label { margin: 0 0 4px; }
   .daily-collected-grid { gap: 4px; }
   .daily-badge { padding: 3px 8px; font-size: clamp(.72rem, 1.75vh, .9rem); }
-  .daily-card .primary:disabled { background: #d6e4ea; color: #46596b; box-shadow: none; cursor: default; }
   @media (max-height: 800px) {
     /* The shelf shows the treasures themselves; their names are in the tooltip. */
     .daily-badge { font-size: 1.15rem; padding: 4px 7px; }

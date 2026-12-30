@@ -1078,6 +1078,8 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .buy-row button:disabled { background: #d6e4ea; cursor: default; }
+/* A claimed daily prize: the button looks spent on every screen. */
+.daily-card .primary:disabled { background: #d6e4ea; color: #46596b; box-shadow: none; cursor: default; }
 /* P14: feed-friends row in the Album */
 .feed-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .feed-btn {

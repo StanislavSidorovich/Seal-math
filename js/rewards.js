@@ -152,7 +152,7 @@ function renderDaily() {
   const streakSummaryEl = $("streakSummary");
   if (streakSummaryEl) {
     streakSummaryEl.innerHTML = currentLang === "ru"
-      ? `<p>🔥 Серия: ${state.streak.count} ${state.streak.count===1?"день":"дней"}${nextMilestone?` · значок на ${nextMilestone}-й день`:""}</p>
+      ? `<p>🔥 Серия: ${ruN(state.streak.count,"day")}${nextMilestone?` · значок на ${nextMilestone}-й день`:""}</p>
          <p>❄️ Заморозка серии: ${freezeTokens}</p>`
       : `<p>🔥 Streak: ${state.streak.count} day${state.streak.count===1?"":"s"}${nextMilestone?` · next badge at day ${nextMilestone}`:""}</p>
          <p>❄️ ${freezeTokens} streak freeze${freezeTokens===1?"":"s"} banked — auto-protects one missed day</p>`;
