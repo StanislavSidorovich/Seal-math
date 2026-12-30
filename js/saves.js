@@ -332,7 +332,7 @@ function defaultState() {
     fish:0, coins:0, stars:0, xp:0, level:1, unlockedWorld:0,
     solved:0, correct:0, wrong:0, timePlayed:0, startedAt:Date.now(),
     topics, buildings:[], animals:[], shop:[], achievements:[], decorations:[],
-    muted:false, volume:1.0, streak:{ count:0, last:"", days:[], freezeTokens:1, longestStreak:0 }, daily:{ date:"", solved:0, claimed:false },
+    muted:false, volume:1.0, music:true, streak:{ count:0, last:"", days:[], freezeTokens:1, longestStreak:0 }, daily:{ date:"", solved:0, claimed:false },
     hintsUsed:0, perfectTrips:0, missions:{}, equipped:{ head:null, face:null, neck:null, back:null, pet:null },
     miniGamesPlayed:0, rareTreasures:0, visitors:[], specialCosmetics:[],
     dialogueHistory:{}, dailySpecial:"", doubleRewardsUntil:0, mysteryVisits:0, animalFeeds:{},

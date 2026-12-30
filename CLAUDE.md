@@ -37,8 +37,8 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 | `dialogue.js` | What the characters say; island briefings, smart hints |
 | `problems.js` | Topic choice, generators, wrong answers |
 | `saves.js` | Players in storage, `SAVE_VERSION`, `MIGRATIONS`, `state`, autosave, export / import |
-| `sound-engine.js` | `window.SealAudio`: effects (WAV from `audio/sfx/`, the rest synthesised), a slot for one looped music file |
-| `audio.js` | `playSound()`: one sound per event, the player's mute and volume, the button click |
+| `sound-engine.js` | `window.SealAudio`: effects (WAV from `audio/sfx/`, the rest synthesised) and the looped music: crossfade, duck under effects |
+| `audio.js` | `playSound()`: one sound per event, the player's mute and volume, the button click; `syncMusic()`: which tune a screen plays, the Music switch |
 | `friends.js` | `ANIMAL_SVGS` |
 | `seal.js` | Seal poses and reactions, the live seal (blink, turning head), costume rig, equipment zones |
 | `scenes.js` | `ISLAND_SCENES`, the eight mission scenes |
@@ -58,6 +58,11 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 A new file (script or sound) goes into **three** lists: `index.html` (scripts
 only), `ASSETS_TO_CACHE` in `sw.js`, `FILES` in `scripts/build-www.mjs`. `tests/files.test.js` fails if they
 differ, if a file is missing, or if the order breaks loading.
+
+Music (`audio/music/`) is the exception: `sw.js` lists it in `MUSIC_TO_CACHE`,
+not `ASSETS_TO_CACHE`, so a slow download never fails the install. Each MP3 is
+the loop with half a second of itself repeated at both ends (that is why it
+repeats without a gap); its loop length is written in `TUNES` in `js/audio.js`.
 
 ## Running it
 

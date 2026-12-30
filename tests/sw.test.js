@@ -12,7 +12,7 @@ const BASE = ORIGIN + "/app/";
 
 function worker() {
   const stores = new Map(), on = {}, asked = [];
-  const net = { online: true, version: "old", broken: new Set(), status: {} };
+  const net = { online: true, version: "old", broken: new Set(), hang: new Set(), status: {} };
   class Req {
     constructor(url, opts = {}) { this.url = new URL(url, BASE).href; this.method = opts.method || "GET"; this.mode = opts.mode || "no-cors"; this.cache = opts.cache || "default"; }
   }
@@ -20,6 +20,7 @@ function worker() {
   const fetch = async (req, opts) => {
     const url = new URL(req.url).pathname.replace("/app/", "");
     asked.push({ url, cache: (opts && opts.cache) || req.cache });
+    if (net.hang.has(url)) await new Promise(() => {});
     if (!net.online || net.broken.has(url)) throw new TypeError("Failed to fetch");
     return res(`${net.version}:${url}`, net.status[url] || 200);
   };
@@ -28,6 +29,7 @@ function worker() {
     const m = stores.get(name), key = r => new URL(typeof r === "string" ? r : r.url, BASE).href;
     return {
       match: async r => m.get(key(r)), put: async (r, v) => { m.set(key(r), v); },
+      add: async r => { const v = await fetch(r); if (!v.ok) throw new TypeError("bad"); m.set(key(r), v); },
       addAll: async list => {
         const got = await Promise.all(list.map(async r => { const q = r instanceof Req ? r : new Req(r); const v = await fetch(q); if (!v.ok) throw new TypeError("bad"); return [key(q), v]; }));
         got.forEach(([k, v]) => m.set(k, v));
@@ -37,6 +39,7 @@ function worker() {
   const self = { location: { href: BASE + "sw.js", origin: ORIGIN }, addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim() {} } };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"), {
     self, URL, Set, Promise, fetch, Request: Req, Response: { error: () => res("network error", 0, "error") },
+    setTimeout: (fn, ms) => setTimeout(fn, Math.min(ms, 20)),
     caches: { open, keys: async () => [...stores.keys()], delete: async k => stores.delete(k) },
   });
   const fire = async (type, event = {}) => {
@@ -80,6 +83,25 @@ module.exports = (async () => {
   const names = w.cached().map(([k]) => k);
   check("sw: only good answers are stored", names.includes("a.png") && !names.includes("b.png"));
   check("sw: other sites are left alone", (await w.get("https://other.test/x.png")) === undefined);
+
+  // The music is extra: without it the offline copy is still made.
+  const quiet = worker();
+  quiet.net.broken.add("audio/music/peaceful.mp3");
+  quiet.net.status["audio/music/underwater.mp3"] = 500;
+  await quiet.fire("install");
+  const kept = quiet.cached().map(([k]) => k);
+  check("sw install: missing music does not stop it", kept.includes("js/main.js") && !kept.some(k => k.endsWith(".mp3")));
+  await quiet.get("audio/music/peaceful.mp3").catch(() => {});
+  quiet.net.broken.clear();
+  await quiet.get("audio/music/peaceful.mp3");
+  quiet.net.online = false;
+  check("sw: a tune that missed the install is kept once it has played", (await quiet.get("audio/music/peaceful.mp3")).body === "old:audio/music/peaceful.mp3");
+  check("sw install: with a good connection the music is stored", w.cached().filter(([k]) => k.endsWith(".mp3")).length === 2);
+
+  const slow = worker();
+  slow.net.hang.add("audio/music/peaceful.mp3");
+  await slow.fire("install");
+  check("sw install: a download that never ends does not hold the install", slow.cached().some(([k]) => k === "js/main.js"));
 
   const broken = worker();
   broken.net.broken.add("js/town.js");

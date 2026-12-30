@@ -68,6 +68,8 @@ const FILES = [
   "audio/sfx/fish-1.wav",
   "audio/sfx/fish-2.wav",
   "audio/sfx/tap.wav",
+  "audio/music/peaceful.mp3",
+  "audio/music/underwater.mp3",
 ];
 
 const exists = async (p) => access(p).then(() => true, () => false);
@@ -91,10 +93,9 @@ async function main() {
   // path rejects the whole install and the app silently loses offline support.
   // Catch that here, at build time, rather than on a player's phone.
   const sw = await readFile(join(root, "sw.js"), "utf8");
-  const block = sw.match(/ASSETS_TO_CACHE\s*=\s*\[([\s\S]*?)\]/);
-  const cached = block
-    ? [...block[1].matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1]).filter(Boolean)
-    : [];
+  const cached = [...sw.matchAll(/(?:ASSETS|MUSIC)_TO_CACHE\s*=\s*\[([\s\S]*?)\]/g)]
+    .flatMap((block) => [...block[1].matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1]))
+    .filter(Boolean);
   const notShipped = cached.filter((f) => !FILES.includes(f));
   if (notShipped.length) {
     console.error(

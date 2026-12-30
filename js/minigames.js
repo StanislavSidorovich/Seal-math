@@ -585,6 +585,7 @@ function startLuckyCatch() {
   const modal = $("luckyCatchModal");
   if (!modal) return;
   modal.hidden = false;
+  syncMusic();
   _luckyCatchResolved = false;
 
   // Pull the topic from everything unlocked so far, reusing the same
@@ -679,6 +680,7 @@ function finishLuckyCatch(success) {
 function closeLuckyCatch() {
   const modal = $("luckyCatchModal");
   if (modal) modal.hidden = true;
+  syncMusic();
   const stage = $("luckyCatchStage");
   if (stage) stage.innerHTML = "";
 }

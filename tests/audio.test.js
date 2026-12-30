@@ -20,9 +20,10 @@ function fakeContext(log, state) {
     exponentialRampToValueAtTime(v, t) { if (v <= 0) throw new RangeError("exponential ramp to " + v); this.setValueAtTime(v, t); }
   });
   const node = (extra) => Object.assign({ connect() {}, disconnect() {} }, extra);
-  const source = (extra) => node(Object.assign({ start() { log.started++; }, stop() {} }, extra));
+  const source = (extra) => node(Object.assign({ start(when, at) { this.at = at; log.started++; log.sources.push(this); }, stop(t) { this.stopped = t || true; } }, extra));
   return class {
-    constructor() { this.state = state || "running"; this.currentTime = 0; this.sampleRate = 8000; this.destination = {}; log.contexts++; }
+    get currentTime() { return log.clock.ctx; }
+    constructor() { this.state = state || "running"; this.sampleRate = 8000; this.destination = {}; log.contexts++; }
     resume() { this.state = "running"; return Promise.resolve(); }
     suspend() { this.state = "suspended"; return Promise.resolve(); }
     createGain() { return node({ gain: param() }); }
@@ -35,7 +36,7 @@ function fakeContext(log, state) {
 }
 
 function load(opts = {}) {
-  const log = { contexts: 0, started: 0, fetched: [], timers: [], played: 0 };
+  const log = { contexts: 0, started: 0, fetched: [], timers: [], played: 0, sources: [], clock: { ctx: 0 } };
   let clock = 1000;
   const listeners = {};
   const document = {
@@ -60,7 +61,7 @@ function load(opts = {}) {
   const sandbox = { window, Date: { now: () => clock }, Math, Promise, Object, Number, isFinite, Error, RangeError, ArrayBuffer, Float32Array };
   vm.runInNewContext(code, sandbox);
   return {
-    audio: window.SealAudio, log, listeners, document,
+    audio: window.SealAudio, log, listeners, document, clock: log.clock,
     tick(ms = 5000) { clock += ms; },
     gesture() { (listeners.pointerup || []).forEach((fn) => fn()); },
     runTimers() { log.timers.splice(0).forEach((t) => t.fn && t.fn()); }
@@ -171,10 +172,115 @@ module.exports = (async function () {
     t.audio.music.setEnabled(false);
     ok(!t.audio.music.isPlaying(), "music off");
     t.audio.music.setEnabled(true);
+    await new Promise((r) => setImmediate(r));
     ok(t.audio.music.isPlaying(), "music back on");
     t.audio.music.stop();
     ok(!t.audio.music.isPlaying(), "music stopped");
     ok(t.log.timers.length === 0, "music needs no timers");
+  }
+
+  // ── music: tunes change, nothing plays twice, a missing file is silence ──
+  {
+    const settle = () => new Promise((r) => setImmediate(r));
+    const t = load();
+    const sources = () => t.log.sources.filter((s) => s.buffer && s.loop);
+    const ringing = () => sources().filter((s) => !s.stopped);
+    const mp3 = () => t.log.fetched.filter((u) => u.endsWith(".mp3")).join();
+    const calm = { level: 0.3, loopStart: 0.5, loopLength: 100 };
+    t.audio.music.setFile("a.mp3", calm);
+    t.audio.music.start();
+    ok(mp3() === "", "no music is loaded before the first tap");
+    t.gesture(); t.gesture();
+    t.audio.music.start(); t.audio.music.setFile("a.mp3", calm);
+    await settle();
+    t.gesture(); t.audio.music.start(); t.audio.music.setFile("a.mp3", calm);
+    ok(sources().length === 1 && mp3() === "a.mp3", "one tune, loaded once, however often it is asked for");
+    ok(sources()[0].loopStart === 0.5 && sources()[0].loopEnd === 100.5 && sources()[0].at === 0.5, "loops the marked part");
+
+    t.clock.ctx = 30;
+    t.audio.music.setFile("b.mp3", { level: 0.15, loopStart: 0.5, loopLength: 80 });
+    ok(ringing().length === 1 && t.audio.music.playing() === "a.mp3", "the old tune rings while the next one loads");
+    await settle();
+    ok(sources().length === 2 && ringing().length === 1 && t.audio.music.playing() === "b.mp3", "then crossfades to it");
+    ok(sources()[0].stopped > 30 + 1.4 && sources()[0].stopped < 30 + 2.1, "the old one stops after the fade, not at once");
+
+    t.clock.ctx = 40;
+    t.audio.music.setFile("a.mp3", calm);
+    await settle();
+    ok(mp3() === "a.mp3,b.mp3", "a file is downloaded once");
+    ok(sources()[2].at === 30.5, "a tune goes on where it stopped, got " + sources()[2].at);
+
+    // asked back before the other one arrived
+    t.audio.music.setFile("b.mp3", calm);
+    t.audio.music.setFile("a.mp3", calm);
+    await settle(); await settle();
+    ok(ringing().length === 1 && t.audio.music.playing() === "a.mp3", "a quick there and back leaves one tune");
+
+    t.audio.music.setEnabled(false);
+    ok(ringing().length === 0, "switched off: nothing rings");
+    t.audio.music.setEnabled(true);
+    await settle();
+    ok(ringing().length === 1, "switched on: one tune");
+
+    const gone = load({ fetchFails: true });
+    gone.audio.music.setFile("a.mp3", calm);
+    gone.audio.music.start();
+    gone.gesture();
+    await settle(); await settle();
+    gone.gesture(); gone.gesture();
+    await settle();
+    ok(!gone.audio.music.isPlaying() && gone.log.fetched.filter((u) => u === "a.mp3").length === 1, "a missing file: silence, not asked for on every tap");
+    ok(gone.audio.play("correct") === true, "effects still work without the music");
+    gone.tick(61000); gone.gesture();
+    ok(gone.log.fetched.filter((u) => u === "a.mp3").length === 2, "asked again later");
+
+    const local = load({ protocol: "file:" });
+    local.audio.music.setFile("a.mp3", calm); local.audio.music.start(); local.gesture();
+    ok(local.log.fetched.length === 0 && !local.audio.music.isPlaying(), "file://: silent, no fetch");
+  }
+
+  // ── which screen plays what, and the player's switch ──
+  {
+    const classes = new Set(), lucky = { hidden: true }, calls = {};
+    const music = { setEnabled: (v) => { calls.on = v; }, setFile: (f, o) => { calls.file = f; calls.level = o.level; calls.loop = o; }, start: () => {} };
+    const sandbox = {
+      state: { music: true, muted: false },
+      $: () => lucky,
+      setTimeout: () => {},
+      document: { addEventListener() {}, body: { classList: { contains: (c) => classes.has(c) } } },
+      window: { SealAudio: { music, setMuted() {}, setVolume() {} } }
+    };
+    vm.runInNewContext(gameSide, sandbox);
+    const at = (name) => { classes.clear(); if (name) classes.add(name); vm.runInContext("syncMusic()", sandbox); return { ...calls }; };
+    const calm = at(), mission = at("in-mission"), mini = at("in-mini");
+    lucky.hidden = false; const catching = at(); lucky.hidden = true;
+    ok(calm.file.endsWith("peaceful.mp3") && mission.file.endsWith("underwater.mp3"), "calm screens and missions have their own tunes");
+    ok(mission.level === calm.level / 2 && calm.level <= 0.35, "the mission is half as loud, and calm is low");
+    ok(mini.file === calm.file && mini.level === mission.level && catching.level === mini.level, "mini-games: the calm tune, quietly");
+    ok(calm.on === true, "music is on by default");
+    sandbox.state = { muted: false };
+    ok(at().on === true, "a state without the field plays");
+    sandbox.state = { music: false };
+    ok(at().on === false, "the switch turns it off");
+    sandbox.state = { music: true, muted: true };
+    ok(at().on === false, "mute turns it off too");
+    vm.runInContext("syncSound()", sandbox);
+    sandbox.state = { music: true };
+    vm.runInContext("syncSound()", sandbox);
+    ok(calls.on === true, "another player's settings apply with the sound settings");
+
+    // the loop lengths in js/audio.js against the files (constant bit rate MP3)
+    const tunes = [...gameSide.matchAll(/file:"(audio\/music\/[\w-]+\.mp3)",\s*loop:([\d.]+)/g)];
+    ok(tunes.length === 2, "two tunes");
+    for (const [, file, loop] of tunes) {
+      const data = fs.readFileSync(path.join(root, file));
+      const kbps = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+      const first = data.indexOf(0xff);
+      const seconds = (data.length - first) * 8 / (kbps[data[first + 2] >> 4] * 1000);
+      ok(Math.abs(seconds - (Number(loop) + 1)) < 0.2, file + " is its loop plus one second, got " + seconds);
+      ok(data.length <= 1.2e6, file + " is at most 1.2 MB, got " + data.length);
+      ok(fs.readFileSync(path.join(root, "audio", "LICENSES.md"), "utf8").includes("| " + path.basename(file) + " |"), "licence row for " + file);
+    }
   }
 
   // ── the game's side: one event, one sound; the player's mute and volume ──

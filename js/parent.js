@@ -171,7 +171,7 @@ function resetStatistics() {
 
 function newAdventure() {
   if (!confirm(t("confirmNewAdventure"))) return;
-  const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted };
+  const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted, music:state.music };
   // The same three lists have a part this version does not know (setAside in
   // saves.js): it belongs to the wardrobe and stays with it.
   const keptKeys = Object.keys(keep), was = state.setAside || {}, aside = {};

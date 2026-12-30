@@ -296,6 +296,16 @@ for (const [name, saved] of Object.entries(SAVES)) {
   check("a bad backup changes nothing", g.run("state.coins") === coins && g.stored()[0].state.coins === coins);
 }
 
+// ── Music switch: a new field, so old saves get it on; off stays off ────────
+{
+  const g = boot();
+  check("music: a save from before the switch has music on", g.load({ solved: 3, muted: false }).music === true);
+  check("music: switched off stays off", g.load({ solved: 3, music: false }).music === false);
+  check("music: a wrong type falls back to on", g.load({ solved: 3, music: "no" }).music === true);
+  g.run("state = defaultState(); state.music = false; state.onboarded = true; newAdventure();");
+  check("music: a new adventure keeps the switch", g.run("state.music") === false);
+}
+
 // ── 7. Economy: one campaign against what there is to buy (a loose bound) ────
 {
   const g = boot();

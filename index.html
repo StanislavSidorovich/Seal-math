@@ -507,7 +507,7 @@
 
   <!-- ═══ ABOUT / PRIVACY / CREDITS MODAL ═══ -->
   <div id="aboutModal" class="profile-modal-overlay" hidden role="dialog" aria-labelledby="aboutModalTitle">
-    <div class="profile-modal-box" style="max-width:420px;text-align:left;">
+    <div class="profile-modal-box" style="max-width:420px;text-align:left;max-height:calc(100vh - 16px);overflow-y:auto;">
       <h2 id="aboutModalTitle" class="profile-modal-title" style="text-align:center">🦭 Arctic Math Rescue</h2>
       <p style="color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 16px"><span data-i18n="titleTagline">Seal Adventure</span> · v<span id="aboutVersion">2.6</span></p>
 
@@ -522,6 +522,10 @@
         <p data-i18n="aboutFree">🐟 Free to play. No ads. No in-app purchases. All data stays on your device.</p>
         <label style="display:block;margin:14px 0 4px;font-weight:800;color:var(--deep)">🔊 <span data-i18n="volumeLabel">Volume</span></label>
         <input type="range" id="volumeSlider" min="0" max="100" step="5" style="width:100%">
+        <label style="display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;color:var(--deep);cursor:pointer">
+          <input type="checkbox" id="musicToggle" checked style="width:22px;height:22px;margin:0">
+          <span>🎵 <span data-i18n="musicLabel">Music</span></span>
+        </label>
         <p style="color:var(--muted);font-size:.85rem"><span data-i18n="aboutFeedback">For feedback:</span> <b>arcticlearningapp@gmail.com</b></p>
       </div>
 
@@ -537,6 +541,7 @@
         <p><b data-i18n="creditsDesign">Game Design &amp; Development</b><br><span data-i18n="creditsDesignWho">Stanislav (indie developer)</span></p>
         <p><b data-i18n="creditsArt">Art &amp; Characters</b><br><span data-i18n="creditsArtWho">SVG illustrations created for this project</span></p>
         <p><b data-i18n="creditsSound">Sound</b><br><span data-i18n="creditsSoundWho">Sound effects by Kenney (CC0) and Web Audio API</span></p>
+        <p><b data-i18n="creditsMusic">Music</b><br><span data-i18n="creditsMusicWho">“Peaceful theme” by pebonius, “Underwater theme” by Cleyton Kauffman (CC0, opengameart.org)</span></p>
         <p style="color:var(--muted);font-size:.85rem" data-i18n="creditsBuilt">Built with vanilla JavaScript, HTML &amp; CSS. No frameworks. 🧊</p>
         <p id="aboutDedication" data-i18n="dedication" style="margin-top:14px;padding-top:12px;border-top:1px solid #e0eef5;text-align:center;color:var(--deep);font-weight:800">For Sabrina ❤️</p>
       </div>
