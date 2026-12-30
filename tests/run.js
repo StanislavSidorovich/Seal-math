@@ -14,6 +14,7 @@ require("./i18n.test");
 require("./seal-rig.test");
 require("./seal-trip.test");
 require("./release26.test");
+require("./friends.test");
 require("./daily-path.test");
 require("./minigames.test");
 require("./saves.test");

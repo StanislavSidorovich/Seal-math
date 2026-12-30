@@ -20,8 +20,9 @@ function renderAlbum() {
       </div>` : "";
     const speciesLabel = currentLang === "ru" ? (animalSpeciesRu[a.id] || a.species) : a.species;
     const factLabel    = currentLang === "ru" ? (animalFactRu[a.id] || a.fact) : a.fact;
+    const home = worlds.find(w => w.bonusAnimal === a.id);   // a second friend: say where
     return `<article class="item-card ${rescued?"":"locked"}">${animalSvg(a.id)}<h3>${rescued?charName(a.name):t("hiddenFriend")}</h3>
-      <p>${rescued?`${speciesLabel}: ${factLabel}`:t("completeStory")}</p>
+      <p>${rescued?`${speciesLabel}: ${factLabel}`:t(home ? `findOnWorld${home.id}` : "completeStory")}</p>
       ${feedRow}</article>`;
   }).join("");
   const albumGrid = $("albumGrid");

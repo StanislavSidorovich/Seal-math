@@ -1130,6 +1130,7 @@ function renderQuest() {
   $("missionProgressText").textContent = done >= 5 ? t("islandComplete") : `${t("missionOf")} ${mission+1} / 5`;
   $("missionMeter").style.width  = `${done >= 5 ? 100 : 0}%`;
   $("nextRewardText").textContent = `${t("objective")}: ${details.objective}. ${t("rewardLabel")}: ${details.reward}.`;
+  if (w.bonusAnimal !== undefined && !state.animals.includes(w.bonusAnimal)) $("nextRewardText").textContent += ` ${t("secondFriend")}`;
   updateStartButton();
   const next = nextIslandOffer();
   if (next !== null) $("dialogBox").textContent = `${t("newIsland")}: ${t(`world${next}`)}!`;

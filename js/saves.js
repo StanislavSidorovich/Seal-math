@@ -291,6 +291,15 @@ function cleanState(saved) {
   return raw;
 }
 
+// The second friend of an island (worlds[].bonusAnimal) comes for all five of
+// its missions. Which of them a save has earned and does not have yet: a save
+// from before these friends, or a restored backup, gets them on load.
+function bonusFriendsDue(saved) {
+  const have = Array.isArray(saved?.animals) ? saved.animals.map(Number) : [];
+  return worlds.filter(w => w.bonusAnimal !== undefined && !have.includes(w.bonusAnimal)
+    && Number(saved?.missions?.[`w${w.id}`]) >= 5).map(w => w.bonusAnimal);
+}
+
 function loadProfileState(profile) {
   const base = defaultState();
   const raw  = cleanState(setUnknownAside(migrateState(profile.state)));
@@ -309,6 +318,7 @@ function loadProfileState(profile) {
   // gap into Time Played — this, not just backgrounded tabs, is the main
   // reason that stat could read in the thousands of minutes.
   merged.startedAt = Date.now();
+  merged.animals = [...merged.animals, ...bonusFriendsDue(merged)];
   return merged;
 }
 

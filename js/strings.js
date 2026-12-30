@@ -288,6 +288,10 @@ const STRINGS = {
     sealNudgeM0:"Find the clues! 🔍", sealNudgeM1:"Rescue a friend! 🆘",
     sealNudgeM2:"Gather supplies! 📦", sealNudgeM3:"Open the chest! 🎁",
     sealNudgeM4:"Calm the storm! 🌊",
+    // The second friend of an island: the locked album card and the quest panel.
+    findOnWorld5:"Finish all missions of Polar Academy to find this friend.",
+    findOnWorld6:"Finish all missions of Northern Kingdom to find this friend.",
+    secondFriend:"All 5 missions here: one more friend!",
   },
   ru: {
     // Fish Bay prototype (js/fishbay.js)
@@ -583,5 +587,8 @@ const STRINGS = {
     sealNudgeM0:"Ищем следы! 🔍", sealNudgeM1:"Спасаем друга! 🆘",
     sealNudgeM2:"Собираем припасы! 📦", sealNudgeM3:"Откроем сундук! 🎁",
     sealNudgeM4:"Успокоим бурю! 🌊",
+    findOnWorld5:"Пройди все миссии Полярной академии — и найдёшь этого друга.",
+    findOnWorld6:"Пройди все миссии Северного королевства — и найдёшь этого друга.",
+    secondFriend:"За все 5 миссий здесь — ещё один друг!",
   }
 };
