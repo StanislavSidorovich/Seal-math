@@ -15,8 +15,8 @@ function renderAlbum() {
     const rescued = state.animals.includes(a.id);
     const feeds   = (state.animalFeeds && state.animalFeeds[a.id]) || 0;
     const feedRow = rescued ? `<div class="feed-row">
-        <button class="feed-btn" data-feed="${a.id}" ${state.fish<FEED_COST?"disabled":""} aria-label="${currentLang==="ru"?`Покормить: ${charName(a.name)} — ${FEED_COST} рыбки`:`Feed ${a.name} — ${FEED_COST} fish`}">🐟 ${currentLang==="ru"?"Покормить":"Feed"} (${FEED_COST})</button>
-        ${feeds>0 ? `<span class="feed-count">${currentLang==="ru"?"Покормлен":"Fed"} ${feeds}×</span>` : ""}
+        <button class="feed-btn" data-feed="${a.id}" ${state.fish<FEED_COST?"disabled":""} aria-label="${currentLang==="ru"?`Покормить: ${charName(a.name)} — ${FEED_COST} рыбки`:`Feed ${a.name} — ${FEED_COST} fish`}"><span class="feed-fish" aria-hidden="true">🐟</span> ${currentLang==="ru"?"Покормить":"Feed"} (${FEED_COST})</button>
+        ${feeds>0 ? `<span class="feed-count">${currentLang==="ru"?ruGender(a.name,"Покормлен","Покормлена"):"Fed"} ${feeds}×</span>` : ""}
       </div>` : "";
     const speciesLabel = currentLang === "ru" ? (animalSpeciesRu[a.id] || a.species) : a.species;
     const factLabel    = currentLang === "ru" ? (animalFactRu[a.id] || a.fact) : a.fact;

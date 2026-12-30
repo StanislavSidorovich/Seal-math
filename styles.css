@@ -1084,6 +1084,8 @@ button { font: inherit; color: inherit; }
   padding: 8px 12px; font-weight: 1000; cursor: pointer; font-size: .92rem;
 }
 .feed-btn:disabled { background: #d6e4ea; cursor: default; }
+/* The blue fish is lost on mint: it gets a white spot of its own. */
+.feed-fish { display: inline-block; width: 1.5em; line-height: 1.5em; margin: -.2em 0; border-radius: 50%; background: #fff; text-align: center; }
 .feed-count { font-size: .82rem; font-weight: 800; color: var(--muted); }
 .achievement-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .achievement { min-height: 92px; }
