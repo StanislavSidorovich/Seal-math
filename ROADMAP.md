@@ -76,6 +76,7 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 ## Phase 0 — ship what is already queued
 
 - [x] Release to open testing: shipped as **2.5 (18)**, uploaded 26 Sep 2026.
+- [x] **2.7 (20)** approved and published to open testing, 30 Dec 2026. Production track is still empty.
 - [x] New store screenshots: `scripts/store-shots.mjs`, 2026-09 pack uploaded.
 - [x] Families / target audience / Data Safety: all green, 26 Sep 2026.
 
