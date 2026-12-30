@@ -300,17 +300,21 @@ const BUILDING_ART = [
   <ellipse cx="30" cy="54" rx="6" ry="3.500" fill="#ffaebb"/><ellipse cx="90" cy="54" rx="6" ry="3.500" fill="#ffaebb"/></g>
   <path d="M60 51V55M48 57Q54 64 60 56Q66 64 72 57" fill="none" stroke-width="2.600"/><path d="M53 47Q60 42 67 47Q65 53 60 53Q55 53 53 47Z" fill="#17324f" stroke-width="2"/>
   <path d="M42 54L28 50M42 58L30 60M78 54L92 50M78 58L90 60" fill="none" stroke-width="1.800"/>`,
-  // 4 Penguin Village: three houses round a penguin
-  `${townShadow(56)}<path d="M76 34V18H86V44Z" fill="url(#v3t-stone)"/><path d="M36 48H84V102H36Z" fill="url(#v3t-snow)"/>
-  <path d="M28 52L60 14L92 52Z" fill="url(#v3t-violet)"/><path d="M60 14L74 31Q68 30 66 35Q61 29 56 35Q52 30 46 31Z" fill="#fff" stroke="none"/><path d="M28 52L60 14L92 52Z" fill="none"/>
-  <circle cx="60" cy="43" r="5" fill="url(#v3t-yellow)" stroke-width="2.400"/>
-  <path d="M8 72H42V102H8Z" fill="url(#v3t-snow)"/><path d="M2 74L25 46L48 74Z" fill="url(#v3t-violet)"/><path d="M25 46L35 58Q31 57 29 62Q25 57 21 62Q18 57 15 58Z" fill="#fff" stroke="none"/><path d="M2 74L25 46L48 74Z" fill="none"/>
-  <path d="M78 72H112V102H78Z" fill="url(#v3t-snow)"/><path d="M72 74L95 46L118 74Z" fill="url(#v3t-violet)"/><path d="M95 46L105 58Q101 57 99 62Q95 57 91 62Q88 57 85 58Z" fill="#fff" stroke="none"/><path d="M72 74L95 46L118 74Z" fill="none"/>
-  <path d="M15 102V90C15 82 29 82 29 90V102ZM91 102V90C91 82 105 82 105 90V102Z" fill="url(#v3t-yellow)" stroke-width="2.600"/>
-  <g transform="translate(15 26) scale(.75)"><path d="M52 104H56M64 104H68" stroke="#ff9a3c" stroke-width="5"/>
+  // 4 Penguin Village: three huts apart, one up on a snow hill, a penguin with a chick
+  `${townShadow(56)}<path d="M10 103C30 98 30 57 50 56H72C90 57 92 98 112 103Z" fill="url(#v3t-stone)" stroke="none"/><path d="M27 85C33 70 36 57 50 56H72C84 57 88 72 93 84" fill="none" stroke="#8fb2d0" stroke-width="2"/>
+  <path d="M70 26V12H77V32Z" fill="url(#v3t-stone)" stroke-width="2.600"/><path d="M46 35H76V58H46Z" fill="url(#v3t-wall)"/>
+  <path d="M41 37L61 8L81 37Z" fill="url(#v3t-red)"/><path d="M61 8L71 21.5Q67.6 20.4 66 24.7Q61 18.8 56 24.7Q54.4 20.4 51 21.5Z" fill="#fff" stroke="none"/><path d="M41 37L61 8L81 37Z" fill="none"/>
+  <path d="M7 75H35V102H7Z" fill="url(#v3t-wall)"/>
+  <path d="M2 77L21 48L40 77Z" fill="url(#v3t-teal)"/><path d="M21 48L30.5 61.5Q27.3 60.4 25.8 64.7Q21 58.8 16.2 64.7Q14.7 60.4 11.5 61.5Z" fill="#fff" stroke="none"/><path d="M2 77L21 48L40 77Z" fill="none"/>
+  <path d="M89 79H113V102H89Z" fill="url(#v3t-wall)"/>
+  <path d="M84 81L101 55L118 81Z" fill="url(#v3t-yellow)"/><path d="M101 55L109.5 67Q106.6 66 105.2 69.9Q101 64.6 96.8 69.9Q95.4 66 92.5 67Z" fill="#fff" stroke="none"/><path d="M84 81L101 55L118 81Z" fill="none"/>
+  <path d="M55 58V48A6 6 0 0 1 67 48V58ZM14 102V90A7 7 0 0 1 28 90V102ZM95 102V91A6 6 0 0 1 107 91V102Z" fill="url(#v3t-yellow)" stroke-width="2.600"/>
+  <g transform="translate(12 30.500) scale(.7)"><path d="M52 104H56M64 104H68" stroke="#ff9a3c" stroke-width="5"/>
   <path d="M60 58C71 58 75 67 75 78V90C75 99 69 103 60 103C51 103 45 99 45 90V78C45 67 49 58 60 58Z" fill="url(#v3t-navy)"/>
   <path d="M60 70C66 63 72 69 69 77C73 86 70 99 60 99C50 99 47 86 51 77C48 69 54 63 60 70Z" fill="#fff" stroke="none"/>
-  <circle cx="55" cy="73" r="2.400" fill="#17324f" stroke="none"/><circle cx="65" cy="73" r="2.400" fill="#17324f" stroke="none"/><path d="M55.500 77H64.500L60 83Z" fill="url(#v3t-orange)" stroke-width="2"/></g>`,
+  <circle cx="55" cy="73" r="2.400" fill="#17324f" stroke="none"/><circle cx="65" cy="73" r="2.400" fill="#17324f" stroke="none"/><path d="M55.500 77H64.500L60 83Z" fill="url(#v3t-orange)" stroke-width="2"/></g>
+  <path d="M70 103H72M76 103H78" stroke="#ff9a3c" stroke-width="3"/><path d="M74 82C80 82 82 87 82 92C82 99 79 102 74 102C69 102 66 99 66 92C66 87 68 82 74 82Z" fill="url(#v3t-stone)" stroke-width="2.400"/>
+  <circle cx="71.500" cy="89" r="1.400" fill="#17324f" stroke="none"/><circle cx="76.500" cy="89" r="1.400" fill="#17324f" stroke="none"/><path d="M72 91.500H76L74 94.500Z" fill="url(#v3t-orange)" stroke-width="1.200"/>`,
   // 5 Harbor: a hut on a pier and a sailing boat
   `<path d="M4 95Q14 86 28 91T58 91T88 91T116 95Q112 108 60 108Q8 108 4 95Z" fill="url(#v3t-water)" stroke="none"/>
   <path d="M10 76V98M30 76V98M50 76V98" stroke-width="7"/><path d="M10 78V96M30 78V96M50 78V96" stroke="#a8693c" stroke-width="3"/>

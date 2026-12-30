@@ -78,6 +78,15 @@ check("typical slips are named in both languages", [...slips].filter(s => /[а-�
 check("a wrong model draws nothing", run(`Explain.plan({ topic:"add20", text:"8 + 5 = ?", answer:14 })`) === null);
 check("unknown text draws nothing", run(`Explain.plan({ topic:"add20", text:"?", answer:1 })`) === null);
 
+// ── A square grows row by row: every size the generator asks ─────────────────
+for (const lang of ["ru", "en"]) for (let x = 3; x <= 8; x++) {
+  setLang(lang);
+  const { steps } = run(`Explain.plan({ topic:"equations", text:"x × x = ${x * x}", answer:${x} })`);
+  const cells = s => s.items.filter(i => i.k === "cell").length, last = steps[steps.length - 1];
+  check(`${lang} ${x} × ${x}: rows are added until it is a square`, steps.map(cells).join() === [0, x, x * (x - 1), x * x].join(), steps.map(cells).join());
+  check(`${lang} ${x} × ${x}: the count beside the rows`, last.items.filter(i => /^c\d/.test(i.id)).map(i => +i.p.txt).join() === Array.from({ length: x }, (_, r) => (r + 1) * x).join());
+}
+
 // ── Typical slips ────────────────────────────────────────────────────────────
 {
   setLang("en");
