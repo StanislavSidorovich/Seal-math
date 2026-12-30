@@ -618,7 +618,7 @@ function startLuckyCatch() {
   choices.forEach((val, i) => {
     const label = labels ? labels[val] : val;
     const fish = document.createElement("button");
-    fish.className = "lucky-fish";
+    fish.className = String(label).length > 3 ? "lucky-fish word" : "lucky-fish";
     fish.innerHTML = FISH_SVG + `<span class="lucky-fish-num">${label}</span>`;
     fish.style.top = `${14 + i * 22}%`;
     fish.style.setProperty("--swim-dist", `${stageW + 140}px`);

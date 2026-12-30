@@ -739,6 +739,9 @@ button { font: inherit; color: inherit; }
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font-weight: 1000; font-size: .95rem; color: #3d2100; text-shadow: 0 1px 0 rgba(255,255,255,.6);
 }
+/* a word («Поровну») needs a bigger fish to sit on */
+.lucky-fish.word { width: 108px; height: 57px; }
+.lucky-fish.word .lucky-fish-num { font-size: .85rem; padding-right: 12px; }
 .lucky-fish.hooked {
   animation-play-state: paused;
   transform: scale(1.3);
