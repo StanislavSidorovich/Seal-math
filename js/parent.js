@@ -71,7 +71,7 @@ function renderDashboard() {
   const minutes     = Math.round((state.timePlayed+(Date.now()-state.startedAt)/1000)/60);
   // state.missions also holds the brief_* flags of the island briefings.
   const missionTotal= worlds.reduce((n, w) => n + completedMissions(w.id), 0);
-  const langDisplay = currentLang === "learn" ? "📖 Learning" : currentLang === "ru" ? "🇷🇺 Русский" : "🇺🇸 English";
+  const langDisplay = currentLang === "learn" ? "📖 EN·RU" : currentLang === "ru" ? "🇷🇺 Русский" : "🇬🇧 English";
 
   // S6: Accuracy ring
   const circ     = Math.PI * 2 * 34;

@@ -176,10 +176,10 @@ const dailyNarratives = [
   { who:"Pip",     text:"Pip needs help finding breakfast today. Answer 5 questions to fill the fish bowl!" },
   { who:"Nori",    text:"Nori spotted a storm cloud heading for the docks. Help secure everything in time!" },
   { who:"Bluebell",text:"Bluebell wants to teach you a new song. Solve 5 puzzles and learn the first verse!" },
-  { who:"Pebble",  text:"Pebble lost their favourite pebble in the snow. Can you help find it in 5 answers?" },
+  { who:"Pebble",  text:"Pebble lost their favorite pebble in the snow. Can you help find it in 5 answers?" },
   { who:"Miska",   text:"Miska set up an extra training session at the Academy. Show off your skills today!" },
   { who:"Nova",    text:"Nova is delivering supplies to the castle. Answer 5 questions and help carry the load!" },
-  { who:"Tumble",  text:"Tumble is practising for the Arctic Games. Be their training partner for 5 rounds!" }
+  { who:"Tumble",  text:"Tumble is practicing for the Arctic Games. Be their training partner for 5 rounds!" }
 ];
 // RU narratives, same order/index as dailyNarratives.
 const dailyNarrativesRu = [
@@ -187,9 +187,9 @@ const dailyNarrativesRu = [
   "Нори заметила грозовую тучу над пристанью. Помоги всё закрепить вовремя!",
   "Блюбелл хочет научить тебя новой песне. Реши 5 задач и выучи первый куплет!",
   "Пебл потерял любимый камушек в снегу. Поможешь найти его за 5 ответов?",
-  "Миска устроил дополнительную тренировку в Академии. Покажи сегодня, на что ты способен!",
+  "Миска устроил дополнительную тренировку в Академии. Покажи, что ты умеешь!",
   "Нова везёт припасы в замок. Реши 5 задач и помоги донести груз!",
-  "Тамбл готовится к Арктическим играм. Стань его напарником на 5 раундов!"
+  "Тамбл готовится к Арктическим играм. Реши 5 задач и помоги ему с тренировкой!"
 ];
 
 function topicLabel(topic) {
@@ -209,13 +209,13 @@ function topicLabel(topic) {
 function topicLabelRu(topic) {
   return {
     add10:"Сложение до 10", add20:"Сложение до 20", sub20:"Вычитание до 20",
-    add100:"Сложение до 100", sub100:"Вычитание до 100", carryBorrow:"Перенос и заём",
+    add100:"Сложение до 100", sub100:"Вычитание до 100", carryBorrow:"Переход через десяток",
     multiply:"Умножение", divide:"Деление", mixed:"Смешанные действия",
     missing:"Пропущенные числа", patterns:"Закономерности", logic:"Логическая задача",
-    equations:"Уравнение", word:"Задача", adaptive:"Адаптивный",
+    equations:"Уравнение", word:"Задача", adaptive:"Разные темы",
     add3:"Сложение трёх чисел", brackets:"Скобки", orderOfOps:"Порядок действий",
     fractions:"Дроби",
     twoStep:"Задачи в два действия", advEquations:"Сложные уравнения",
-    reverseMul:"Обратное умножение", fracCompare:"Сравнение дробей"
+    reverseMul:"Неизвестный множитель", fracCompare:"Сравнение дробей"
   }[topic] || "Математика";
 }

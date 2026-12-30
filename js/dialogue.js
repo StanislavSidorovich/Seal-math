@@ -8,7 +8,7 @@ const dialogueBank = {
     "If the wind gets loud, we answer with courage.",
     "A tiny clue is still a clue. Follow me!",
     "The wind smells like adventure today.",
-    "Three questions, then we're heroes.",
+    "A few more questions, then we're heroes.",
     "Ready? The island is watching.",
     "Sausage wiggles excitedly. Let's go!",
     "I hear a friend calling from somewhere out there.",
@@ -74,26 +74,26 @@ const dialogueBank = {
 // S9: RU mirror of dialogueBank — same keys/order, picked via speak() below.
 const dialogueBankRu = {
   before: [
-    "Смелость и закуски у меня с собой. Чаще закуски.",
+    "Беру с собой смелость и закуски. Закусок больше!",
     "Этот остров сегодня кажется другим. Давай осмотримся.",
     "Если ветер расшумится, мы ответим смелостью.",
     "Даже маленькая подсказка — это подсказка. За мной!",
     "Сегодня ветер пахнет приключениями.",
-    "Три вопроса — и мы герои.",
-    "Готов? Остров наблюдает.",
+    "Решим все задачи — и мы герои!",
+    "Ну что, в путь? Остров уже ждёт!",
     "Сосиска взволнованно ёрзает. Идём!",
     "Я слышу, как где-то там зовёт друг.",
     "Каждый верный ответ приближает спасательную лодку.",
     "Глубокий вдох. Мы справимся вместе.",
     "Буря оставила загадку — давай разгадаем её.",
     "Тёплые ласты, тёплое сердце. Спасём кого-нибудь!",
-    "Сегодня похоже на день золотой звезды."
+    "Сегодня точно день золотых звёзд!"
   ],
   correct: [
     "От этого снег засверкал!",
     "Сосиска радостно проскользил на животе!",
     "Спасательные нарты рванули вперёд.",
-    "Отличная мысль. Остров заметил.",
+    "Отличная мысль! Весь остров рад.",
     "Лёд засветился — отличный ответ!",
     "Рыбка подпрыгнула от радости!",
     "Сосиска хлопнул ластом! Превосходно.",
@@ -119,13 +119,13 @@ const dialogueBankRu = {
     "Сосиска кивает — это случается со всеми.",
     "Подумай немного — ты сможешь разобраться.",
     "Смелая попытка! Посмотри на правильный ответ.",
-    "Ошибки — это то, как мы учимся. У тебя получится."
+    "На ошибках учатся. У тебя получится!"
   ],
   town: [
-    "Сегодня в городе слышно больше шума.",
+    "Сегодня в городе шумно и весело.",
     "Кто-то заглянул на Рыбный рынок.",
     "Слышу всплеск возле гавани.",
-    "Спасённые друзья делают это место своим домом.",
+    "Спасённым друзьям здесь как дома.",
     "Смотри — Пип играет у маяка!",
     "Сегодня утром Блюбелл заметили у гавани.",
     "Новые друзья делают город живым.",
@@ -134,7 +134,7 @@ const dialogueBankRu = {
   reward: [
     "Сокровище приятнее, когда друзья в безопасности.",
     "Этот сундук ждал умного путешественника.",
-    "Городу досталась новая искра!",
+    "Город стал ещё красивее!",
     "Награды, заработанные доброй душой, — самые лучшие.",
     "Сосиска заслужил это. Каждый ответ был важен.",
     "Смотри, на что способны смелость и ум!",
@@ -218,7 +218,7 @@ const ISLAND_BRIEFINGS_RU = {
   4: [
     { visual:"🔮", title:"Числовые закономерности", body:"Закономерность повторяется или растёт одинаково каждый раз. Найди правило и угадай следующее число!", example:"2, 4, 8, 16, ?  →  Каждое число удваивается  →  32" },
     { visual:"🐙", title:"Сначала скобки!", body:"Всегда сначала решай то, что внутри скобок (   ), а потом всё остальное.", example:"(3 + 4) × 2  →  7 × 2  →  14" },
-    { visual:"🧠", title:"Сравнение и среднее число", body:"Чтобы найти самое большое число, сравни все числа и выбери наибольшее. Чтобы найти середину (медиану), расставь все числа по порядку от меньшего к большему — число посередине и есть медиана.", example:"8, 20, 12  →  по порядку: 8, 12, 20  →  середина = 12" },
+    { visual:"🧠", title:"Сравнение и число посередине", body:"Чтобы найти самое большое число, сравни все числа и выбери наибольшее. Чтобы найти число посередине, расставь все числа по порядку, от меньшего к большему. Такое число называют медианой.", example:"8, 20, 12  →  по порядку: 8, 12, 20  →  посередине 12" },
   ],
   5: [
     { visual:"🔭", title:"Уравнения с x", body:"x — это таинственное число. Чтобы найти его, сделай противоположное действие с обеих сторон.", example:"x + 7 = 15  →  x = 15 - 7  →  x = 8" },
@@ -242,7 +242,7 @@ const SMART_HINTS = {
   add100:     { title:"Tens then ones", text:"Add the tens column first, then the ones column.", example:"46 + 32  →  40+30=70,  6+2=8  →  78" },
   sub100:     { title:"Count up method", text:"Count up from the smaller number to the bigger one.", example:"73 - 48  →  48→50 (+2),  50→73 (+23)  →  25" },
   carryBorrow:{ title:"Line them up", text:"Keep ones under ones, tens under tens. Carry or borrow when a column is over 9 or needs more.", example:"57 + 36:  7+6=13, write 3 carry 1, 5+3+1=9  →  93" },
-  multiply:   { title:"Groups of", text:"Multiplication = equal groups. Draw the groups if it helps!", example:"3 × 5 = three groups of five = 5+5+5 = 15" },
+  multiply:   { title:"Equal groups", text:"Multiplication = equal groups. Draw the groups if it helps!", example:"3 × 5 = three groups of five = 5+5+5 = 15" },
   divide:     { title:"Use times tables", text:"Think: which multiplication gives you that number?", example:"24 ÷ 6 = ?  →  6 × ? = 24  →  4" },
   reverseMul: { title:"Divide to find it", text:"To find the missing factor, divide the product by the number you know.", example:"? × 7 = 42  →  42 ÷ 7 = 6" },
   missing:    { title:"Subtract to find it", text:"The missing number = big number minus the number you know.", example:"9 + ☐ = 16  →  16 - 9 = 7" },
@@ -250,8 +250,8 @@ const SMART_HINTS = {
   logic:      { title:"Compare step by step", text:"Compare just two things at a time. Then compare the winner with the next.", example:"A > B,  B > C  →  A is the biggest" },
   equations:  { title:"Do the opposite", text:"Addition and subtraction are opposites. So are × and ÷. Use the opposite to isolate x.", example:"x + 9 = 14  →  x = 14 - 9  →  x = 5" },
   advEquations:{ title:"Isolate x", text:"Whatever is done to x, undo it on both sides of the equals sign.", example:"3 × x = 21  →  x = 21 ÷ 3  →  x = 7" },
-  fractions:  { title:"Denominator = pieces", text:"The bottom number tells you how many equal pieces the whole is cut into.", example:"¼ of 20  →  20 ÷ 4  →  5 pieces" },
-  fracCompare:{ title:"Same-size slices", text:"Bigger denominator = smaller slices. Think of a pizza cut into 2 vs 8 pieces.", example:"½ > ¼  because halves are bigger slices than quarters" },
+  fractions:  { title:"Bottom number = pieces", text:"The bottom number tells you how many equal pieces the whole is cut into.", example:"¼ of 20  →  20 ÷ 4  →  5" },
+  fracCompare:{ title:"More pieces, smaller slices", text:"A bigger bottom number means smaller slices. Think of a pizza cut into 2 vs 8 pieces.", example:"½ > ¼  because halves are bigger slices than quarters" },
   twoStep:    { title:"One step at a time", text:"Don't rush! Solve the FIRST part, write down the answer, then solve the SECOND part.", example:"Start: 15 fish.  Step 1: give 4 away → 11.  Step 2: catch 7 more → 18" },
   word:       { title:"Underline the numbers", text:"Read slowly. Underline every number. Then decide: add, subtract, multiply or divide?", example:"\"3 boats, 6 fish each\" → 3 × 6 = 18 total fish" },
   orderOfOps: { title:"× and ÷ go first", text:"Always do multiplication and division BEFORE addition and subtraction — left to right.", example:"2 + 3 × 4  →  2 + 12  →  14  (not 20!)" },
@@ -265,17 +265,17 @@ const SMART_HINTS_RU = {
   add100:     { title:"Сначала десятки, потом единицы", text:"Сложи сначала десятки, потом единицы.", example:"46 + 32  →  40+30=70,  6+2=8  →  78" },
   sub100:     { title:"Метод счёта вперёд", text:"Считай от меньшего числа к большему.", example:"73 - 48  →  48→50 (+2),  50→73 (+23)  →  25" },
   carryBorrow:{ title:"Выстрой в столбик", text:"Единицы под единицами, десятки под десятками. Переноси или занимай, когда в столбце больше 9 или не хватает.", example:"57 + 36:  7+6=13, пишем 3, переносим 1, 5+3+1=9  →  93" },
-  multiply:   { title:"Группы по", text:"Умножение — это равные группы. Нарисуй группы, если это поможет!", example:"3 × 5 = три группы по пять = 5+5+5 = 15" },
+  multiply:   { title:"Равные группы", text:"Умножение — это равные группы. Нарисуй группы, если это поможет!", example:"3 × 5 = три группы по пять = 5+5+5 = 15" },
   divide:     { title:"Вспомни таблицу умножения", text:"Подумай: какое умножение даёт это число?", example:"24 ÷ 6 = ?  →  6 × ? = 24  →  4" },
-  reverseMul: { title:"Дели, чтобы найти", text:"Чтобы найти неизвестный множитель, раздели произведение на известное число.", example:"? × 7 = 42  →  42 ÷ 7 = 6" },
-  missing:    { title:"Вычитай, чтобы найти", text:"Пропущенное число = большое число минус известное число.", example:"9 + ☐ = 16  →  16 - 9 = 7" },
+  reverseMul: { title:"Найди делением", text:"Чтобы найти неизвестный множитель, раздели произведение на известное число.", example:"? × 7 = 42  →  42 ÷ 7 = 6" },
+  missing:    { title:"Найди вычитанием", text:"Пропущенное число = большое число минус известное число.", example:"9 + ☐ = 16  →  16 - 9 = 7" },
   patterns:   { title:"Найди правило", text:"Посмотри, как меняется каждое число. Это +что-то? ×что-то?", example:"3, 6, 12, 24…  каждое ×2  →  дальше 48" },
   logic:      { title:"Сравнивай по шагам", text:"Сравнивай только два числа за раз. Потом сравни победителя со следующим.", example:"A > B,  B > C  →  A самое большое" },
   equations:  { title:"Делай наоборот", text:"Сложение и вычитание — противоположности. Умножение и деление тоже. Используй обратное действие, чтобы найти x.", example:"x + 9 = 14  →  x = 14 - 9  →  x = 5" },
   advEquations:{ title:"Найди x", text:"Что бы ни делали с x, отмени это действие с обеих сторон от знака равенства.", example:"3 × x = 21  →  x = 21 ÷ 3  →  x = 7" },
-  fractions:  { title:"Знаменатель = частей", text:"Нижнее число показывает, на сколько равных частей разделено целое.", example:"¼ от 20  →  20 ÷ 4  →  5 частей" },
-  fracCompare:{ title:"Одинаковые по размеру дольки", text:"Чем больше знаменатель — тем меньше дольки. Представь пиццу, разрезанную на 2 и на 8 кусков.", example:"½ > ¼  потому что половинки крупнее четвертинок" },
-  twoStep:    { title:"Шаг за шагом", text:"Не спеши! Реши ПЕРВУЮ часть, запиши ответ, потом реши ВТОРУЮ часть.", example:"Было: 15 рыбок.  Шаг 1: отдал 4 → 11.  Шаг 2: поймал ещё 7 → 18" },
+  fractions:  { title:"Смотри на нижнее число", text:"Нижнее число показывает, на сколько равных частей разделено целое.", example:"¼ от 20  →  20 ÷ 4  →  5" },
+  fracCompare:{ title:"Больше частей — меньше кусок", text:"Чем больше число внизу, тем меньше кусок. Представь пиццу, разрезанную на 2 и на 8 кусков.", example:"½ > ¼  потому что половинки крупнее четвертинок" },
+  twoStep:    { title:"Шаг за шагом", text:"Не спеши! Реши ПЕРВУЮ часть, запиши ответ, потом реши ВТОРУЮ часть.", example:"Было: 15 рыбок.  Шаг 1: отдали 4 → 11.  Шаг 2: поймали ещё 7 → 18" },
   word:       { title:"Подчеркни числа", text:"Читай медленно. Подчеркни каждое число. Потом реши: сложить, вычесть, умножить или разделить?", example:"«3 лодки, по 6 рыбок» → 3 × 6 = 18 рыбок всего" },
   orderOfOps: { title:"× и ÷ идут первыми", text:"Всегда выполняй умножение и деление ПЕРЕД сложением и вычитанием — слева направо.", example:"2 + 3 × 4  →  2 + 12  →  14  (а не 20!)" },
   brackets:   { title:"Сначала скобки — всегда", text:"Всё, что внутри (   ), нужно решить раньше того, что снаружи.", example:"(6 + 2) × 3  →  8 × 3  →  24" },
@@ -385,16 +385,16 @@ const RESCUE_DIALOGUES = {
 };
 // S8: RU mirror — same characters/keys/order, picked via rescueDialoguesFor().
 const RESCUE_DIALOGUES_RU = {
-  Pip:           ["Спасибо, {name}! Я думал, что этот лёд никогда не растает!", "Ты пришёл сюда ради меня? Ты потрясающий, {name}!", "Мои ласты замёрзли, но сердце греется — благодаря тебе!"],
-  Nori:          ["Рыбки в безопасности благодаря тебе, {name}!", "{name}! Ты решил все задачи — я знала, что ты справишься!", "Я так долго ждала. Спасибо тебе, смелый путешественник!"],
-  Bluebell:      ["БУУУХ! (Это по-китовьи значит СПАСИБО, {name}!)", "Весь океан услышал твои умные ответы!", "Ты лучший математик Арктики, {name}!"],
-  Pebble:        ["Парад пингвинов снова может шагать!", "{name}, твой мозг больше этого айсберга!", "Я считал каждый твой ответ — ты был великолепен!"],
-  Octo:          ["Твои вычисления… *поправляет очки* …безупречны.", "Я проверил 847 путешественников. Ты, {name}, особенный.", "Восхитительно! Юный математик с настоящим талантом!"],
-  Miska:         ["Ты прошёл испытание Полярной академии, {name}!", "Я никогда не видел такой решительности. Ты заслужил это!", "У Арктики новый чемпион. Добро пожаловать в академию!"],
-  Nova:          ["{name}! Я три раза обежал остров от радости!", "Мой бивень показывает на самого умного в Арктике — на тебя!", "Ты нашёл меня! Я прятался, но, честно говоря… я так рад."],
-  Tumble:        ["ШЛЁП! Это я прыгаю от радости, {name}!", "Я плыл сюда на льдине, ожидая героя вроде тебя!", "Морские выдры будут вечно петь песни о {name}!"],
-  Wally:         ["У меня даже усы дрожат от радости, {name}!", "Я держался бивнями за льдину и ждал. Ты пришёл, {name}!", "Большое спасибо от большого моржа, {name}!"],
-  Frost:         ["Лисий нюх чувствует умный ум — а твой самый умный!", "Ты нашёл меня, {name}! Белого песца на белом снегу!", "Мой хвост так и машет тебе, {name}!"],
+  Pip:           ["Спасибо, {name}! Я думал, что этот лёд никогда не растает!", "Весь этот путь — ради меня? Вот это да, {name}!", "Мои ласты замёрзли, но сердце греется — благодаря тебе!"],
+  Nori:          ["Рыбки в безопасности благодаря тебе, {name}!", "{name}! Все задачи решены! Я знала, что у тебя получится!", "Я так долго ждала. Спасибо тебе за смелость!"],
+  Bluebell:      ["БУУУХ! (Это по-китовьи значит СПАСИБО, {name}!)", "Весь океан услышал твои умные ответы!", "Лучше тебя в Арктике никто не считает, {name}!"],
+  Pebble:        ["Парад пингвинов снова может шагать!", "{name}, ума у тебя — целый айсберг!", "Я считал каждый твой ответ — просто блеск!"],
+  Octo:          ["Твои вычисления… *поправляет очки* …безупречны.", "Я проверил 847 путешественников. Но такая умная голова — первая, {name}!", "Восхитительно! У тебя настоящий талант к математике!"],
+  Miska:         ["Испытание Полярной академии пройдено, {name}!", "Я никогда не видел такого упорства. Это твоя победа!", "Вся Арктика гордится тобой. Добро пожаловать в академию!"],
+  Nova:          ["{name}! Я три раза проплыл вокруг острова от радости!", "Мой бивень всегда показывает на самых умных. Сейчас — на тебя!", "Ура, меня нашли! Я прятался, но, честно говоря… я так рад."],
+  Tumble:        ["ШЛЁП! Это я прыгаю от радости, {name}!", "Я плыл на льдине и ждал как раз тебя!", "{name}, морские выдры сложат о тебе песню!"],
+  Wally:         ["У меня даже усы дрожат от радости, {name}!", "Я держался бивнями за льдину и ждал. И вот ты здесь, {name}!", "Большое спасибо от большого моржа, {name}!"],
+  Frost:         ["Мой нос сразу чует умную голову. Твоя — самая умная!", "{name}, как тебе удалось найти белого песца на белом снегу?", "Мой хвост так и машет тебе, {name}!"],
 };
 
 // S5: briefingNext handler (avoids naming conflict with DOM element id)
@@ -413,10 +413,10 @@ function dialogFor(world, mission) {
   // "the town" (it read "build the the town" once every building was up).
   // RU quotes a building's name but not the plain word «город».
   const buildLabel = nb ? buildingName(nb) : (currentLang === "ru" ? "город" : "town");
-  const buildLabelRu = nb ? `«${buildLabel}»` : buildLabel;
+  const buildLabelRu = nb ? `здание «${buildLabel}»` : buildLabel;
   const linesEn = [
     `${who}: I hear something out there, Sausage — almost like a tiny cry on the wind. Let's follow the clues.`,
-    `${who}: Over here! I'm stuck and so cold... three good answers and that sled will reach me!`,
+    `${who}: Over here! I'm stuck and so cold... five good answers and that sled will reach me!`,
     `${who}: Phew, thank you! Let's help build the ${buildLabel} for whoever the storm scattered next.`,
     `${who}: I spotted something shiny while I was waiting to be found. Let's dig it out together!`,
     `${who}: One more push, Sausage. After this, the storm that scattered us all will finally rest.`
@@ -424,7 +424,7 @@ function dialogFor(world, mission) {
   const g = (he, she) => ruGender(world.character, he, she);
   const linesRu = [
     `${who}: Я что-то слышу, Сосиска, — будто тихий зов на ветру. Пойдём по следам.`,
-    `${who}: Я тут! ${g("Застрял и так замёрз", "Застряла и так замёрзла")}... три верных ответа — и нарты доберутся до меня!`,
+    `${who}: Я тут! ${g("Застрял и так замёрз", "Застряла и так замёрзла")}... пять верных ответов — и нарты доберутся до меня!`,
     `${who}: Уф, спасибо! Поможем построить ${buildLabelRu} для тех, кого буря разбросала вслед за мной.`,
     `${who}: Я ${g("заметил", "заметила")} что-то блестящее, пока ${g("ждал", "ждала")} спасения. Давай выкопаем это вместе!`,
     `${who}: Ещё немного, Сосиска. После этого буря, что разбросала всех нас, наконец утихнет.`

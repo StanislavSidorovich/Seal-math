@@ -35,8 +35,8 @@ const wordTemplates = [
       ? { text:`На маяке ${ruN(a,"candle")}. Во время бури из них погасло ${b}. Сколько свечей всё ещё горит?`, answer:a-b, hint:"Отними погасшие свечи." }
       : { text:`The lighthouse had ${a} candles. ${b} burned out during the storm. How many are still lit?`, answer:a-b, hint:"Subtract the candles that went out." } },
   { op:"sub", make:(a,b,ch,isRu) => isRu
-      ? { text:`На этой неделе кита «видели» ${ruN(a,"time")}. Из них просто облаком оказались: ${b}. Сколько раз видели настоящего кита?`, answer:a-b, hint:"Отними ложные наблюдения." }
-      : { text:`A whale was spotted ${a} times this week, but ${b} sightings were just clouds. Real sightings?`, answer:a-b, hint:"Take away the false sightings." } },
+      ? { text:`«Вижу кита!» — крикнули ${ruN(a,"time")}. Но ${ruN(b,"time")} это было просто облако. Сколько раз видели настоящего кита?`, answer:a-b, hint:"Отними те разы, когда это было облако." }
+      : { text:`A whale was spotted ${a} times this week, but ${b} sightings were just clouds. Real sightings?`, answer:a-b, hint:"Take away the clouds." } },
   // Multiplication
   { op:"mul", make:(a,b,ch,isRu) => isRu
       ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"basket")}, и в каждой по ${ruN(b,"fish")}. Сколько рыбок всего?`, answer:a*b, hint:"Равные группы — умножай!" }
@@ -48,7 +48,7 @@ const wordTemplates = [
       ? { text:`Сосиска съезжает с горки ${ruN(a,"time")} в день, и так ${ruN(b,"day")} подряд. Сколько всего раз он съехал?`, answer:a*b, hint:"Каждый день одинаковое количество." }
       : { text:`Sausage slides down the hill ${a} times a day for ${b} days. How many slides total?`, answer:a*b, hint:"Same amount each day." } },
   { op:"mul", make:(a,b,ch,isRu) => isRu
-      ? { text:`Есть ${a} иглу, и в каждом живёт по ${b} тюленей. Сколько тюленей всего?`, answer:a*b, hint:"Умножь, чтобы сосчитать равные группы." }
+      ? { text:`Есть ${a} иглу, и в каждом живёт по ${ruN(b,"seal")}. Сколько тюленей всего?`, answer:a*b, hint:"Умножь, чтобы сосчитать равные группы." }
       : { text:`There are ${a} igloos with ${b} seals living in each one. How many seals in total?`, answer:a*b, hint:"Multiply to count equal groups." } },
   // Division
   { op:"div", make:(a,b,ch,isRu) => isRu
@@ -287,7 +287,7 @@ function generateProblem(topic) {
         () => { const d=rand(4)+2; const whole=d*(rand(5)+1);
           const partRu = ["","","половина","треть","четверть","пятая часть","шестая часть"][d] || `1/${d}`;
           const partEn = ["","","half","third","quarter","fifth","sixth"][d] || `1/${d}`;
-          return { text: isRu ? `${whole} ÷ ${d} = ? (одна ${partRu} от ${whole})` : `${whole} ÷ ${d} = ? (one ${partEn} of ${whole})`, answer:whole/d, hint: isRu ? `Раздели ${whole} на ${d} равных групп.` : `Divide ${whole} into ${d} equal groups.` }; },
+          return { text: isRu ? `${whole} ÷ ${d} = ? (одна ${partRu} от ${whole})` : `${whole} ÷ ${d} = ? (one ${partEn} of ${whole})`, answer:whole/d, hint: isRu ? `Раздели ${whole} на ${d} ${ruForm(d, ["равную группу","равные группы","равных групп"])}.` : `Divide ${whole} into ${d} equal groups.` }; },
         () => { const whole=3*(rand(6)+1); return { text: isRu ? `⅓ от ${whole} = ?` : `⅓ of ${whole} = ?`, answer:whole/3, hint: isRu ? "Раздели на 3, чтобы найти одну треть." : "Divide by 3 to find one third." }; }
       ];
       const ff = fracForms[Math.floor(Math.random()*fracForms.length)]();
@@ -322,7 +322,7 @@ const twoStepTemplates = [
     : { text:`Sausage caught ${a} fish. He gave ${b} to ${ch}. Then he caught ${c} more. How many fish does he have now?`,   answer:a-b+c, hint:`First subtract the fish given away, then add the new ones.` },
   (a,b,c,ch,isRu) => isRu
     ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"snowball")}. Растаяло на солнце: ${b}. Потом слепили ещё: ${c}. Сколько снежков теперь?`, answer:a-b+c, hint:`Отними растаявшие, потом прибавь новые.` }
-    : { text:`${ch} had ${a} snowballs. ${b} melted in the sun. Then she made ${c} new ones. How many snowballs now?`,        answer:a-b+c, hint:`Subtract the melted ones, then add the new ones.` },
+    : { text:`${ch} had ${a} snowballs. ${b} melted in the sun. Then ${ch} made ${c} new ones. How many snowballs now?`,        answer:a-b+c, hint:`Subtract the melted ones, then add the new ones.` },
   (a,b,c,ch,isRu) => isRu
     ? { text:`На льду ${ruN(a,"penguin")}. Из них в воду нырнуло ${b}. Потом приплыло ещё ${c}. Сколько пингвинов сейчас?`, answer:a-b+c, hint:`Отними тех, кто уплыл, потом прибавь новых.` }
     : { text:`There were ${a} penguins on the ice. ${b} dived away. Then ${c} more arrived. How many penguins are there?`,    answer:a-b+c, hint:`Take away those that left, then add the arrivals.` },
@@ -337,10 +337,10 @@ const twoStepTemplates = [
     : { text:`The boat had ${a} crates. It dropped off ${b} at the dock and picked up ${c} new ones. How many crates now?`,  answer:a-b+c, hint:`Subtract the crates dropped off, add the new ones.` },
   // multiply then add
   (a,b,c,ch,isRu) => isRu
-    ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"basket")}, в каждой по ${ruN(b,"fish")}. На берегу нашлось ещё ${ruN(c,"fish")}. Сколько рыбок всего?`, answer:a*b+c, hint:`Умножь, чтобы найти рыбок в корзинах, потом прибавь лишних.` }
-    : { text:`${ch} has ${a} baskets with ${b} fish each. She finds ${c} more fish on the shore. How many fish in total?`,   answer:a*b+c, hint:`Multiply to find fish in baskets, then add the extra ones.` },
+    ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"basket")}, в каждой по ${ruN(b,"fish")}. На берегу нашлось ещё ${ruN(c,"fish")}. Сколько рыбок всего?`, answer:a*b+c, hint:`Сначала умножь, потом прибавь рыбок с берега.` }
+    : { text:`${ch} has ${a} baskets with ${b} fish each. There are ${c} more fish on the shore. How many fish in total?`,   answer:a*b+c, hint:`Multiply to find fish in baskets, then add the extra ones.` },
   (a,b,c,ch,isRu) => isRu
-    ? { text:`${ruN(a,"boat")}, и в каждой по ${ruN(b,"penguin")}. Потом на борт запрыгнуло ещё ${c}. Сколько пингвинов всего?`, answer:a*b+c, hint:`Сначала умножь, потом прибавь лишних пингвинов.` }
+    ? { text:`${ruN(a,"boat")}, и в каждой по ${ruN(b,"penguin")}. Потом на борт запрыгнуло ещё ${c}. Сколько пингвинов всего?`, answer:a*b+c, hint:`Сначала умножь, потом прибавь тех, кто запрыгнул.` }
     : { text:`There are ${a} boats with ${b} penguins each. ${c} more penguins jump aboard. How many penguins total?`,       answer:a*b+c, hint:`Multiply first, then add the extra penguins.` },
   // add then multiply
   (a,b,c,ch,isRu) => isRu

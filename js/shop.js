@@ -29,7 +29,7 @@ function buyItem(id) {
     equipWithZoneCheck(item);
     playSound("coin");
     react("excited");
-    toast(`${shopName(item)} ${t("unlockedAndEquipped")}`);
+    toast(t("unlockedAndEquipped").replace("{name}", shopName(item)));
     checkAchievements();
     save();
     renderAll();

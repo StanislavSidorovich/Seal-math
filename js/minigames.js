@@ -352,7 +352,7 @@ function startTreasureHunt() {
           const bonus = 3;
           state.coins += bonus;
           playSound("coin");
-          toast(currentLang === "ru" ? `Нашёл! +${ruN(bonus,"coin")} 🎁` : `Found it! +${bonus} coins 🎁`);
+          toast(currentLang === "ru" ? `Нашлось! +${ruN(bonus,"coin")} 🎁` : `Found it! +${bonus} coins 🎁`);
           renderHeader();
           if (miniGameTimer) clearTimeout(miniGameTimer);
           miniGameTimer = setTimeout(() => finishMiniGame(3, "treasure"), 1400);
