@@ -30,10 +30,8 @@ for (const lang of ["ru", "en"]) {
         const cases = run(`Array.from({ length: 60 }, () => { const p = generateProblem(${JSON.stringify(topic)}); const m = Explain.modelOf(p);
           return { p, m, plan: Explain.plan(p), lines: m ? wrongAnswers(p).map(v => Explain.slipOf(m, v)) : [] }; })`);
         for (const { p, m, plan, lines } of cases) {
-          if (!plan) {   // the generator sometimes gives away 12 out of 11
-            if (!(topic === "twoStep" && p.about.tpl < 6 && p.about.nums[0] < p.about.nums[1])) note("has a picture", p);
-            continue;
-          }
+          if (!plan) { note("has a picture", p); continue; }
+          if (topic === "twoStep" && p.about.tpl < 6 && p.about.nums[0] <= p.about.nums[1]) note("spends less than there is", p);
           kinds[m.op] = (kinds[m.op] || 0) + 1;
           const steps = plan.steps, last = steps[steps.length - 1];
           if (steps.length < 2 || steps.length > 4) note("2 to 4 steps", p, steps.length);
