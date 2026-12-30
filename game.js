@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════════════════
 const SAVE_KEY        = "sausage-arctic-math-save-v1";  // legacy (migration)
 const PROFILES_KEY    = "sausage-profiles-v1";
+const DAMAGED_KEY     = "sausage-profiles-damaged";     // raw text of a profile list we could not read in full
 const ACTIVE_KEY      = "sausage-active-profile";
 const APP_LANG_KEY    = "sausage-app-lang";
 const MAX_PROFILES    = 20;
@@ -14,6 +15,12 @@ const PROFILE_EMOJIS  = ["🦭","🐧","🐻","🦊","🐳","🦁","🐼","🦋"
 // android/app/build.gradle — it sat at 1.0.0 through five releases (QA M-05),
 // which made every user-reported "I'm on version X" untrustworthy.
 const GAME_VERSION = "2.6";
+
+// Version of the SAVED DATA, not of the game: raise it only when the meaning of
+// something already saved changes, and add the step to MIGRATIONS. A plain new
+// field needs only a default in defaultState(). Saves up to 2.6 carry no number
+// and count as version 0.
+const SAVE_VERSION = 2;
 
 // ─── Learning Mode (lang = "learn") ─────────────────────────────────────────
 // Shows English + Russian translation below every string.
@@ -549,11 +556,38 @@ function generateWordProblem(level) {
 
 // ─── Profile helpers ──────────────────────────────────────────────────────────
 function loadProfiles() {
+  let text = null, raw = null;
+  try { text = localStorage.getItem(PROFILES_KEY); } catch {}
+  if (!text) return null;
+  try { raw = JSON.parse(text); } catch { keepDamagedCopy(text); return null; }
+  if (raw === null) return null;
+  if (!Array.isArray(raw)) { keepDamagedCopy(text); return null; }
+  const list = raw.map(repairProfile).filter(Boolean);
+  if (list.length !== raw.length || list.some((p, i) => p !== raw[i])) keepDamagedCopy(text);
+  return list.length > 0 ? list : null;
+}
+
+// The next saveProfiles() overwrites whatever could not be read, so its text is
+// put aside first. The earliest copy is never replaced; a later one goes to
+// "-last", so repeated damage cannot fill the storage.
+function keepDamagedCopy(text) {
   try {
-    const raw = JSON.parse(localStorage.getItem(PROFILES_KEY) || "null");
-    if (Array.isArray(raw) && raw.length > 0) return raw;
+    const first = localStorage.getItem(DAMAGED_KEY);
+    if (first === text) return;
+    localStorage.setItem(first === null ? DAMAGED_KEY : DAMAGED_KEY + "-last", text);
   } catch {}
-  return null;
+}
+
+// One damaged profile must not take the others down. A good profile comes back
+// as the same object; a repairable one as a new object; anything else as null.
+function repairProfile(p) {
+  if (!isPlainObject(p)) return null;
+  const fix = {};
+  if (typeof p.id !== "string" || !p.id) fix.id = typeof p.id === "number" ? String(p.id) : newProfileId();
+  if (typeof p.name !== "string")  fix.name  = "Player";
+  if (typeof p.emoji !== "string") fix.emoji = "🦭";
+  if (!isPlainObject(p.state))     fix.state = {};
+  return Object.keys(fix).length ? { ...p, ...fix } : p;
 }
 
 function saveProfiles(profiles) {
@@ -596,9 +630,11 @@ function setAppLang(lang) {
   try { localStorage.setItem(APP_LANG_KEY, lang); } catch {}
 }
 
+function newProfileId() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
 function createProfile(name, emoji) {
   return {
-    id:        Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    id:        newProfileId(),
     name:      name || "Player",
     emoji:     emoji || "🦭",
     createdAt: Date.now(),
@@ -610,25 +646,11 @@ function createProfile(name, emoji) {
 
 // Migrate old single save → first profile
 function migrateOldSave() {
-  const raw = localStorage.getItem(SAVE_KEY);
-  if (!raw) return null;
   try {
-    const oldState = JSON.parse(raw);
-    if (!oldState || typeof oldState !== "object") return null;
+    const oldState = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (!isPlainObject(oldState)) return null;
     const profile = createProfile("Player 1", "🦭");
-    const base = defaultState();
-    const merged = { ...base, ...oldState };
-    merged.topics   = { ...base.topics,   ...(oldState.topics   || {}) };
-    Object.keys(base.topics).forEach(t => merged.topics[t] = { ...base.topics[t], ...(oldState.topics||{})[t] });
-    merged.streak   = { ...base.streak,   ...(oldState.streak   || {}) };
-    merged.daily    = { ...base.daily,    ...(oldState.daily    || {}) };
-    merged.equipped = normalizeEquipped(oldState.equipped);
-    merged.missions = { ...base.missions, ...(oldState.missions || {}) };
-    if (!merged.dailySpecial) merged.dailySpecial = dailySpecialName();
-    if (oldState.solved !== undefined && oldState.onboarded === undefined) merged.onboarded = true;
-    merged.startedAt = Date.now();
-    profile.state = merged;
-    profile.name = "Player 1";
+    profile.state = loadProfileState({ state: oldState });
     return profile;
   } catch { return null; }
 }
@@ -682,11 +704,96 @@ function switchToProfile(id) {
 
 function isPlainObject(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
 
+// ─── Save versions ───────────────────────────────────────────────────────────
+// Every saved state — a profile being opened, the pre-profile single save, an
+// imported backup — goes through loadProfileState():
+//   migrateState → setUnknownAside → cleanState → defaults.
+// MIGRATIONS[v] turns version v into v + 1. A step gets raw data of any quality,
+// returns a new object, never throws, and changes nothing when run twice.
+const MIGRATIONS = [
+  // 0 → 1: saves from before the welcome slides never recorded that the child
+  // had passed them. Anyone with progress has.
+  s => (s.solved !== undefined && typeof s.onboarded !== "boolean") ? { ...s, onboarded:true } : s,
+  // 1 → 2: up to 2.0 `equipped` was keyed by item type { costume, accessory,
+  // pet }; since 2.1 it is keyed by body zone. `pet` is the same in both.
+  s => {
+    const eq = s.equipped;
+    if (!isPlainObject(eq) || !("costume" in eq || "accessory" in eq)) return s;
+    return { ...s, equipped: placeOutfit([eq.costume, eq.accessory, ...EQUIP_ZONES.map(z => eq[z])]) };
+  },
+];
+
+function migrateState(saved) {
+  let s = isPlainObject(saved) ? { ...saved } : {};
+  const from = Number.isInteger(s.saveVersion) && s.saveVersion >= 0 ? s.saveVersion : 0;
+  for (let v = from; v < SAVE_VERSION; v++) s = MIGRATIONS[v](s);
+  s.saveVersion = Math.max(from, SAVE_VERSION);   // a newer save keeps its number
+  return s;
+}
+
+const kindOf = v => Array.isArray(v) ? "array" : v === null ? "null" : typeof v;
+
+// A save can know things this code does not: a newer version's island, friend
+// or shop item, or one that is not sold any more. The game cannot draw them, so
+// they wait in `setAside` and return by themselves in a version that can.
+function setUnknownAside(saved) {
+  const s     = { ...saved };
+  const base  = defaultState();
+  const was   = isPlainObject(s.setAside) ? s.setAside : {};
+  const aside = {};
+  delete s.setAside;
+
+  // Whole fields a newer version stores in another shape.
+  const fields = isPlainObject(was.fields) ? { ...was.fields } : {};
+  Object.keys(fields).forEach(key => {
+    if (key in base && kindOf(fields[key]) === kindOf(base[key])) { s[key] = fields[key]; delete fields[key]; }
+  });
+  if (s.saveVersion > SAVE_VERSION) {
+    Object.keys(base).forEach(key => {
+      const v = s[key];
+      if (v === undefined || v === null || key === "activeTrip" || kindOf(v) === kindOf(base[key])) return;
+      if (typeof base[key] === "number" && typeof v === "string" && Number.isFinite(Number(v))) return;
+      fields[key] = v;
+      delete s[key];
+    });
+  }
+  if (Object.keys(fields).length) aside.fields = fields;
+
+  const known = { buildings:buildings.length, animals:animals.length, shop:shop.length,
+    achievements:achievementNames.length, decorations:decorations.length };
+  Object.entries(known).forEach(([key, count]) => {
+    if (Array.isArray(was[key])) s[key] = [...(Array.isArray(s[key]) ? s[key] : []), ...was[key]];
+    if (!Array.isArray(s[key])) return;
+    const unknown = [...new Set(s[key])].filter(n => Number.isInteger(n) && n >= count);
+    if (unknown.length) aside[key] = unknown;
+    s[key] = s[key].filter(n => !unknown.includes(n));
+  });
+
+  const island = Math.max(...[s.unlockedWorld, was.unlockedWorld].filter(Number.isInteger));
+  if (island > worlds.length - 1) aside.unlockedWorld = island;
+  if (Number.isInteger(was.unlockedWorld)) s.unlockedWorld = island;   // cleanState() caps it
+
+  if (isPlainObject(s.equipped) || isPlainObject(was.equipped)) {
+    const worn = { ...(isPlainObject(s.equipped) ? s.equipped : {}) };
+    Object.entries(isPlainObject(was.equipped) ? was.equipped : {}).forEach(([zone, id]) => {
+      if (worn[zone] === null || worn[zone] === undefined) worn[zone] = id;
+    });
+    const unknown = Object.entries(worn).filter(([zone, id]) =>
+      Number.isInteger(id) && id >= 0 && !(EQUIP_ZONES.includes(zone) && shop.some(i => i.id === id)));
+    if (unknown.length) aside.equipped = Object.fromEntries(unknown);
+    s.equipped = worn;                                                 // normalizeEquipped() drops the unknown
+  }
+
+  if (Object.keys(aside).length) s.setAside = aside;
+  return s;
+}
+
 // A saved state from an old version or a hand-edited backup: every field of the
 // wrong kind is dropped (the default takes its place), everything else is kept.
 function cleanState(saved) {
   const raw  = isPlainObject(saved) ? { ...saved } : {};
   const base = defaultState();
+  const newer = raw.saveVersion > SAVE_VERSION;
   const num  = v => {
     const n = typeof v === "string" && v.trim() ? Number(v) : v;
     return typeof n === "number" && Number.isFinite(n) && n >= 0 ? n : undefined;
@@ -698,6 +805,7 @@ function cleanState(saved) {
       if (typeof template[k] === "string" || Array.isArray(template[k]) || typeof template[k] === "boolean") {
         if (typeof v === typeof template[k] && Array.isArray(v) === Array.isArray(template[k])) out[k] = v;
       } else if (num(v) !== undefined) out[k] = num(v);
+      else if (newer && !(k in template) && Object.keys(template).length) out[k] = v;   // a newer version's detail
     });
     return out;
   };
@@ -743,7 +851,7 @@ function cleanState(saved) {
 
 function loadProfileState(profile) {
   const base = defaultState();
-  const raw  = cleanState(profile.state);
+  const raw  = cleanState(setUnknownAside(migrateState(profile.state)));
   const merged = { ...base, ...raw };
   merged.topics   = { ...base.topics,   ...(raw.topics   || {}) };
   Object.keys(base.topics).forEach(t => merged.topics[t] = { ...base.topics[t], ...(raw.topics||{})[t] });
@@ -752,7 +860,6 @@ function loadProfileState(profile) {
   merged.equipped = normalizeEquipped(raw.equipped);
   merged.missions = { ...base.missions, ...(raw.missions || {}) };
   if (!merged.dailySpecial) merged.dailySpecial = dailySpecialName();
-  if ((raw.solved !== undefined) && (raw.onboarded === undefined)) merged.onboarded = true;
   // P13: startedAt is a runtime checkpoint ("when did THIS session begin"),
   // not something meant to survive a save/reload. Without this reset, a
   // profile reopened a day later would compute its first elapsed-time as
@@ -793,6 +900,7 @@ function defaultState() {
    "twoStep","advEquations","reverseMul","fracCompare"]
     .forEach(t => topics[t] = { correct:0, wrong:0, time:0, fast:0 });
   return {
+    saveVersion:SAVE_VERSION,
     fish:0, coins:0, stars:0, xp:0, level:1, unlockedWorld:0,
     solved:0, correct:0, wrong:0, timePlayed:0, startedAt:Date.now(),
     topics, buildings:[], animals:[], shop:[], achievements:[], decorations:[],
@@ -5297,26 +5405,26 @@ function equipWithZoneCheck(item) {
   return replaced;
 }
 
-// Saves written before P14 keyed `equipped` by item type — { costume,
-// accessory, pet } — so a returning player's outfit has to be rewritten onto
-// the zone slots. `pet` means the same thing in both shapes, and the new
-// shape passes through untouched. An id the shop no longer has, or one whose
-// zone is already taken, is dropped rather than left dangling.
-function normalizeEquipped(raw) {
+// Puts items on in order. An id the shop no longer has, or one whose zone is
+// already taken, is dropped rather than left dangling.
+function placeOutfit(ids) {
   const out = {};
   EQUIP_ZONES.forEach(z => { out[z] = null; });
-  if (!raw || typeof raw !== "object") return out;
-  const place = id => {
+  ids.forEach(id => {
     if (id === null || id === undefined) return;
     const item = shop.find(s => s.id === id);
     const zones = itemZones(item);
     if (!zones.length) return;
     if (zones.some(z => out[z] !== null && out[z] !== item.id)) return;
     zones.forEach(z => { out[z] = item.id; });
-  };
-  ["costume", "accessory"].forEach(k => place(raw[k]));
-  EQUIP_ZONES.forEach(k => place(raw[k]));
+  });
   return out;
+}
+
+// The final check of a saved outfit. The older shape, keyed by item type, is
+// rewritten by MIGRATIONS before it gets here.
+function normalizeEquipped(raw) {
+  return placeOutfit(isPlainObject(raw) ? EQUIP_ZONES.map(z => raw[z]) : []);
 }
 
 // Collect the overlay symbols the equipped items call for, in draw order.

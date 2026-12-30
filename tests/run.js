@@ -11,6 +11,7 @@ require("./generators.test");
 require("./i18n.test");
 require("./seal-rig.test");
 require("./release26.test");
+require("./saves.test");
 require("./fishbay.test");
 
 const { pass, fail } = lib.counts;
