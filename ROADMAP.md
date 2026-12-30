@@ -26,7 +26,9 @@ some topic-aware distractors, friends shown in the town).
 2. **Phase 3 prototype first, in 2D**, on **Fish Bay**: carrying and borrowing
    as packing and opening crates of ten. No Three.js until the mechanic itself
    has been proven by Sabrina.
-3. Sabrina plays it: old version or new?
+   **Built and checked 30 Dec 2026** (`35efe4b`): missions 1-2, off by default,
+   `?proto=bay` turns it on.
+3. **Now:** Sabrina plays it: old version or new?
 4. Only then phase 1 (split `game.js`, save migrations), the rest of phase 3,
    phase 2, phases 4-5.
 
