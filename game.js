@@ -1181,7 +1181,9 @@ function launchGame() {
   attachTimeTracking();
   checkAchievements();
   if (!_backgroundStarted) randomSurprise();
-  if (state.activeTrip) {
+  if (window.FishBay?.onLaunch()) {
+    // ?proto=bay — the Fish Bay prototype (js/fishbay.js) opened its mission.
+  } else if (state.activeTrip) {
     // App process was killed (or the tab closed) mid-mission — resume it
     // instead of dropping the player back at the map (P16, see startMission()
     // / answer() / completeMission() for where this snapshot is maintained).
@@ -3975,10 +3977,17 @@ function missionStep(fn, ms) {
   }, ms);
 }
 
+// A prototype mission can run on an island that is still locked; the map must
+// not stay there afterwards. Never true in the ordinary game.
+function backToOpenIsland() {
+  if (selectedWorld > state.unlockedWorld) selectedWorld = state.unlockedWorld;
+}
+
 // Back to the map screen without counting anything.
 function leaveMissionScreen() {
   cancelMissionStep();
   trip.active = false;
+  backToOpenIsland();
   $("challenge").hidden = true;
   const heroEl = document.querySelector(".hero");
   if (heroEl) heroEl.hidden = false;
@@ -4014,8 +4023,9 @@ function confirmExitMission() {
   const modal = $("exitMissionModal");
   if (modal) modal.hidden = true;
   leaveMissionScreen();
-  state.activeTrip = null;
+  state.activeTrip = trip.held || null;
   save(true);
+  if (trip.proto) renderMap();
   renderQuest();
   flushMissionNews();
 }
@@ -4039,6 +4049,7 @@ function startMission(daily, resumeTrip = null) {
   } else {
     const mission = daily ? 0 : nextMission();
     trip = { active:true, world:selectedWorld, mission, solved:0, needed:5+(mission>2?2:0), correct:0, daily, mistakes:0, stormIntensity:100, combo:0 };
+    window.FishBay?.prepareTrip(trip);
     _missionNews = [];
   }
   // What this mission has really paid out; the win window shows exactly this.
@@ -4170,6 +4181,7 @@ function adjustStorm(delta) {
 }
 
 function makeProblem() {
+  if (window.FishBay?.show()) return;
   const world   = worlds[trip.world];
   const topic   = chooseTopic(world.topics);
   const details = md(trip.mission) || md(0);
@@ -4670,19 +4682,25 @@ function wrongAnswers(problem) {
 // immediately disabling everything and revealing the answer. Stats, the
 // smart hint, and the full reveal only kick in once the player misses a
 // *second* time on the same problem (or gets it right on the retry).
+// `btn` is optional: the Fish Bay prototype answers without one. `done` makes a
+// second call during the pause after a finished problem a no-op.
 function answer(value, btn) {
+  if (!currentProblem || currentProblem.done) return;
   const correct = value === currentProblem.answer;
 
   if (!correct && !currentProblem.attempts) {
     currentProblem.attempts = 1;
-    btn.disabled = true;
-    btn.classList.add("wrong");
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add("wrong");
+    }
     showRetryNudge();
     react("thinking");
     playSound("wrong");
     speak("wrong");
     return;
   }
+  currentProblem.done = true;
   hideRetryNudge();
 
   const topic   = currentProblem.topic;
@@ -4693,7 +4711,7 @@ function answer(value, btn) {
     // highlight the correct button in green regardless of what was tapped
     if (Number(b.dataset.value) === currentProblem.answer) b.classList.add("correct");
   });
-  if (!correct) btn.classList.add("wrong");
+  if (!correct && btn) btn.classList.add("wrong");
 
   state.solved++;
   state.topics[topic].time += elapsed;
@@ -4725,7 +4743,7 @@ function answer(value, btn) {
       $("missionMeter").style.width  = `${Math.round((trip.solved/trip.needed)*100)}%`;
       $("missionTrailMarker").style.left = `${missionTrailPos(trip.solved, trip.needed)}%`;
       syncMissionSeal();
-      missionStep(() => trip.solved >= trip.needed ? completeMission() : makeProblem(), 1000);
+      missionStep(() => trip.solved >= trip.needed ? completeMission() : makeProblem(), trip.proto ? 600 : 1000);
     }
   } else {
     state.wrong++;
@@ -4736,10 +4754,12 @@ function answer(value, btn) {
     react("sad");
     playSound("wrong");
     speak("wrong");
-    showCorrectReveal(currentProblem);
     announceResult(false, currentProblem.answer, currentProblem.topic);
-    maybeShowSmartHint(topic);   // S5: smart hint after 2+ mistakes
-    showContinueButton();
+    if (!trip.proto) {   // the prototype shows the solution on its own objects
+      showCorrectReveal(currentProblem);
+      maybeShowSmartHint(topic);   // S5: smart hint after 2+ mistakes
+      showContinueButton();
+    }
   }
 
   if (trip.daily) updateDaily(correct);
@@ -4904,14 +4924,19 @@ function completeMission() {
   // being accurate) and a completed mission's snapshot lingered in
   // state.activeTrip, which would wrongly resume it on the next app launch.
   trip.active = false;
-  state.activeTrip = null;
+  // `held` (prototype only) is an ordinary mission left half-way. The same
+  // island's one is dropped once its mission is counted, or it would count twice.
+  state.activeTrip = trip.held && (trip.practice || trip.held.world !== trip.world) ? trip.held : null;
+  backToOpenIsland();
   syncPlayMode();
-  if (trip.mistakes === 0) state.perfectTrips++;
+  if (trip.mistakes === 0 && !trip.practice) state.perfectTrips++;
 
   const world    = worlds[trip.world];
   const oldDone  = completedMissions(trip.world);
-  if (!trip.daily && oldDone < 5) state.missions[missionKey(trip.world)] = oldDone + 1;
-  const newDone  = completedMissions(trip.world);
+  if (!trip.daily && !trip.practice && oldDone < 5) state.missions[missionKey(trip.world)] = oldDone + 1;
+  // Practice (prototype on a locked or already finished mission): only the
+  // fish, coins and stars of the answers — no friend, building or new island.
+  const newDone  = trip.practice ? 0 : completedMissions(trip.world);
 
   let animal   = null;
   let building = null;
@@ -4974,7 +4999,8 @@ function completeMission() {
     if (!state.specialCosmetics.includes(state.dailySpecial)) state.specialCosmetics.push(state.dailySpecial);
     updateStreak();
   }
-  if (!trip.daily && newDone < 5 && newDone % 2 === 0) notes.push(t("miniUnlocked"));
+  if (trip.practice) notes.push(t("bayPractice"));
+  else if (!trip.daily && newDone < 5 && newDone % 2 === 0) notes.push(t("miniUnlocked"));
 
   react("victory");
   sealPose("victory");   // S5: victory animation
@@ -4985,6 +5011,7 @@ function completeMission() {
   checkAchievements();
   _holdNews = false;
   showReward(animal, building, rare, { earned, newIsland, notes, news:_missionNews.splice(0), finale:isCampaignFinale });
+  if (trip.proto) window.FishBay?.afterWin();
   save(true);
   renderMap();
   renderAll();
@@ -5403,6 +5430,7 @@ function showReward(animal, building, rare, extra = {}) {
     });
   }
   $("rewardClose").className = hasNext ? "secondary" : "primary";
+  $("rewardClose").textContent = t("keepExploring");
   $("rewardText").scrollTop = 0;
   $("rewardModal").hidden = false;
 }
@@ -8765,6 +8793,40 @@ let currentLang = "en"; // will be overwritten by profile lang on launchGame()
 
 const STRINGS = {
   en: {
+    // Fish Bay prototype (js/fishbay.js)
+    bayName:"Fish Bay: pack the fish",
+    baySweep:"Sweep the fish into the crate!",
+    bayLid:"Exactly 10! Shut the lid.",
+    bayStow:"Put the crate with the others.",
+    bayAsks:"Nori needs {n} fish. Give them to her!",
+    bayOpen:"Not enough fish. Open a crate!",
+    bayEnough:"Now there are enough. Give Nori the fish!",
+    bayCratesToo:"Now give her the crates!",
+    bayAll:"How many fish in all?",
+    bayLeft:"How many fish are left?",
+    bayCheckCrates:"Almost! Count the crates again.",
+    bayCheckFish:"Almost! Count the fish again.",
+    bayCheckBoth:"Count the crates and the fish again.",
+    bayShown:"{crates} and {fish} make {n}.",
+    bayCrateForms:"crate|crates",
+    bayFishForms:"fish|fish",
+    bayRight:"That's right!",
+    bayReady:"Done",
+    bayNext:"Next",
+    bayTens:"Crates",
+    bayOnes:"Fish",
+    bayPileAria:"Fish: {n}. Sweep into the crate",
+    bayLidAria:"Shut the lid",
+    bayStowAria:"Put the crate with the others",
+    bayOpenAria:"Open a crate",
+    bayGiveCratesAria:"Give Nori the crates",
+    bayGiveFishAria:"Give Nori the fish",
+    bayNoriWaits:"Nori is waiting for her fish!",
+    bayHelpNori:"Help Nori",
+    bayEnd:"You did both bay missions!",
+    bayAgain:"Play again",
+    bayToMap:"To the map",
+    bayPractice:"This was a practice run: the map stays as it was.",
     newIsland:"New island unlocked",
     sailThere:"Sail there",
     sailTo:"Sail on",
@@ -9008,6 +9070,40 @@ const STRINGS = {
     sealNudgeM4:"Calm the storm! 🌊",
   },
   ru: {
+    // Fish Bay prototype (js/fishbay.js)
+    bayName:"Рыбная бухта: собери рыбок",
+    baySweep:"Сгреби рыбок в ящик!",
+    bayLid:"Ровно 10! Закрой крышку.",
+    bayStow:"Поставь ящик к остальным.",
+    bayAsks:"Нори просит {n}. Отдай ей рыбок!",
+    bayOpen:"Рыбок не хватает. Открой ящик!",
+    bayEnough:"Теперь хватит. Отдай Нори рыбок!",
+    bayCratesToo:"Теперь отдай ей ящики!",
+    bayAll:"Сколько рыбок всего?",
+    bayLeft:"Сколько рыбок осталось?",
+    bayCheckCrates:"Почти! Пересчитай ящики.",
+    bayCheckFish:"Почти! Пересчитай рыбок.",
+    bayCheckBoth:"Пересчитай ящики и рыбок.",
+    bayShown:"{crates} и {fish} — это {n}.",
+    bayCrateForms:"ящик|ящика|ящиков",
+    bayFishForms:"рыбка|рыбки|рыбок",
+    bayRight:"Верно!",
+    bayReady:"Готово",
+    bayNext:"Дальше",
+    bayTens:"Ящики",
+    bayOnes:"Рыбки",
+    bayPileAria:"Рыбки: {n}. Сгрести в ящик",
+    bayLidAria:"Закрыть крышку",
+    bayStowAria:"Поставить ящик к остальным",
+    bayOpenAria:"Открыть ящик",
+    bayGiveCratesAria:"Отдать Нори ящики",
+    bayGiveFishAria:"Отдать Нори рыбок",
+    bayNoriWaits:"Нори ждёт своих рыбок!",
+    bayHelpNori:"Помочь Нори",
+    bayEnd:"Обе миссии бухты пройдены!",
+    bayAgain:"Ещё раз",
+    bayToMap:"На карту",
+    bayPractice:"Это была проба: на карте всё как раньше.",
     newIsland:"Открыт новый остров",
     sailThere:"Плыть туда",
     sailTo:"Плыть дальше",
