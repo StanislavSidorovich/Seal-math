@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" aria-hidden="true">
+<defs>
+<linearGradient id="v3t-stone" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#b6c8de"/>
+</linearGradient>
+<linearGradient id="v3t-crystal" x2="0" y2="1">
+<stop stop-color="#e6fbff"/>
+<stop offset="1" stop-color="#77c9ea"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse class="town-shade" cx="60" cy="104" rx="42" ry="5" fill="#2c5f8c" opacity=".28" stroke="none"/>
+<path d="M20 104L26 90H94L100 104Z" fill="url(#v3t-stone)"/>
+<path d="M94 90C104 82 106 70 114 66C116 76 112 88 102 92Z" fill="url(#v3t-crystal)"/>
+<path d="M30 90C26 74 34 62 40 54C32 48 32 34 42 28C52 22 64 28 66 38C68 56 90 60 98 90Z" fill="url(#v3t-crystal)"/>
+<path d="M46 66C42 74 34 80 30 90H50C54 82 54 74 46 66Z" fill="#fff" opacity=".7" stroke-width="2.400"/>
+<path d="M58 54Q74 64 84 84M44 34Q40 38 41 43" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="47" cy="40" r="2.800" fill="#17324f" stroke="none"/>
+<ellipse cx="36" cy="39" rx="3.600" ry="3" fill="#17324f" stroke="none"/>
+<path d="M38 47Q43 50 47 47" fill="none" stroke-width="2.200"/>
+<path d="M50 46L60 44M50 49L60 50" stroke-width="1.600"/>
+<circle cx="26" cy="22" r="13" fill="url(#v3t-crystal)"/>
+<path d="M19 18Q22 13 28 13" fill="none" stroke="#fff" stroke-width="3"/>
+</g>
+</svg>

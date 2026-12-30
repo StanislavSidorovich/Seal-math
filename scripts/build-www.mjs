@@ -55,6 +55,7 @@ const FILES = [
   "js/main.js",
   "js/fishbay.js",
   "css/fishbay.css",
+  "css/town.css",
   "sw.js",
   "manifest.json",
   "icon-192.png",

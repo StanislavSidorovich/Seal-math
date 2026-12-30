@@ -62,6 +62,7 @@ const ASSETS_TO_CACHE = [
   "./js/main.js",
   "./js/fishbay.js",
   "./css/fishbay.css",
+  "./css/town.css",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",

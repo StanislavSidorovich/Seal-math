@@ -97,23 +97,15 @@ function shopName(item) { return currentLang === "ru" ? (shopNamesRu[item.id] ||
 
 // P9: economy expansion — Town Decorations, a second coin sink alongside
 // the costume shop. Purely cosmetic, no zone-collision logic needed (unlike
-// costumes you simply collect them all). Every prop is bottom-anchored so it
-// stands on the snow, and `pos` puts them on the front-most ground line of
-// the scene — nearer the viewer than the friends, who are in turn nearer
-// than the two building rows (see the depth ladder in renderTown).
-// `left` is the prop's CENTRE, and each one is parked in a gap between two
-// friends (the friends row steps 11% from 6%), so a bought decoration never
-// grows out of a friend's back.
+// costumes you simply collect them all). Where each stands: TOWN_SPOTS in
+// js/town.js, by id.
 const decorations = [
-  ["Snowman",        10, 11.5, 1, "bottom"],
-  ["Ice Lantern",      8, 88.5, 1, "bottom"],
-  ["Park Bench",      12, 33.5, 1, "bottom"],
-  ["Ice Sculpture",   16, 55.5, 1, "bottom"],
-  // The garland is two poles with bunting strung between them — anchored to
-  // the ground like the other props, NOT to `top` (it used to sit at top:6%,
-  // i.e. its poles floated in the middle of the night sky).
-  ["Garland Flags",   20, 77.5, 1, "bottom"],
-].map((d,i) => ({ id:i, name:d[0], cost:d[1], left:d[2], pos:d[3], anchor:d[4] }));
+  ["Snowman",       10],
+  ["Ice Lantern",    8],
+  ["Park Bench",    12],
+  ["Ice Sculpture", 16],
+  ["Garland Flags", 20],
+].map((d,i) => ({ id:i, name:d[0], cost:d[1] }));
 const decorationNamesRu = ["Снеговик","Ледяной фонарь","Скамейка","Ледяная скульптура","Гирлянда флажков"];
 function decorName(i) { return currentLang === "ru" ? (decorationNamesRu[i] || decorations[i].name) : decorations[i].name; }
 

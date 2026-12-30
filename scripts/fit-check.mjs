@@ -59,6 +59,15 @@ const game = fn => `switchView("adventure"); $("miniGame").hidden = false; $("ch
 const TIP = `_consecutiveMistakes = 1; maybeShowSmartHint(Object.keys(smartHintsFor("add10") && (currentLang === "ru" ? SMART_HINTS_RU : SMART_HINTS))
   .sort((a, b) => (h => h.title + h.example)(smartHintsFor(b)).length - (h => h.title + h.example)(smartHintsFor(a)).length)[0])`;
 
+// The town with everything in it, then only some of it: nothing may lie on
+// anything else (inspect() compares the painted shapes, not the boxes).
+const town = (b, a, d) => `state.buildings = ${JSON.stringify(b)}; state.animals = ${JSON.stringify(a)}; state.decorations = ${JSON.stringify(d)}; switchView("town")`;
+const ALL = n => Array.from({ length: n }, (_, i) => i);
+const TOWN = ".town-building, .town-school, .town-fishing, .town-decor, .town-friend";
+const townTaps = ".town-school, .town-fishing, .town-building, .town-friend";
+
+// `apart` = things none of which may lie on another.
+// `wide` = also needed on laptops, where the whole screen fits without scrolling.
 // `clear` = a card that may touch nothing of `need` (its own buttons aside).
 // `need` = what the child taps (or must read) on that screen.
 const SCREENS = {
@@ -85,6 +94,11 @@ const SCREENS = {
   players:   { run: `showProfileScreen()`, need: ".profile-play-btn, #profileAddBtn, .profile-lang-btn" },
   school:    { run: `openSchool()`, need: "#schoolClose, .school-tab" },
   quiz:      { run: `openSchool(); document.querySelector('[data-school-tab="train"]').click()`, need: "#schoolClose, #schoolQuizQ, #schoolQuizAnswers .answer" },
+  town:      { run: town([0, 1, 2], [0, 1, 5], [0, 2]), need: townTaps, apart: TOWN, wide: "#luckyCatchEntryBtn, #schoolEntryBtn, .town-tab, #townGrid .town-row" },
+  townempty: { run: town([], [], []), need: townTaps, apart: TOWN, wide: "#luckyCatchEntryBtn, #schoolEntryBtn, #townGrid .town-row" },
+  townfull:  { run: `${town(ALL(8), ALL(10), ALL(5))}; ALL_FED; showTownTab("decor")`.replace("ALL_FED", "state.animalFeeds = Object.fromEntries(state.animals.map(i => [i, 12])); renderTown()"),
+               need: townTaps, apart: TOWN, wide: "#luckyCatchEntryBtn, #schoolEntryBtn, .town-buy" },
+  towncard:  { run: `${town([0, 1, 2], [], [])}; pickBuilding(5)`, need: ".town-card-close", wide: ".town-school" },
   closet:    { run: `switchView("seal")`, need: "#customSeal" },
   catchfish: { run: game("startCatchFish"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn" },
   penguin:   { run: game("startFindPenguin"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn, .penguin-hud" },
@@ -114,11 +128,29 @@ function serve() {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Runs in the page.
-function inspect([need, clear]) {
+function inspect([need, clear, apart, wide]) {
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
   const bad = [], seen = [];
   const card = clear && document.querySelector(clear), c = card?.getBoundingClientRect();
   if (clear && !c?.height) bad.push(`${clear} not shown`);
+  const laptop = vw > vh && vw >= 960 && vh >= 540;
+  if (wide && laptop) {
+    need += ", " + wide;
+    if (document.documentElement.scrollHeight > vh + 1) bad.push(`page scrolls ${document.documentElement.scrollHeight - vh}px`);
+  }
+  if (apart) {
+    const things = [...document.querySelectorAll(apart)].map(el => {
+      // Shadow and light are allowed to touch; the bench stands under the garland.
+      const parts = [...el.querySelectorAll("svg path, svg circle, svg ellipse, .town-tag, .town-sign, .town-friend-badge")]
+        .filter(p => !p.closest("defs, .town-shade, .town-beam, .town-foam") && p.getAttribute("fill") !== "#0b4a70").map(p => p.getBoundingClientRect());
+      return { name: el.dataset.building ? `building ${el.dataset.building}` : el.dataset.feed ? `friend ${el.dataset.feed}` : el.dataset.decor ? `decor ${el.dataset.decor}` : el.classList[1],
+        l: Math.min(...parts.map(r => r.left)), r: Math.max(...parts.map(r => r.right)), t: Math.min(...parts.map(r => r.top)), b: Math.max(...parts.map(r => r.bottom)) };
+    });
+    things.forEach((a, i) => things.slice(i + 1).forEach(b => {
+      const x = Math.min(a.r, b.r) - Math.max(a.l, b.l), y = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+      if (x > 1 && y > 1 && !(a.name === "decor 2" && b.name === "decor 4")) bad.push(`${a.name} on ${b.name} ${Math.round(x)}x${Math.round(y)}`);
+    }));
+  }
   for (const el of document.querySelectorAll(need)) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
@@ -129,7 +161,7 @@ function inspect([need, clear]) {
     if (c && !card.contains(el) && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top) bad.push(`${name} under ${clear}`);
     const top = document.elementFromPoint(x, y);
     if (!(el === top || el.contains(top))) bad.push(`${name} covered by ${top?.id || top?.getAttribute("class")}`);
-    else if (vw > vh && el.matches("button") && !el.matches(".pairs-card, .profile-lang-btn, .school-tab, .speed-btn, #schoolClose, #luckyCatchClose") && r.height < 43.5)
+    else if (vw > vh && el.matches("button") && !el.matches(".pairs-card, .profile-lang-btn, .school-tab, .speed-btn, #schoolClose, #luckyCatchClose") && r.height + (el.matches(".town-friend") ? 10 : 0) < 43.5)   // a friend has a 5px margin to tap (css/town.css)
       bad.push(`${name} under 44px`);
   }
   return { bad, seen };
@@ -173,9 +205,11 @@ for (const name of names) {
     await page.evaluate(() => {
       document.querySelectorAll("#toastStack > *").forEach(t => t.remove());
       window.scrollTo(0, 0); document.activeElement?.blur();
+      // On a phone held sideways the town scrolls, but the scene fits whole.
+      if ($("town").classList.contains("active") && innerWidth > innerHeight && innerHeight < 540) $("townScene").scrollIntoView({ block: "center" });
     });
     await sleep(700);
-    const res = await page.evaluate(inspect, [shot.need, shot.clear]);
+    const res = await page.evaluate(inspect, [shot.need, shot.clear, shot.apart, shot.wide]);
     (report[name] ||= {})[size] = res;
     const file = path.join(OUT, `${name}-${size}${SUFFIX}.png`);
     await page.screenshot({ path: file });
