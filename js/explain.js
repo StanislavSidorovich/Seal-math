@@ -189,12 +189,12 @@ const Explain = (() => {
         break;
       case "mulSub": if (v === a * b) return more(); if (v === a * (b - c)) return L("Multiply first, then take away.", "Сначала умножаем, потом вычитаем."); break;
       case "divAdd": if (v === a / b) return more(); break;
-      case "addTimes": if (v === (a + b) * c) return L("Multiplying goes first here.", "Здесь первым идёт умножение."); if (v === b * c) return more(); break;
+      case "addTimes": if (v === (a + b) * c) return L("Multiplying goes first.", "Сначала умножение."); if (v === b * c) return more(); break;
       case "addMul": case "subMul":
         if (v === (op === "addMul" ? a + b : a - b)) return more();
-        if (v === (op === "addMul" ? a + b * c : a - b * c)) return L("The part in brackets goes first.", "Сначала то, что в скобках.");
+        if (v === (op === "addMul" ? a + b * c : a - b * c)) return L("The brackets go first.", "Сначала то, что в скобках.");
         break;
-      case "mulBr": if (v === a * b + c) return L("The part in brackets goes first.", "Сначала то, что в скобках."); break;
+      case "mulBr": if (v === a * b + c) return L("The brackets go first.", "Сначала то, что в скобках."); break;
       case "seq": if (v === m.n[m.n.length - 1]) return L("One more hop is needed.", "Нужен ещё один прыжок."); break;
       case "max": case "median": if (m.n.includes(v)) return L("Compare all three numbers.", "Сравни все три числа."); break;
       case "frac":
