@@ -339,7 +339,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Current state
 
-**v2.7** (`versionCode 20`, `CACHE_VERSION v25`, `manifest.json` 2.7) —
+**v2.7** (`versionCode 20`, `CACHE_VERSION v26`, `manifest.json` 2.7) —
 prepared 30 Dec 2026, **AAB not built or uploaded yet**. It ships to Play
 instead of 2.6, which was never uploaded. Since 2.5: the 13 playtest fixes,
 new art for friends, islands, map and town, the 12 seal items redrawn, a
