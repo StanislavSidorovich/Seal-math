@@ -105,13 +105,19 @@ function renderDaily() {
 
   $("dailyText").textContent = state.daily.claimed
     ? t("dailyClaimed")
-    : narrativeText + (currentLang === "ru" ? ` (осталось ${remaining})` : ` (${remaining} more to go)`);
+    : narrativeText + (currentLang === "ru" ? ` (осталось\u00a0${remaining})` : ` (${remaining}\u00a0more\u00a0to\u00a0go)`);
   const streakBonus = Math.min(20, state.streak.count*3);
   const specialName = dailySpecialDisplay(state.dailySpecial);
   const specialIcon = DAILY_SPECIAL_ICONS[state.dailySpecial]||"✨";
-  $("dailyBonus").textContent = currentLang === "ru"
-    ? `Приз дня: ${specialIcon} ${specialName}. Бонус за серию: +${streakBonus} рыбок и монет.`
-    : `Today's treasure: ${specialIcon} ${specialName}. Streak bonus: +${streakBonus} fish and coins.`;
+  // Before the claim: the whole prize, the same numbers as on today's floe.
+  // After it the streak has already grown, so the bonus is tomorrow's.
+  const coins = 20 + streakBonus, fish = 15 + streakBonus, ru = currentLang === "ru";
+  const prize = `${specialIcon} ${specialName}`;
+  $("dailyBonus").textContent = state.daily.claimed
+    ? (ru ? `Приз дня получен: ${prize}. Бонус за серию завтра: +${streakBonus} рыбок и монет.`
+          : `Today's treasure is yours: ${prize}. Tomorrow's streak bonus: +${streakBonus} fish and coins.`)
+    : (ru ? `Приз дня: ${prize}, +${ruN(coins, "coin")} и +${ruN(fish, "fish")}${streakBonus ? ` (из них по ${streakBonus} за серию)` : ""}.`
+          : `Today's treasure: ${prize}, +${coins} coins and +${fish} fish${streakBonus ? ` (${streakBonus} of each for your streak)` : ""}.`);
   $("dailyBtn").disabled      = state.daily.claimed;
 
   $("dailyPips").innerHTML = Array.from({ length: 5 }, (_, i) =>
@@ -147,7 +153,7 @@ function renderDaily() {
   if (streakSummaryEl) {
     streakSummaryEl.innerHTML = currentLang === "ru"
       ? `<p>🔥 Серия: ${state.streak.count} ${state.streak.count===1?"день":"дней"}${nextMilestone?` · значок на ${nextMilestone}-й день`:""}</p>
-         <p>❄️ ${freezeTokens} заморозк${freezeTokens===1?"а":"и"} серии в запасе</p>`
+         <p>❄️ Заморозка серии: ${freezeTokens}</p>`
       : `<p>🔥 Streak: ${state.streak.count} day${state.streak.count===1?"":"s"}${nextMilestone?` · next badge at day ${nextMilestone}`:""}</p>
          <p>❄️ ${freezeTokens} streak freeze${freezeTokens===1?"":"s"} banked — auto-protects one missed day</p>`;
   }
