@@ -21,7 +21,7 @@ function makeElement() {
     style: {}, dataset: {}, children: [],
     classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
     addEventListener() {}, removeEventListener() {}, setAttribute() {}, getAttribute() { return null; },
-    removeAttribute() {}, appendChild(c) { return c; }, removeChild() {}, remove() {}, focus() {}, blur() {}, click() {},
+    removeAttribute() {}, appendChild(c) { return c; }, prepend() {}, insertAdjacentElement() {}, scrollIntoView() {}, removeChild() {}, remove() {}, focus() {}, blur() {}, click() {},
     querySelector() { return makeElement(); }, querySelectorAll() { return []; },
     getBoundingClientRect() { return { width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0 }; },
     cloneNode() { return makeElement(); },
@@ -56,7 +56,7 @@ function createGame() {
   };
 
   const windowStub = {
-    addEventListener() {}, removeEventListener() {}, localStorage,
+    addEventListener() {}, removeEventListener() {}, localStorage, scrollTo() {},
     innerWidth: 400, innerHeight: 800, devicePixelRatio: 1,
     requestAnimationFrame: cb => setTimeout(cb, 0), cancelAnimationFrame() {},
     navigator: { language: "en", vibrate() {} },

@@ -136,7 +136,7 @@ function derive(topic, text, lang) {
 
     case "logic": {
       if (/больше всех|largest/.test(text)) return Math.max(N[0], N[1], N[2]);
-      if (/медиана|median/.test(text))      { const s = [N[0], N[1], N[2]].sort((a, b) => a - b); return s[1]; }
+      if (/посередине|median/.test(text))      { const s = [N[0], N[1], N[2]].sort((a, b) => a - b); return s[1]; }
       // puffins: "a fish and b fish, then find 2 more" → a + b + 2
       return N[0] + N[1] + N[2];
     }
@@ -161,16 +161,16 @@ function deriveTwoStep(text, lang) {
   const n = nums(text);
   // a-b+c templates
   if (/(поймал|caught).*(отдал|gave).*(поймал|caught|поймал)/.test(text) && /(ещё|more)/.test(text)) return n[0] - n[1] + n[2];
-  if (/(снежков|snowballs).*(растаяли|melted)/.test(text))                 return n[0] - n[1] + n[2];
-  if (/(пингвинов|penguins).*(нырнули|dived).*(приплыло|arrived)/.test(text)) return n[0] - n[1] + n[2];
+  if (/(снеж|snowballs).*(Растаяло|melted)/.test(text))                 return n[0] - n[1] + n[2];
+  if (/(пингвин|penguins).*(нырнуло|dived).*(приплыло|arrived)/.test(text)) return n[0] - n[1] + n[2];
   if (/(монет|coins).*(потратил|spent)/.test(text))                        return n[0] - n[1] + n[2];
-  if (/(тюленей|seals).*(отдохнуть|rest).*(вернулись|came back)/.test(text)) return n[0] - n[1] + n[2];
-  if (/(ящиков|crates).*(сгрузила|dropped off)/.test(text))                return n[0] - n[1] + n[2];
+  if (/(тюлен|seals).*(тдохнуть|rest).*(вернулось|came back)/.test(text)) return n[0] - n[1] + n[2];
+  if (/(ящик|crates).*(сгрузили|dropped off)/.test(text))                return n[0] - n[1] + n[2];
   // a*b+c
   if (/(корзин|baskets).*(нашлось|finds|shore|берегу)/.test(text))         return n[0] * n[1] + n[2];
-  if (/(лодок|boats).*(запрыгнули|jump aboard)/.test(text))                return n[0] * n[1] + n[2];
-  // (a+b)*c — the multiplier is printed after "утроить/triple"? No: c isn't shown.
-  if (/(утроить|triple)/.test(text)) return null; // multiplier not in text — skip exact check
+  if (/(лод|boats).*(запрыгнуло|jump aboard)/.test(text))                return n[0] * n[1] + n[2];
+  // (a+b)*c
+  if (/(раза больше|times as many)/.test(text))                            return (n[0] + n[1]) * n[2];
   return null;
 }
 
@@ -186,27 +186,27 @@ function deriveWord(text, lang) {
   const divAB = () => n[0] / n[1];
 
   // ── addition (6)
-  if (/(caught .* fish and|поймал.*рыбок, а)/.test(text) && /(together|всего)/.test(text)) return add();
-  if (/(penguins on one iceberg|льдине.*пингвинов)/.test(text)) return add();
-  if (/(snowballs on the left|снежков на левом)/.test(text)) return add();
-  if (/(seals are swimming and|плавает.*тюленей, и ещё)/.test(text)) return add();
-  if (/(boat carries .* crates|лодке.*ящиков, и ещё)/.test(text)) return add();
+  if (/(caught .* fish and|поймал.*, а .* —)/.test(text) && /(together|всего)/.test(text)) return add();
+  if (/(penguins on one iceberg|льдине.*пингвин)/.test(text)) return add();
+  if (/(snowballs on the left|снеж.* на левом)/.test(text)) return add();
+  if (/(seals are swimming and|В воде .*, а на льду)/.test(text)) return add();
+  if (/(boat carries .* crates|лодке.*, а на пристани)/.test(text)) return add();
   if (/(treasures were found on Monday|понедельник нашли)/.test(text)) return add();
   // ── subtraction (5)
-  if (/(shared .* with friends|достались друзьям)/.test(text)) return sub();
-  if (/(dived into the ocean|нырнули в океан)/.test(text)) return sub();
+  if (/(shared .* with friends|друзьям досталось)/.test(text)) return sub();
+  if (/(dived into the ocean|в океан нырнуло)/.test(text)) return sub();
   if (/(gust of wind blew away|Ветер унёс)/.test(text)) return sub();
-  if (/(candles.*burned out|свечей.*погасли)/.test(text)) return sub();
-  if (/(sightings were just clouds|оказались просто облаками)/.test(text)) return sub();
+  if (/(candles.*burned out|из них погасло)/.test(text)) return sub();
+  if (/(sightings were just clouds|просто облаком оказались)/.test(text)) return sub();
   // ── multiplication (4)
-  if (/(baskets with .* fish in each|корзин, и в каждой)/.test(text)) return mul();
-  if (/(boats each carry|лодок, и в каждой по)/.test(text)) return mul();
+  if (/(baskets with .* fish in each|корзин.?, и в каждой)/.test(text)) return mul();
+  if (/(boats each carry|лод(ка|ки|ок), и в каждой по)/.test(text)) return mul();
   if (/(slides down the hill|съезжает с горки)/.test(text)) return mul();
   if (/(igloos with .* seals|иглу, и в каждом)/.test(text)) return mul();
   // ── division (3)
   if (/(fish to share equally|поровну разделить между)/.test(text)) return divAB();
   if (/(march into rows of|встают в ряды по)/.test(text)) return divAB();
-  if (/(baked .* snowball treats|испекла.*снежных угощений)/.test(text)) return divAB();
+  if (/(baked .* snowball treats|испёк.*угощени)/.test(text)) return divAB();
   return null;
 }
 

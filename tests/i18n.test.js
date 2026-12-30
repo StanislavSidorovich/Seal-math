@@ -82,12 +82,13 @@ const LAT = s => /[A-Za-z]/.test(s);
   const animal = run("animals[0]");     // Тюленёнок / Baby seal
 
   const captured = {};
-  documentStub.getElementById = () => {
+  documentStub.getElementById = id => {
     const el = makeElement();
-    Object.defineProperty(el, "textContent", { set(v) { captured.title = v; }, get() { return captured.title || ""; } });
-    Object.defineProperty(el, "innerHTML", { set(v) { captured.body = v; }, get() { return captured.body || ""; } });
+    if (id === "rewardTitle") Object.defineProperty(el, "textContent", { set(v) { captured.title = v; }, get() { return captured.title || ""; } });
+    if (id === "rewardText")  Object.defineProperty(el, "innerHTML", { set(v) { captured.body = v; }, get() { return captured.body || ""; } });
     return el;
   };
+  run("trip.earned = { fish:21, coins:12, stars:5 };");
   const grab = (lang, kind) => {
     setLang(lang);
     captured.title = ""; captured.body = "";
@@ -99,13 +100,13 @@ const LAT = s => /[A-Za-z]/.test(s);
 
   let r = grab("ru", "building");
   check("reward RU building: title 'Миссия выполнена!'", r.title === "Миссия выполнена!", r.title);
-  check("reward RU building: рыбок/монет/звёзд", /рыбок/.test(r.body) && /монет/.test(r.body) && /звёзд/.test(r.body), r.body);
+  check("reward RU building: рыбок/монет/звёзд", /\+21 рыбка/.test(r.body) && /\+12 монет/.test(r.body) && /\+5 звёзд/.test(r.body), r.body);
   check("reward RU building: no English fish/coins/stars", !/\bfish\b|\bcoins\b|\bstars\b/.test(r.body), r.body);
   check("reward RU building: 'построено: Маяк'", /построено: Маяк/.test(r.body), r.body);
 
   r = grab("en", "building");
   check("reward EN building: title 'Mission Complete!'", r.title === "Mission Complete!", r.title);
-  check("reward EN building: 'built Lighthouse'", /built Lighthouse/.test(r.body), r.body);
+  check("reward EN building: 'built Lighthouse'", /built: Lighthouse/.test(r.body), r.body);
 }
 
 // ── 6. SMART_HINTS_RU covers every SMART_HINTS topic, fully Cyrillic ────────
