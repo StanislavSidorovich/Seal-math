@@ -225,8 +225,8 @@ function showWelcomeBack() {
   const streak = state.streak.count;
   const friendCount = state.animals.length;
   const ru = currentLang === "ru";
-  const streakMsg  = streak >= 3 ? (ru ? `🔥 Серия ${streak} дней — продолжай!` : `🔥 ${streak}-day streak — keep it up!`) :
-                     streak === 1 ? (ru ? `Ты вернулся! Серия начата.` : `You came back! Streak started.`) :
+  const streakMsg  = streak >= 3 ? (ru ? `🔥 Серия ${ruN(streak, "day")} — продолжай!` : `🔥 ${streak}-day streak — keep it up!`) :
+                     streak === 1 ? (ru ? `С возвращением! Серия начата.` : `You came back! Streak started.`) :
                                      (ru ? `Возвращайся завтра, чтобы начать серию!` : `Come back tomorrow to start a streak!`);
   overlay.innerHTML = `
     <div class="welcome-back-box">
