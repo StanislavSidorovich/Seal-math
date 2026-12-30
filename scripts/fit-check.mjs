@@ -122,6 +122,10 @@ const SCREENS = {
   win:       { run: `switchView("adventure"); showReward(worlds[2] && animals[worlds[2].animal], buildings[3], false,
                  { earned: { fish: 12, coins: 8, stars: 3 }, news: ["Новое достижение", "Новый уровень"], newIsland: 3 })`,
                need: "#rewardClose, #goIslandBtn" },
+  // The longest win window: a second friend, a building, news and a new island.
+  winpal:    { run: `switchView("adventure"); showReward(null, buildings[3], true,
+                 { second: animals[4], earned: { fish: 37, coins: 43, stars: 7 }, news: ["Новое достижение: Герой животных 🏆", "Новое достижение: Город построен 🏆", "Уровень 18! 🎉"], newIsland: 6 })`,
+               need: "#rewardClose, #goIslandBtn" },
   slides:    { run: `showOnboarding()`, need: ".onboard-next, .onboard-skip, .grade-btn" },
   grade:     { run: `showOnboarding(); advanceOnboarding()`, need: ".onboard-next, .onboard-skip, .grade-btn" },
   lastslide: { run: `showOnboarding(); advanceOnboarding(); advanceOnboarding(); advanceOnboarding()`, need: ".onboard-next, .onboard-skip" },

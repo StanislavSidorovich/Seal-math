@@ -487,6 +487,7 @@ function completeMission() {
   const newDone  = trip.practice ? 0 : completedMissions(trip.world);
 
   let animal   = null;
+  let second   = null;   // the island's second friend, for all five missions
   let building = null;
   let rare     = false;
   let newIsland = null;
@@ -495,6 +496,10 @@ function completeMission() {
   if (!state.animals.includes(world.animal) && newDone >= 2) {
     animal = animals[world.animal];
     state.animals.push(world.animal);
+  }
+  if (!trip.daily && newDone >= 5 && world.bonusAnimal !== undefined && !state.animals.includes(world.bonusAnimal)) {
+    second = animals[world.bonusAnimal];
+    state.animals.push(world.bonusAnimal);
   }
   if (newDone >= 3) {
     building = buildings.find(b => !state.buildings.includes(b.id) && state.stars >= b.cost);
@@ -558,7 +563,7 @@ function completeMission() {
 
   checkAchievements();
   _holdNews = false;
-  showReward(animal, building, rare, { earned, newIsland, notes, news:_missionNews.splice(0), finale:isCampaignFinale });
+  showReward(animal, building, rare, { second, earned, newIsland, notes, news:_missionNews.splice(0), finale:isCampaignFinale });
   if (trip.proto) window.FishBay?.afterWin();
   save(true);
   renderMap();

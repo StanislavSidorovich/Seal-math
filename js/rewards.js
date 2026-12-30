@@ -23,22 +23,25 @@ function confetti() {
 function showReward(animal, building, rare, extra = {}) {
   const earned = extra.earned || trip.earned || { fish:0, coins:0, stars:0 };
   const finale = !!extra.finale;
-  const friend = animal ? charName(animal.name) : "";
+  // Usually one; a mission can bring both friends of an island at once.
+  const friends = [animal, extra.second].filter(Boolean);
+  const first  = friends[0];
   $("rewardTitle").textContent = finale ? t("guardianTitle")
-    : animal ? `${friend} ${t(ruGender(animal.name, "rescued", "rescuedShe"))}` : (rare ? t("rareTreasure") : t("missionComplete"));
+    : first ? `${charName(first.name)} ${t(ruGender(first.name, "rescued", "rescuedShe"))}` : (rare ? t("rareTreasure") : t("missionComplete"));
 
   let html = "";
   if (finale) {
     const cape = shop.find(s => s.className === "guardiancape");
     html += `<div class="rescue-card">${cape ? costumeSvg(cape.id) : ""}<p class="rescue-fact">${t("guardianBody")}</p></div>`;
   }
-  if (animal) {
+  for (const pal of friends) {
     const isRu = currentLang === "ru";
-    const species = isRu ? (animalSpeciesRu[animal.id] || animal.species) : animal.species;
-    const fact    = isRu ? (animalFactRu[animal.id] || animal.fact) : animal.fact;
-    html += `<div class="rescue-card">${animalSvgLarge(animal.id, species)}
-      <strong>${isRu ? `${friend} — ${species}` : `${friend} the ${species}`}</strong>
-      ${rescueQuote(animal)}
+    const name    = charName(pal.name);
+    const species = isRu ? (animalSpeciesRu[pal.id] || pal.species) : pal.species;
+    const fact    = isRu ? (animalFactRu[pal.id] || pal.fact) : pal.fact;
+    html += `<div class="rescue-card">${animalSvgLarge(pal.id, species)}
+      <strong>${isRu ? `${name} — ${species}` : `${name} the ${species}`}</strong>
+      ${rescueQuote(pal)}
       <p class="rescue-fact">${fact}</p>
       <p class="rescue-town">${t("joinedTown")}</p></div>`;
   }

@@ -67,7 +67,7 @@ function renderProfileList() {
         <span class="profile-card-emoji">${p.emoji}</span>
         <div class="profile-card-info">
           <strong class="profile-card-name">${safeName}</strong>
-          <span class="profile-card-sub">${t("profLevel")} ${p.state?.level||1} · ${p.state?.animals?.length||0}/${animals.length} ${t("profFriends")} · ${last}</span>
+          <span class="profile-card-sub">${t("profLevel")} ${p.state?.level||1} · ${(p.state?.animals?.length||0) + bonusFriendsDue(p.state).length}/${animals.length} ${t("profFriends")} · ${last}</span>
         </div>
       </button>
       <button class="profile-edit-btn" data-pid="${p.id}" aria-label="${t("editLabel")} ${safeName}">✏️</button>
