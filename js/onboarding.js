@@ -116,7 +116,7 @@ function tourStepsDef() {
       text: ru ? "Здесь ты играешь и спасаешь друзей по островам! 🌊"
                : "Here you play and rescue friends across the islands! 🌊" },
     { view:"seal", openTabs:true, target:() => document.querySelector('.tab[data-view="seal"]'),
-      text: ru ? "Тут наряжаешь тюленя — костюмы, друзья и питомцы. 🎨"
+      text: ru ? "Тут наряжаешь Сосиску — костюмы, друзья и питомцы. 🎨"
                : "Dress up your seal — costumes, friends and pets. 🎨" },
     { view:"town", openTabs:false, scroll:true, target:() => document.querySelector('.town-school'),
       text: ru ? "🎓 Морская школа: таблица умножения и правила. Заглядывай, когда нужно вспомнить!"

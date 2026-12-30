@@ -34,7 +34,7 @@ function charName(name) {
 // Russian noun forms: after 1, after 2–4, after 5+.
 const RU_NOUNS = {
   fish:["рыбка","рыбки","рыбок"], fishAcc:["рыбку","рыбки","рыбок"],
-  coin:["монета","монеты","монет"], star:["звезда","звезды","звёзд"],
+  coin:["монета","монеты","монет"], coinAcc:["монету","монеты","монет"], star:["звезда","звезды","звёзд"],
   penguin:["пингвин","пингвина","пингвинов"], snowball:["снежок","снежка","снежков"],
   seal:["тюлень","тюленя","тюленей"], box:["ящик","ящика","ящиков"],
   treasure:["сокровище","сокровища","сокровищ"], candle:["свеча","свечи","свечей"],
@@ -51,6 +51,10 @@ function ruForm(n, forms) {
   return forms[2];
 }
 function ruN(n, noun) { return `${n} ${ruForm(n, RU_NOUNS[noun])}`; }
+// A price, with its noun: "32 монеты" on a card, "за 21 монету" in a sentence.
+function coinsLabel(n, noun = "coin") {
+  return currentLang === "ru" ? ruN(n, noun) : `${n} ${t("coins")}`;
+}
 function ruCh(ch, grammaticalCase) {
   const forms = NAME_RU[ch];
   return forms ? forms[grammaticalCase] : ch;

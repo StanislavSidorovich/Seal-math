@@ -202,7 +202,7 @@ function renderTown() {
     const owned = state.decorations.includes(d.id);
     return `<article class="item-card">${decorationSvg(d.id)}<h3>${decorName(d.id)}</h3>
       <p>${owned ? t("decorOwned") : t("decorAvailable")}</p>
-      <div class="buy-row"><b>${d.cost} ${t("coins")}</b>
+      <div class="buy-row"><b>${coinsLabel(d.cost)}</b>
         <button data-decor-buy="${d.id}" ${owned||state.coins<d.cost?"disabled":""} aria-label="${owned?t("owned"):(t("buy")+" "+decorName(d.id)+" — "+d.cost)}">${owned?t("owned"):t("buy")}</button>
       </div></article>`;
   }).join("");
