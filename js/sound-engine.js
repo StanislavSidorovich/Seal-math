@@ -1,4 +1,4 @@
-/* Sausage the Seal — sound effects, and a place for background music.
+/* Sausage the Seal — sound effects and background music.
  * Plain script, no modules, no build step. One global: window.SealAudio.
  * Offline only: short WAV files from audio/sfx/ plus effects synthesised here.
  *
@@ -7,8 +7,10 @@
  *   SealAudio.setMuted(true|false)       everything
  *   SealAudio.sfx.setEnabled(bool)       effects only
  *   SealAudio.stop()                     cut off whatever is ringing
- *   SealAudio.music.setFile(url)         one looped file, own switch and volume.
- *   SealAudio.music.start() / stop()     The game has no music yet.
+ *   SealAudio.music.setFile(url, opts)   the looped tune wanted now; a change
+ *                                        crossfades. opts: level 0..1, loopStart
+ *                                        and loopLength in seconds (else: whole file)
+ *   SealAudio.music.start() / stop()     own switch: music.setEnabled(bool)
  *   SealAudio.unlock()                   call from a tap (also happens by itself)
  *
  * Nothing here throws: without Web Audio, without files, before the first tap or
@@ -48,7 +50,7 @@
   var volume = 1, muted = false;
   var channels = {
     sfx:   { enabled: true, volume: 1 },
-    music: { enabled: true, volume: 0.7 }
+    music: { enabled: true, volume: 1 }
   };
   var buffers = {};      // file -> AudioBuffer
   var broken = {};       // file -> true, fall back to synth
@@ -373,6 +375,7 @@
       SYNTHS[def.synth](g, t);
     }
     addVoice(name, { gain: g, level: level }, def.voices);
+    if (name !== "tap") duckMusic();
     return true;
   }
 
@@ -410,52 +413,132 @@
   }
 
   // ─── Music ──────────────────────────────────────────────────────────────────
-  // One looped file, through its own gain node: the master mute and volume and
-  // a suspended context (hidden tab) apply to it like to everything else.
-  var musicFile = null, musicBuffer = null, musicSource = null, musicWanted = false;
+  // One looped tune at a time (two for the length of a crossfade): track gain
+  // -> duck -> the music channel, so the master mute and volume and a suspended
+  // context (hidden tab) apply to it like to everything else. A decoded tune is
+  // large, so only the one playing is kept; of the others only the file's bytes.
+  var FADE = 1.5;          // seconds, between two tunes
+  var RATE = 32000;        // what the music files are made at
+  var RETRY = 60000;       // ms before a file that failed is asked for again
+  var wanted = null;       // { file, level, loopStart, loopLength }
+  var musicWanted = false, current = null, loadingFile = null, duck = null;
+  var bytes = {}, failedAt = {}, positions = {};
 
-  function haltMusic() {
-    if (!musicSource) return;
-    try { musicSource.stop(); musicSource.disconnect(); } catch (e) {}
-    musicSource = null;
+  function ramp(gain, from, to, seconds) {
+    var t = ctx.currentTime;
+    if (gain.cancelScheduledValues) gain.cancelScheduledValues(t);
+    gain.setValueAtTime(from, t);
+    gain.linearRampToValueAtTime(to, t + seconds);
   }
 
+  // Fade a track out, and remember where it was so it goes on from there.
+  function release(track, seconds) {
+    try {
+      var played = track.offset + Math.max(0, ctx.currentTime - track.startedAt);
+      positions[track.file] = track.length ? played % track.length : 0;
+      ramp(track.gain.gain, track.gain.gain.value, 0, seconds);
+      track.source.stop(ctx.currentTime + seconds + 0.05);
+      if (!seconds) track.source.disconnect();
+    } catch (e) {}
+  }
+
+  function haltMusic() {
+    if (current) release(current, 0);
+    current = null;
+  }
+
+  function startTrack(want, buffer) {
+    try {
+      if (!duck) { duck = ctx.createGain(); duck.connect(nodes.music); }
+      var source = ctx.createBufferSource();
+      var gain = ctx.createGain();
+      var length = want.loopLength || buffer.duration || 0;
+      var offset = length ? (positions[want.file] || 0) % length : 0;
+      source.buffer = buffer;
+      source.loop = true;
+      if (want.loopLength) {
+        source.loopStart = want.loopStart;
+        source.loopEnd = want.loopStart + want.loopLength;
+      }
+      source.connect(gain);
+      gain.connect(duck);
+      ramp(gain.gain, 0, want.level, FADE);
+      source.start(0, (want.loopStart || 0) + offset);
+      if (current) release(current, FADE);
+      current = { file: want.file, level: want.level, source: source, gain: gain,
+                  length: length, offset: offset, startedAt: ctx.currentTime };
+    } catch (e) {}
+  }
+
+  // At the files' own rate the decoded tune is a third smaller than at the
+  // speaker's rate. Callback form: older WebKit has no promise here.
+  function decode(data) {
+    var OAC = root.OfflineAudioContext || root.webkitOfflineAudioContext;
+    var decoder = ctx;
+    try { if (OAC) decoder = new OAC(1, 1, RATE); } catch (e) {}
+    return new Promise(function (ok, fail) { decoder.decodeAudioData(data, ok, fail); });
+  }
+
+  // Brings what is playing in line with what is wanted. Safe to call any time.
   function runMusic() {
-    if (!musicWanted || musicSource || !ctx || !channels.music.enabled || !musicFile || !root.fetch) return;
-    if (!musicBuffer) {
-      var file = musicFile;
-      musicBuffer = "loading";
-      root.fetch(file)
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.arrayBuffer();
-        })
-        .then(function (data) {
-          return new Promise(function (ok, fail) { ctx.decodeAudioData(data, ok, fail); });
-        })
-        .then(function (buf) { if (file === musicFile) { musicBuffer = buf; runMusic(); } })
-        .catch(function () { if (file === musicFile) musicBuffer = null; });
+    if (!musicWanted || !wanted || !ctx || !channels.music.enabled) return;
+    var file = wanted.file;
+    if (current && current.file === file) {
+      if (current.level !== wanted.level) {
+        ramp(current.gain.gain, current.gain.gain.value, wanted.level, FADE);
+        current.level = wanted.level;
+      }
       return;
     }
-    if (musicBuffer === "loading") return;
+    // file:// cannot fetch: the game stays silent there.
+    if (loadingFile || !root.fetch || isFileProtocol()) return;
+    if (failedAt[file] !== undefined && now() - failedAt[file] < RETRY) return;
+    loadingFile = file;
+    var got = bytes[file] ? Promise.resolve(bytes[file]) : root.fetch(file).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    });
+    got.then(function (data) {
+      bytes[file] = data;
+      return decode(data.slice(0));   // decoding takes the buffer away
+    }).then(function (buffer) {
+      loadingFile = null;
+      delete failedAt[file];
+      if (musicWanted && channels.music.enabled && wanted && wanted.file === file) startTrack(wanted, buffer);
+      else runMusic();                // another tune was asked for meanwhile
+    }).catch(function () {
+      loadingFile = null;
+      delete bytes[file];
+      failedAt[file] = now();
+      if (wanted && wanted.file !== file) runMusic();
+    });
+  }
+
+  // While an effect rings the tune steps back a little.
+  function duckMusic() {
+    if (!current || !duck) return;
     try {
-      musicSource = ctx.createBufferSource();
-      musicSource.buffer = musicBuffer;
-      musicSource.loop = true;
-      musicSource.connect(nodes.music);
-      musicSource.start();
-    } catch (e) { musicSource = null; }
+      var t = ctx.currentTime, g = duck.gain;
+      if (g.cancelScheduledValues) g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.linearRampToValueAtTime(0.55, t + 0.08);
+      g.setValueAtTime(0.55, t + 0.6);
+      g.linearRampToValueAtTime(1, t + 1.3);
+    } catch (e) {}
   }
 
   var music = {
-    setFile: function (url) {
-      if (url === musicFile) return;
-      haltMusic();
-      musicFile = url || null;
-      musicBuffer = null;
-      runMusic();
+    setFile: function (url, opts) {
+      opts = opts || {};
+      wanted = url ? {
+        file: url,
+        level: opts.level === undefined ? 0.7 : clamp01(opts.level),
+        loopStart: opts.loopStart || 0,
+        loopLength: opts.loopLength || 0
+      } : null;
+      if (!wanted) haltMusic(); else runMusic();
     },
-    start: function () { musicWanted = true; runMusic(); return !!musicSource; },
+    start: function () { musicWanted = true; runMusic(); return !!current; },
     stop: function () { musicWanted = false; haltMusic(); },
     setEnabled: function (on) {
       channels.music.enabled = !!on;
@@ -463,7 +546,8 @@
       if (on) runMusic(); else haltMusic();
     },
     isEnabled: function () { return channels.music.enabled; },
-    isPlaying: function () { return !!musicSource; },
+    isPlaying: function () { return !!current; },
+    playing: function () { return current ? current.file : null; },
     setVolume: function (v) { channels.music.volume = clamp01(v); applyGains(); }
   };
 

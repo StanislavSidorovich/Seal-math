@@ -49,6 +49,7 @@ function syncPlayMode() {
   const onAdventure = !view || !view.id || view.id === "adventure";
   document.body.classList.toggle("in-mission", onAdventure && !$("challenge").hidden);
   document.body.classList.toggle("in-mini", onAdventure && !$("miniGame").hidden);
+  syncMusic();
 }
 
 // The island to sail to once this one is finished, or null. Only until the

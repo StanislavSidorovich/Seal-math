@@ -69,6 +69,22 @@ const ASSETS_TO_CACHE = [
   "./sealhor.jpeg"     // title screen, landscape
 ];
 
+// The music is not part of the all-or-nothing list: it is large, and a slow or
+// lost connection must not cost the game its offline copy. It is asked for
+// after that copy is complete, the worker waits for it only so long, and a tune
+// that did not arrive is kept the first time the game plays it (see fetch).
+const MUSIC_TO_CACHE = [
+  "./audio/music/peaceful.mp3",
+  "./audio/music/underwater.mp3"
+];
+const MUSIC_WAIT_MS = 15000;
+
+function cacheMusic(cache) {
+  const all = Promise.all(MUSIC_TO_CACHE.map((url) =>
+    cache.add(new Request(url, { cache: "reload" })).catch(() => {})));
+  return Promise.race([all, new Promise((done) => setTimeout(done, MUSIC_WAIT_MS))]);
+}
+
 const PRECACHED = new Set(ASSETS_TO_CACHE.map((path) => new URL(path, self.location.href).pathname));
 
 self.addEventListener("install", (event) => {
@@ -76,7 +92,8 @@ self.addEventListener("install", (event) => {
   // max-age=600, and a copy from there may belong to the previous version.
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: "reload" }))))
+      .then((cache) => cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: "reload" })))
+        .then(() => cacheMusic(cache)))
       .then(() => self.skipWaiting())
   );
 });

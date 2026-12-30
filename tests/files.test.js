@@ -50,7 +50,12 @@ check("a start before the rest is caught", problem(["js/main.js", ...SCRIPTS.sli
 const sounds = fs.readdirSync(path.join(ROOT, "audio", "sfx")).filter(f => f.endsWith(".wav")).map(f => `audio/sfx/${f}`).sort();
 const soundsIn = list => list.filter(f => f.startsWith("audio/")).sort();
 check("there are sound files", sounds.length > 0);
-check("sw.js caches every sound and nothing else from audio/", same(soundsIn(cache), sounds), soundsIn(cache).join());
-check("build-www.mjs copies every sound and nothing else from audio/", same(soundsIn(build), sounds), soundsIn(build).join());
+const music = fs.readdirSync(path.join(ROOT, "audio", "music")).map(f => `audio/music/${f}`);
+const musicCache = listIn("sw.js", "MUSIC_TO_CACHE");
+const audio = [...sounds, ...music].sort();
+check("there are music files", music.length > 0 && music.every(f => f.endsWith(".mp3")), music.join());
+check("sw.js caches every sound and tune and nothing else from audio/", same(soundsIn([...cache, ...musicCache]), audio), soundsIn([...cache, ...musicCache]).join());
+check("music is not in the all-or-nothing list", !cache.some(f => f.startsWith("audio/music/")));
+check("build-www.mjs copies every sound and tune and nothing else from audio/", same(soundsIn(build), audio), soundsIn(build).join());
 
 check("the build reads the version from where it is", /GAME_VERSION\s*=\s*"[^"]+"/.test(read(read("scripts/build-www.mjs").match(/join\(root, "([^"]+)"\), "utf8"\)\)\s*\.match\(\/GAME_VERSION/)[1])));

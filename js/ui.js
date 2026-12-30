@@ -20,6 +20,18 @@ function showAboutModal() {
       });
     }
   }
+  const musicToggle = $("musicToggle");
+  if (musicToggle) {
+    musicToggle.checked = state.music !== false;
+    if (!musicToggle.dataset.bound) {
+      musicToggle.dataset.bound = "1";
+      musicToggle.addEventListener("change", () => {
+        state.music = musicToggle.checked;
+        syncSound();
+        save();
+      });
+    }
+  }
   modal.hidden = false;
 }
 
