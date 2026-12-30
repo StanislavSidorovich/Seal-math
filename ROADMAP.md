@@ -10,6 +10,27 @@ Mark items `[x]` as they land. One phase per release, not two: tester saves
 live on phones, and a release that changes rules *and* adds a mechanic makes it
 impossible to tell which one a bug report is about.
 
+## Status, 30 Dec 2026
+
+Re-reviewed after Seal Hospital's own audit: [HUB.md](HUB.md) (findings,
+prototype, queue; in Russian) and
+[PLAYTEST-2026-12-30.md](PLAYTEST-2026-12-30.md). No game code has changed
+since 2.5: phase 0 is done, nothing in phases 1-5 is finished (partly there:
+some topic-aware distractors, friends shown in the town).
+
+**Proposed new order, waiting for the owner's OK:**
+
+1. **2.6 bug release** (Sonnet): HUB.md section 2.
+2. **Phase 3 prototype first, in 2D**, on **Fish Bay**: carrying and borrowing
+   as packing and opening crates of ten. No Three.js until the mechanic itself
+   has been proven by Sabrina.
+3. Sabrina plays it: old version or new?
+4. Only then phase 1 (split `game.js`, save migrations), the rest of phase 3,
+   phase 2, phases 4-5.
+
+Why: phase 1 is weeks of invisible work, and the open question is whether maths
+as an action is more fun. A 2D prototype in its own file answers that cheaply.
+
 ## The diagnosis in one paragraph
 
 The code and the art are not the main problem. **The maths sits next to the
@@ -62,8 +83,8 @@ Nothing visible. It makes phases 2–5 safe to build.
 - [ ] **Tests for saves and economy**: load every historical save shape
       (1.x, 2.0, 2.1 zones) and assert nothing is lost; simulate a campaign
       and assert currency earned vs sinks (catches the fish flood).
-- [ ] Untranslated strings: the level-up toast (`game.js:4719`, "Level N!")
-      and the answer buttons' `aria-label="Answer: …"` (`game.js:4077`).
+- [ ] Untranslated strings: the level-up toast (`game.js:4723`, "Level N!")
+      and the answer buttons' `aria-label="Answer: …"` (`game.js:4081`). The full list of leftover English is longer: see HUB.md section 2.
 
 ## Phase 2 — learning feedback (Opus, medium)
 
@@ -74,7 +95,7 @@ thinnest part today: the child gets "Ответ: 4" plus one generic hint line.
       one": number line hops (add/sub), ten-frames (make-a-ten), base-ten blocks
       (carry/borrow), dot arrays (×), sharing into groups (÷), fraction bars
       (fractions, fracCompare), a balance scale (equations).
-- [ ] **Voice**. `speak()` (`game.js:7613`) only writes text into a bubble, so
+- [ ] **Voice**. `speak()` (`game.js:7617`) only writes text into a bubble, so
       a 6-year-old who cannot read yet gets nothing. Read the question and the
       seal's lines aloud through a native Android TTS plugin
       (`@capacitor-community/text-to-speech`; WebView `speechSynthesis` is
@@ -92,8 +113,10 @@ thinnest part today: the child gets "Ответ: 4" plus one generic hint line.
 ## Phase 3 — maths inside the action (Opus, high: new mechanic)
 
 Prototype on **one island** first, give it to Sabrina, and only then roll out.
+Proposed island: **Fish Bay**, design in HUB.md section 5 (30 Dec 2026).
 
-- [ ] **Port the Seal Hospital seal + penguin** (procedural Three.js,
+- [ ] *(proposed: only after the 2D prototype succeeds)* **Port the Seal
+      Hospital seal + penguin** (procedural Three.js,
       `15. threejs/js/seal.js`, toon material + back-face outline). Same owner,
       so there is no licensing question. Three.js r128 is vendored (~600 KB), fine for
       the APK and the service worker.
@@ -114,7 +137,7 @@ Prototype on **one island** first, give it to Sabrina, and only then roll out.
 ## Phase 4 — rewards and economy (Opus direction, Sonnet execution)
 
 Measured 13 Aug 2026: every correct answer pays fish + coins + stars + XP at
-once (`gainRewards()`, `game.js:4702`). That is ~122 fish per island against a
+once (`gainRewards()`, `game.js:4706`). That is ~122 fish per island against a
 2-fish feeding sink.
 
 - [ ] "I'm full" feeding cap: the already agreed fix for the fish flood.
