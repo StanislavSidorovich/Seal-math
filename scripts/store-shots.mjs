@@ -34,15 +34,20 @@ const DEVICES = {
 };
 const LANGS = ["en", "ru"];
 
-// A believable mid-game save: three islands done, the fourth under way,
-// four friends home, five buildings, a seal wearing three things at once
-// (crown + goggles + scarf, the v2.1 zones) and a pet.
+// A believable late-game save: seven islands done, the eighth under way, every
+// friend home, the whole town built and decorated, the seal dressed in all five
+// zones at once. Every topic has been played, so the parent screen has no 0%
+// and no empty row.
+const today = new Date().toISOString().slice(0, 10);   // the game's todayKey()
+
 function seededState() {
   const topics = {};
   const played = {
-    add10: [30, 2], add20: [42, 5], sub20: [38, 6], add100: [26, 4],
-    sub100: [22, 5], carryBorrow: [14, 4], multiply: [31, 3], divide: [18, 3],
-    missing: [12, 1], patterns: [9, 1], word: [11, 2],
+    add10: [30, 1], add20: [42, 3], sub20: [38, 5], add100: [36, 4], sub100: [33, 6],
+    carryBorrow: [24, 6], multiply: [41, 3], divide: [28, 4], reverseMul: [17, 3],
+    mixed: [22, 3], add3: [16, 1], twoStep: [14, 4], missing: [19, 2], patterns: [15, 1],
+    brackets: [13, 2], logic: [11, 2], equations: [18, 3], advEquations: [10, 4],
+    orderOfOps: [12, 3], word: [21, 3], fractions: [9, 3], fracCompare: [8, 4], adaptive: [10, 2],
   };
   let correct = 0, wrong = 0;
   for (const [t, [c, w]] of Object.entries(played)) {
@@ -50,17 +55,22 @@ function seededState() {
     correct += c; wrong += w;
   }
   return {
-    fish: 86, coins: 58, stars: 14, xp: 40, level: 7, unlockedWorld: 3,
-    solved: correct + wrong, correct, wrong, timePlayed: 5400,
+    fish: 186, coins: 94, stars: 112, xp: 40, level: 18, unlockedWorld: 7,
+    solved: correct + wrong, correct, wrong, timePlayed: 19800,
     topics,
-    buildings: [0, 1, 2, 3, 4],           // ids, not names
-    animals: [0, 1, 2, 3],
-    shop: [2, 5, 6, 7],                   // King, Star Scarf, Snow Goggles, Tiny Fish
-    decorations: [0, 2, 3],
-    equipped: { head: 2, face: 6, neck: 5, back: null, pet: 7 },
-    missions: { w0: 5, w1: 5, w2: 5, w3: 2 },
-    achievements: [0, 1, 2, 3, 4, 6, 7, 9, 12, 13, 16, 17, 18, 19],
-    streak: { count: 5, last: new Date().toDateString(), days: [], freezeTokens: 1, longestStreak: 7 },
+    buildings: [0, 1, 2, 3, 4, 5, 6, 7],          // ids, not names
+    animals: [1, 0, 5, 2, 9, 3, 6, 8, 4, 7],      // in the order they came home
+    animalFeeds: { 0: 6, 1: 4, 2: 2, 3: 3, 5: 5, 6: 1 },
+    shop: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11],
+    decorations: [0, 1, 2, 3, 4],
+    // King crown, goggles, bow tie, superhero cape, snow owl.
+    equipped: { head: 2, face: 6, neck: 10, back: 3, pet: 11 },
+    missions: { w0: 5, w1: 5, w2: 5, w3: 5, w4: 5, w5: 5, w6: 5, w7: 2 },
+    achievements: [],                             // the game awards what the save has earned
+    specialCosmetics: ["Glitter Shell", "Snowflake Sticker", "Moonlit Pebble"],
+    perfectTrips: 9, hintsUsed: 3,
+    streak: { count: 5, last: today, days: [today], freezeTokens: 1, longestStreak: 9 },
+    daily: { date: today, solved: 5, claimed: true },
     onboarded: true, tourDone: true, muted: true,
   };
 }
@@ -72,6 +82,8 @@ function seedScript(lang) {
     state: seededState(),
   };
   return `
+    let seed = 7;
+    Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     try {
       localStorage.setItem("sausage-profiles-v1", ${JSON.stringify(JSON.stringify([profile]))});
       localStorage.setItem("sausage-active-profile", "shots");
@@ -80,16 +92,31 @@ function seedScript(lang) {
   `;
 }
 
-// Each shot: what to call once the game has booted. `title` keeps the
-// title screen up; everything else dismisses it first.
+// Each shot: what to run once the game has booted; `then` runs after `wait` ms,
+// for a screen that needs a second step.
 const SHOTS = [
-  { name: "1-title",   title: true },
-  { name: "2-map",     run: `switchView("adventure"); document.getElementById("worldMap").scrollIntoView({ block: "start" })` },
-  { name: "3-mission", run: `switchView("adventure"); startMission(false)`, settle: 1500 },
-  { name: "4-town",    run: `switchView("town")` },
-  { name: "5-seal",    run: `switchView("seal")` },
-  { name: "6-school",  run: `openSchool()` },
-  { name: "7-album",   run: `switchView("album")` },
+  // Whale Coast, third answer of five: the seal is on the way to Bluebell.
+  { name: "1-mission", run: `
+      selectedWorld = 2; state.missions.w2 = 1;
+      startMission(false); trip.solved = 3; makeProblem()`, settle: 2500 },
+  // Fish Bay, 47 + 36 missed twice: the picture takes over. One tap on "Next"
+  // gives the step where ten fish are found. It turns by itself after about
+  // three seconds, so settle stays well under that.
+  { name: "2-explain", run: `
+      selectedWorld = 1; state.missions.w1 = 1;
+      generateProblem = () => ({ topic: "carryBorrow", text: "47 + 36 = ?", answer: 83, hint: "" });
+      startMission(false); answer(73); answer(84)`,
+    wait: 700,
+    then: `document.getElementById("continueBtn").click()`,
+    settle: 1500 },
+  { name: "3-town",    run: `switchView("town")`, settle: 1500 },
+  // A phone scrolls past the header so the subject fills the screen; where the
+  // whole screen already fits, nothing moves.
+  { name: "4-seal",    run: `switchView("seal"); if (innerWidth < 768) { document.getElementById("seal").scrollIntoView({ block: "start" }); scrollBy(0, -40); }` },
+  { name: "5-map",     run: `selectedWorld = 2; switchView("adventure"); renderMap(); renderQuest();
+                            document.getElementById("worldMap").scrollIntoView({ block: "start" })`, settle: 1500 },
+  { name: "6-album",   run: `switchView("album"); if (innerWidth < 768) document.getElementById("albumGrid").scrollIntoView({ block: "start" })` },
+  { name: "7-school",  run: `openSchool()` },
   { name: "8-parent",  run: `parentGateVerified = true; switchView("parent")` },
 ];
 
@@ -122,7 +149,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined }); // CHROME_PATH: use an already installed browser
+// CHROME_PATH wins; otherwise a headless shell Playwright already downloaded,
+// whatever its number, so nothing has to be fetched.
+function installedShell() {
+  const dir = path.join(process.env.LOCALAPPDATA || "", "ms-playwright");
+  if (!fs.existsSync(dir)) return undefined;
+  return fs.readdirSync(dir).filter(n => n.startsWith("chromium_headless_shell-")).sort().reverse()
+    .map(n => path.join(dir, n, "chrome-headless-shell-win64", "chrome-headless-shell.exe"))
+    .find(p => fs.existsSync(p));
+}
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || installedShell() });
 let count = 0;
 
 for (const lang of LANGS) {
@@ -143,26 +179,27 @@ for (const lang of LANGS) {
       await frame.waitForFunction(() => typeof bootIntoProfileOrGame === "function"
         && document.readyState === "complete");
       await sleep(600);
-      if (!shot.title) {
-        await frame.evaluate(`(() => {
-          const ts = document.getElementById("titleScreen");
-          if (ts) { ts.hidden = true; ts.style.display = "none"; }
-          initProfiles(); bootIntoProfileOrGame();
-        })()`);
-        await sleep(500);
-        // Dismiss first: endTour() itself calls switchView("adventure"),
-        // so running it after the shot's own switch undoes it.
-        await frame.evaluate(`(() => {
-          for (const id of ["welcomeBackOverlay", "onboardingModal"]) {
-            const el = document.getElementById(id); if (el) el.hidden = true;
-          }
-          try { endTour(); } catch (e) {}
-          window.scrollTo(0, 0);
-          ${shot.run};
-          const brief = document.getElementById("briefingModal");
-          if (brief && !brief.hidden) try { closeBriefing(); } catch (e) {}
-          document.querySelectorAll("#toastStack > *").forEach(t => t.remove());
-        })()`);
+      await frame.evaluate(`(() => {
+        const ts = document.getElementById("titleScreen");
+        if (ts) { ts.hidden = true; ts.style.display = "none"; }
+        initProfiles(); bootIntoProfileOrGame();
+      })()`);
+      await sleep(500);
+      // Dismiss first: endTour() itself calls switchView("adventure"),
+      // so running it after the shot's own switch undoes it.
+      await frame.evaluate(`(() => {
+        for (const id of ["welcomeBackOverlay", "onboardingModal"]) {
+          const el = document.getElementById(id); if (el) el.hidden = true;
+        }
+        try { endTour(); } catch (e) {}
+        window.scrollTo(0, 0);
+        ${shot.run};
+        const brief = document.getElementById("briefingModal");
+        if (brief && !brief.hidden) try { closeBriefing(); } catch (e) {}
+      })()`);
+      if (shot.then) {
+        await sleep(shot.wait);
+        await frame.evaluate(shot.then);
       }
       await sleep(shot.settle || 900);
       await frame.evaluate(() => {
