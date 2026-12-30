@@ -1,7 +1,7 @@
 # Arctic Math Rescue — quality roadmap (v3)
 
 Written 26 Sep 2026, after an Opus 5.5 review of the whole game against Seal
-Hospital (`D:\docs\2. study\Claude\0. Claude code\15. threejs`,
+Hospital (`D:\docs\2. study\Claude\0. Claude code\25. simexio\games\seal-island`,
 github.com/StanislavSidorovich/SealHospital), which Sabrina already loves.
 Short-term release chores (store screenshots, Play Console declarations, final
 screen artwork) stay in `CLAUDE.md` → Roadmap. This file is the longer plan.
@@ -77,6 +77,7 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 
 - [x] Release to open testing: shipped as **2.5 (18)**, uploaded 26 Sep 2026.
 - [x] **2.7 (20)** approved and published to open testing, 30 Dec 2026. Production track is still empty.
+- [x] Web game moved to math.simexio.com, seal.simexio.com forwards saves, 30 Dec 2026.
 - [x] New store screenshots: `scripts/store-shots.mjs`, 2026-09 pack uploaded.
 - [x] Families / target audience / Data Safety: all green, 26 Sep 2026.
 
@@ -132,7 +133,7 @@ Approved island: **Fish Bay**, design in HUB.md section 5 (30 Dec 2026).
 
 - [ ] *(only after the 2D prototype succeeds)* **Port the Seal
       Hospital seal + penguin** (procedural Three.js,
-      `15. threejs/js/seal.js`, toon material + back-face outline). Same owner,
+      `../seal-island/js/seal.js`, toon material + back-face outline). Same owner,
       so there is no licensing question. Three.js r128 is vendored (~600 KB), fine for
       the APK and the service worker.
 - [ ] **Performance gate**: measure FPS on a cheap Android phone in the
@@ -163,12 +164,12 @@ once (`gainRewards()`, `game.js:4706`). That is ~122 fish per island against a
       clear purpose for each (fish = care for friends, stars = build the town,
       coins = shop). Pay mostly at mission end, not a shower on every tap.
 - [ ] **Letters from rescued friends**: one short letter a day, adapted from
-      Seal Hospital's Dad's mail (`15. threejs/js/mail.js`, `letters.js`).
+      Seal Hospital's Dad's mail (`../seal-island/js/mail.js`, `letters.js`).
       It gives the child a reason to come back without any guilt loop.
 - [ ] **Friends who live somewhere**: rescued animals appear in the town and
       react when visited, like Ping moving in next door in the hospital.
 - [ ] Holidays: New Year / Halloween / birthday decorations and a gift once a
-      year (`15. threejs/js/holidays.js` pattern).
+      year (`../seal-island/js/holidays.js` pattern).
 
 ## Phase 5 — map, scenes, characters: visual pass (Opus direction → Sonnet SVG)
 
