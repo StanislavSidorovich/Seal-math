@@ -40,10 +40,10 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 | `sound-engine.js` | `window.SealAudio`: effects (WAV from `audio/sfx/`, the rest synthesised), a slot for one looped music file |
 | `audio.js` | `playSound()`: one sound per event, the player's mute and volume, the button click |
 | `friends.js` | `ANIMAL_SVGS` |
-| `seal.js` | Seal poses and reactions, costume rig, equipment zones |
+| `seal.js` | Seal poses and reactions, the live seal (blink, turning head), costume rig, equipment zones |
 | `scenes.js` | `ISLAND_SCENES`, the eight mission scenes |
 | `map.js` | World map, island icons, quest panel |
-| `mission-scene.js` | Placing the scene, swimming seal, trail, storm, fish |
+| `mission-scene.js` | Placing the scene, the seal's trip to the friend, trail, storm, fish |
 | `mission.js` | A mission from start to win |
 | `rewards.js` | Win window, achievements, daily challenge, streak |
 | `town.js`, `album.js`, `shop.js`, `school.js` | One screen each; `shop.js` also has the closet, `town.js` the decorations |
@@ -153,6 +153,27 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   gradient ids start with `v3`, the same drawing is there many times, and a
   gradient inside a hidden copy stops painting the visible ones. Fish Bay's
   `ANIMAL_SVGS[0]` is the only raw use.
+- **A mission is one whole trip of the seal** (`js/mission-scene.js`): left edge
+  at the first question, beside the friend at the last answer, equal steps
+  between; the storm mission follows `stormIntensity`. The end is measured from
+  `#islandFriendSpot` (a bare group: no transform, no animation of its own) and
+  from how the art lies on the screen, never a fixed percent. `SCENE_TRIPS`
+  holds each scene's ground line and where its ground ends, in the art's
+  800×500 units: redraw a shore and you must change it there.
+  `tests/seal-trip.test.js` runs it over box shapes.
+- **Each motion of the mission seal has its own element**: `.mission-seal-rig`
+  travels (place, lean and the flip to the right in one transform),
+  `#missionSeal` plays reactions, `.seal-live` breathes, `.seal-head` turns. Two
+  motions on one element make a jump. Reactions there start and end at rest.
+- **The three big seals are cut in two at the neck** (`bringToLife` in
+  `js/seal.js`, `seal-cut-*` in `index.html`). The head turns about the centre
+  of the circle the cut follows; move one and you must move the other. A part
+  that must turn with the head is anchored to `head` / `eyes` or says
+  `rides:"head"`. Halves are separate `<svg>` elements on purpose: a moving
+  group inside one svg is redrawn every frame. `#…Overlays` is hidden on a live
+  seal and kept full, because Fish Bay copies `#missionSealOverlays`.
+- **Nori wears a coral hat everywhere** so the baby seal is not taken for a
+  second Sausage.
 - **The map is laid out from the real island positions** (`islandArtBox`): the
   route, the seal beside the selected island. No fixed percentages.
 - **i18n**: `t(key)` + `STRINGS.en` / `STRINGS.ru`; static markup uses

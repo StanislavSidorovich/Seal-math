@@ -507,29 +507,58 @@ button { font: inherit; color: inherit; }
 .storm-cloud-3 { width: 115px; height: 38px; top: 4px;  right: 5%; }
 .storm-cloud-3:before { width: 50px; height: 50px; top: -22px; left: 12px; }
 .storm-cloud-3:after  { width: 42px; height: 42px; top: -14px; left: 58px; }
-/* Reworked: Sausage now swims toward the stranded friend instead of
-   parking in one fixed spot. Position lives on .mission-seal-rig (an
-   outer, non-animated wrapper) so JS can drive it without fighting
-   the swim/bob animation that stays on the SVG itself — same fix as
-   the boat-position bug earlier (an animated `transform` on an
-   element always overrides a JS/attribute `transform` on that same
-   element, so the two need to live on different elements). Also
-   sized down a bit (190px → 150px) so he covers less of the scene. */
-.small-seal { width: 150px; display: block; }
+/* The seal of the mission. Three things move him and each has its own element:
+   .mission-seal-rig is carried along the scene by js/mission-scene.js (place,
+   lean and the turn to the right in one transform: the art faces left), the
+   svg plays reactions, and the groups inside it breathe and turn the head. */
+.small-seal { width: 150px; display: block; overflow: visible; }
 .mission-seal-rig {
   position: absolute;
-  left: -12%;                    /* was 75% — match SEAL_SWIM_START_LEFT_PCT in js/mission-scene.js */
-  bottom: 24px;
+  left: 0; top: 0;
   z-index: 1;
-  transform: scaleX(-1); /* native #sausage-body art faces left; rig
-    always swims left→right toward the friend, so flip here — on the
-    wrapper, not the animated .seal-avatar.swim child, per the same
-    rule noted above */
-  transition: left 720ms cubic-bezier(.34, .06, .27, 1);
-  will-change: left;
+  transform-origin: 50% 88%;
+  will-change: transform;
 }
-.mission-seal-rig.swimming .small-seal { animation: swimStroke 360ms ease-in-out 2; }
-@keyframes swimStroke { 50% { transform: translateY(-9px) rotate(-6deg) scale(1.03); } }
+/* Reactions in a mission begin and end at rest, so they never cut into the
+   breathing or each other with a jump. */
+.mission-seal-rig .seal-avatar.swim { animation: none; }
+.mission-seal-rig .seal-avatar.happy { animation: missionHappy .7s ease-in-out; }
+.mission-seal-rig .seal-avatar.thinking { animation: missionThink 1.1s ease-in-out; }
+.mission-seal-rig .seal-avatar.excited { animation: missionHappy 1.1s ease-in-out; }
+@keyframes missionHappy { 35% { transform: translateY(-5%) rotate(-2deg); } 70% { transform: translateY(-1.5%) rotate(1.5deg); } }
+@keyframes missionThink { 30%, 70% { transform: rotate(2.5deg); } }
+
+/* ── The live seal: breathing, a turning head, a blink (js/seal.js). ──
+   A cut circle in the art is the pivot: see seal-cut-head in index.html. */
+.seal-box { position: relative; aspect-ratio: 260 / 220; }
+.seal-box > svg { display: none; }           /* the outfit Fish Bay copies */
+.seal-live, .seal-live > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.seal-head { transform-origin: 30.615% 28.318%; animation: sealHead 7s ease-in-out infinite; }
+@keyframes sealHead {
+  0%, 100% { transform: rotate(0deg); }
+  22%, 34% { transform: rotate(-2.6deg); }
+  60%, 74% { transform: rotate(2.2deg); }
+}
+.mission-seal-rig .seal-live { transform-origin: 46% 90%; animation: sealBreathe 3.4s ease-in-out infinite; }
+@keyframes sealBreathe { 50% { transform: scale(.994, 1.016); } }
+.seal-lids { opacity: 0; }
+.seal-lids.shut { opacity: 1; }
+
+/* The end of the trip: Sausage nods, the friend gives a little hop. */
+.challenge-scene.met .mission-seal-rig .seal-head {
+  animation: sealHead 7s ease-in-out infinite, sealGreet .45s .5s ease-in-out;
+}
+@keyframes sealGreet { 40% { rotate: -6deg; } }  /* adds to the slow turn, no jump */
+.challenge-scene.met #islandFriendSpot {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: friendGreet .42s .5s ease-in-out;
+}
+@keyframes friendGreet { 40% { transform: translateY(-5%) scale(.98, 1.03); } }
+@media (prefers-reduced-motion: reduce) {
+  .seal-head, .mission-seal-rig .seal-live,
+  .challenge-scene.met .mission-seal-rig .seal-head,
+  .challenge-scene.met #islandFriendSpot { animation: none; }
+}
 .fish {
   position: absolute;
   width: 32px;
@@ -2168,16 +2197,6 @@ button { font: inherit; color: inherit; }
 }
 .retry-nudge[hidden] { display: none; }
 
-/* Realistic seal: smooth blink via eye elements */
-.seal-eye-l, .seal-eye-r {
-  animation: sealBlink 5.5s steps(1) infinite;
-  transform-origin: 50% 50%;
-}
-.seal-eye-r { animation-delay: 0.08s; }
-@keyframes sealBlink {
-  0%, 93%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.08); }
-}
 
 
 /* ═══════════════════════════════════════════════════════
@@ -2760,10 +2779,6 @@ body.learning-mode .problem-box h2 {
    ═══════════════════════════════════════════════════════ */
 
 /* ── Sausage CSS animations ──────────────────────────── */
-@keyframes sausage-blink {
-  0%,92%,100% { transform: scaleY(1); }
-  95%          { transform: scaleY(0.08); }
-}
 @keyframes sausage-breathe {
   0%,100% { transform: scale(1); }
   50%     { transform: scale(1.025); }
@@ -2790,10 +2805,6 @@ body.learning-mode .problem-box h2 {
 .seal-happy   { animation: sausage-happy   0.7s ease-in-out 2; }
 .seal-victory { animation: sausage-victory 0.9s ease-in-out 3; }
 
-/* Blink — applied to the eye elements via JS class toggle */
-.seal-eye-l, .seal-eye-r { transform-origin: center; }
-.seal-blinking .seal-eye-l,
-.seal-blinking .seal-eye-r { animation: sausage-blink 0.18s linear forwards; }
 
 /* ── Rescue Celebration Modal ───────────────────────── */
 .rescue-celebration {

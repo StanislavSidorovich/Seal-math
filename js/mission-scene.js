@@ -34,75 +34,181 @@ function setupIslandScene(scene, worldId) {
   // The generic iceberg would otherwise sit on top of the bespoke art, so this
   // class hides it; the rule lives in styles.css.
   scene.classList.toggle("has-custom-bg", !!svg);
+  scene.classList.remove("met");
 }
 
-// Sausage swims in from off-screen-left toward his usual spot as
-// trip.solved/trip.needed increases — on EVERY island, not just ones with
-// bespoke scene art, since this is plain CSS positioning independent of the
-// background. Percent-based (not px) so it scales with the actual rendered
-// width of .challenge-scene, which varies a lot (mobile full-width vs the
-// desktop grid column).
+// ─── The seal's trip ─────────────────────────────────────────────────────────
+// Every mission is one whole trip: at the first question Sausage is at the left
+// edge, each right answer brings him one equal step closer, the last one puts
+// him beside the friend. In the storm mission the storm itself is the measure,
+// so a mistake blows him back a little.
 //
-// NOTE — this is an approximation, not pixel-perfect alignment: the
-// background SVGs use their own internal 0–800 coordinate space (scaled to
-// "cover" the container via preserveAspectRatio="...slice", which crops
-// rather than fits), while #missionSealRig is positioned in plain CSS
-// percent relative to .challenge-scene's actual rendered box. The two
-// coordinate systems don't translate 1:1 across every aspect ratio/viewport,
-// so Sausage will land "in the right neighborhood" near the friend rather
-// than exactly on top of them pixel-for-pixel. Good enough for a charming
-// mascot animation; true pixel-perfect sync would need reading the SVG's
-// actual on-screen transform at runtime (getScreenCTM() or similar), which
-// is a fair bit more work — say if that's worth doing later.
-//
-// P-seal-journey: previously this only tracked progress WITHIN the current
-// mission, resetting to START at the top of every mission — so across a
-// whole 5-mission island the rig only ever covered the -12%→14% gap, never
-// any further, even once the friend was long since rescued (missions 3-5
-// are post-rescue per dialogFor()). Now it's a single continuous journey
-// across all 5 missions of an island:
-//   • missions 1-2 (index 0-1): -12% → 14%, arriving AT the friend exactly
-//     when mission 2 completes — matches dialogFor()'s "...that sled will
-//     reach me!" line landing on mission index 1.
-//   • missions 3-5 (index 2-4): 14% → 32%, a little way on towards the
-//     friend. Any further and the seal covers them (60% did, in missions 4-5).
-// Mission count and the "reached the friend" mission are pulled from the
-// same values used elsewhere (startMission's needed formula, dialogFor's
-// 5-line arc) rather than re-guessed here.
-const SEAL_SWIM_START_LEFT_PCT  = -12; // just entering frame from the left edge.
-                                       // Briefly 0 while the v2 art letterboxed
-                                       // itself ~18px inside its own box and -12%
-                                       // cropped the tail; #sausage-body-v2 now
-                                       // repacks onto v1's exact footprint, so the
-                                       // original hand-tuned value is right again.
-const SEAL_SWIM_FRIEND_LEFT_PCT = 14;  // arrived, at the friend's side
-const SEAL_SWIM_FINAL_LEFT_PCT  = 32;  // island fully cleared, beside the friend
-const SEAL_SWIM_MISSION_COUNT   = 5;   // missions per island (0-indexed 0..4)
-const SEAL_SWIM_FRIEND_AT_MISSION = 2; // friend reached after this many completed missions (i.e. at the end of mission index 1)
+// Two coordinate systems meet here. The scene art is 800×500 and is cropped to
+// fill its box ("slice"); the seal is an ordinary element in that box, in px.
+// sceneView() asks the browser how the art really lies on the screen, so any
+// box size or shape works and nothing is a fixed percent.
+
+// Per scene, in the art's own units: `foot` — the line under his flippers at the
+// start and at the end of the trip; `edge` — where the ground under him ends (he
+// never goes past it); `gap` — the space left between him and the friend.
+const SCENE_TRIPS = {
+  0: { foot: [440, 464], edge: 600 },
+  1: { foot: [448, 450], edge: 530 },
+  2: { foot: [440, 462], edge: 528 },
+  3: { foot: [440, 466], edge: 612 },
+  4: { foot: [446, 462] },
+  5: { foot: [440, 466], edge: 590 },
+  6: { foot: [440, 456], edge: 540 },
+  7: { foot: [440, 462], edge: 548 }
+};
+const TRIP_GAP = 8;
+
+// What of the seal's 260×220 frame is ink, once he is turned to the right.
+const SEAL_FRAME = { w: 260, h: 220, left: 20, right: 246, foot: 199, top: 0 };
+
+// 0 at the first question, 1 when the friend is reached.
+function missionProgress(tr) {
+  const p = tr.mission === 4 ? (100 - tr.stormIntensity) / 100 : tr.solved / tr.needed;
+  return Math.min(1, Math.max(0, p || 0));
+}
+
+// Start and end of the trip: the top left corner of the seal's box, in px.
+// view: { w, h, scale, dx, dy } — the box and how the art lies in it.
+// friendLeft: the friend's left side in art units, or null without a friend.
+function sealRoute(view, sealW, friendLeft, trip = {}) {
+  const k = sealW / SEAL_FRAME.w;
+  const pad = 4;
+  const [y0, y1] = trip.foot || [440, 440];
+  // Whole on screen whatever the crop: never below the box, never above it.
+  const topFor = foot => Math.max(-SEAL_FRAME.top * k, Math.min(
+    foot * view.scale + view.dy - SEAL_FRAME.foot * k, view.h - pad - SEAL_FRAME.foot * k));
+  const start = pad - SEAL_FRAME.left * k;
+  const meet = friendLeft === null || friendLeft === undefined ? 440
+    : Math.min(friendLeft - (trip.gap ?? TRIP_GAP), trip.edge ?? Infinity);
+  const nose = Math.min(meet * view.scale + view.dx, view.w - pad);
+  return {
+    from: { x: start, y: topFor(y0) },
+    to:   { x: Math.max(start, nose - SEAL_FRAME.right * k), y: topFor(y1) }
+  };
+}
+
+function routePoint(route, p) {
+  return { x: route.from.x + (route.to.x - route.from.x) * p,
+           y: route.from.y + (route.to.y - route.from.y) * p };
+}
+
+// ─── The move ────────────────────────────────────────────────────────────────
+// One smooth curve from where he is, at the speed he already has, to a stop: a
+// fifth-degree polynomial per axis. An answer given while he is still moving
+// just bends the curve, there is no stop and no restart.
+const MOVE_MS = 600;
+
+function moveCurve(x0, v0, x1, T) {
+  const d = x1 - x0 - v0 * T;
+  // x(0)=x0, x'(0)=v0, x''(0)=0; x(T)=x1, x'(T)=0, x''(T)=0
+  const c3 = (10 * d + 4 * v0 * T) / T ** 3;
+  const c4 = (-15 * d - 7 * v0 * T) / T ** 4;
+  const c5 = (6 * d + 3 * v0 * T) / T ** 5;
+  return ms => {
+    const t = Math.min(T, Math.max(0, ms));
+    return { x: x0 + v0 * t + c3 * t ** 3 + c4 * t ** 4 + c5 * t ** 5,
+             v: t >= T ? 0 : v0 + 3 * c3 * t ** 2 + 4 * c4 * t ** 3 + 5 * c5 * t ** 4 };
+  };
+}
+
+// Leaning into the move and rising a little both follow the speed, so they too
+// start and end at nothing.
+function sealTransform(x, y, v, sealW) {
+  const pace = Math.max(-1, Math.min(1, v / (sealW * .0011)));
+  return `translate(${x.toFixed(2)}px,${(y - Math.abs(pace) * sealW * .035).toFixed(2)}px) ` +
+         `rotate(${(pace * 5).toFixed(2)}deg) scaleX(-1)`;
+}
+
+// Where the seal is now; `trip` tells one mission from the next.
+const sealMove = { trip: null, target: null, t0: 0, x: null, y: null, anim: null, size: "" };
+
+function placeSeal(rig, point) {
+  sealMove.anim?.cancel();
+  Object.assign(sealMove, { anim: null, x: null, y: null, target: point });
+  rig.style.transform = sealTransform(point.x, point.y, 0, 1);
+}
+
+function moveSeal(rig, point, sealW) {
+  const now = performance.now();
+  const from = sealMove.target;
+  const at = sealMove.x && sealMove.anim
+    ? { x: sealMove.x(now - sealMove.t0), y: sealMove.y(now - sealMove.t0) }
+    : { x: { x: from.x, v: 0 }, y: { x: from.y, v: 0 } };
+  const calm = prefersLessMotion();
+  const T = calm ? 200 : MOVE_MS;
+  const x = moveCurve(at.x.x, calm ? 0 : at.x.v, point.x, T);
+  const y = moveCurve(at.y.x, calm ? 0 : at.y.v, point.y, T);
+  const frames = [];
+  for (let i = 0; i <= 24; i++) {
+    const px = x(T * i / 24);
+    frames.push({ transform: sealTransform(px.x, y(T * i / 24).x, calm ? 0 : px.v, sealW) });
+  }
+  sealMove.anim?.cancel();
+  rig.style.transform = sealTransform(point.x, point.y, 0, sealW);
+  const anim = rig.animate(frames, { duration: T, easing: "linear" });
+  Object.assign(sealMove, { anim, x, y, t0: now, target: point });
+  anim.onfinish = () => { if (sealMove.anim === anim) sealMove.anim = null; };
+}
+
+// How the art lies in the scene box, read from the page.
+function sceneView(scene) {
+  const svg = scene.querySelector("#challengeCustomBg > svg");
+  const box = scene.getBoundingClientRect();
+  const m = svg?.getScreenCTM?.();
+  if (!m) return { w: box.width, h: box.height, scale: box.width / 800, dx: 0, dy: 0 };
+  return { w: box.width, h: box.height, scale: m.a, dx: m.e - box.left, dy: m.f - box.top };
+}
+
+// The friend's left side in art units. #islandFriendSpot is the friend's group in
+// every scene; it carries no transform and no motion of its own. Read once per
+// mounted scene: the friend sways inside the group, the meeting place must not.
+const _friendLeft = new WeakMap();
+function friendLeftSide(scene) {
+  const svg = scene.querySelector("#challengeCustomBg > svg");
+  if (!svg) return null;
+  if (!_friendLeft.has(svg)) {
+    const box = svg.querySelector("#islandFriendSpot")?.getBBox?.();
+    if (!box || !box.width) return null;
+    _friendLeft.set(svg, box.x);
+  }
+  return _friendLeft.get(svg);
+}
 
 function syncMissionSeal() {
-  if (!trip) return;
   const rig = document.querySelector("#missionSealRig");
-  if (!rig) return;
-  const withinMission = Math.min(1, trip.solved / trip.needed);
-  // overall: 0 at the very start of mission 1, 1 once mission 5 is solved —
-  // missions already finished (trip.mission) plus how far into the current
-  // one we are, all divided by the total mission count.
-  const overall = (trip.mission + withinMission) / SEAL_SWIM_MISSION_COUNT;
-  const breakpoint = SEAL_SWIM_FRIEND_AT_MISSION / SEAL_SWIM_MISSION_COUNT;
-  let left;
-  if (overall <= breakpoint) {
-    left = SEAL_SWIM_START_LEFT_PCT + (SEAL_SWIM_FRIEND_LEFT_PCT - SEAL_SWIM_START_LEFT_PCT) * (overall / breakpoint);
-  } else {
-    left = SEAL_SWIM_FRIEND_LEFT_PCT + (SEAL_SWIM_FINAL_LEFT_PCT - SEAL_SWIM_FRIEND_LEFT_PCT) * ((overall - breakpoint) / (1 - breakpoint));
+  const scene = document.querySelector(".challenge-scene");
+  if (!trip || !rig || !scene) return;
+  const view = sceneView(scene);
+  const sealW = rig.offsetWidth;
+  if (!view.w || !sealW) return;      // not on the screen yet
+  watchSceneSize(scene);
+  const world = scene.querySelector("#challengeCustomBg")?.dataset.world;
+  // The art goes up a moment before the first question; the old one is no guide.
+  if (world !== undefined && Number(world) !== trip.world) return;
+  const p = missionProgress(trip);
+  const point = routePoint(sealRoute(view, sealW, friendLeftSide(scene), SCENE_TRIPS[world]), p);
+  const size = [view.w, view.h, view.scale, sealW].map(n => n.toFixed(1)).join();
+  if (sealMove.trip !== trip || sealMove.size !== size || !sealMove.target) {
+    placeSeal(rig, point);            // a new or resumed mission, a turned phone
+  } else if (Math.hypot(point.x - sealMove.target.x, point.y - sealMove.target.y) > .5) {
+    moveSeal(rig, point, sealW);
   }
-  const next = `${left.toFixed(1)}%`;
-  const moved = rig.style.left !== next;
-  rig.style.left = next;
-  if (moved) {
-    rig.classList.add("swimming");
-    setTimeout(() => rig.classList.remove("swimming"), 740);
-  }
+  sealMove.trip = trip;
+  sealMove.size = size;
+  // They greet each other (styles.css), in the pause before the win window.
+  scene.classList.toggle("met", p >= 1);
+}
+
+let _sceneWatcher = null;
+function watchSceneSize(scene) {
+  if (_sceneWatcher || typeof ResizeObserver === "undefined") return;
+  _sceneWatcher = new ResizeObserver(() => { if (trip?.active) syncMissionSeal(); });
+  _sceneWatcher.observe(scene);
 }
 
 function missionGoalIcon(world, mission) {
@@ -155,6 +261,7 @@ function syncStormVisuals() {
 function adjustStorm(delta) {
   trip.stormIntensity = Math.max(0, Math.min(100, trip.stormIntensity + delta));
   syncStormVisuals();
+  syncMissionSeal();
 }
 
 // ─── Animations ───────────────────────────────────────────────────────────────

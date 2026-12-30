@@ -1,7 +1,7 @@
 // The eight island mission scenes, drawn as SVG (ISLAND_SCENES).
 // Code that moves things in them is in mission-scene.js.
 
-// Every scene but Fish Bay comes from art/v3/scenes/, plus a <style> block with
+// Every scene comes from art/v3/scenes/, plus a <style> block with
 // its motion. Animated classes sit on inner <g>s with no transform attribute.
 // ─── Custom per-island mission scenes ──────────────────────────────────────
 // v2 design: the friend (Nori/Pip/Bluebell/Pebble) stays put for the whole
@@ -17,277 +17,177 @@
 // (viewBox 0 0 800 500, the friend drawn directly at their stranded spot,
 // no rig needed for them), then add one line to ISLAND_SCENES below.
 
-const FISH_BAY_SCENE_SVG        = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Fish Bay — a wooden dock with a fishing boat, a jumping fish, a blinking lighthouse, and Nori the baby seal waving from the dock" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       FISH BAY — mission scene background (v2: animated + Nori)
-       Sausage the Seal: Arctic Math Adventure
-       Flat vector, no gradients — tonal depth comes from stacked
-       flat-color bands instead. Self-contained: all motion is plain
-       CSS @keyframes in the embedded <style> block below, so this
-       still animates correctly as a bare <img src="...svg">, a CSS
-       background-image, or inline markup — no JS required.
-
-       NOTE ON THE FRIEND CHARACTER: the brief suggested "Pip the
-       Penguin," but in the existing game data Pip is already the
-       Penguin Islands character (species id 1). Fish Bay's own
-       established friend is "Nori," the baby seal (species id 0,
-       world.character = "Nori", with rescue dialogue and Russian
-       declension already wired up in js/i18n.js). Used Nori here so
-       this scene stays consistent with the mission dialogue and the
-       rescue-card popup the player already sees for this island.
-
-       v3: Nori now stays PUT at #islandFriendSpot — her stranded
-       position near the lighthouse — for the whole mission. Sausage
-       (a separate element, #missionSealRig in index.html) is what
-       swims toward her as questions are answered; see syncMissionSeal()
-       in js/mission-scene.js. Matches the rescue dialogue ("...that sled will
-       reach me!") better than the earlier version where she walked to
-       a stationary Sausage.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="fb-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    /* Clouds drift — gentle horizontal sway, independent timing per cloud */
-    .fb-cloud-a { animation: fb-drift-a 15s ease-in-out infinite; }
-    .fb-cloud-b { animation: fb-drift-b 12s ease-in-out infinite; }
-    .fb-cloud-c { animation: fb-drift-c 10s ease-in-out infinite; }
-    .fb-cloud-d { animation: fb-drift-d 8s  ease-in-out infinite; }
-    .fb-cloud-e { animation: fb-drift-b 13s ease-in-out infinite; animation-delay: -4s; }
-    .fb-cloud-f { animation: fb-drift-c 9s  ease-in-out infinite; animation-delay: -2s; }
-    @keyframes fb-drift-a { 0%,100% { transform: translateX(0); } 50% { transform: translateX(20px); } }
-    @keyframes fb-drift-b { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-16px); } }
-    @keyframes fb-drift-c { 0%,100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
-    @keyframes fb-drift-d { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-10px); } }
-
-    /* Lighthouse beacon — bright flash with a soft pulsing glow ring */
-    .fb-beacon { transform-origin: 48px 106px; animation: fb-blink 2.6s ease-in-out infinite; }
-    .fb-beacon-glow { transform-origin: 48px 106px; animation: fb-glow 2.6s ease-in-out infinite; }
-    @keyframes fb-blink { 0%,55%,100% { opacity: .55; } 70% { opacity: 1; } 85% { opacity: .55; } }
-    @keyframes fb-glow  { 0%,55%,100% { opacity: 0; transform: scale(1); } 70% { opacity: .55; transform: scale(2.1); } 85% { opacity: 0; transform: scale(1); } }
-
-    /* Boat rocking on the water, slow and easy */
-    .fb-boat { transform-origin: 247px 236px; animation: fb-rock 3.6s ease-in-out infinite; }
-    @keyframes fb-rock { 0%,100% { transform: rotate(-2.4deg) translateY(0); } 50% { transform: rotate(2.6deg) translateY(-2px); } }
-
-    /* Fish leaping out of the water in a loop, with a synced splash */
-    .fb-fish   { transform-origin: 420px 268px; animation: fb-jump 3.2s ease-in-out infinite; }
-    .fb-splash { transform-origin: 392px 312px; animation: fb-splash 3.2s ease-in-out infinite; }
-    @keyframes fb-jump {
-      0%   { transform: translate(0,16px)   rotate(-4deg);  opacity: .9; }
-      16%  { transform: translate(-8px,-26px) rotate(-24deg); opacity: 1; }
-      30%  { transform: translate(-12px,-38px) rotate(-16deg); opacity: 1; }
-      46%  { transform: translate(-4px,-8px)  rotate(-4deg);  opacity: 1; }
-      58%  { transform: translate(0,16px)   rotate(-2deg);  opacity: .9; }
-      64%  { opacity: 0; }
-      96%  { opacity: 0; transform: translate(0,16px) rotate(-2deg); }
-      100% { transform: translate(0,16px)   rotate(-4deg);  opacity: .9; }
-    }
-    @keyframes fb-splash {
-      0%, 52%  { transform: scale(.4); opacity: 0; }
-      60%      { transform: scale(1);  opacity: .6; }
-      72%      { transform: scale(1.5); opacity: 0; }
-      100%     { transform: scale(.4); opacity: 0; }
-    }
-
-    /* Nori — idle bob on the water */
-    .fb-nori     { transform-origin: 231px 330px; animation: fb-bob 3s ease-in-out infinite; }
-    @keyframes fb-bob  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-  </style>
-
-  <g clip-path="url(#fb-canvas)">
-
-    <!-- ── Sky ─────────────────────────────────────────────── -->
-    <rect x="0" y="0" width="800" height="230" fill="#eafdff"/>
-    <rect x="0" y="172" width="800" height="58" fill="#d8fff1"/>
-
-    <!-- ── Arctic clouds (now a fuller spread across the whole sky) ── -->
-    <g fill="#ffffff" stroke="#cdeef5" stroke-width="2">
-      <g class="fb-cloud-a">
-        <ellipse cx="95" cy="58" rx="46" ry="20"/>
-        <circle cx="64" cy="50" r="20"/><circle cx="96" cy="40" r="24"/><circle cx="128" cy="48" r="18"/>
-      </g>
-      <g class="fb-cloud-b">
-        <ellipse cx="330" cy="40" rx="34" ry="15"/>
-        <circle cx="312" cy="34" r="14"/><circle cx="338" cy="28" r="17"/><circle cx="358" cy="35" r="12"/>
-      </g>
-      <g class="fb-cloud-f">
-        <ellipse cx="242" cy="112" rx="22" ry="10"/>
-        <circle cx="230" cy="108" r="9"/><circle cx="252" cy="104" r="11"/>
-      </g>
-      <g class="fb-cloud-c">
-        <ellipse cx="560" cy="62" rx="24" ry="11"/>
-        <circle cx="548" cy="58" r="10"/><circle cx="568" cy="54" r="12"/>
-      </g>
-      <g class="fb-cloud-e">
-        <ellipse cx="642" cy="34" rx="20" ry="9"/>
-        <circle cx="632" cy="30" r="8"/><circle cx="650" cy="27" r="10"/>
-      </g>
-      <g class="fb-cloud-d">
-        <ellipse cx="712" cy="42" rx="16" ry="7"/>
-        <circle cx="704" cy="40" r="7"/><circle cx="718" cy="38" r="8"/>
-      </g>
-    </g>
-
-    <!-- ── Distant icebergs, scattered for a less empty horizon ── -->
-    <g stroke="#cfe6ee" stroke-width="2" stroke-linejoin="round" opacity=".9">
-      <path d="M150 226 168 158 196 188 214 170 236 226Z" fill="#eef8fb"/>
-      <path d="M196 226 210 184 232 226Z" fill="#e3f3f8"/>
-    </g>
-    <g stroke="#d8eef3" stroke-width="2" stroke-linejoin="round" opacity=".75">
-      <path d="M368 226 382 200 404 226Z" fill="#eef8fb"/>
-    </g>
-    <g stroke="#d8eef3" stroke-width="2" stroke-linejoin="round" opacity=".7">
-      <path d="M566 228 580 196 602 228Z" fill="#eef8fb"/>
-      <path d="M598 228 608 208 624 228Z" fill="#eef8fb"/>
-    </g>
-    <g stroke="#dcf0f5" stroke-width="1.8" stroke-linejoin="round" opacity=".55">
-      <path d="M732 228 742 210 758 228Z" fill="#eef8fb"/>
-    </g>
-
-    <!-- ── Seagulls (more of them, a few different heights) ──── -->
-    <g fill="none" stroke="#1d3a4a" stroke-width="2.5" stroke-linecap="round">
-      <path d="M292 72q9-10 18 0q9-10 18 0"/>
-      <path d="M352 54q7-8 14 0q7-8 14 0"/>
-      <path d="M180 42q6-7 12 0q6-7 12 0" stroke-width="2"/>
-      <path d="M460 130q11-12 22 0q11-12 22 0" stroke-width="3"/>
-      <path d="M584 50q6-6 11 0q6-6 11 0" stroke-width="2" opacity=".85"/>
-    </g>
-
-    <!-- ── Ocean: three flat tonal bands instead of one — lighter
-         near the horizon, darker toward the bottom, no gradients ── -->
-    <rect x="0" y="230" width="800" height="270" fill="#24bdd2"/>
-    <path d="M0,300 Q40,283 80,300 T160,300 T240,300 T320,300 T400,300 T480,300 T560,300 T640,300 T720,300 T800,300 L800,230 L0,230 Z" fill="#46d6e8"/>
-    <path d="M0,396 Q40,409 80,396 T160,396 T240,396 T320,396 T400,396 T480,396 T560,396 T640,396 T720,396 T800,396 L800,500 L0,500 Z" fill="#117e92"/>
-
-    <!-- Ripple highlight lines, fading with depth -->
-    <path d="M0,355 Q40,343 80,355 T160,355 T240,355 T320,355 T400,355 T480,355 T560,355 T640,355 T720,355 T800,355" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".4"/>
-    <path d="M0,415 Q40,403 80,415 T160,415 T240,415 T320,415 T400,415 T480,415 T560,415 T640,415 T720,415 T800,415" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".25"/>
-    <path d="M0,470 Q40,460 80,470 T160,470 T240,470 T320,470 T400,470 T480,470 T560,470 T640,470 T720,470 T800,470" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".18"/>
-
-    <!-- ── Small school of minnow shadows (right side, subtle) ── -->
-    <g fill="#0c5d6d" opacity=".4">
-      <ellipse cx="618" cy="362" rx="9" ry="4"/>
-      <ellipse cx="642" cy="378" rx="7" ry="3.5"/>
-      <ellipse cx="600" cy="388" rx="6" ry="3"/>
-      <ellipse cx="660" cy="356" rx="6" ry="3"/>
-    </g>
-
-    <!-- ── Lighthouse, on a rocky point at the far left ────── -->
-    <g>
-      <path d="M6 232 14 196 34 184 58 188 70 206 78 232Z" fill="#9fb3bb" stroke="#748a92" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M14 226 22 206 40 200 30 226Z" fill="#8aa0a8" opacity=".7"/>
-      <rect x="33" y="112" width="30" height="84" rx="4" fill="#ffffff" stroke="#1d3a4a" stroke-width="3"/>
-      <rect x="33" y="132" width="30" height="13" fill="#ff6f61"/>
-      <rect x="33" y="166" width="30" height="13" fill="#ff6f61"/>
-      <rect x="30" y="100" width="36" height="14" rx="2" fill="#1d3a4a"/>
-      <path d="M30 100 48 80 66 100Z" fill="#ff6f61" stroke="#1d3a4a" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle class="fb-beacon-glow" cx="48" cy="106" r="4" fill="#ffe9a0"/>
-      <circle class="fb-beacon" cx="48" cy="106" r="4" fill="#ffd45a"/>
-    </g>
-
-    <!-- ── Wooden fishing dock ─────────────────────────────── -->
-    <g>
-      <g fill="#a8703f" stroke="#6e4423" stroke-width="2">
-        <rect x="16" y="226" width="11" height="64" rx="2"/>
-        <rect x="76" y="226" width="11" height="64" rx="2"/>
-        <rect x="136" y="226" width="11" height="64" rx="2"/>
-        <rect x="196" y="226" width="11" height="64" rx="2"/>
-      </g>
-      <g fill="#ffffff" opacity=".35">
-        <ellipse cx="21" cy="290" rx="10" ry="3.5"/>
-        <ellipse cx="81" cy="290" rx="10" ry="3.5"/>
-        <ellipse cx="141" cy="290" rx="10" ry="3.5"/>
-        <ellipse cx="201" cy="290" rx="10" ry="3.5"/>
-      </g>
-      <g stroke="#8a5a30" stroke-width="4" stroke-linecap="round">
-        <line x1="34" y1="184" x2="34" y2="206"/>
-        <line x1="122" y1="184" x2="122" y2="206"/>
-        <line x1="210" y1="184" x2="210" y2="206"/>
-        <line x1="34" y1="186" x2="210" y2="186"/>
-      </g>
-      <rect x="0" y="204" width="215" height="26" fill="#c98c52" stroke="#8a5a30" stroke-width="2.5"/>
-      <g stroke="#8a5a30" stroke-width="1.6" opacity=".55">
-        <line x1="22" y1="204" x2="22" y2="230"/><line x1="44" y1="204" x2="44" y2="230"/>
-        <line x1="66" y1="204" x2="66" y2="230"/><line x1="88" y1="204" x2="88" y2="230"/>
-        <line x1="110" y1="204" x2="110" y2="230"/><line x1="132" y1="204" x2="132" y2="230"/>
-        <line x1="154" y1="204" x2="154" y2="230"/><line x1="176" y1="204" x2="176" y2="230"/>
-        <line x1="198" y1="204" x2="198" y2="230"/>
-      </g>
-      <!-- tiny crab, peeking out from under the deck's shadow -->
-      <g transform="translate(48,222)">
-        <ellipse cx="0" cy="0" rx="9" ry="6" fill="#ff8a73" stroke="#1d3a4a" stroke-width="2"/>
-        <path d="M-7 -3q-7-5-9-1M7 -3q7-5 9-1" fill="none" stroke="#1d3a4a" stroke-width="2" stroke-linecap="round"/>
-        <path d="M-4 6q-2 5-5 6M4 6q2 5 5 6" fill="none" stroke="#1d3a4a" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="-3" cy="-2" r="1.3" fill="#1d3a4a"/><circle cx="3" cy="-2" r="1.3" fill="#1d3a4a"/>
-      </g>
-      <!-- tiny starfish resting on the deck edge -->
-      <path d="M192 200 195 208 203 208 196 213 199 221 192 216 185 221 188 213 181 208 189 208Z" fill="#ffd45a" stroke="#1d3a4a" stroke-width="1.8" stroke-linejoin="round"/>
-    </g>
-
-    <!-- ── Small fishing boat, docked just past the pier's end ── -->
-    <!-- v4 fix: the previous translate(0,9) was on the SAME element as
-         the .fb-boat CSS animation — and an animated \`transform\` always
-         wins over a presentation-attribute \`transform\` on that element,
-         so the offset was silently ignored and the boat never actually
-         moved. Now the static position lives on this outer, non-animated
-         wrapper, and the rocking animation stays on the inner group —
-         the two no longer fight over the same property. Also moved right
-         so it sits in open water past the dock instead of over the posts. -->
-    <g transform="translate(45,9)">
-      <g class="fb-boat">
-        <path d="M186 224 Q188 244 246 248 Q304 244 308 224 Z" fill="#fef4e3" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="188" y="218" width="118" height="9" rx="3" fill="#27c7de" stroke="#1d3a4a" stroke-width="2"/>
-        <rect x="222" y="190" width="44" height="30" rx="6" fill="#ffffff" stroke="#1d3a4a" stroke-width="2.5"/>
-        <circle cx="244" cy="206" r="6" fill="#27c7de" stroke="#1d3a4a" stroke-width="2"/>
-        <line x1="246" y1="190" x2="246" y2="166" stroke="#1d3a4a" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M246 166 268 174 246 182Z" fill="#ff8a73" stroke="#1d3a4a" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M306 232 Q322 244 318 262" fill="none" stroke="#5c6b73" stroke-width="1.6"/>
-        <circle cx="317" cy="266" r="5" fill="#ff6f61" stroke="#1d3a4a" stroke-width="1.8"/>
-        <path d="M312 266h10" stroke="#ffffff" stroke-width="1.6"/>
-      </g>
-    </g>
-    <path d="M225,252 Q255,242 291,249 Q327,242 359,252 L359,262 L225,262 Z" fill="#46d6e8"/>
-    <path d="M225,252 Q255,242 291,249 Q327,242 359,252" fill="none" stroke="#ffffff" stroke-width="2" opacity=".4"/>
-
-    <!-- ── Nori the baby seal — swimming toward the boat. This group's
-         id is the hook for js/mission-scene.js: it's a plain (non-animated) <g> so
-         JS can safely set its transform directly (translateX) to show
-         her progress, without fighting the CSS bob animation,
-         which live on the nested .fb-nori group below.
-         Shifted down 20px from the original sketch so her whole swim
-         path stays clear of the dock-post bottoms (y226–290) no matter
-         what x she's at. Default position here = "arrived" (next to
-         the boat); js/mission-scene.js resets her to the "stranded" end at mission
-         start and walks her across as questions are answered. ── -->
-    <g id="islandFriendSpot" transform="translate(-141,0)">
-    <g class="fb-nori">
-      <g transform="translate(176,263) scale(.92)">
+const FISH_BAY_SCENE_SVG        = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fish Bay: a wooden pier with crates of fish, a fishing boat in the bay, and Nori the baby seal in a little boat at the end of the pier">
+<style>
+  .scn-dinghy { transform-box: fill-box; transform-origin: 50% 90%; animation: scn-rock 3.8s ease-in-out infinite; }
+  .scn-trawler { transform-box: fill-box; transform-origin: 50% 90%; animation: scn-rock 5s -1.5s ease-in-out infinite; }
+  @keyframes scn-rock { 0%,100% { transform: rotate(-1.3deg); } 50% { transform: rotate(1.3deg) translateY(-2px); } }
+  .scn-nori { transform-box: fill-box; transform-origin: 50% 90%; animation: scn-nori 2.8s ease-in-out infinite; }
+  @keyframes scn-nori { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  .scn-waves { animation: scn-slide 5s ease-in-out infinite; }
+  @keyframes scn-slide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+  .scn-lamp { animation: scn-lamp 3s ease-in-out infinite; }
+  @keyframes scn-lamp { 0%,55%,100% { opacity: .25; } 75% { opacity: 1; } }
+  .scn-fish { transform-box: fill-box; transform-origin: 50% 50%; animation: scn-leap 4.5s ease-in-out infinite; }
+  @keyframes scn-leap {
+    0%, 52% { transform: translate(-26px,44px) rotate(-42deg); opacity: 0; }
+    57% { opacity: 1; }
+    72% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+    87% { opacity: 1; }
+    92%, 100% { transform: translate(28px,46px) rotate(46deg); opacity: 0; }
+  }
+</style>
 <defs>
-<radialGradient id="v3fbnori-a" cx=".38" cy=".25" r=".85">
+<radialGradient id="v3s1-na" cx=".38" cy=".25" r=".85">
 <stop stop-color="#ffffff"/>
 <stop offset="0.6" stop-color="#e6f4fb"/>
 <stop offset="1" stop-color="#a9d0e6"/>
 </radialGradient>
-<radialGradient id="v3fbnori-b" cx=".38" cy=".25" r=".85">
+<radialGradient id="v3s1-nb" cx=".38" cy=".25" r=".85">
 <stop stop-color="#f4fbff"/>
 <stop offset="0.6" stop-color="#cce8f4"/>
 <stop offset="1" stop-color="#93c0da"/>
 </radialGradient>
+<radialGradient id="v3s1-nh" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ff9a94"/>
+<stop offset="0.6" stop-color="#f4646c"/>
+<stop offset="1" stop-color="#c93e4e"/>
+</radialGradient>
+<linearGradient id="v3s1-sky" x2="0" y2="1">
+<stop offset="0" stop-color="#2388c4"/>
+<stop offset="0.55" stop-color="#7fd0e0"/>
+<stop offset="1" stop-color="#e2fbee"/>
+</linearGradient>
+<linearGradient id="v3s1-sea" x2="0" y2="1">
+<stop offset="0" stop-color="#8fe3e0"/>
+<stop offset="0.3" stop-color="#35bccd"/>
+<stop offset="1" stop-color="#0f7f9f"/>
+</linearGradient>
+<linearGradient id="v3s1-m" x2="0" y2="1">
+<stop offset="0" stop-color="#f7fbff"/>
+<stop offset="1" stop-color="#a9d6e6"/>
+</linearGradient>
+<linearGradient id="v3s1-w" x2="0" y2="1">
+<stop offset="0" stop-color="#d79a5e"/>
+<stop offset="1" stop-color="#a5683a"/>
+</linearGradient>
+<linearGradient id="v3s1-d" x2="0" y2="1">
+<stop offset="0" stop-color="#e6bb84"/>
+<stop offset="1" stop-color="#f3d9ae"/>
+</linearGradient>
+<linearGradient id="v3s1-b" x2="0" y2="1">
+<stop offset="0" stop-color="#fffaf0"/>
+<stop offset="1" stop-color="#e3cfae"/>
+</linearGradient>
+<radialGradient id="v3s1-f" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffd08a"/>
+<stop offset="0.6" stop-color="#ff9f4a"/>
+<stop offset="1" stop-color="#e0702a"/>
+</radialGradient>
 </defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V230H0Z" fill="url(#v3s1-sky)"/>
+<path d="M330 92C330 82 342 78 350 82C354 70 376 68 382 80C394 76 406 82 404 92ZM628 126C628 118 638 114 645 118C650 107 668 108 672 117C683 114 692 119 690 126Z" fill="#fff" opacity=".85"/>
+<path d="M150 218L196 168L226 184L262 150L312 192L334 184L366 218Z" fill="url(#v3s1-m)"/>
+<path d="M262 150L256 190L280 218H366L334 184L312 192ZM196 168L204 218H238L226 184Z" fill="#8dc3d9" opacity=".55"/>
+<path d="M486 218L522 190L546 200L584 172L628 218Z" fill="url(#v3s1-m)"/>
+<path d="M584 172L578 200L596 218H628Z" fill="#8dc3d9" opacity=".55"/>
+<path d="M0 214H800V500H0Z" fill="url(#v3s1-sea)"/>
+</g>
+<g transform="translate(110.7 32.7) scale(.85)" stroke-width="3.500">
+<path d="M690 216L700 200L724 194L752 196L772 206L782 218C756 226 712 226 690 216Z" fill="url(#v3s1-m)"/>
+<path d="M722 200L727 120H749L754 200Z" fill="#fff"/>
+<path d="M726.500 134H749.500L750.500 150H725.500ZM724 168H752L753 184H723Z" fill="#f4646c" stroke="none"/>
+<path d="M722 200L727 120H749L754 200Z" fill="none"/>
+<g class="scn-lamp" stroke="none"><circle cx="738" cy="108" r="26" fill="#fff3bf" opacity=".6"/></g>
+<path d="M729 120V100H747V120Z" fill="#ffe58a"/>
+<path d="M725 101L738 88L751 101Z" fill="#f4646c"/>
+<path d="M722 120H754" fill="none" stroke-width="5"/>
+</g>
+<g class="scn-waves" fill="none" stroke="#d9f8f5" stroke-width="4" opacity=".65">
+<path d="M560 262Q582 254 604 262M700 252Q722 244 744 252M560 336Q580 328 600 336M740 356Q758 348 776 356M470 338Q488 330 506 338"/>
+</g>
+<g class="scn-trawler" stroke-width="3.500">
+<path d="M316 300Q392 312 474 298" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M398 250V186" fill="none"/>
+<path d="M400 188L430 196L400 206Z" fill="#ffd45a"/>
+<path d="M400 246L452 222" fill="none"/>
+<path d="M352 262V228H404V262Z" fill="#fff"/>
+<path d="M346 228H410" fill="none" stroke-width="7"/>
+<path d="M346 228H410" fill="none" stroke="#f4646c" stroke-width="3"/>
+<path d="M362 238H374V250H362ZM384 238H396V250H384Z" fill="#a8e4f2" stroke-width="2.500"/>
+<path d="M312 258Q390 268 474 252Q468 288 440 298H348Q322 288 312 258Z" fill="#3aa6c4"/>
+<path d="M312 258Q390 268 474 252L471 264Q390 279 316 270Z" fill="#fff" stroke="none"/>
+<path d="M312 258Q390 268 474 252Q468 288 440 298H348Q322 288 312 258Z" fill="none"/>
+</g>
+<g class="scn-fish" stroke-width="3">
+<path d="M532 236L516 224Q518 238 514 250Z" fill="#ffb25e"/>
+<path d="M528 238C538 222 562 220 574 236C562 252 540 252 528 238Z" fill="url(#v3s1-f)"/>
+<circle cx="562" cy="233" r="3" fill="#17324f" stroke="none"/>
+<path d="M546 230Q550 237 546 244" fill="none" stroke="#c9601f" stroke-width="2.500"/>
+</g>
+<g>
+<path d="M70 478V512M206 478V512M342 478V512M478 478V512" fill="none" stroke-width="26"/>
+<path d="M70 474V512M206 474V512M342 474V512M478 474V512" fill="none" stroke="#a5683a" stroke-width="18"/>
+<path d="M-10 366H500L526 462H-10Z" fill="url(#v3s1-d)"/>
+<path d="M-10 388H505M-10 413H512M-10 438H518" fill="none" stroke="#cda26a" stroke-width="3"/>
+<path d="M90 367V387M300 367V387M196 390V412M420 390V412M60 415V437M330 415V437M150 440V460M452 440V460" fill="none" stroke="#cda26a" stroke-width="3"/>
+<path d="M-10 462H526V484H-10Z" fill="url(#v3s1-w)"/>
+<path d="M-10 366H500L526 462V484H-10" fill="none"/>
+<path d="M-10 465H522" fill="none" stroke="#eec08b" stroke-width="2.500"/>
+</g>
+<ellipse cx="146" cy="385" rx="112" ry="9" fill="#8a5530" opacity=".3" stroke="none"/>
+<g transform="translate(46 330) scale(1)">
+<path d="M0 0H72V52H0Z" fill="url(#v3s1-w)"/>
+<path d="M2 17.500H70M2 35H70" fill="none" stroke="#7a4826" stroke-width="3"/>
+<path d="M10 2V50M62 2V50" fill="none" stroke="#8a5530" stroke-width="7"/>
+<path d="M3 4H69" fill="none" stroke="#eec08b" stroke-width="2.500"/>
+<path d="M0 0H72V52H0Z" fill="none"/>
+</g>
+<g transform="translate(126 332) scale(1)">
+<g fill="url(#v3s1-f)" stroke-width="2.600"><path d="M12 6L16-7L6-17Q17-17 20-12Q24-18 34-17L24-7L28 6Z"/><path d="M44 6L47-9L37-20Q48-20 51-14Q55-21 65-19L55-9L59 6Z"/><path d="M26 6C24-6 32-14 38-14C45-13 50-5 48 6Z"/></g><circle cx="38" cy="-6" r="2.600" fill="#17324f" stroke="none"/><path d="M33 1Q38 4 43 1" fill="none" stroke-width="2"/><path d="M0 0H72V52H0Z" fill="url(#v3s1-w)"/>
+<path d="M2 17.500H70M2 35H70" fill="none" stroke="#7a4826" stroke-width="3"/>
+<path d="M10 2V50M62 2V50" fill="none" stroke="#8a5530" stroke-width="7"/>
+<path d="M3 4H69" fill="none" stroke="#eec08b" stroke-width="2.500"/>
+<path d="M0 0H72V52H0Z" fill="none"/>
+</g>
+<g transform="translate(58 278) scale(0.98)">
+<g fill="url(#v3s1-f)" stroke-width="2.600"><path d="M12 6L16-7L6-17Q17-17 20-12Q24-18 34-17L24-7L28 6Z"/><path d="M44 6L47-9L37-20Q48-20 51-14Q55-21 65-19L55-9L59 6Z"/><path d="M26 6C24-6 32-14 38-14C45-13 50-5 48 6Z"/></g><circle cx="38" cy="-6" r="2.600" fill="#17324f" stroke="none"/><path d="M33 1Q38 4 43 1" fill="none" stroke-width="2"/><path d="M0 0H72V52H0Z" fill="url(#v3s1-w)"/>
+<path d="M2 17.500H70M2 35H70" fill="none" stroke="#7a4826" stroke-width="3"/>
+<path d="M10 2V50M62 2V50" fill="none" stroke="#8a5530" stroke-width="7"/>
+<path d="M3 4H69" fill="none" stroke="#eec08b" stroke-width="2.500"/>
+<path d="M0 0H72V52H0Z" fill="none"/>
+</g>
+<g>
+<path d="M480 384V352" fill="none" stroke-width="20"/>
+<path d="M480 382V352" fill="none" stroke="#a5683a" stroke-width="12"/>
+<path d="M480 366Q520 420 556 404" fill="none" stroke-width="7"/>
+<path d="M480 366Q520 420 556 404" fill="none" stroke="#fef4e3" stroke-width="3"/>
+</g>
+<ellipse cx="656" cy="456" rx="116" ry="16" fill="#0f5f7e" opacity=".3" stroke="none"/>
+<g class="scn-dinghy">
+<path d="M544 394Q560 378 590 378H728Q756 380 768 392L744 414H566Z" fill="#a5683a"/>
+<g transform="translate(684 350) scale(0.9)">
+<g fill="url(#v3s1-f)" stroke-width="2.600"><path d="M12 6L16-7L6-17Q17-17 20-12Q24-18 34-17L24-7L28 6Z"/><path d="M44 6L47-9L37-20Q48-20 51-14Q55-21 65-19L55-9L59 6Z"/><path d="M26 6C24-6 32-14 38-14C45-13 50-5 48 6Z"/></g><circle cx="38" cy="-6" r="2.600" fill="#17324f" stroke="none"/><path d="M33 1Q38 4 43 1" fill="none" stroke-width="2"/><path d="M0 0H72V52H0Z" fill="url(#v3s1-w)"/>
+<path d="M2 17.500H70M2 35H70" fill="none" stroke="#7a4826" stroke-width="3"/>
+<path d="M10 2V50M62 2V50" fill="none" stroke="#8a5530" stroke-width="7"/>
+<path d="M3 4H69" fill="none" stroke="#eec08b" stroke-width="2.500"/>
+<path d="M0 0H72V52H0Z" fill="none"/>
+</g>
+<g id="islandFriendSpot">
+<g transform="translate(560 298) scale(1.12)">
+<g class="scn-nori">
 <g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M60 46C84 46 97 62 97 78C97 92 82 98 60 98C38 98 23 92 23 78C23 62 36 46 60 46Z" fill="url(#v3fbnori-a)"/>
+<path d="M60 46C84 46 97 62 97 78C97 92 82 98 60 98C38 98 23 92 23 78C23 62 36 46 60 46Z" fill="url(#v3s1-na)"/>
 <path d="M36 68C46 80 74 80 84 68L80 60H40Z" fill="#8fbdd8" opacity=".55" stroke="none"/>
-<path d="M31 74C19 75 9 85 11 96C20 101 35 98 41 87C42 79 38 74 31 74Z" fill="url(#v3fbnori-b)"/>
+<path d="M31 74C19 75 9 85 11 96C20 101 35 98 41 87C42 79 38 74 31 74Z" fill="url(#v3s1-nb)"/>
 <path d="M19 90L17 97M27 90L26 98" fill="none" stroke-width="2"/>
 <g transform="matrix(-1 0 0 1 120 0)">
-<path d="M31 74C19 75 9 85 11 96C20 101 35 98 41 87C42 79 38 74 31 74Z" fill="url(#v3fbnori-b)"/>
+<path d="M31 74C19 75 9 85 11 96C20 101 35 98 41 87C42 79 38 74 31 74Z" fill="url(#v3s1-nb)"/>
 <path d="M19 90L17 97M27 90L26 98" fill="none" stroke-width="2"/>
 </g>
-<ellipse cx="60" cy="45" rx="30" ry="26" fill="url(#v3fbnori-a)"/>
+<ellipse cx="60" cy="45" rx="30" ry="26" fill="url(#v3s1-na)"/>
 <ellipse cx="41" cy="56" rx="5" ry="3.2" fill="#f7a9b4" opacity=".75" stroke="none"/>
 <path d="M45 34Q48 31 51 33" fill="none" stroke="#6f9cb8" stroke-width="2.4"/>
 <path d="M45 58L35 57M46 61L37 64" fill="none" stroke-width="1.3"/>
@@ -308,59 +208,21 @@ const FISH_BAY_SCENE_SVG        = `<svg viewBox="0 0 800 500" xmlns="http://www.
 </g>
 <ellipse cx="60" cy="53" rx="6" ry="4.2" fill="#ee94a3" stroke-width="2"/>
 <path d="M60 57V59M52 60Q56 65 60 60Q64 65 68 60" fill="none" stroke-width="2.2"/>
+<path d="M33 33C32 20 45 13 60 13C75 13 88 20 87 33C78 29 42 29 33 33Z" fill="url(#v3s1-nh)"/>
+<path d="M47 16Q43 21 43 27M60 14V26M73 16Q77 21 77 27" fill="none" stroke="#b93a45" stroke-width="2"/>
+<path d="M32 30C42 24 78 24 88 30C91 32 91 37 88 38C78 33 42 33 32 38C29 37 29 32 32 30Z" fill="#fff" stroke-width="2.600"/>
+<circle cx="60" cy="12.500" r="5" fill="#fff" stroke-width="2.600"/>
 </g>
-      </g>
-      <g fill="none" stroke="#ffffff" stroke-linecap="round">
-        <ellipse cx="231" cy="350" rx="34" ry="7" opacity=".35" stroke-width="2.5"/>
-        <ellipse cx="231" cy="350" rx="22" ry="5" opacity=".5" stroke-width="2.5"/>
-      </g>
-    </g>
-    </g>
-
-    <!-- ── Jumping orange fish, leaping in a loop, with a synced splash ── -->
-    <!-- v4: nudged right ~35px for clearance from the boat's new spot -->
-    <g transform="translate(35,0)">
-    <g class="fb-fish">
-      <ellipse cx="420" cy="268" rx="34" ry="19" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3"/>
-      <path d="M388 268 358 250 365 268 358 286Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M408 256q10-6 20-2" fill="none" stroke="#e8852e" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="444" cy="261" r="3.4" fill="#1d3a4a"/>
-    </g>
-    <g class="fb-splash" fill="none" stroke="#ffffff" stroke-linecap="round">
-      <ellipse cx="392" cy="312" rx="22" ry="6" opacity=".5" stroke-width="3"/>
-      <ellipse cx="392" cy="312" rx="34" ry="9" opacity=".3" stroke-width="2.5"/>
-      <circle cx="372" cy="298" r="2.5" fill="#ffffff" opacity=".7" stroke="none"/>
-      <circle cx="412" cy="300" r="3" fill="#ffffff" opacity=".6" stroke="none"/>
-      <circle cx="402" cy="290" r="2" fill="#ffffff" opacity=".6" stroke="none"/>
-    </g>
-    </g>
-
-    <!-- ── Floating buoys ───────────────────────────────────── -->
-    <g>
-      <g transform="translate(126,258)">
-        <path d="M0 -16Q9 -22 9 -12" fill="none" stroke="#1d3a4a" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#1d3a4a" stroke-width="2.6"/>
-        <rect x="-15" y="-6" width="30" height="6" fill="#ff6f61"/>
-        <rect x="-15" y="4" width="30" height="6" fill="#ff6f61"/>
-        <ellipse cx="0" cy="17" rx="13" ry="4" fill="#ffffff" opacity=".35"/>
-      </g>
-      <g transform="translate(548,332) scale(.75)">
-        <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#1d3a4a" stroke-width="2.6"/>
-        <rect x="-15" y="-6" width="30" height="6" fill="#ff6f61"/>
-        <rect x="-15" y="4" width="30" height="6" fill="#ff6f61"/>
-        <ellipse cx="0" cy="17" rx="13" ry="4" fill="#ffffff" opacity=".3"/>
-      </g>
-    </g>
-
-    <!-- ── Drifting message bottle (right side, a quiet find) ── -->
-    <g transform="translate(686,408) rotate(8)">
-      <path d="M-7 -22h14v8q7 5 7 16v8q0 6-7 6h-14q-7 0-7-6v-8q0-11 7-16Z" fill="#7fd2a0" stroke="#1d3a4a" stroke-width="2" stroke-linejoin="round" opacity=".92"/>
-      <rect x="-4" y="-28" width="8" height="8" rx="1.5" fill="#c98c52" stroke="#1d3a4a" stroke-width="1.8"/>
-      <rect x="-4" y="-6" width="8" height="14" rx="1" fill="#fff7e6" opacity=".85"/>
-      <ellipse cx="0" cy="20" rx="16" ry="4" fill="#ffffff" opacity=".3"/>
-    </g>
-
-  </g>
+</g>
+</g>
+</g>
+<path d="M540 392Q654 416 772 390Q766 440 728 452H584Q548 442 540 392Z" fill="url(#v3s1-b)"/>
+<path d="M562 424Q654 440 752 422" fill="none" stroke="#c9ad82" stroke-width="3"/>
+<path d="M540 392Q654 416 772 390L770 402Q654 429 542 404Z" fill="#ff8a73" stroke-width="3"/>
+<path d="M540 392Q654 416 772 390Q766 440 728 452H584Q548 442 540 392Z" fill="none"/>
+</g>
+<path d="M548 450Q572 460 596 452Q622 444 650 453Q678 461 706 452Q734 445 762 451" fill="none" stroke="#fff" stroke-width="4" opacity=".85"/>
+</g>
 </svg>`;
 const SNOW_BEACH_SCENE_SVG      = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Snow Beach: Pip the penguin on a drifting ice floe just off the shore">
 <style>
@@ -498,7 +360,7 @@ const SNOW_BEACH_SCENE_SVG      = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 <path d="M604 457Q610 463 604 469" fill="none" stroke="#a86d3d" stroke-width="3"/>
 <path d="M640 464H684M676 474H724" fill="none" stroke="#74451f" stroke-width="3.500"/>
 </g>
-<g>
+<g transform="translate(-468 -6)">
 <ellipse cx="540" cy="484" rx="30" ry="5" fill="#7d4f24" opacity=".35" stroke="none"/>
 <path d="M526 482L520 474C506 460 516 440 540 438C564 440 574 460 560 474L554 482Z" fill="#fff3e4"/>
 <path d="M540 480V446M533 480L525 453M547 480L555 453" fill="none" stroke="#f08a4a" stroke-width="4"/>
@@ -1306,8 +1168,8 @@ const ARCTIC_CHAMPION_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 <path d="M640 436L646 510M720 434L712 510" fill="none" stroke="#1d8571" stroke-width="3"/>
 <path d="M566 414L590 398L650 388L716 392L764 406L774 422L756 450L762 510H586L592 458Z" fill="none"/>
 <g id="islandFriendSpot">
-<ellipse cx="672" cy="417" rx="68.16" ry="11.36" fill="#14796d" opacity=".35" stroke="none"/>
-<g transform="translate(582.8 272.6) scale(1.42)">
+<ellipse cx="648" cy="417" rx="68.16" ry="11.36" fill="#14796d" opacity=".35" stroke="none"/>
+<g transform="translate(558.8 272.6) scale(1.42)">
 <g class="scn-tumble">
 <g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <path d="M42 93C31 91 24 99 29 103C37 106 51 105 54 99Z" fill="url(#v3s7-fa)"/>
@@ -1371,7 +1233,7 @@ const ARCTIC_CHAMPION_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 
 const ISLAND_SCENES = {
   0: SNOW_BEACH_SCENE_SVG,      // Snow Beach      — Pip,      stranded near driftwood
-  1: FISH_BAY_SCENE_SVG,        // Fish Bay        — Nori,     stranded near the lighthouse
+  1: FISH_BAY_SCENE_SVG,        // Fish Bay        — Nori,     in a little boat at the end of the pier
   2: WHALE_COAST_SCENE_SVG,     // Whale Coast     — Bluebell, stranded out in the open sea
   3: PENGUIN_ISLANDS_SCENE_SVG, // Penguin Islands — Pebble,   stranded, isolated on the ice
   4: OCTOPUS_CAVE_SCENE_SVG,    // Octopus Cave    — Professor Octo, wedged by the wall, tentacle pinned under a rock

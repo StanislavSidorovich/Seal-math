@@ -128,7 +128,7 @@
 <path d="M604 457Q610 463 604 469" fill="none" stroke="#a86d3d" stroke-width="3"/>
 <path d="M640 464H684M676 474H724" fill="none" stroke="#74451f" stroke-width="3.500"/>
 </g>
-<g>
+<g transform="translate(-468 -6)">
 <ellipse cx="540" cy="484" rx="30" ry="5" fill="#7d4f24" opacity=".35" stroke="none"/>
 <path d="M526 482L520 474C506 460 516 440 540 438C564 440 574 460 560 474L554 482Z" fill="#fff3e4"/>
 <path d="M540 480V446M533 480L525 453M547 480L555 453" fill="none" stroke="#f08a4a" stroke-width="4"/>

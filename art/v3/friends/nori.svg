@@ -10,6 +10,11 @@
 <stop offset="0.6" stop-color="#cce8f4"/>
 <stop offset="1" stop-color="#93c0da"/>
 </radialGradient>
+<radialGradient id="v3nori-h" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ff9a94"/>
+<stop offset="0.6" stop-color="#f4646c"/>
+<stop offset="1" stop-color="#c93e4e"/>
+</radialGradient>
 </defs>
 <ellipse cx="60" cy="100" rx="44" ry="6" fill="#0b4a70" opacity=".16"/>
 <g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -42,5 +47,9 @@
 </g>
 <ellipse cx="60" cy="53" rx="6" ry="4.2" fill="#ee94a3" stroke-width="2"/>
 <path d="M60 57V59M52 60Q56 65 60 60Q64 65 68 60" fill="none" stroke-width="2.2"/>
+<path d="M33 33C32 20 45 13 60 13C75 13 88 20 87 33C78 29 42 29 33 33Z" fill="url(#v3nori-h)"/>
+<path d="M47 16Q43 21 43 27M60 14V26M73 16Q77 21 77 27" fill="none" stroke="#b93a45" stroke-width="2"/>
+<path d="M32 30C42 24 78 24 88 30C91 32 91 37 88 38C78 33 42 33 32 38C29 37 29 32 32 30Z" fill="#fff" stroke-width="2.600"/>
+<circle cx="60" cy="12.500" r="5" fill="#fff" stroke-width="2.600"/>
 </g>
 </svg>
