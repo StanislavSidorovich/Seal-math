@@ -254,19 +254,26 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   `isEquipped()` / `equipWithZoneCheck()` / `unequipItem()`, never by poking
   `state.equipped[item.type]` — that shape is gone, and a step in
   `MIGRATIONS` rewrites pre-v2.1 saves onto the zones.
-- **A retargeted hat is scaled about the crown of the skull, not its centre.**
-  v2 shrank the head far harder than the body (`head` r 72 -> 33.6, x0.47,
-  against `neck` x0.81 and `pet` x0.98), so an honest rescale leaves every hat
-  under half the size it was drawn at and unreadable at the 92px the seal is
-  shown at in the topbar. `OVERLAY_PARTS[sym].k` scales it back up — but about
-  the top of the anchor circle, because scaling about the centre visibly lifts
-  a hat off the head by k 1.2. `k` is head-only and applies only when a
-  retarget is actually happening, so v1 (the pose the art was drawn for) is
-  untouched. It is a stopgap for art drawn against the old proportions; new art
-  should be drawn for v2 directly and carry no `k` at all.
-- **Anchors are per-version, and art declares which seal it was drawn for.**
-  `OVERLAY_PARTS[sym].authored` defaults to `"v1"` because the original shop
-  was drawn there; new art says `"v2"`, gets no retarget and no `k`.
+- **The seal's clothes are drawn on the v2 seal**, sources in
+  `art/v3/clothes/*.svg` (260×220, the seal's own canvas, contour `#17324f`).
+  Edit the source, then `node scripts/clothes-art.mjs`: it rewrites the symbols
+  between the `clothes:start` / `clothes:end` marks of `index.html`, and
+  `tests/seal-rig.test.js` fails while the two differ. Gradient ids start with
+  `v3c-`. Every row of `OVERLAY_PARTS` says `authored:"v2"`; the size correction
+  `k` is gone. The v1 seal (flag `USE_SEAL_V2`) gets the same art retargeted.
+- **Pieces of different zones share the seal by strips**, because they are worn
+  together: a hat's brim ends above the goggles, the goggles above the nose, neck
+  pieces lie over the cape's strap and beside its clasp, a cape hangs on the back
+  and leaves the chest and the front flipper free, a pet stands under the tail.
+  A cape's strap runs just outside the head's cut circle (r 43 about 79.6, 62.3).
+  Move one piece and look at full outfits, with the head turned too.
+- **Hats are taller than the canvas** (up to 20 units above it): symbols, and
+  every `<svg>` or scrolling box that shows the dressed seal, must leave room or
+  have `overflow: visible`.
+- **The picture in a shop or closet card is the worn drawing itself**, cut out by
+  `ICON_BOX` in `js/shop.js`. A new item needs a row there. `--strap: hidden`
+  takes the neck strap off a cape's card.
+- **Anchors are per-version.**
   `SEAL_RIG.v2.body` (109.5, 130.8) r 51.4 is the chest/flank, measured as the
   largest circle fitting inside the silhouette — rasterise the seal at 4x, run
   a distance transform, take the maximum. **v1 has no `body` on purpose**: the
@@ -287,7 +294,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   `shop` row and `"body"` from `EQUIP_ZONES`. **Both go back together** — the
   closet draws one chip per zone, so a zone with nothing to put in it shows a
   permanent empty "Тело: свободно" slot the child can never fill. Whoever
-  redraws the shirt should draw it *for v2* (`authored:"v2"`, no `k`) and give
+  redraws the shirt should draw it in `art/v3/clothes/` like the rest and give
   it the outline a garment needs before re-listing it.
 - **After a mistake a picture explains** (`js/explain.js`). First miss: a still
   picture that must not hold the answer. Second: the same picture in 2–4 steps,

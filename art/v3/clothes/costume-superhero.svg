@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" overflow="visible">
+<defs>
+<radialGradient id="v3c-hero" cx=".36" cy=".2" r=".9"><stop stop-color="#ff8a7f"/><stop offset=".55" stop-color="#e83c48"/><stop offset="1" stop-color="#a81f40"/></radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">
+<g style="visibility:var(--strap,visible)"><path d="M44.500 94.500A47.500 47.500 0 0 0 117 91.500" fill="none" stroke-width="9" stroke-linecap="butt"/>
+<path d="M44.500 94.500A47.500 47.500 0 0 0 117 91.500" fill="none" stroke="#e83c48" stroke-width="4.200" stroke-linecap="butt"/></g>
+<path d="M106 103C113 98 119 91 121.500 83C129 88 140 89 152 91C170 95 184 104 194 112C204 116 217 113 227 102C230 117 223 131 211 138C203 143 198 150 194 160C186 164 180 156 172 157C164 158 160 166 150 165C142 164 139 156 131 154C124 141 120 129 114 118C111 112 108 108 106 103Z" fill="url(#v3c-hero)"/>
+<path d="M124 98C132 112 138 130 140 148M150 97C164 108 172 128 174 148M176 104C190 114 198 126 199 140" fill="none" stroke="#a81f40" stroke-width="2.200"/>
+<path d="M130 93C144 94 158 97 170 103" fill="none" stroke="#ffb0a4" stroke-width="2.400"/>
+<circle cx="157" cy="124" r="15" fill="#ffd84d"/><path d="M161 112L148 126H156L152 137L166 122H158Z" fill="#e83c48" stroke-width="1.800"/>
+<circle cx="114.500" cy="113" r="5.800" fill="#ffd84d"/>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" overflow="visible">
+<defs>
+<linearGradient id="v3c-ice" x2=".25" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#a9f0f2"/><stop offset="1" stop-color="#3fb4cf"/></linearGradient>
+</defs>
+<g transform="rotate(6.500 79.600 47)" stroke="#17324f" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">
+<path d="M48 30L37 7L54 13L58 -8L70 8L79 -15L88 8L100 -8L105 13L121 7L111 30C94 38 65 38 48 30Z" fill="url(#v3c-ice)"/>
+<path d="M58 -3L62 20M79 -8V6M100 -3L96 20M42 11L53 22M116 11L106 22" fill="none" stroke="#ffffff" stroke-width="1.800"/>
+<path d="M47 25C64 32.500 95 32.500 112 25" fill="none" stroke="#ffcf45" stroke-width="3.400"/>
+<path d="M79 8L87 12.500V21.500L79 26L71 21.500V12.500Z" fill="#17869f"/>
+<path d="M0 0L0.0 -6.0M0.0 -3.7L-1.4 -5.2M0.0 -3.7L1.4 -5.2M0 0L5.2 -3.0M3.2 -1.9L3.8 -3.8M3.2 -1.9L5.2 -1.4M0 0L5.2 3.0M3.2 1.9L5.2 1.4M3.2 1.9L3.8 3.8M0 0L0.0 6.0M0.0 3.7L1.4 5.2M0.0 3.7L-1.4 5.2M0 0L-5.2 3.0M-3.2 1.9L-3.8 3.8M-3.2 1.9L-5.2 1.4M0 0L-5.2 -3.0M-3.2 -1.9L-5.2 -1.4M-3.2 -1.9L-3.8 -3.8" transform="translate(79 17)" fill="none" stroke="#fff" stroke-width="1.4"/>
+</g>
+</svg>

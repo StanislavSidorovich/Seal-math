@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" overflow="visible">
+<defs>
+<radialGradient id="v3c-straw" cx=".36" cy=".2" r=".9"><stop stop-color="#fff0b0"/><stop offset=".55" stop-color="#ffd564"/><stop offset="1" stop-color="#e29a2e"/></radialGradient>
+</defs>
+<g transform="rotate(6.500 79.600 47)" stroke="#17324f" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">
+<path d="M27 25C36 13 58 11 79 11C101 11 123 13 132 25C134 31 121 34 109 35C99 37.500 89 38 79 38C68 38 58 37.500 49 35C37 34 25 31 27 25Z" fill="url(#v3c-straw)"/>
+<path d="M36 26C44 30 56 32 79 32C102 32 115 30 123 26" fill="none" stroke="#c9822a" stroke-width="1.800"/>
+<path d="M53 25C51 4 62 -11 79 -11C97 -11 107 4 105 25C95 30 63 30 53 25Z" fill="url(#v3c-straw)"/>
+<path d="M61 7C67 10 91 10 97 7M66 -2C72 .5 86 .5 92 -2" fill="none" stroke="#c9822a" stroke-width="1.800"/>
+<path d="M53 25C52.500 21 52.600 17 53.200 13.500C64 18 94 18 104.800 13.500C105.400 17 105.500 21 105 25C95 30 63 30 53 25Z" fill="#e8505b"/>
+<path d="M57 18.500C66 21 80 21.500 90 20.500" fill="none" stroke="#ff9a94" stroke-width="2"/>
+<g stroke-width="1.800" fill="#fff"><circle cx="96" cy="12" r="4.600"/><circle cx="103" cy="17" r="4.600"/><circle cx="100.500" cy="25" r="4.600"/><circle cx="91.500" cy="25" r="4.600"/><circle cx="89" cy="17" r="4.600"/></g>
+<circle cx="96" cy="19.500" r="4.600" fill="#ffc23c" stroke-width="1.800"/>
+</g>
+</svg>

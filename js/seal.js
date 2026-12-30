@@ -75,11 +75,12 @@ const COSTUME_SYMBOLS = {
 };
 
 // ─── Seal rig ────────────────────────────────────────────────────────────────
-// Every overlay symbol is drawn against the *v1* seal's anatomy, in the shared
-// 260×220 frame. To hang the same art on a differently-posed seal we don't
-// redraw it — we retarget it: each part declares which body landmark it belongs
-// to, each seal version publishes where its landmarks are, and the part gets a
-// similarity transform mapping one onto the other.
+// Every overlay symbol is drawn on the v2 seal, the one that ships, in the
+// shared 260×220 frame (sources: art/v3/clothes/). To hang the same art on a
+// differently-posed seal we don't redraw it — we retarget it: each part
+// declares which body landmark it belongs to, each seal version publishes where
+// its landmarks are, and the part gets a similarity transform mapping one onto
+// the other. On v2 itself there is nothing to do.
 //
 // An anchor is a circle: {x, y} is where the landmark sits, r is how big it is
 // on that seal, so r sets the scale. Adding a future seal pose costs one entry
@@ -128,49 +129,32 @@ const SEAL_RIG = {
 // the overlay group (low draws first). Capes go under their badge and crown;
 // pets sit on top of everything since they're beside the seal, not on it.
 //
-// `k` is an optical correction on the retarget, and it only exists because v2
-// shrank the head far more than the rest of the seal: the `head` anchor went
-// from r 72 to r 33.6 (x0.47) while `neck` went 40 -> 32.5 (x0.81) and `pet`
-// barely moved. A geometrically honest rescale therefore drops every hat to
-// under half the size it was drawn at, and at the 92px the seal is shown at in
-// the topbar a crown stops reading as a crown.
+// `authored` names the seal the art was drawn on. All of it is v2 now; the word
+// stays because the retarget needs to know where it starts from.
 //
-// The part is scaled about the **top of its anchor circle**, not the centre.
-// That distinction is the whole trick: scaling a hat about the centre of the
-// skull pushes it up and away, and at k 1.2 it visibly floats off the head.
-// Seating it at the crown of the skull instead grows it outward and sideways
-// while its brim stays put, which is how a bigger hat actually sits.
-//
-// Left off, `k` means 1 — an honest rescale — which is what everything at
-// neck/eyes/pet scale wants. Only head-anchored art carries a correction, and
-// the astronaut's is smaller than the hats' because its ring wraps the face
-// rather than sitting on the skull, so it has less room to grow upward.
-//
-// The correction belongs to the retarget, not to the art, so it is NOT applied
-// when the active seal is the one the part was drawn for. See overlayTransform.
-//
-// `authored` names the seal the art was drawn against, and defaults to "v1"
-// because everything from the original shop was. New art is drawn for the seal
-// that actually ships, so it says "v2" and needs neither a retarget nor a `k`.
+// Pieces of different zones are worn together, so each keeps to its own strip of
+// the seal: a hat's brim ends above the goggles, the goggles above the nose, the
+// neck pieces lie over the cape's strap and leave its clasp free. Look at them all
+// at once after moving any.
 //
 // `rides:"head"` puts the part in the live seal's head group, so it turns with
 // the head. Head and eyes parts always do; at the neck, what is wound around it
 // (scarf, bow tie) does and what hangs down the back (capes) does not.
 const OVERLAY_PARTS = {
   "costume-telnyashka":    { anchor:"body", z:  5, authored:"v2" },
-  "costume-superhero":     { anchor:"neck", z: 10 },
-  "costume-guardiancape":  { anchor:"neck", z: 10 },
-  "accessory-scarf":       { anchor:"neck", z: 20, rides:"head" },
-  "accessory-bowtie":      { anchor:"neck", z: 20, rides:"head" },
-  "costume-pirate":        { anchor:"head", z: 30, k: 1.3 },
-  "costume-king":          { anchor:"head", z: 30, k: 1.3 },
-  "costume-wizard":        { anchor:"head", z: 30, k: 1.3 },
-  "accessory-sunny":       { anchor:"head", z: 30, k: 1.3 },
-  "costume-guardiancrown": { anchor:"head", z: 30, k: 1.3 },
-  "costume-astronaut":     { anchor:"head", z: 40, k: 1.2 },
-  "accessory-goggles":     { anchor:"eyes", z: 40 },
-  "pet-fish":              { anchor:"pet",  z: 50 },
-  "pet-owl":               { anchor:"pet",  z: 50 }
+  "costume-superhero":     { anchor:"neck", z: 10, authored:"v2" },
+  "costume-guardiancape":  { anchor:"neck", z: 10, authored:"v2" },
+  "accessory-scarf":       { anchor:"neck", z: 20, rides:"head", authored:"v2" },
+  "accessory-bowtie":      { anchor:"neck", z: 20, rides:"head", authored:"v2" },
+  "costume-pirate":        { anchor:"head", z: 30, authored:"v2" },
+  "costume-king":          { anchor:"head", z: 30, authored:"v2" },
+  "costume-wizard":        { anchor:"head", z: 30, authored:"v2" },
+  "accessory-sunny":       { anchor:"head", z: 30, authored:"v2" },
+  "costume-guardiancrown": { anchor:"head", z: 30, authored:"v2" },
+  "costume-astronaut":     { anchor:"head", z: 40, authored:"v2" },
+  "accessory-goggles":     { anchor:"eyes", z: 40, authored:"v2" },
+  "pet-fish":              { anchor:"pet",  z: 50, authored:"v2" },
+  "pet-owl":               { anchor:"pet",  z: 50, authored:"v2" }
 };
 
 // Which seal art is live. Set once at boot from the USE_SEAL_V2 flag.
@@ -222,15 +206,8 @@ function ridesHead(symbol) {
   return part.rides === "head" || part.anchor === "head" || part.anchor === "eyes";
 }
 
-// Similarity transform taking a part from the pose it was drawn for (v1) to
-// where it belongs on the active seal. Identity when v1 is active.
-//
-// Composing the honest fit with an optical scale about the crown of the anchor
-// circle collapses back into one translate/scale/translate, because both are
-// similarities: the total scale is fit*k, and the only thing k changes in the
-// translation is a downward nudge of (k-1)*to.r that keeps the crown fixed.
-// So the top of the v1 anchor circle always lands on the top of the target's —
-// that is the invariant the rig test checks, and it holds for every k.
+// Similarity transform taking a part from the seal it was drawn on to where it
+// belongs on the active one. Nothing when they are the same seal.
 function overlayTransform(symbol) {
   const part = OVERLAY_PARTS[symbol];
   if (!part) return null;
@@ -238,13 +215,8 @@ function overlayTransform(symbol) {
   const to   = (SEAL_RIG[sealArtVersion] || SEAL_RIG.v1)[part.anchor];
   if (!from || !to) return null;
   const fit = to.r / from.r;
-  // No retarget happening: the art is already in the right pose, and the
-  // optical correction has nothing to correct.
   if (fit === 1 && to.x === from.x && to.y === from.y) return null;
-  const k = part.k || 1;
-  const scale = fit * k;
-  const y = to.y + (k - 1) * to.r;
-  return `translate(${+to.x.toFixed(2)},${+y.toFixed(2)}) scale(${+scale.toFixed(4)}) ` +
+  return `translate(${+to.x.toFixed(2)},${+to.y.toFixed(2)}) scale(${+fit.toFixed(4)}) ` +
          `translate(${-from.x},${-from.y})`;
 }
 

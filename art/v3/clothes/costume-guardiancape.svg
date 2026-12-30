@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" overflow="visible">
+<defs>
+<radialGradient id="v3c-guard" cx=".36" cy=".2" r=".9"><stop stop-color="#7fe3e6"/><stop offset=".55" stop-color="#2099b3"/><stop offset="1" stop-color="#0f5a80"/></radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">
+<g style="visibility:var(--strap,visible)"><path d="M44.500 94.500A47.500 47.500 0 0 0 117 91.500" fill="none" stroke-width="9" stroke-linecap="butt"/>
+<path d="M44.500 94.500A47.500 47.500 0 0 0 117 91.500" fill="none" stroke="#2099b3" stroke-width="4.200" stroke-linecap="butt"/></g>
+<path d="M106 103C113 98 119 91 121.500 83C129 88 140 89 152 91C170 95 184 104 194 112C204 116 217 113 227 102C230 117 223 131 211 138C203 143 198 150 194 160C186 164 180 156 172 157C164 158 160 166 150 165C142 164 139 156 131 154C124 141 120 129 114 118C111 112 108 108 106 103Z" fill="url(#v3c-guard)"/>
+<path d="M221 113C222 122 216 129 207 134C199 139 194 146 191 155C185 157 180 151 172 152C163 153 159 161 150 160C143 159 140 152 133.500 149.500" fill="none" stroke="#ffcf45" stroke-width="3.400"/>
+<path d="M124 98C132 112 138 130 140 148M150 97C164 108 172 128 174 148M176 104C190 114 198 126 199 140" fill="none" stroke="#0f5a80" stroke-width="2.200"/>
+<path d="M130 93C144 94 158 97 170 103" fill="none" stroke="#c4f8f6" stroke-width="2.400"/>
+<path d="M0 0L0.0 -15.0M0.0 -9.3L-3.5 -13.0M0.0 -9.3L3.5 -13.0M0 0L13.0 -7.5M8.1 -4.7L9.5 -9.5M8.1 -4.7L13.0 -3.5M0 0L13.0 7.5M8.1 4.6L13.0 3.5M8.1 4.6L9.5 9.5M0 0L0.0 15.0M0.0 9.3L3.5 13.0M0.0 9.3L-3.5 13.0M0 0L-13.0 7.5M-8.1 4.7L-9.5 9.5M-8.1 4.7L-13.0 3.5M0 0L-13.0 -7.5M-8.1 -4.7L-13.0 -3.5M-8.1 -4.7L-9.5 -9.5" transform="translate(157 124)" fill="none" stroke="#17324f" stroke-width="6"/><path d="M0 0L0.0 -15.0M0.0 -9.3L-3.5 -13.0M0.0 -9.3L3.5 -13.0M0 0L13.0 -7.5M8.1 -4.7L9.5 -9.5M8.1 -4.7L13.0 -3.5M0 0L13.0 7.5M8.1 4.6L13.0 3.5M8.1 4.6L9.5 9.5M0 0L0.0 15.0M0.0 9.3L3.5 13.0M0.0 9.3L-3.5 13.0M0 0L-13.0 7.5M-8.1 4.7L-9.5 9.5M-8.1 4.7L-13.0 3.5M0 0L-13.0 -7.5M-8.1 -4.7L-13.0 -3.5M-8.1 -4.7L-9.5 -9.5" transform="translate(157 124)" fill="none" stroke="#ffffff" stroke-width="2.8"/>
+<path d="M114.500 106L121 113L114.500 120L108 113Z" fill="#c8f6fa"/>
+</g>
+</svg>

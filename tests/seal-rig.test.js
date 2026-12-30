@@ -1,15 +1,13 @@
 // Seal rig / costume-retargeting suite.
 //
-// The costume, accessory and pet overlays are all drawn against the v1 seal's
-// anatomy. A second seal pose (v2) reuses that art by retargeting it through
-// per-version anchor circles instead of redrawing it, so the things that can
-// silently break are structural, not visual:
+// The costume, accessory and pet overlays are all drawn on the v2 seal, the one
+// that ships; v1 stays behind a flag and gets the same art retargeted through
+// per-version anchor circles. What can silently break is structural, not visual:
 //
 //   - a shop item whose symbols aren't in the rig → part drawn at the wrong
 //     spot, or (before the rewrite) simply hidden
-//   - a symbol missing from OVERLAY_PARTS → no transform, lands on v1's
-//     anatomy over a v2 body
-//   - the v1 transform drifting off identity → regresses the shipped seal
+//   - a piece that does not say it was drawn on v2 → moved off its place
+//   - index.html and the sources in art/v3/clothes/ drifting apart
 //   - two head items stacking → the zone check is what prevents that
 //
 // All of it is asserted against the real scripts loaded in the vm harness.
@@ -33,7 +31,7 @@ check("rig: v1 is present", versions.includes("v1"));
 check("rig: v2 is present", versions.includes("v2"));
 
 // Anchors are per-version on purpose. Every seal must carry the landmarks that
-// v1-authored art hangs off, or the whole shop would go missing — but a seal
+// the art hangs off, or the whole shop would go missing — but a seal
 // may add one the other has not got. v2 has `body`; v1 does not, because a
 // sausage with no torso has nowhere to put a vest.
 const anchorNames = Object.keys(RIG.v1);
@@ -94,23 +92,11 @@ check("guardiancape: spans two different anchors",
   new Set(guardian).size === 2, guardian.join());
 
 // ── transforms ──────────────────────────────────────────────────────────────
-run(`setSealArt("v1")`);
-Object.keys(OVERLAY_PARTS).forEach(sym => {
-  const t = run(`overlayTransform(${JSON.stringify(sym)})`);
-  check(`v1: ${sym} needs no transform (art is authored for v1)`, t === null, String(t));
-});
-
 run(`setSealArt("v2")`);
 Object.entries(OVERLAY_PARTS).forEach(([sym, part]) => {
+  check(`${sym}: drawn on the v2 seal, with no size correction`, part.authored === "v2" && !("k" in part), JSON.stringify(part));
   const t = run(`overlayTransform(${JSON.stringify(sym)})`);
-  if ((part.authored || "v1") === "v2") {
-    // Drawn for the seal that ships: nothing to retarget, and asking for a
-    // transform anyway would mean the art is in the wrong coordinates.
-    check(`v2: ${sym} is authored for v2 and needs no transform`, t === null, String(t));
-    return;
-  }
-  check(`v2: ${sym} gets a transform`, typeof t === "string" && t.length > 0, String(t));
-  check(`v2: ${sym} transform has no NaN`, !/NaN|undefined/.test(String(t)), String(t));
+  check(`v2: ${sym} needs no transform`, t === null, String(t));
 });
 
 // A part whose anchor the live seal hasn't got must be dropped, not drawn in
@@ -126,71 +112,42 @@ check("v2: a body-anchored part fits the seal",
 check("overlayFitsSeal: unknown symbol does not fit",
   run(`overlayFitsSeal("costume-nope")`) === false);
 
-// The transform must actually seat each part on the v2 landmark. A part with
-// no optical correction is a plain fit, so its anchor CENTRE lands on v2's
-// centre. A part with `k` is scaled about the top of the anchor circle instead
-// — a hat grows without floating off the skull — so the invariant that has to
-// hold for every part, corrected or not, is CROWN onto crown.
-function applyTransform(t, x, y) {
-  const nums = s => s.match(/-?[\d.]+/g).map(Number);
-  const m = t.match(/translate\(([^)]*)\)\s*scale\(([^)]*)\)\s*translate\(([^)]*)\)/);
-  const [tx, ty] = nums(m[1]);
-  const k = Number(m[2]);
-  const [px, py] = nums(m[3]);
-  return [tx + (x + px) * k, ty + (y + py) * k];
-}
-Object.entries(OVERLAY_PARTS).forEach(([sym, part]) => {
-  if ((part.authored || "v1") !== "v1") return;   // nothing was retargeted
-  const t = run(`overlayTransform(${JSON.stringify(sym)})`);
-  const from = RIG.v1[part.anchor], to = RIG.v2[part.anchor];
-
-  const [cx, cy] = applyTransform(t, from.x, from.y - from.r);
-  check(`v2: ${sym} seats the ${part.anchor} crown on v2's`,
-    Math.abs(cx - to.x) < 0.05 && Math.abs(cy - (to.y - to.r)) < 0.05,
-    `got (${cx.toFixed(2)}, ${cy.toFixed(2)}) want (${to.x}, ${to.y - to.r})`);
-
-  if (!part.k) {
-    const [gx, gy] = applyTransform(t, from.x, from.y);
-    check(`v2: ${sym} maps the ${part.anchor} anchor onto v2's`,
-      Math.abs(gx - to.x) < 0.05 && Math.abs(gy - to.y) < 0.05,
-      `got (${gx.toFixed(2)}, ${gy.toFixed(2)}) want (${to.x}, ${to.y})`);
-  }
-});
-
-// ── the optical correction ──────────────────────────────────────────────────
-// `k` exists to stop v2's much smaller head from shrinking hats out of
-// legibility. Anywhere else it is a bug: the other anchors barely changed, so
-// a correction there would just push art off the body.
-Object.entries(OVERLAY_PARTS).forEach(([sym, part]) => {
-  if (!("k" in part)) return;
-  check(`${sym}: k only on head-anchored art`, part.anchor === "head", part.anchor);
-  check(`${sym}: k is a plausible enlargement`,
-    typeof part.k === "number" && part.k > 1 && part.k <= 1.5, String(part.k));
-});
-check("at least one part carries an optical correction",
-  Object.values(OVERLAY_PARTS).some(p => "k" in p));
-
-// A corrected part must come out bigger than the honest fit would give, and
-// the honest fit itself must be the v1->v2 head ratio.
-(() => {
-  const hat = "costume-king";
-  const t = run(`overlayTransform(${JSON.stringify(hat)})`);
-  const scale = Number(t.match(/scale\(([^)]*)\)/)[1]);
-  const fit = RIG.v2.head.r / RIG.v1.head.r;
-  check("king: corrected scale is k times the honest fit",
-    Math.abs(scale - fit * OVERLAY_PARTS[hat].k) < 0.001,
-    `${scale} vs ${fit * OVERLAY_PARTS[hat].k}`);
-  check("king: correction makes the hat bigger, not smaller", scale > fit);
-})();
-
-// v1 is the pose the art was drawn for, so the correction must stay off there
-// even though the same parts carry a k.
+// On the old seal each part must land on the same landmark.
 run(`setSealArt("v1")`);
-Object.keys(OVERLAY_PARTS).forEach(sym => {
-  check(`v1: ${sym} still needs no transform despite k`,
-    run(`overlayTransform(${JSON.stringify(sym)})`) === null);
+Object.entries(OVERLAY_PARTS).forEach(([sym, part]) => {
+  if (!RIG.v1[part.anchor]) return;
+  const from = RIG.v2[part.anchor], to = RIG.v1[part.anchor];
+  const [tx, ty, k, px, py] = run(`overlayTransform(${JSON.stringify(sym)})`).match(/-?[\d.]+/g).map(Number);
+  const at = (x, y) => [tx + (x + px) * k, ty + (y + py) * k];
+  const near = ([x, y], X, Y) => Math.abs(x - X) < 0.05 && Math.abs(y - Y) < 0.05;
+  check(`v1: ${sym} is seated on the ${part.anchor} anchor`,
+    near(at(from.x, from.y), to.x, to.y) && near(at(from.x, from.y - from.r), to.x, to.y - to.r));
 });
 run(`setSealArt("v2")`);
+
+// ── the drawings ────────────────────────────────────────────────────────────
+// node scripts/clothes-art.mjs copies art/v3/clothes/*.svg into index.html.
+const fs = require("fs"), path = require("path");
+const root = path.join(__dirname, "..");
+const page = fs.readFileSync(path.join(root, "index.html"), "utf8").replace(/\r/g, "");
+const clothes = path.join(root, "art/v3/clothes");
+const sources = fs.readdirSync(clothes).filter(f => f.endsWith(".svg"));
+sources.forEach(f => {
+  const inner = fs.readFileSync(path.join(clothes, f), "utf8").replace(/\r/g, "").replace(/^<svg [^>]*>|<\/svg>\s*$/g, "");
+  check(`${f}: index.html has the same drawing`, page.includes(inner));
+  check(`${f}: every group is closed`, (inner.match(/<g[ >]/g) || []).length === (inner.match(/<\/g>/g) || []).length);
+});
+Object.keys(OVERLAY_PARTS).forEach(sym =>
+  check(`${sym}: exactly one symbol in index.html`, page.split(`<symbol id="${sym}"`).length === 2));
+const ids = [...page.matchAll(/ id="(v3c-[^"]+)"/g)].map(m => m[1]);
+check("clothes: every gradient id is used once", new Set(ids).size === ids.length, ids.join());
+check("clothes: every gradient that is used exists",
+  [...page.matchAll(/url\(#(v3c-[^)]+)\)/g)].every(m => ids.includes(m[1])));
+shop.forEach(it => {
+  const svg = run(`costumeSvg(${it.id})`);
+  check(`${it.className}: the card shows the thing itself`,
+    /viewBox="(-?\d+ ){3}\d+"/.test(svg) && COSTUME_SYMS[it.className].parts.every(p => svg.includes(`#${p}"`)), svg);
+});
 
 // An unknown symbol must not produce a bogus transform.
 check("overlayTransform: unknown symbol yields null",
