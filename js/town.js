@@ -33,9 +33,7 @@ function townGhostHtml(positions) {
   const side = left >= 70 ? " badge-end" : left <= 30 ? " badge-start" : "";
   // Edge variants get their `left`/`right` from CSS — emitting an inline
   // `left:${left}%` here would win over the class and undo the pinning.
-  const badgePos = side
-    ? `bottom:calc(${bottom}% - 20px)`
-    : `left:${left}%;bottom:calc(${bottom}% - 20px)`;
+  const badgePos = side ? "" : `left:${left}%`;
   return `<div class="town-ghost-wrap${finale}${far}" style="left:${left}%;bottom:${bottom}%" aria-hidden="true">
     <div class="town-building-ghost">${buildingSvg(next.id)}</div>
   </div>
@@ -87,23 +85,26 @@ function renderTown() {
   // "checkerboard" effect — and no two objects in the SAME row overlap in x.
   const FAR = "far", NEAR = "near";
   const positions = [
-    [ 8, 16, NEAR],  // 0 Fish Market
-    [ 7, 27, FAR],   // 1 Lighthouse
-    [37, 27, FAR],   // 2 Aquarium
-    [28, 16, NEAR],  // 3 Seal House
-    [22, 27, FAR],   // 4 Penguin Village
-    [72, 16, NEAR],  // 5 Harbor
-    [94, 27, FAR],   // 6 Arctic Museum
+    [ 8, 30, NEAR],  // 0 Fish Market
+    [ 7, 43, FAR],   // 1 Lighthouse
+    [37, 43, FAR],   // 2 Aquarium
+    [28, 30, NEAR],  // 3 Seal House
+    [22, 43, FAR],   // 4 Penguin Village
+    [72, 30, NEAR],  // 5 Harbor
+    [94, 43, FAR],   // 6 Arctic Museum
     // Right of centre by enough that the School's roof label clears its
     // left tower — the two used to sit on top of each other at 50%.
-    [72, 33, FAR],   // 7 Ice Castle
+    [72, 47, FAR],   // 7 Ice Castle
   ];
   // The School is the one building the player actually opens (times table,
   // rules, drills, "How to count"), so it takes the strongest spot in the
   // composition: dead centre, in the NEAR row, standing in front of the
   // castle. The castle keeps the centre of the FAR row and is raised a little
   // so its towers and crown still clear the schoolhouse roof behind it.
-  const SCHOOL_POS = [50, 14];
+  const SCHOOL_POS = [50, 28];
+  // Bought props stand on their own line, between the friends and the front
+  // buildings, so neither covers them. (Their `left` comes from js/data.js.)
+  const DECOR_GROUND = 19;
   const depthClass = d => d === FAR ? " is-far" : "";
 
   // S6: Living Town — aurora, stars, snowflakes
@@ -131,8 +132,9 @@ function renderTown() {
     <span class="town-fish" style="left:-130px;top:62%;animation-delay:4s;animation-duration:21s">${townFishSvg(1)}</span>
     <span class="town-fish" style="left:-90px;top:44%;animation-delay:9s;animation-duration:19s">${townFishSvg(2)}</span>
     <span class="town-splash" style="left:76%;bottom:24%"></span>
-    <span class="town-critter" style="left:42%;bottom:22%">${animalSvg(1)}</span>
-    <span class="town-critter" style="left:68%;bottom:21%;animation-delay:1s">${animalSvg(8)}</span>
+    ${state.animals.length ? "" : `
+    <span class="town-critter" style="left:42%;bottom:19%">${animalSvg(1)}</span>
+    <span class="town-critter" style="left:68%;bottom:19%;animation-delay:1s">${animalSvg(8)}</span>`}
   `;
   $("townScene").innerHTML = livelyExtras +
     buildings.map((b,i) => {
@@ -145,7 +147,7 @@ function renderTown() {
     townGhostHtml(positions) +
     decorations.map(d => {
       if (!state.decorations.includes(d.id)) return "";
-      return `<div class="town-decor" style="left:${d.left}%;${d.anchor}:${d.pos}%" data-decor="${d.id}" aria-hidden="true">${decorationSvg(d.id)}</div>`;
+      return `<div class="town-decor" style="left:${d.left}%;bottom:${DECOR_GROUND}%" data-decor="${d.id}" aria-hidden="true">${decorationSvg(d.id)}</div>`;
     }).join("") +
     state.animals.slice(0,9).map((id,i) => {
       const a       = animals.find(x => x.id === id);
@@ -155,13 +157,10 @@ function renderTown() {
       const label   = currentLang === "ru"
         ? `Покормить: ${a ? charName(a.name) : "друг"} — ${FEED_COST} рыбки`
         : `Feed ${a ? a.name : "friend"} — ${FEED_COST} fish`;
-      // Friends walk the front of the scene in two staggered depths. The old
-      // 8%-per-friend step was narrower than a friend is wide, so nine of them
-      // piled into a single overlapping clump across the middle of the town.
-      // 11% apart, so same-row neighbours (22% apart) never touch and the two
-      // rows sit 8.5% of the scene height from each other.
+      // Friends walk one front row. A friend is 10% wide and the step is 11%,
+      // so neighbours never touch, and the row above is free for the props.
       const left   = 6 + i * 11;
-      const bottom = i % 2 === 0 ? 3 : 11.5;
+      const bottom = 3;
       return `<button class="town-friend${canFeed?"":" feed-disabled"}" style="left:${left}%;bottom:${bottom}%;animation-delay:${i*.25}s" data-feed="${id}" ${canFeed?"":"disabled"} aria-label="${label}">${animalSvg(id)}<span class="town-friend-badge">${badge}</span></button>`;
     }).join("");
   const scene = $("townScene");

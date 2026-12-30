@@ -25,6 +25,9 @@ function loadProfiles() {
   try { raw = JSON.parse(text); } catch { keepDamagedCopy(text); return null; }
   if (raw === null) return null;
   if (!Array.isArray(raw)) { keepDamagedCopy(text); return null; }
+  // An empty list that reads fine means the players were deleted on purpose:
+  // returning null here would bring the pre-profile save back from the dead.
+  if (raw.length === 0) return raw;
   const list = raw.map(repairProfile).filter(Boolean);
   if (list.length !== raw.length || list.some((p, i) => p !== raw[i])) keepDamagedCopy(text);
   return list.length > 0 ? list : null;

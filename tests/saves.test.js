@@ -75,6 +75,20 @@ check("save 2.6 mid-mission: the mission is still there", SAVES["2.6-trip"][0].s
   check("unsold item: kept aside", sameJson(s.setAside, { shop: [12], equipped: { body: 12 } }), JSON.stringify(s.setAside));
 }
 
+// ── Deleted players stay deleted ─────────────────────────────────────────────
+// The pre-profile save is still in storage; an empty but readable list means the
+// player removed everyone, a damaged one still falls back on the old save.
+{
+  const g = boot({ [PROFILES]: [], [SINGLE]: SAVES.single });
+  check("all players deleted: the old single save stays gone", g.json("profiles").length === 0);
+  const again = boot({ [PROFILES]: g.stored(), [SINGLE]: SAVES.single });
+  check("all players deleted: still gone at the next start", again.json("profiles").length === 0);
+  for (const [name, text] of [["unreadable", "{oops"], ["not a list", "{}"], ["nothing usable in it", "[null, 7]"]]) {
+    const d = boot({ [PROFILES]: text, [SINGLE]: SAVES.single });
+    check(`player list ${name}: the old single save comes back`, d.json("profiles").map(x => x.name).join() === "Player 1");
+  }
+}
+
 // ── 2. The migrations themselves ─────────────────────────────────────────────
 check("MIGRATIONS has one step per version", game.run("MIGRATIONS.length") === VERSION);
 for (const [name, saved] of Object.entries(SAVES)) {

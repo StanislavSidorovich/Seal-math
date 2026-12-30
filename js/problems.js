@@ -461,8 +461,8 @@ function generateFracCompare() {
   return {
     topic:"fracCompare",
     text: isRu
-      ? `Какая дробь больше? (1) ${aStr}   или   (2) ${bStr}   — введи 1, 2, или 0, если поровну`
-      : `Which is larger? (1) ${aStr}   or   (2) ${bStr}   — type 1, 2, or 0 if equal`,
+      ? `Какая дробь больше: ${aStr} или ${bStr}? Если они равны, нажми «Поровну».`
+      : `Which is larger: ${aStr} or ${bStr}? If they are equal, tap “Equal”.`,
     answer:p.answer,
     hint: isRu ? p.hintRu : p.hint,
     optionLabels: isRu ? {0:"Поровну",1:aStr,2:bStr} : {0:"Equal",1:aStr,2:bStr}
