@@ -257,7 +257,7 @@ const Explain = (() => {
       for (let i = 0; i < 10; i++) cells += `<rect x="${(i % 5 - 2.5) * p.cell + 1.5}" y="${(Math.floor(i / 5) - 1) * p.cell + 1.5}" width="${p.cell - 3}" height="${p.cell - 3}" rx="5"${p.glow && i >= p.glow[0] && i < p.glow[1] ? ` fill="#ffe9a0" stroke="#d9742a" stroke-dasharray="4 3"` : ""}/>`;
       return `<rect x="${-2.5 * p.cell - 4}" y="${-p.cell - 4}" width="${5 * p.cell + 8}" height="${2 * p.cell + 8}" rx="9" fill="#a9d6ea" ${pen(2)}/><g fill="#eefaff" stroke="#6fa9c6" stroke-width="1.200">${cells}</g>`;
     },
-    cell: () => `<rect x="-12" y="-12" width="24" height="24" rx="4" fill="#8fd4f5" ${pen(2)}/><path d="M-7 -7H6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`,
+    cell: p => `<rect x="-12" y="-12" width="24" height="24" rx="4" fill="${p.alt ? "#ffc58c" : "#8fd4f5"}" ${pen(2)}/><path d="M-7 -7H6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`,
     mark: p => ART.ring(p),
     ring: p => `<rect x="${-p.w/2}" y="${-p.h/2}" width="${p.w}" height="${p.h}" rx="6" fill="${p.fill || "none"}" fill-opacity=".5" stroke="${p.ink || "#c4213a"}" stroke-width="2" stroke-dasharray="4 3"/>`,
     bar: p => {    // left end at 0; `cells` marks single units, tens heavier
@@ -588,18 +588,20 @@ const Explain = (() => {
       step([scale, bag(x), ...side("l", a, 58, true), ...side("r", s, 190, true, true), text("ls", x, 236, 146, 28, GOOD)], L(`So the bag holds ${x}.`, `Значит, в мешке ${x}.`), `x = ${x}`)] };
   }
 
-  // ── x × x = p ──────────────────────────────────────────────────────────────
+  // ── x × x = p: rows of x are laid until there are as many rows as in a row ──
   function squarePlan(p) {
-    const x = Math.sqrt(p), side = n => {
-      const c = 128 / n, items = [];
-      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) items.push(it(`q${r}_${k}`, "cell", 160 + (k - (n - 1) / 2) * c, 66 + (r - (n - 1) / 2) * c, {}, { s: c / 25, v: 1, ans: n === x && r === 0 }));
-      return [...items, text("s", n, 160, 146, 26, n === x ? GOOD : INK), text("s2", n, 76, 66, 26, n === x ? GOOD : INK)];
-    };
-    const begin = [it("sq", "floe", 160, 64, { w: 124, h: 120, txt: p, size: 40 }), text("s", "?", 160, 146, 26, SIDE[1]), text("s2", "?", 76, 66, 26, SIDE[1])];
+    const x = Math.sqrt(p), c = 128 / x, size = Math.min(20, c * .95), at = i => 66 + (i - (x - 1) / 2) * c;
+    const rows = (n, end) => [...Array(n).keys()].flatMap(r => [
+      ...[...Array(x).keys()].map(k => it(`q${r}_${k}`, "cell", 160 + at(k) - 66, at(r), { alt: r % 2 }, { s: c / 25, v: 1, ans: !!end && k === 0, from: { x: 160 + at(k) - 66, y: at(Math.max(0, r - 1)), s: c / 25 } })),
+      text(`n${r}`, r + 1, 82, at(r), end && r === x - 1 ? Math.min(26, c * 1.15) : size, end && r === x - 1 ? GOOD : SIDE[1]),
+      text(`c${r}`, (r + 1) * x, 244, at(r), end && r === x - 1 ? Math.min(26, c * 1.15) : size, SIDE[0])]);
+    const wide = (end, y = 146) => text("s", x, 160, y, end ? 26 : 22, end ? GOOD : INK), gap = it("gap", "mark", 160, at(x - 1), { w: 128, h: c - 2, fill: "#fff" });
+    const begin = [it("sq", "floe", 160, 64, { w: 124, h: 120, txt: p, size: 40 }), text("s", "?", 160, 146, 26, SIDE[1]), text("s2", "?", 82, 66, 26, SIDE[1])];
     return { hint: step(begin, ""), steps: [
-      step(begin, L(`${p} in a square with equal sides.`, `${p} — квадрат, стороны равны.`)),
-      step(side(x - 1), L(`Try ${x - 1}: too few.`, `Пробуем ${x - 1}: маловато.`), `${x - 1} × ${x - 1} = ${(x - 1) ** 2}`),
-      step(side(x), L(`Try ${x}: just right!`, `Пробуем ${x}: подходит!`), `${x} × ${x} = ${p}`)] };
+      step(begin, L(`${p} in all. As many rows as there are in each row.`, `Всего ${p}. Рядов столько же, сколько в каждом ряду.`)),
+      step([...rows(1), wide(false, at(0) + c / 2 + 16)], L(`Let us check ${x}. Put ${x} in a row.`, `Проверим ${x}. Кладём ряд: в нём ${x}.`), `1 × ${x} = ${x}`),
+      step([...rows(x - 1), gap, wide()], L(`${x - 1} rows, but ${x} in each row. One more row!`, `Рядов ${x - 1}, а в ряду ${x}. Нужен ещё ряд!`), `${x - 1} × ${x} = ${(x - 1) * x}`),
+      step([...rows(x, true), wide(true)], L(`${x} rows, ${x} in each row: ${p}. So x = ${x}.`, `Рядов ${x} и в ряду ${x}: всего ${p}. Значит, x = ${x}.`), `${x} × ${x} = ${p}`)] };
   }
 
   // ── Number patterns: hops over floes ───────────────────────────────────────
