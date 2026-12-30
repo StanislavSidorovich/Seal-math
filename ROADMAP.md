@@ -32,10 +32,11 @@ some topic-aware distractors, friends shown in the town).
    the owner checks split + art + small fixes personally, then that goes to GitHub
    and Google Play with the prototype still off (decision of 30 Dec, HUB.md 10).
 4. Phase 1 (save migrations, split `game.js`): **done 30 Dec.** New art, small
-   fixes: **done and live 30 Dec.** In progress: seal motion and Fish Bay scene,
-   landscape layout, recorded sounds. Together they ship as **2.7**.
+   fixes, recorded sounds, landscape layout, seal motion, Fish Bay scene: **done
+   and live 30 Dec** (cache v21). In progress: calm music, picture explanations
+   of mistakes. Together they ship as **2.7**, to Google Play as well.
 5. **3.0** is what waits for Sabrina: hands-on Fish Bay missions 3-5 and Whale
-   Coast, narration, picture explanations of mistakes.
+   Coast, plus narration.
 6. Idea, not approved: one entrance for this game and Seal Island (HUB.md 12).
 
 Why: phase 1 is weeks of invisible work, and the open question is whether maths
