@@ -32,7 +32,9 @@ function makeElement() {
   return el;
 }
 
-function createGame() {
+// opts.fishbay loads js/fishbay.js after game.js, as index.html does;
+// opts.search is the page's query string.
+function createGame(opts = {}) {
   const code = fs.readFileSync(GAME_JS, "utf8");
 
   const lsStore = {};
@@ -61,7 +63,7 @@ function createGame() {
     requestAnimationFrame: cb => setTimeout(cb, 0), cancelAnimationFrame() {},
     navigator: { language: "en", vibrate() {} },
     matchMedia: () => ({ matches: false, addListener() {}, addEventListener() {} }),
-    location: { href: "", search: "" },
+    location: { href: "", search: opts.search || "" },
   };
 
   const sandbox = {
@@ -96,6 +98,11 @@ function createGame() {
     // deliberately shallow, so a throw here is expected and harmless — every
     // top-level function/const we need is already defined by the time it runs.
     if (process.env.HARNESS_DEBUG) console.log("[harness] top-level threw (expected):", e.message);
+  }
+
+  if (opts.fishbay) {
+    const file = path.join(__dirname, "..", "js", "fishbay.js");
+    vm.runInContext(fs.readFileSync(file, "utf8"), sandbox, { filename: "fishbay.js" });
   }
 
   const run = expr => vm.runInContext(expr, sandbox);
