@@ -68,7 +68,7 @@ function renderDashboard() {
     || (attempted.length ? t("keepPracticing") : t("playToDiscover"));
   const weak = weakList.map(x => topicLabel(x.key)).join(", ")
     || (attempted.length ? t("noWeakTopics") : t("playToDiscover"));
-  const minutes     = Math.round((state.timePlayed+(Date.now()-state.startedAt)/1000)/60);
+  const minutes     = Math.round((state.timePlayed+(_pageActive ? (Date.now()-state.startedAt)/1000 : 0))/60);
   // state.missions also holds the brief_* flags of the island briefings.
   const missionTotal= worlds.reduce((n, w) => n + completedMissions(w.id), 0);
   const langDisplay = currentLang === "learn" ? "📖 Learning" : currentLang === "ru" ? "🇷🇺 Русский" : "🇺🇸 English";
@@ -178,9 +178,17 @@ function resetStatistics() {
   toast(t("statsReset"));
 }
 
+// A mission or mini-game left open would pay into the save just emptied.
+function closeRunningGame() {
+  leaveMissionScreen();
+  _missionNews = [];
+  closeMiniGame();
+}
+
 function newAdventure() {
   if (!confirm(t("confirmNewAdventure"))) return;
-  const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted, music:state.music };
+  closeRunningGame();
+  const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted, music:state.music, volume:state.volume };
   // The same three lists have a part this version does not know (setAside in
   // saves.js): it belongs to the wardrobe and stays with it.
   const keptKeys = Object.keys(keep), was = state.setAside || {}, aside = {};
@@ -197,6 +205,7 @@ function newAdventure() {
 
 function resetEverything() {
   if (!confirm(t("confirmResetAll"))) return;
+  closeRunningGame();
   state = defaultState();
   state.dailySpecial = dailySpecialName();
   selectedWorld = 0;

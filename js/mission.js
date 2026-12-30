@@ -339,7 +339,7 @@ function hideRetryNudge() {
 function showCorrectReveal(problem) {
   const el = $("correctReveal");
   if (!el) return;
-  let answerText = `${t("answerIs")} ${problem.answer}`;
+  let answerText = `${t("answerIs")} ${problem.optionLabels?.[problem.answer] ?? problem.answer}`;
   if (problem.topic === "equations") answerText = `x = ${problem.answer}`;
 
   let vocabHtml = "";
@@ -409,7 +409,7 @@ function announceResult(correct, answer, topic) {
   if (!region) return;
   region.textContent = correct
     ? t("announceCorrect")
-    : t("announceWrong").replace("{answer}", `${topic==="equations"?"x = ":""}${answer}`);
+    : t("announceWrong").replace("{answer}", `${topic==="equations"?"x = ":""}${currentProblem?.optionLabels?.[answer] ?? answer}`);
 }
 
 function gainRewards() {

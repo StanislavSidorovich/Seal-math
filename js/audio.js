@@ -47,7 +47,7 @@ function syncMusic() {
   const group = MUSIC_GROUPS[musicGroup()];
   const tune = TUNES[group.tune];
   // Off while muted too: nothing to decode for silence.
-  music.setEnabled(state.music !== false && !state.muted);
+  music.setEnabled(state.music !== false && !state.muted && !(typeof _onPlayersScreen !== "undefined" && _onPlayersScreen));
   music.setFile(tune.file, { level:group.level, loopStart:0.5, loopLength:tune.loop });
   music.start();
 }

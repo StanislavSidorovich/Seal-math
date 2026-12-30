@@ -320,6 +320,7 @@ let trip = { active:false, world:0, mission:0, solved:0, needed:3, correct:0, da
 let miniGameTimer = null;
 let parentGateVerified = false; // re-armed each app load and on profile switch
 let parentGateAnswer = null;
+let _onPlayersScreen = false; // nobody is playing: no music, no play time
 let _pageActive = true; // P13: tracks whether the tab/window is actually in front of the player
 
 function defaultState() {
@@ -351,14 +352,15 @@ function save(immediate = false) {
   // window unfocused (e.g. a phone left on the lock screen with the PWA
   // still "open"). Now it only accumulates while the page is actually the
   // active, visible thing — see pauseTimeTracking()/resumeTimeTracking().
-  if (_pageActive) {
+  const playing = !_onPlayersScreen;
+  if (_pageActive && playing) {
     state.timePlayed += Math.floor((Date.now() - state.startedAt) / 1000);
     state.startedAt = Date.now();
   }
   const curr = getActiveProfile();
   if (curr) {
     curr.state = state;
-    curr.lastPlayed = Date.now();
+    if (playing) curr.lastPlayed = Date.now();
     curr.lang = currentLang;
   }
   if (immediate) {
@@ -386,7 +388,7 @@ function startTimer() {
 // span itself is never counted).
 function pauseTimeTracking() {
   if (!_pageActive) return;
-  state.timePlayed += Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
+  if (!_onPlayersScreen) state.timePlayed += Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
   _pageActive = false;
   save(true);
 }
@@ -433,7 +435,7 @@ function importProgress() {
     }
     state = loadProfileState({ state: imported });
     state.activeTrip = null;
-    leaveMissionScreen();
+    closeRunningGame();
     const curr = getActiveProfile();
     if (curr) { curr.state = state; saveProfiles(profiles); }
     selectedWorld = Math.min(state.unlockedWorld, worlds.length-1);
