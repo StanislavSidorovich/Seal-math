@@ -39,12 +39,13 @@ The web build and the Android build are **not** the same thing. Pushing to
 AAB is uploaded.
 
 1. `npm test` — must pass.
-2. Bump all four versions together (they are checked against each other by eye,
+2. Bump all the versions together (they are checked against each other by eye,
    nothing enforces it):
    - `GAME_VERSION` in `game.js`
    - `#aboutVersion` in `index.html` (shown in About — the only way a tester can
      tell which build they are on)
    - `versionCode` + `versionName` in `android/app/build.gradle`
+   - `version` in `manifest.json`
    - `CACHE_VERSION` in `sw.js` — **required whenever any cached asset changes**,
      or players keep the old copies; the `activate` handler only evicts caches
      whose name differs.
@@ -172,8 +173,35 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   permanent empty "Тело: свободно" slot the child can never fill. Whoever
   redraws the shirt should draw it *for v2* (`authored:"v2"`, no `k`) and give
   it the outline a garment needs before re-listing it.
+- **Every delayed step inside a mission goes through `missionStep(fn, ms)`**,
+  never a bare `setTimeout`. Leaving calls `cancelMissionStep()` (via
+  `leaveMissionScreen()`), and the step waits while the "leave?" dialog or
+  another tab is open. With bare timers a mission the child had walked out of
+  was still won a second later.
+- **Nothing pops up over the answers.** During a mission achievements and
+  level-ups go through `announce()`, which holds them for the win window;
+  short feedback goes through `showMissionNote()`, one line inside the scene.
+  `toast()` is for outside a mission.
+- **One reward window, and it shows only what was credited.** Payouts add to
+  `trip.earned`; `completeMission()` calls `showReward()` once, with the friend,
+  building, news and next island all in it. A new payout must be added to
+  `earned` too — `tests/release26.test.js` compares shown with credited.
+- **Every saved state passes `cleanState()`**, on load and on import alike
+  (through `loadProfileState()`). It drops fields of the wrong type and keeps
+  the rest. A new state field needs a default of the right type in
+  `defaultState()`, or the check cannot protect it.
+- **The hero is «Сосиска» in Russian, never «Колбаска»**, and is a boy seal:
+  «Сосиска поймал», «у Сосиски». Case forms live in `NAME_RU`; counted nouns
+  go through `ruN()`.
 
 ## Current state
+
+**v2.6** (`versionCode 19`, `CACHE_VERSION v16`, `manifest.json` 2.6) — version
+bumped 30 Dec 2026, **AAB not built or uploaded yet**. Content: the 13 playtest
+fixes plus follow-ups (HUB.md section 2). The fixes are on GitHub Pages; the
+bump itself is local until pushed. Current plan and queue: [HUB.md](HUB.md).
+
+What is live on Google Play is still 2.5:
 
 **v2.5** (`versionCode 18`, `CACHE_VERSION v15`, `manifest.json` 2.5). In
 **open testing** on Google Play. **2.5 (18)** AAB + the 2026-09 screenshot
@@ -226,7 +254,8 @@ fix: `www/` is gitignored, so `npx cap sync android` without a preceding
 
 1. **About (ℹ️) shows the version.** It must match `GAME_VERSION`. If it is
    behind, nothing about the layout is worth debugging yet.
-2. Watch for a **known visual marker** of the release. For 2.2+ the mission
+2. Watch for a **known visual marker** of the release. For 2.6 a
+   finished island offers the next one in the win window. For 2.2+ the mission
    eyebrow reads just the island ("СНЕЖНЫЙ ПЛЯЖ"); through 2.1 it repeated
    the mission ("СНЕЖНЫЙ ПЛЯЖ - РАЗВЕДАТЬ БЕРЕГ").
 

@@ -21,7 +21,8 @@ some topic-aware distractors, friends shown in the town).
 **New order, approved by the owner on 30 Dec 2026:**
 
 1. **2.6 bug release** (Sonnet): HUB.md section 2. **Done and pushed 30 Dec 2026**
-   (`632dc8c`); the version number bump and the AAB are still to do.
+   (`632dc8c`); version bumped to 2.6 (19) the same day,
+   the AAB, phone check and upload are still to do.
 2. **Phase 3 prototype first, in 2D**, on **Fish Bay**: carrying and borrowing
    as packing and opening crates of ten. No Three.js until the mechanic itself
    has been proven by Sabrina.
