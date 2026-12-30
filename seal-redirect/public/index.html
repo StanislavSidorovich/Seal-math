@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Arctic Math Rescue has moved</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 34em; margin: 3em auto; padding: 0 1em; text-align: center; background: #eaf6fb; color: #10324a; }
+  a { color: #0b63a5; }
+  textarea { width: 100%; height: 6em; box-sizing: border-box; }
+  button { font: inherit; padding: .4em 1em; margin-bottom: 1.5em; }
+</style>
+</head>
+<body>
+<h1>Arctic Math Rescue</h1>
+<p>The game now lives at <a id="go" href="https://math.simexio.com/">math.simexio.com</a><br>
+Игра переехала на math.simexio.com</p>
+<div id="manual"></div>
+<!-- The only thing this address does: carry the saved game to the new one (in
+     the URL fragment, which is never sent to a server) and go there. Nothing is
+     deleted from this address's localStorage. Receiver: js/move.js. -->
+<script>
+(function () {
+  var TARGET = "https://math.simexio.com/";
+  var MAX_CHARS = 1000000;   // Firefox takes addresses up to about 1 MB
+  // GitHub Pages publishes this folder too, on an address shared with other
+  // apps: there it must not touch their workers or send anything.
+  if (["seal.simexio.com", "localhost", "127.0.0.1"].indexOf(location.hostname) < 0) return;
+
+  function collect(withDamaged) {
+    var keys = {}, found = false;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key.indexOf("sausage-") !== 0 || key === "sausage-moved-v1") continue;
+        if (!withDamaged && key.indexOf("sausage-profiles-damaged") === 0) continue;
+        keys[key] = localStorage.getItem(key);
+        found = true;
+      }
+    } catch (e) {}
+    return found ? "#move=" + encodeURIComponent(JSON.stringify({ v: 1, k: keys })) : "";
+  }
+
+  var fragment = "";
+  try {
+    fragment = collect(true);
+    if (fragment.length > MAX_CHARS + 6) fragment = collect(false);
+  } catch (e) {}
+  var tooBig = fragment.length > MAX_CHARS + 6;
+  var url = TARGET + location.search + (tooBig ? "" : fragment);
+  document.getElementById("go").href = url;
+
+  // Takes away the old game's service worker and its offline copy, or this
+  // device would keep opening the old game from the cache.
+  function cleanUp() {
+    var jobs = [];
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (list) {
+        return Promise.all(list.map(function (r) { return r.unregister(); }));
+      }));
+    }
+    if (window.caches) {
+      jobs.push(caches.keys().then(function (names) {
+        return Promise.all(names.filter(function (n) { return n.indexOf("sausage-seal-") === 0; })
+          .map(function (n) { return caches.delete(n); }));
+      }));
+    }
+    return Promise.all(jobs).catch(function () {});
+  }
+
+  // Too much for an address: every player as text for the Parent tab's
+  // "Import" box in the new game.
+  function byHand() {
+    var box = document.getElementById("manual"), players = [];
+    try { players = JSON.parse(localStorage.getItem("sausage-profiles-v1")) || []; } catch (e) {}
+    var note = document.createElement("p");
+    note.textContent = "Your saved game is too large to move by itself. In the new game create a player, open Parents, paste one block below into the box and press Import. / Сохранение слишком большое: создайте в новой игре игрока, откройте «Родителям», вставьте блок в поле и нажмите «Импорт».";
+    box.appendChild(note);
+    players.forEach(function (p) {
+      if (!p || !p.state) return;
+      var title = document.createElement("h2"), area = document.createElement("textarea"), copy = document.createElement("button");
+      title.textContent = String(p.name || "Player");
+      area.readOnly = true;
+      area.value = JSON.stringify({ profile: { name: p.name, emoji: p.emoji }, state: p.state });
+      copy.textContent = "Copy / Скопировать";
+      copy.onclick = function () { area.select(); document.execCommand("copy"); };
+      box.appendChild(title); box.appendChild(area); box.appendChild(copy);
+    });
+  }
+
+  var waited = new Promise(function (done) { setTimeout(done, 3000); });
+  Promise.race([cleanUp(), waited]).then(function () {
+    if (tooBig) byHand(); else location.replace(url);
+  });
+})();
+</script>
+</body>
+</html>

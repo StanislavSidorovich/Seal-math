@@ -22,8 +22,10 @@ require("./saves.test");
 const later = require("./sw.test");   // this one and audio are asynchronous
 const sound = require("./audio.test");
 require("./fishbay.test");
+const move = require("./move.test");
 
 Promise.all([
+  move.catch(e => lib.check("move.test.js runs to its end", false, e.stack)),
   later.catch(e => lib.check("sw.test.js runs to its end", false, e.stack)),
   sound.catch(e => lib.check("audio.test.js runs to its end", false, e.stack)),
 ]).then(() => {

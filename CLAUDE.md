@@ -16,7 +16,8 @@ via Capacitor.
 | `css/laptop.css` | Loaded after both — one-screen layouts from 1024px wide, landscape. |
 | `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
 | `tests/` | Node test suite, no DOM. `npm test`. |
-| `scripts/build-www.mjs` | Assembles `www/` for Capacitor. |
+| `scripts/build-www.mjs` | Assembles `www/` for Capacitor and the web. |
+| `seal-redirect/` | The page left at the old address seal.simexio.com. |
 | `android/` | Capacitor Android project. |
 | `AUDIT.md`, `FIXES.md` | Pre-publish audit and the fixes that answered it. |
 | `ROADMAP.md` | The v3 quality plan, in phases. |
@@ -32,6 +33,7 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 
 | File in `js/` | What is in it |
 | --- | --- |
+| `move.js` | Receives the saves sent from the old address; first, before anything reads them |
 | `core.js` | `GAME_VERSION`, `$`, `escapeHtml`, `toast`, `shuffle` |
 | `strings.js` | `STRINGS.en` / `STRINGS.ru` |
 | `i18n.js` | `t()`, applying a language, Russian case forms and counted nouns |
@@ -81,9 +83,16 @@ seed a profile there and reload rather than playing through.
 ## Release checklist
 
 The web game has two addresses: GitHub Pages (updated by a push to `main`) and
-https://seal.simexio.com (Cloudflare Worker `seal-math`, `wrangler.jsonc`,
+https://math.simexio.com (Cloudflare Worker `math-game`, `wrangler.jsonc`,
 updated only by `npm run deploy:web`). Publish to both together. Progress is
 kept per address.
+
+The former address https://seal.simexio.com only forwards: `seal-redirect/`
+(Worker `seal-redirect`, `npm run deploy:seal`) sends the `sausage-…` keys to
+`math.simexio.com` in the URL fragment, where `js/move.js` merges them without
+losing a player, and its `sw.js` removes the old offline copy. Another game
+(keys `sh.*`) is to take that address later; children who still come by an old
+bookmark lose the hand-over then unless it keeps forwarding `sausage-…`.
 
 The web build and the Android build are **not** the same thing. Pushing to
 `main` updates GitHub Pages only; Play testers stay on the old APK until a new

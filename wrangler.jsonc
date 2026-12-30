@@ -1,13 +1,14 @@
 {
-  // The web game on Cloudflare Workers: https://seal.simexio.com
+  // The web game on Cloudflare Workers: https://math.simexio.com
+  // (seal.simexio.com only forwards here, see seal-redirect/).
   // Static files only, no script, nothing is collected. What goes out is www/,
   // the same folder the Android app gets. Publish with `npm run deploy:web`:
   // unlike GitHub Pages, a push alone does not update this address.
-  "name": "seal-math",
+  "name": "math-game",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "routes": [
-    { "pattern": "seal.simexio.com", "custom_domain": true }
+    { "pattern": "math.simexio.com", "custom_domain": true }
   ],
   "assets": { "directory": "./www" }
 }

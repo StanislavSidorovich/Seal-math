@@ -57,6 +57,7 @@ function repairProfile(p) {
 }
 
 function saveProfiles(profiles) {
+  if (movedSinceLoad()) return;   // js/move.js
   try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); } catch {}
 }
 

@@ -1,0 +1,13 @@
+{
+  // https://seal.simexio.com after the game moved to math.simexio.com: one page
+  // that carries the saved game over, and a farewell sw.js. Publish with
+  // `npm run deploy:seal`. Another game is to take this address later.
+  "name": "seal-redirect",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "seal.simexio.com", "custom_domain": true }
+  ],
+  // Any old bookmark or path gets the same page.
+  "assets": { "directory": "./public", "not_found_handling": "single-page-application" }
+}
