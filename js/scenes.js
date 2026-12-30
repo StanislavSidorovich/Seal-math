@@ -1,6 +1,8 @@
 // The eight island mission scenes, drawn as SVG (ISLAND_SCENES).
 // Code that moves things in them is in mission-scene.js.
 
+// Every scene but Fish Bay comes from art/v3/scenes/, plus a <style> block with
+// its motion. Animated classes sit on inner <g>s with no transform attribute.
 // ─── Custom per-island mission scenes ──────────────────────────────────────
 // v2 design: the friend (Nori/Pip/Bluebell/Pebble) stays put for the whole
 // mission at #islandFriendSpot — their stranded position, baked directly
@@ -91,11 +93,9 @@ const FISH_BAY_SCENE_SVG        = `<svg viewBox="0 0 800 500" xmlns="http://www.
       100%     { transform: scale(.4); opacity: 0; }
     }
 
-    /* Nori — idle bob on the dock, with a friendly flipper wave */
+    /* Nori — idle bob on the water */
     .fb-nori     { transform-origin: 231px 330px; animation: fb-bob 3s ease-in-out infinite; }
-    .fb-nori-wave{ transform-origin: 257px 326px; animation: fb-wave 1.7s ease-in-out infinite; }
     @keyframes fb-bob  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @keyframes fb-wave { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(34deg); } }
   </style>
 
   <g clip-path="url(#fb-canvas)">
@@ -256,8 +256,8 @@ const FISH_BAY_SCENE_SVG        = `<svg viewBox="0 0 800 500" xmlns="http://www.
     <!-- ── Nori the baby seal — swimming toward the boat. This group's
          id is the hook for js/mission-scene.js: it's a plain (non-animated) <g> so
          JS can safely set its transform directly (translateX) to show
-         her progress, without fighting the CSS bob/wave animations,
-         which live on the nested .fb-nori / .fb-nori-wave groups below.
+         her progress, without fighting the CSS bob animation,
+         which live on the nested .fb-nori group below.
          Shifted down 20px from the original sketch so her whole swim
          path stays clear of the dock-post bottoms (y226–290) no matter
          what x she's at. Default position here = "arrived" (next to
@@ -265,18 +265,50 @@ const FISH_BAY_SCENE_SVG        = `<svg viewBox="0 0 800 500" xmlns="http://www.
          start and walks her across as questions are answered. ── -->
     <g id="islandFriendSpot" transform="translate(-141,0)">
     <g class="fb-nori">
-      <path d="M203 346 C195 328 197 308 215 300 C233 292 253 298 257 316 C261 332 253 344 237 347 C225 349 211 348 203 346 Z" fill="#eef6fa" stroke="#1d3a4a" stroke-width="2.4"/>
-      <ellipse cx="231" cy="338" rx="14" ry="8" fill="#c9e4ef"/>
-      <ellipse cx="212" cy="322" rx="5" ry="3" fill="#ffb9c4" opacity=".55"/>
-      <ellipse cx="248" cy="320" rx="5" ry="3" fill="#ffb9c4" opacity=".55"/>
-      <ellipse cx="220" cy="315" rx="4.6" ry="5.6" fill="#1d3a4a"/>
-      <ellipse cx="240" cy="313" rx="4.6" ry="5.6" fill="#1d3a4a"/>
-      <circle cx="218.4" cy="312.6" r="1.4" fill="#ffffff"/>
-      <circle cx="238.4" cy="310.6" r="1.4" fill="#ffffff"/>
-      <path d="M225 326 Q231 320 237 326 Q235 332 231 334 Q227 332 225 326Z" fill="#ff8fa1"/>
-      <path d="M227 334q4 3 8 0" stroke="#1d3a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      <g class="fb-nori-wave">
-        <ellipse cx="259" cy="308" rx="9" ry="16" fill="#eef6fa" stroke="#1d3a4a" stroke-width="2.2"/>
+      <g transform="translate(176,263) scale(.92)">
+<defs>
+<radialGradient id="v3fbnori-a" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#e6f4fb"/>
+<stop offset="1" stop-color="#a9d0e6"/>
+</radialGradient>
+<radialGradient id="v3fbnori-b" cx=".38" cy=".25" r=".85">
+<stop stop-color="#f4fbff"/>
+<stop offset="0.6" stop-color="#cce8f4"/>
+<stop offset="1" stop-color="#93c0da"/>
+</radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 46C84 46 97 62 97 78C97 92 82 98 60 98C38 98 23 92 23 78C23 62 36 46 60 46Z" fill="url(#v3fbnori-a)"/>
+<path d="M36 68C46 80 74 80 84 68L80 60H40Z" fill="#8fbdd8" opacity=".55" stroke="none"/>
+<path d="M31 74C19 75 9 85 11 96C20 101 35 98 41 87C42 79 38 74 31 74Z" fill="url(#v3fbnori-b)"/>
+<path d="M19 90L17 97M27 90L26 98" fill="none" stroke-width="2"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M31 74C19 75 9 85 11 96C20 101 35 98 41 87C42 79 38 74 31 74Z" fill="url(#v3fbnori-b)"/>
+<path d="M19 90L17 97M27 90L26 98" fill="none" stroke-width="2"/>
+</g>
+<ellipse cx="60" cy="45" rx="30" ry="26" fill="url(#v3fbnori-a)"/>
+<ellipse cx="41" cy="56" rx="5" ry="3.2" fill="#f7a9b4" opacity=".75" stroke="none"/>
+<path d="M45 34Q48 31 51 33" fill="none" stroke="#6f9cb8" stroke-width="2.4"/>
+<path d="M45 58L35 57M46 61L37 64" fill="none" stroke-width="1.3"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<ellipse cx="41" cy="56" rx="5" ry="3.2" fill="#f7a9b4" opacity=".75" stroke="none"/>
+<path d="M45 34Q48 31 51 33" fill="none" stroke="#6f9cb8" stroke-width="2.4"/>
+<path d="M45 58L35 57M46 61L37 64" fill="none" stroke-width="1.3"/>
+</g>
+<g stroke="none">
+<ellipse cx="48" cy="45" rx="5.6" ry="6.4" fill="#14233a"/>
+<circle cx="49.8" cy="42.6" r="2.1" fill="#fff"/>
+<circle cx="46" cy="47.5" r="1" fill="#fff"/>
+</g>
+<g stroke="none">
+<ellipse cx="72" cy="45" rx="5.6" ry="6.4" fill="#14233a"/>
+<circle cx="73.8" cy="42.6" r="2.1" fill="#fff"/>
+<circle cx="70" cy="47.5" r="1" fill="#fff"/>
+</g>
+<ellipse cx="60" cy="53" rx="6" ry="4.2" fill="#ee94a3" stroke-width="2"/>
+<path d="M60 57V59M52 60Q56 65 60 60Q64 65 68 60" fill="none" stroke-width="2.2"/>
+</g>
       </g>
       <g fill="none" stroke="#ffffff" stroke-linecap="round">
         <ellipse cx="231" cy="350" rx="34" ry="7" opacity=".35" stroke-width="2.5"/>
@@ -330,1418 +362,1011 @@ const FISH_BAY_SCENE_SVG        = `<svg viewBox="0 0 800 500" xmlns="http://www.
 
   </g>
 </svg>`;
-const SNOW_BEACH_SCENE_SVG      = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Snow Beach — a sunny shoreline scattered with shells and driftwood after a storm, with Pip the penguin waddling toward a cosy driftwood shelter" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       SNOW BEACH — mission scene background
-       Sausage the Seal: Arctic Math Adventure
-       Same conventions as the Fish Bay scene (flat vector, no
-       gradients, navy #1d3a4a outlines, viewBox 0 0 800 500) so the
-       islands read as one consistent world. Pip's colours are pulled
-       directly from the existing ANIMAL_SVGS[1] icon in js/friends.js so
-       she matches her own rescue-card/town art exactly.
-
-       FRIEND: #islandFriendSpot is Pip's permanent position for the
-       whole mission — she stays put near the driftwood where she
-       washed up. Sausage (a separate top-level element,
-       #missionSealRig in index.html) is what now waddles/swims in
-       toward her as questions are answered; see syncMissionSeal() in
-       js/mission-scene.js. Matches the rescue dialogue better than the earlier
-       version where she walked toward a stationary Sausage.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="sb-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    .scn-cloud-a { animation: scn-drift-a 15s ease-in-out infinite; }
-    .scn-cloud-b { animation: scn-drift-b 12s ease-in-out infinite; }
-    .scn-cloud-c { animation: scn-drift-c 10s ease-in-out infinite; }
-    .scn-cloud-d { animation: scn-drift-d 8s  ease-in-out infinite; }
-    @keyframes scn-drift-a { 0%,100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
-    @keyframes scn-drift-b { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-14px); } }
-    @keyframes scn-drift-c { 0%,100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
-    @keyframes scn-drift-d { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-9px); } }
-
-    /* Lantern at the shelter — warm flicker + soft glow pulse */
-    .scn-lantern      { transform-origin: 480px 408px; animation: scn-flicker 2.1s ease-in-out infinite; }
-    .scn-lantern-glow { transform-origin: 480px 408px; animation: scn-glow 2.1s ease-in-out infinite; }
-    @keyframes scn-flicker { 0%,100% { opacity: .8; } 30% { opacity: 1; } 45% { opacity: .65; } 70% { opacity: 1; } 85% { opacity: .75; } }
-    @keyframes scn-glow    { 0%,100% { opacity: .25; transform: scale(1); } 50% { opacity: .55; transform: scale(1.4); } }
-
-    /* A little barrel bobbing in the shallows, just past the shoreline */
-    .scn-barrel { transform-origin: 560px 258px; animation: scn-rock 3.4s ease-in-out infinite; }
-    @keyframes scn-rock { 0%,100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2px); } }
-
-    /* A small fish leaping in the shallows, with a synced splash */
-    .scn-fish   { transform-origin: 200px 236px; animation: scn-jump 3.2s ease-in-out infinite; }
-    .scn-splash { transform-origin: 182px 256px; animation: scn-splash 3.2s ease-in-out infinite; }
-    @keyframes scn-jump {
-      0%   { transform: translate(0,10px)  rotate(-4deg);  opacity: .9; }
-      16%  { transform: translate(-5px,-16px) rotate(-22deg); opacity: 1; }
-      30%  { transform: translate(-8px,-24px) rotate(-14deg); opacity: 1; }
-      46%  { transform: translate(-3px,-5px)  rotate(-4deg);  opacity: 1; }
-      58%  { transform: translate(0,10px)  rotate(-2deg);  opacity: .9; }
-      64%  { opacity: 0; }
-      96%  { opacity: 0; transform: translate(0,10px) rotate(-2deg); }
-      100% { transform: translate(0,10px)  rotate(-4deg);  opacity: .9; }
-    }
-    @keyframes scn-splash {
-      0%, 52% { transform: scale(.4); opacity: 0; }
-      60%     { transform: scale(1);  opacity: .6; }
-      72%     { transform: scale(1.5); opacity: 0; }
-      100%    { transform: scale(.4); opacity: 0; }
-    }
-
-    /* Pip — idle waddle + a friendly flipper wave */
-    .scn-pip      { transform-origin: 60px 466px; animation: scn-waddle 2.6s ease-in-out infinite; }
-    .scn-pip-wave { transform-origin: 84px 432px; animation: scn-wave 1.7s ease-in-out infinite; }
-    @keyframes scn-waddle { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-    @keyframes scn-wave   { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(30deg); } }
-  </style>
-
-  <g clip-path="url(#sb-canvas)">
-
-    <!-- ── Sky ─────────────────────────────────────────────── -->
-    <rect x="0" y="0" width="800" height="200" fill="#fff7cf"/>
-    <rect x="0" y="150" width="800" height="50" fill="#ffe9a8"/>
-
-    <!-- ── Sun, warm and calm (this island already passed its storm) ── -->
-    <circle cx="120" cy="90" r="52" fill="#ffe9a8" opacity=".6"/>
-    <g stroke="#ffd45a" stroke-width="4" stroke-linecap="round" opacity=".55">
-      <line x1="166" y1="90" x2="180" y2="90"/>
-      <line x1="143" y1="50" x2="150" y2="38"/>
-      <line x1="97" y1="50" x2="90" y2="38"/>
-      <line x1="74" y1="90" x2="60" y2="90"/>
-      <line x1="97" y1="130" x2="90" y2="142"/>
-      <line x1="143" y1="130" x2="150" y2="142"/>
-    </g>
-    <circle cx="120" cy="90" r="40" fill="#ffd45a"/>
-
-    <!-- ── Clouds, light and few — sunny after the storm ───── -->
-    <g fill="#ffffff" stroke="#ffe9c0" stroke-width="2">
-      <g class="scn-cloud-a">
-        <ellipse cx="400" cy="52" rx="32" ry="14"/>
-        <circle cx="384" cy="46" r="13"/><circle cx="404" cy="40" r="16"/><circle cx="422" cy="48" r="11"/>
-      </g>
-      <g class="scn-cloud-b">
-        <ellipse cx="600" cy="74" rx="26" ry="11"/>
-        <circle cx="588" cy="70" r="10"/><circle cx="606" cy="65" r="13"/>
-      </g>
-      <g class="scn-cloud-c">
-        <ellipse cx="684" cy="42" rx="18" ry="8"/>
-        <circle cx="676" cy="39" r="8"/><circle cx="692" cy="37" r="9"/>
-      </g>
-      <g class="scn-cloud-d">
-        <ellipse cx="500" cy="112" rx="14" ry="6"/>
-        <circle cx="494" cy="110" r="6"/><circle cx="506" cy="108" r="7"/>
-      </g>
-    </g>
-
-    <!-- ── Distant snow dunes along the horizon ────────────── -->
-    <g fill="#ffffff" stroke="#eef0e8" stroke-width="2">
-      <ellipse cx="90" cy="200" rx="68" ry="20"/>
-      <ellipse cx="150" cy="202" rx="46" ry="16"/>
-    </g>
-    <g fill="#f4f6ee" stroke="#e6e9dd" stroke-width="2" opacity=".85">
-      <ellipse cx="690" cy="200" rx="60" ry="18"/>
-      <ellipse cx="745" cy="202" rx="38" ry="14"/>
-    </g>
-
-    <!-- ── Seagulls ─────────────────────────────────────────── -->
-    <g fill="none" stroke="#1d3a4a" stroke-width="2.5" stroke-linecap="round">
-      <path d="M250 62q9-10 18 0q9-10 18 0"/>
-      <path d="M330 46q7-8 14 0q7-8 14 0" stroke-width="2"/>
-      <path d="M550 72q11-12 22 0q11-12 22 0" stroke-width="3"/>
-      <path d="M460 102q6-6 11 0q6-6 11 0" stroke-width="2" opacity=".85"/>
-    </g>
-
-    <!-- ── Sea, just a band — this scene is mostly shore ───── -->
-    <rect x="0" y="200" width="800" height="80" fill="#9eeeff"/>
-    <rect x="0" y="200" width="800" height="28" fill="#c5f3ff"/>
-    <path d="M0,228 Q40,220 80,228 T160,228 T240,228 T320,228 T400,228 T480,228 T560,228 T640,228 T720,228 T800,228" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
-    <path d="M0,258 Q40,250 80,258 T160,258 T240,258 T320,258 T400,258 T480,258 T560,258 T640,258 T720,258 T800,258" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".3"/>
-
-    <!-- small barrel bobbing in the shallows -->
-    <g class="scn-barrel">
-      <rect x="546" y="246" width="28" height="24" rx="6" fill="#c98c52" stroke="#1d3a4a" stroke-width="2.4"/>
-      <rect x="546" y="251" width="28" height="4" fill="#8a5a30"/>
-      <rect x="546" y="262" width="28" height="4" fill="#8a5a30"/>
-      <ellipse cx="560" cy="271" rx="17" ry="4" fill="#ffffff" opacity=".3"/>
-    </g>
-
-    <!-- small fish leaping in the shallows -->
-    <g class="scn-fish">
-      <ellipse cx="200" cy="236" rx="20" ry="11" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="2.4"/>
-      <path d="M182 236 165 225 169 236 165 247Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="2.4" stroke-linejoin="round"/>
-      <circle cx="214" cy="232" r="2.2" fill="#1d3a4a"/>
-    </g>
-    <g class="scn-splash" fill="none" stroke="#ffffff" stroke-linecap="round">
-      <ellipse cx="182" cy="256" rx="14" ry="4" opacity=".5" stroke-width="2.4"/>
-      <ellipse cx="182" cy="256" rx="22" ry="6" opacity=".3" stroke-width="2"/>
-    </g>
-
-    <!-- ── Shoreline: wet sand, then the main beach ─────────── -->
-    <rect x="0" y="285" width="800" height="215" fill="#f5ecd6"/>
-    <path d="M0,280 Q40,268 80,280 T160,280 T240,280 T320,280 T400,280 T480,280 T560,280 T640,280 T720,280 T800,280 L800,312 L0,312 Z" fill="#fff8ea"/>
-    <path d="M0,280 Q40,268 80,280 T160,280 T240,280 T320,280 T400,280 T480,280 T560,280 T640,280 T720,280 T800,280" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>
-
-    <!-- footprint trail, leading toward the shelter -->
-    <g fill="#d9a35c" opacity=".65">
-      <ellipse cx="172" cy="448" rx="7" ry="9"/><circle cx="166" cy="438" r="3"/><circle cx="176" cy="436" r="3"/>
-      <ellipse cx="232" cy="440" rx="7" ry="9"/><circle cx="226" cy="430" r="3"/><circle cx="236" cy="428" r="3"/>
-      <ellipse cx="292" cy="434" rx="7" ry="9"/><circle cx="286" cy="424" r="3"/><circle cx="296" cy="422" r="3"/>
-      <ellipse cx="352" cy="428" rx="7" ry="9"/><circle cx="346" cy="418" r="3"/><circle cx="356" cy="416" r="3"/>
-    </g>
-
-    <!-- driftwood, small (near where Pip washed up) -->
-    <g transform="translate(110,463) rotate(8)">
-      <rect x="-34" y="-9" width="68" height="18" rx="9" fill="#a8703f" stroke="#1d3a4a" stroke-width="2.2"/>
-      <line x1="-18" y1="-9" x2="-18" y2="9" stroke="#6e4423" stroke-width="1.6"/>
-      <line x1="6"   y1="-9" x2="6"   y2="9" stroke="#6e4423" stroke-width="1.6"/>
-    </g>
-
-    <!-- driftwood, larger (right side, balance) -->
-    <g transform="translate(645,432) rotate(-6)">
-      <rect x="-46" y="-11" width="92" height="22" rx="11" fill="#a8703f" stroke="#1d3a4a" stroke-width="2.4"/>
-      <line x1="-24" y1="-11" x2="-24" y2="11" stroke="#6e4423" stroke-width="1.8"/>
-      <line x1="4"   y1="-11" x2="4"   y2="11" stroke="#6e4423" stroke-width="1.8"/>
-      <line x1="28"  y1="-11" x2="28"  y2="11" stroke="#6e4423" stroke-width="1.8"/>
-    </g>
-
-    <!-- tiny crab on the sand -->
-    <g transform="translate(200,438)">
-      <ellipse cx="0" cy="0" rx="9" ry="6" fill="#ff8a73" stroke="#1d3a4a" stroke-width="2"/>
-      <path d="M-7 -3q-7-5-9-1M7 -3q7-5 9-1" fill="none" stroke="#1d3a4a" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-4 6q-2 5-5 6M4 6q2 5 5 6" fill="none" stroke="#1d3a4a" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="-3" cy="-2" r="1.3" fill="#1d3a4a"/><circle cx="3" cy="-2" r="1.3" fill="#1d3a4a"/>
-    </g>
-
-    <!-- scattered shells -->
-    <g stroke="#1d3a4a" stroke-width="1.8" stroke-linejoin="round">
-      <g transform="translate(330,452)">
-        <path d="M-16 8Q-16 -10 0 -16Q16 -10 16 8Z" fill="#ffb9c4"/>
-        <path d="M0 -16V8M-8 -13V6M8 -13V6" stroke="#ff8fa1" stroke-width="1.6"/>
-      </g>
-      <g transform="translate(560,440) scale(.8)">
-        <path d="M-16 8Q-16 -10 0 -16Q16 -10 16 8Z" fill="#fff0d0"/>
-        <path d="M0 -16V8M-8 -13V6M8 -13V6" stroke="#e8c98a" stroke-width="1.6"/>
-      </g>
-      <g transform="translate(262,468) scale(.55)">
-        <path d="M-16 8Q-16 -10 0 -16Q16 -10 16 8Z" fill="#ffd9b0"/>
-        <path d="M0 -16V8M-8 -13V6M8 -13V6" stroke="#e8a05a" stroke-width="1.6"/>
-      </g>
-      <path transform="translate(608,464)" d="M0 10Q-10 8 -9 -2Q-8 -10 1 -9Q9 -8 7 1Q5 9 0 10Z" fill="#ffd9b0"/>
-    </g>
-
-    <!-- ── Driftwood shelter with a warm lantern — the "safe spot" ── -->
-    <g>
-      <path d="M480 372 L432 460 M480 372 L528 460 M480 372 L468 460 M480 372 L492 460" fill="none" stroke="#a8703f" stroke-width="9" stroke-linecap="round"/>
-      <path d="M480 372 L432 460 M480 372 L528 460 M480 372 L468 460 M480 372 L492 460" fill="none" stroke="#6e4423" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-      <path d="M452 430 L508 430" stroke="#8a5a30" stroke-width="5" stroke-linecap="round"/>
-      <circle class="scn-lantern-glow" cx="480" cy="408" r="10" fill="#ffe9a0"/>
-      <circle class="scn-lantern" cx="480" cy="408" r="9" fill="#ffb347" stroke="#1d3a4a" stroke-width="1.8"/>
-      <path class="scn-lantern" d="M480 401 483 408 480 415 477 408Z" fill="#ff6f1f"/>
-    </g>
-
-    <!-- ── Pip the penguin — waddling toward the shelter. Colours
-         match ANIMAL_SVGS[1] exactly (dark navy-black #1a2030, belly
-         #f0f4f8, beak #f0c060) so she's recognizably "the same Pip"
-         seen elsewhere in the game. ── -->
-    <g id="islandFriendSpot" transform="translate(300,0)">
-    <g class="scn-pip">
-      <ellipse cx="60" cy="452" rx="24" ry="11" fill="#f0c060" opacity=".9"/>
-      <ellipse cx="60" cy="448" rx="26" ry="30" fill="#1a2030" stroke="#1d3a4a" stroke-width="2.2"/>
-      <ellipse cx="60" cy="450" rx="17" ry="23" fill="#f0f4f8"/>
-      <ellipse cx="60" cy="420" rx="19" ry="17" fill="#1a2030" stroke="#1d3a4a" stroke-width="2.2"/>
-      <ellipse cx="60" cy="418" rx="12" ry="11" fill="#f0c060"/>
-      <circle cx="53" cy="416" r="4.6" fill="#1a2030"/><circle cx="67" cy="416" r="4.6" fill="#1a2030"/>
-      <circle cx="51.6" cy="414.4" r="1.3" fill="#fff"/><circle cx="65.6" cy="414.4" r="1.3" fill="#fff"/>
-      <path d="M55 423q5 4 10 0" fill="none" stroke="#c08020" stroke-width="2" stroke-linecap="round"/>
-      <ellipse cx="33" cy="438" rx="9" ry="13" fill="#1a2030" stroke="#1d3a4a" stroke-width="2"/>
-      <g class="scn-pip-wave">
-        <ellipse cx="84" cy="432" rx="9" ry="13" fill="#1a2030" stroke="#1d3a4a" stroke-width="2"/>
-      </g>
-    </g>
-    </g>
-
-  </g>
+const SNOW_BEACH_SCENE_SVG      = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Snow Beach: Pip the penguin on a drifting ice floe just off the shore">
+<style>
+  .scn-pip { transform-box: fill-box; transform-origin: 50% 100%; animation: scn-waddle 2.6s ease-in-out infinite; }
+  @keyframes scn-waddle { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  .scn-waves { animation: scn-slide 5s ease-in-out infinite; }
+  @keyframes scn-slide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+</style>
+<defs>
+<radialGradient id="v3s0-fa" cx=".38" cy=".25" r=".85">
+<stop stop-color="#5b76a4"/>
+<stop offset="0.5" stop-color="#34496f"/>
+<stop offset="1" stop-color="#1b2742"/>
+</radialGradient>
+<radialGradient id="v3s0-fb" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#f3f8fc"/>
+<stop offset="1" stop-color="#bcd3e4"/>
+</radialGradient>
+<radialGradient id="v3s0-fc" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffe39a"/>
+<stop offset="0.6" stop-color="#f6c65c"/>
+<stop offset="1" stop-color="#dd9a34"/>
+</radialGradient>
+<linearGradient id="v3s0-sky" x2="0" y2="1">
+<stop offset="0" stop-color="#1c679f"/>
+<stop offset="0.45" stop-color="#55aecb"/>
+<stop offset="0.8" stop-color="#ffd7a1"/>
+<stop offset="1" stop-color="#fff0c9"/>
+</linearGradient>
+<linearGradient id="v3s0-sea" x2="0" y2="1">
+<stop offset="0" stop-color="#a5e3dc"/>
+<stop offset="0.35" stop-color="#4dbccb"/>
+<stop offset="1" stop-color="#157a9d"/>
+</linearGradient>
+<linearGradient id="v3s0-sand" x2="0" y2="1">
+<stop offset="0" stop-color="#f8e3b6"/>
+<stop offset="1" stop-color="#d9a765"/>
+</linearGradient>
+<linearGradient id="v3s0-t" x2="0" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#d9f1fb"/>
+</linearGradient>
+<linearGradient id="v3s0-s" x2="0" y2="1">
+<stop offset="0" stop-color="#a5dcf0"/>
+<stop offset="1" stop-color="#4f9fca"/>
+</linearGradient>
+<linearGradient id="v3s0-m" x2="0" y2="1">
+<stop offset="0" stop-color="#f7fbff"/>
+<stop offset="1" stop-color="#a9cfe4"/>
+</linearGradient>
+<linearGradient id="v3s0-w" x2="0" y2="1">
+<stop offset="0" stop-color="#c98d57"/>
+<stop offset="1" stop-color="#8a5530"/>
+</linearGradient>
+<radialGradient id="v3s0-glow">
+<stop stop-color="#fff3bf" stop-opacity=".95"/>
+<stop offset="1" stop-color="#ffdf96" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V230H0Z" fill="url(#v3s0-sky)"/>
+<circle cx="462" cy="196" r="150" fill="url(#v3s0-glow)"/>
+<circle cx="462" cy="192" r="34" fill="#fff1a8"/>
+<path d="M0 218V168L52 132L92 160L142 122L204 172L236 158L330 218Z" fill="url(#v3s0-m)"/>
+<path d="M52 132L64 172L34 218H0V168ZM142 122L150 176L118 218H176L204 172Z" fill="#8dbbd6" opacity=".55"/>
+<path d="M590 218L654 172L690 190L744 142L800 178V218Z" fill="url(#v3s0-m)"/>
+<path d="M744 142L738 186L762 218H800V178ZM654 172L658 218H700L690 190Z" fill="#8dbbd6" opacity=".55"/>
+<path d="M0 214H800V500H0Z" fill="url(#v3s0-sea)"/>
+<path d="M430 222H496L508 230H416ZM440 240H488L498 247H428ZM404 258H470L480 265H396ZM452 278H500L506 284H444Z" fill="#fff6cf" opacity=".75"/>
+</g>
+<g class="scn-waves" fill="none" stroke="#d9f8f5" stroke-width="4" opacity=".65">
+<path d="M330 292Q352 284 374 292M690 262Q712 254 734 262M560 242Q576 236 592 242M742 398Q764 390 786 398"/>
+</g>
+<path d="M0 286C90 274 180 284 270 304C370 326 440 366 540 402C620 430 720 432 800 426V500H0Z" fill="#fff" stroke="none"/>
+<path d="M0 298C90 286 178 296 266 316C364 338 432 376 532 413C616 443 716 444 800 438V500H0Z" fill="#c98f52" stroke="none" opacity=".75"/>
+<path d="M0 306C90 294 176 304 262 324C358 346 428 384 526 421C612 453 716 454 800 448V500H0Z" fill="url(#v3s0-sand)" stroke="none"/>
+<path d="M0 304C28 270 74 262 112 280C140 290 164 300 176 312C126 324 58 330 0 328Z" fill="#fff" stroke="none"/>
+<path d="M0 328C58 330 126 324 176 312C130 318 58 320 0 317Z" fill="#b9d8e8" stroke="none"/>
+<path d="M40 462Q72 454 104 462M396 470Q424 463 452 470M210 484Q232 478 254 484" fill="none" stroke="#c08a4d" stroke-width="4" opacity=".55"/>
+<g transform="translate(640 356) scale(1.08)" stroke-width="3.7">
+<ellipse cx="0" cy="22" rx="104" ry="24" fill="#0f5f86" opacity=".28" stroke="none"/>
+<path d="M-104 28Q-84 46-44 50M50 50Q92 44 108 26" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+<path d="M-88-2L-66-16L-18-22L36-21L72-13L88 3L82 18L44 30L-14 32L-62 25L-80 14Z" fill="url(#v3s0-s)"/>
+<path d="M-88-2L-62 10L-14 15L44 13L88 3L72-13L36-21L-18-22L-66-16Z" fill="url(#v3s0-t)" stroke="none"/>
+<path d="M-88-2L-62 10L-14 15L44 13L88 3" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M-88-2L-66-16L-18-22L36-21L72-13L88 3L82 18L44 30L-14 32L-62 25L-80 14Z" fill="none"/>
+</g>
+<g id="islandFriendSpot">
+<g transform="translate(640 354)">
+<ellipse cx="4" cy="1" rx="67.19999999999999" ry="11.2" fill="#1c4a78" opacity=".3" stroke="none"/>
+</g>
+<g transform="translate(556 212.60000000000002) scale(1.4)" >
+<g class="scn-pip">
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#v3s0-fr" stroke="#d6eefb" stroke-width="7"/>
+<g id="v3s0-fr">
+<path d="M44 95C35 93 31 100 35 102C41 105 51 104 54 100C54 96 50 94 44 95Z" fill="#ff9a3c"/>
+<path d="M34 54C22 62 17 78 24 88C32 87 39 78 40 66Z" fill="url(#v3s0-fa)"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M44 95C35 93 31 100 35 102C41 105 51 104 54 100C54 96 50 94 44 95Z" fill="#ff9a3c"/>
+<path d="M34 54C22 62 17 78 24 88C32 87 39 78 40 66Z" fill="url(#v3s0-fa)"/>
+</g>
+<path d="M60 36C80 36 90 52 90 69C90 88 78 99 60 99C42 99 30 88 30 69C30 52 40 36 60 36Z" fill="url(#v3s0-fa)"/>
+<ellipse cx="60" cy="33" rx="25" ry="23" fill="url(#v3s0-fa)"/>
+</g>
+<path d="M60 52C73 52 79 62 79 74C79 87 71 95 60 95C49 95 41 87 41 74C41 62 47 52 60 52Z" fill="url(#v3s0-fb)" stroke="none"/>
+<ellipse cx="60" cy="33" rx="25" ry="23" fill="url(#v3s0-fa)"/>
+<path d="M60 23C66 15 80 19 79 32C78 44 70 50 60 50C50 50 42 44 41 32C40 19 54 15 60 23Z" fill="url(#v3s0-fc)" stroke="none"/>
+<ellipse cx="46" cy="41" rx="4" ry="2.6" fill="#f08a4a" opacity=".6" stroke="none"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<ellipse cx="46" cy="41" rx="4" ry="2.6" fill="#f08a4a" opacity=".6" stroke="none"/>
+</g>
+<g stroke="none">
+<ellipse cx="50.5" cy="32" rx="5.2" ry="5.9" fill="#14233a"/>
+<circle cx="52.2" cy="29.8" r="1.9" fill="#fff"/>
+<circle cx="48.7" cy="34.3" r="0.9" fill="#fff"/>
+</g>
+<g stroke="none">
+<ellipse cx="69.5" cy="32" rx="5.2" ry="5.9" fill="#14233a"/>
+<circle cx="71.2" cy="29.8" r="1.9" fill="#fff"/>
+<circle cx="67.7" cy="34.3" r="0.9" fill="#fff"/>
+</g>
+<path d="M53 39Q60 34 67 39Q64 47 60 47Q56 47 53 39Z" fill="#ff8a2a" stroke-width="2"/>
+</g>
+</g>
+</g>
+</g>
+<g class="scn-driftwood">
+<ellipse cx="674" cy="482" rx="104" ry="9" fill="#7d4f24" opacity=".35" stroke="none"/>
+<path d="M586 462C584 448 594 444 606 446L742 452C756 454 760 464 758 472C756 482 746 484 734 484L604 480C592 479 587 472 586 462Z" fill="url(#v3s0-w)"/>
+<path d="M640 448L628 426L642 422L656 449Z" fill="#a86d3d"/>
+<ellipse cx="604" cy="463" rx="12" ry="16" fill="#edc794"/>
+<path d="M604 457Q610 463 604 469" fill="none" stroke="#a86d3d" stroke-width="3"/>
+<path d="M640 464H684M676 474H724" fill="none" stroke="#74451f" stroke-width="3.500"/>
+</g>
+<g>
+<ellipse cx="540" cy="484" rx="30" ry="5" fill="#7d4f24" opacity=".35" stroke="none"/>
+<path d="M526 482L520 474C506 460 516 440 540 438C564 440 574 460 560 474L554 482Z" fill="#fff3e4"/>
+<path d="M540 480V446M533 480L525 453M547 480L555 453" fill="none" stroke="#f08a4a" stroke-width="4"/>
+</g>
+</g>
 </svg>`;
-const WHALE_COAST_SCENE_SVG     = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Whale Coast — a rocky sea arch with kelp and a softly glowing song-rock, with Bluebell the whale swimming in from the open sea" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       WHALE COAST — mission scene background
-       Sausage the Seal: Arctic Math Adventure
-       Same conventions as Fish Bay / Snow Beach (flat vector, no
-       gradients, navy #1d3a4a outlines, viewBox 0 0 800 500).
-       Bluebell's colours are pulled directly from ANIMAL_SVGS[5] in
-       js/friends.js so she matches her own rescue-card/town art exactly.
-
-       FRIEND: #islandFriendSpot is Bluebell's permanent position for
-       the whole mission — she stays out in the open sea, away from
-       the coast. Sausage (a separate top-level element,
-       #missionSealRig in index.html) is what now swims toward her as
-       questions are answered; see syncMissionSeal() in js/mission-scene.js.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="wc-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    .scn-cloud-a { animation: scn-drift-a 15s ease-in-out infinite; }
-    .scn-cloud-b { animation: scn-drift-b 12s ease-in-out infinite; }
-    .scn-cloud-c { animation: scn-drift-c 10s ease-in-out infinite; }
-    .scn-cloud-d { animation: scn-drift-d 9s  ease-in-out infinite; }
-    @keyframes scn-drift-a { 0%,100% { transform: translateX(0); } 50% { transform: translateX(16px); } }
-    @keyframes scn-drift-b { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-13px); } }
-    @keyframes scn-drift-c { 0%,100% { transform: translateX(0); } 50% { transform: translateX(11px); } }
-    @keyframes scn-drift-d { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }
-
-    /* The song-rock at the coast — soft cyan pulse, doubling as the
-       "blinking light" beat the other islands have */
-    .scn-songrock { transform-origin: 600px 450px; animation: scn-rock-pulse 2.4s ease-in-out infinite; }
-    .scn-songrock-glow { transform-origin: 600px 450px; animation: scn-rock-glow 2.4s ease-in-out infinite; }
-    @keyframes scn-rock-pulse { 0%,100% { opacity: .8; } 50% { opacity: 1; } }
-    @keyframes scn-rock-glow  { 0%,100% { opacity: .2; transform: scale(1); } 50% { opacity: .5; transform: scale(1.5); } }
-
-    /* Music notes drifting up from the song-rock, fading as they rise */
-    .scn-note-1 { animation: scn-note-rise 4s  ease-in   infinite; }
-    .scn-note-2 { animation: scn-note-rise 4.6s ease-in   infinite; animation-delay: -1.4s; }
-    .scn-note-3 { animation: scn-note-rise 3.6s ease-in   infinite; animation-delay: -2.6s; }
-    @keyframes scn-note-rise {
-      0%   { opacity: 0; transform: translateY(0) scale(.8); }
-      15%  { opacity: .85; }
-      80%  { opacity: .15; }
-      100% { opacity: 0; transform: translateY(-72px) scale(1.05); }
-    }
-
-    /* Kelp swaying gently */
-    .scn-kelp-1 { transform-origin: 652px 500px; animation: scn-sway 3.4s ease-in-out infinite; }
-    .scn-kelp-2 { transform-origin: 670px 500px; animation: scn-sway 3.8s ease-in-out infinite; animation-delay: -1.1s; }
-    .scn-kelp-3 { transform-origin: 685px 500px; animation: scn-sway 3s   ease-in-out infinite; animation-delay: -.6s; }
-    @keyframes scn-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-
-    /* A small fish leaping further out, with a synced splash */
-    .scn-fish   { transform-origin: 350px 420px; animation: scn-jump 3.2s ease-in-out infinite; }
-    .scn-splash { transform-origin: 332px 440px; animation: scn-splash 3.2s ease-in-out infinite; }
-    @keyframes scn-jump {
-      0%   { transform: translate(0,10px)  rotate(-4deg);  opacity: .9; }
-      16%  { transform: translate(-5px,-16px) rotate(-22deg); opacity: 1; }
-      30%  { transform: translate(-8px,-24px) rotate(-14deg); opacity: 1; }
-      46%  { transform: translate(-3px,-5px)  rotate(-4deg);  opacity: 1; }
-      58%  { transform: translate(0,10px)  rotate(-2deg);  opacity: .9; }
-      64%  { opacity: 0; }
-      96%  { opacity: 0; transform: translate(0,10px) rotate(-2deg); }
-      100% { transform: translate(0,10px)  rotate(-4deg);  opacity: .9; }
-    }
-    @keyframes scn-splash {
-      0%, 52% { transform: scale(.4); opacity: 0; }
-      60%     { transform: scale(1);  opacity: .6; }
-      72%     { transform: scale(1.5); opacity: 0; }
-      100%    { transform: scale(.4); opacity: 0; }
-    }
-
-    /* Bluebell — slow idle bob, and an occasional little spout */
-    .scn-bluebell { transform-origin: 555px 312px; animation: scn-bob 3.6s ease-in-out infinite; }
-    .scn-spout    { transform-origin: 570px 282px; animation: scn-spout-puff 4.2s ease-in-out infinite; }
-    @keyframes scn-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @keyframes scn-spout-puff {
-      0%, 68% { opacity: 0; transform: scale(.6) translateY(0); }
-      78%     { opacity: .8; transform: scale(1) translateY(-6px); }
-      90%     { opacity: .3; transform: scale(1.3) translateY(-16px); }
-      100%    { opacity: 0; transform: scale(1.4) translateY(-20px); }
-    }
-  </style>
-
-  <g clip-path="url(#wc-canvas)">
-
-    <!-- ── Sky ─────────────────────────────────────────────── -->
-    <rect x="0" y="0" width="800" height="200" fill="#e3f0ff"/>
-    <rect x="0" y="150" width="800" height="50" fill="#cfe6fb"/>
-
-    <!-- ── Clouds ───────────────────────────────────────────── -->
-    <g fill="#ffffff" stroke="#d6ebfa" stroke-width="2">
-      <g class="scn-cloud-a">
-        <ellipse cx="160" cy="48" rx="30" ry="13"/>
-        <circle cx="146" cy="43" r="12"/><circle cx="164" cy="38" r="15"/><circle cx="180" cy="46" r="10"/>
-      </g>
-      <g class="scn-cloud-b">
-        <ellipse cx="380" cy="38" rx="24" ry="10"/>
-        <circle cx="370" cy="34" r="9"/><circle cx="386" cy="30" r="12"/>
-      </g>
-      <g class="scn-cloud-c">
-        <ellipse cx="560" cy="62" rx="22" ry="10"/>
-        <circle cx="550" cy="58" r="9"/><circle cx="566" cy="54" r="11"/>
-      </g>
-      <g class="scn-cloud-d">
-        <ellipse cx="450" cy="92" rx="14" ry="6"/>
-        <circle cx="444" cy="90" r="6"/><circle cx="456" cy="88" r="7"/>
-      </g>
-    </g>
-
-    <!-- ── A small distant rock with a tail fluke — hints she has
-         company out there, classic whale-against-sky silhouette ── -->
-    <g opacity=".55">
-      <ellipse cx="250" cy="206" rx="16" ry="7" fill="#cfd8df"/>
-      <path d="M254 200C247 188 239 180 235 170c10 5 17 12 23 20 6-8 13-15 23-20-5 10-15 18-23 32Z" fill="#2c4a63"/>
-    </g>
-
-    <!-- ── Seagulls ─────────────────────────────────────────── -->
-    <g fill="none" stroke="#1d3a4a" stroke-width="2.5" stroke-linecap="round">
-      <path d="M220 70q9-10 18 0q9-10 18 0"/>
-      <path d="M480 52q7-8 14 0q7-8 14 0" stroke-width="2"/>
-      <path d="M620 86q11-12 22 0q11-12 22 0" stroke-width="3"/>
-      <path d="M300 100q6-6 11 0q6-6 11 0" stroke-width="2" opacity=".85"/>
-    </g>
-
-    <!-- ── Sea: three flat tonal bands — lighter near the horizon,
-         deeper toward the bottom ── -->
-    <rect x="0" y="200" width="800" height="300" fill="#5ca6e8"/>
-    <path d="M0,266 Q40,250 80,266 T160,266 T240,266 T320,266 T400,266 T480,266 T560,266 T640,266 T720,266 T800,266 L800,200 L0,200 Z" fill="#8cc6f2"/>
-    <path d="M0,398 Q40,412 80,398 T160,398 T240,398 T320,398 T400,398 T480,398 T560,398 T640,398 T720,398 T800,398 L800,500 L0,500 Z" fill="#2f6fa8"/>
-    <path d="M0,330 Q40,318 80,330 T160,330 T240,330 T320,330 T400,330 T480,330 T560,330 T640,330 T720,330 T800,330" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-    <path d="M0,460 Q40,449 80,460 T160,460 T240,460 T320,460 T400,460 T480,460 T560,460 T640,460 T720,460 T800,460" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".2"/>
-
-    <!-- small fish leaping further out, with a splash -->
-    <g class="scn-fish">
-      <ellipse cx="350" cy="420" rx="22" ry="12" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="2.6"/>
-      <path d="M330 420 311 408 315 420 311 432Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="2.6" stroke-linejoin="round"/>
-      <circle cx="365" cy="416" r="2.4" fill="#1d3a4a"/>
-    </g>
-    <g class="scn-splash" fill="none" stroke="#ffffff" stroke-linecap="round">
-      <ellipse cx="332" cy="440" rx="15" ry="4.5" opacity=".5" stroke-width="2.6"/>
-      <ellipse cx="332" cy="440" rx="24" ry="6.5" opacity=".3" stroke-width="2.2"/>
-    </g>
-
-    <!-- ── Rocky coastal arch, far right ────────────────────── -->
-    <g fill="#7d8fa0" stroke="#5c6b78" stroke-width="3" stroke-linejoin="round">
-      <path d="M636 500 L644 300 Q650 250 668 232 Q686 248 682 300 L692 500 Z"/>
-      <path d="M726 500 L734 260 Q740 170 766 130 Q793 110 800 130 L800 500 Z"/>
-      <path d="M655 225 Q710 130 780 140 L788 175 Q725 175 675 250 Z"/>
-    </g>
-    <g stroke="#5c6b78" stroke-width="2" opacity=".5">
-      <line x1="652" y1="340" x2="660" y2="420"/>
-      <line x1="672" y1="320" x2="666" y2="400"/>
-      <line x1="748" y1="280" x2="756" y2="380"/>
-      <line x1="772" y1="220" x2="766" y2="300"/>
-    </g>
-
-    <!-- kelp swaying at the foot of the near pillar -->
-    <g fill="#2f9c8a" stroke="#1d3a4a" stroke-width="1.8">
-      <path class="scn-kelp-1" d="M652 500 Q640 458 656 418 Q668 458 660 500Z"/>
-      <path class="scn-kelp-2" d="M670 500 Q662 452 678 412 Q686 456 680 500Z"/>
-      <path class="scn-kelp-3" d="M685 500 Q695 460 684 422 Q674 460 680 500Z"/>
-    </g>
-
-    <!-- the song-rock — soft glow, music notes drifting up -->
-    <circle class="scn-songrock-glow" cx="600" cy="450" r="16" fill="#d9f7ff"/>
-    <ellipse class="scn-songrock" cx="600" cy="450" rx="18" ry="14" fill="#eafdff" stroke="#1d3a4a" stroke-width="2.2"/>
-    <g fill="#ffffff" opacity=".9">
-      <g class="scn-note-1" transform="translate(594,432)">
-        <ellipse cx="0" cy="0" rx="4.5" ry="3.6" transform="rotate(-18)"/>
-        <line x1="4" y1="-1" x2="4" y2="-15" stroke="#ffffff" stroke-width="2"/>
-        <path d="M4 -15q7 1 6 8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-      </g>
-      <g class="scn-note-2" transform="translate(608,436) scale(.85)">
-        <ellipse cx="0" cy="0" rx="4.5" ry="3.6" transform="rotate(-18)"/>
-        <line x1="4" y1="-1" x2="4" y2="-15" stroke="#ffffff" stroke-width="2"/>
-      </g>
-      <g class="scn-note-3" transform="translate(600,440) scale(.7)">
-        <ellipse cx="0" cy="0" rx="4.5" ry="3.6" transform="rotate(-18)"/>
-        <line x1="4" y1="-1" x2="4" y2="-15" stroke="#ffffff" stroke-width="2"/>
-        <path d="M4 -15q7 1 6 8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-      </g>
-    </g>
-
-    <!-- ── Bluebell the whale — swimming in toward the coast. Colours
-         match ANIMAL_SVGS[5] exactly (body #4a9ecf, fin accent
-         #3a8ebf, belly sheen #7fd0f0) so she's recognizably the same
-         Bluebell seen elsewhere in the game. ── -->
-    <!-- P-collision-audit: was translate(-440,0), which put Bluebell inside
-         the seal rig's ~150px-wide landing box at 14% (measured 42%/38% bbox
-         overlap at 538px/375px scene widths — worse than Snow Beach's
-         accepted 16%/24% baseline). Shifted right; still reads as "out in
-         the open sea" (well clear of the sea-arch/kelp at x636-800), now 0%
-         overlap at both widths, same fix pattern as Pip's translate(300,0)
-         in Snow Beach. -->
-    <g id="islandFriendSpot" transform="translate(-120,0)">
-      <g class="scn-bluebell">
-        <path d="M480 322 Q490 292 530 290 Q580 286 620 302 Q630 318 610 326 Q560 338 510 334 Q484 332 480 322Z" fill="#4a9ecf" stroke="#1d3a4a" stroke-width="2.6"/>
-        <path d="M500 308 Q540 300 600 310 Q560 316 520 316Z" fill="#7fd0f0" opacity=".5"/>
-        <ellipse cx="570" cy="294" rx="5" ry="3" fill="#1a2030"/>
-        <g class="scn-spout" fill="none" stroke="#eafdff" stroke-linecap="round">
-          <path d="M570 280 Q566 270 570 262" stroke-width="3" opacity=".8"/>
-          <path d="M570 280 Q574 268 572 258" stroke-width="2.4" opacity=".6"/>
-          <circle cx="568" cy="256" r="2.4" fill="#eafdff" stroke="none" opacity=".7"/>
-        </g>
-        <circle cx="608" cy="310" r="5" fill="#1a2030"/>
-        <circle cx="609.6" cy="308.4" r="1.6" fill="#ffffff"/>
-        <path d="M598 318 Q608 323 616 317" fill="none" stroke="#f0f8ff" stroke-width="2.2" stroke-linecap="round"/>
-      </g>
-    </g>
-
-  </g>
+const WHALE_COAST_SCENE_SVG     = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Whale Coast: Bluebell the whale shut in by sea ice, her family calling from the open sea">
+<style>
+  .scn-bluebell { animation: scn-bob 3.6s ease-in-out infinite; }
+  @keyframes scn-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .scn-waves { animation: scn-slide 5s ease-in-out infinite; }
+  @keyframes scn-slide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+  .scn-family { transform-box: fill-box; transform-origin: 50% 100%; animation: scn-tail 4s ease-in-out infinite; }
+  @keyframes scn-tail { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+  .scn-song { animation: scn-song 2.4s ease-in-out infinite; }
+  @keyframes scn-song { 0%,100% { opacity: .25; } 50% { opacity: .9; } }
+</style>
+<defs>
+<radialGradient id="v3s2-fa" cx=".38" cy=".25" r=".85">
+<stop stop-color="#8fd3f2"/>
+<stop offset="0.6" stop-color="#4a9ecf"/>
+<stop offset="1" stop-color="#2468a0"/>
+</radialGradient>
+<linearGradient id="v3s2-fb" x2="0" y2="1">
+<stop stop-color="#eefaff"/>
+<stop offset="1" stop-color="#a9dcf2"/>
+</linearGradient>
+<linearGradient id="v3s2-sky" x2="0" y2="1">
+<stop offset="0" stop-color="#1668b8"/>
+<stop offset="0.6" stop-color="#6cbcee"/>
+<stop offset="1" stop-color="#dff4ff"/>
+</linearGradient>
+<linearGradient id="v3s2-sea" x2="0" y2="1">
+<stop offset="0" stop-color="#5fb4e6"/>
+<stop offset="0.4" stop-color="#2b82c9"/>
+<stop offset="1" stop-color="#154a8c"/>
+</linearGradient>
+<linearGradient id="v3s2-r" x2="0" y2="1">
+<stop offset="0" stop-color="#9fb0c4"/>
+<stop offset="1" stop-color="#5c7088"/>
+</linearGradient>
+<linearGradient id="v3s2-i" x2="0" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#a9d8f2"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V220H0Z" fill="url(#v3s2-sky)"/>
+<path d="M330 142C340 124 366 124 374 136C392 126 414 136 412 150H322C318 146 322 142 330 142Z" fill="#fff" opacity=".75"/>
+<path d="M0 214V176L60 160L120 172L190 190L250 214Z" fill="#8fb6d8"/>
+<path d="M0 176L60 160L120 172L190 190L130 186L70 176L0 192Z" fill="#fff"/>
+<path d="M0 212H800V500H0Z" fill="url(#v3s2-sea)"/>
+</g>
+<path d="M612 226C616 176 628 140 664 128C704 114 760 116 830 124V232H752C752 196 736 178 706 180C682 182 672 200 670 230Z" fill="url(#v3s2-r)"/>
+<path d="M628 146C640 128 690 114 830 122V146C770 138 700 134 628 146Z" fill="#fff"/>
+<path d="M778 160L772 222M646 168L636 220" fill="none" stroke="#4b5f78" stroke-width="3"/>
+<path d="M600 230Q640 222 682 232M740 234Q776 226 810 234" fill="none" stroke="#fff" stroke-width="5"/>
+<g class="scn-family">
+<path d="M452 246C448 232 436 224 422 222C426 236 436 244 447 247L445 262H465L462 247C473 244 483 236 487 222C473 224 458 232 452 246Z" fill="#3b6288"/>
+<path d="M432 263Q455 253 480 263" fill="none" stroke="#fff" stroke-width="4"/>
+</g>
+<g>
+<path d="M440 326L452 296L486 286L520 298L532 326ZM520 322L540 282L584 270L616 292L624 322ZM700 322L712 286L752 272L796 284L812 326Z" fill="url(#v3s2-i)"/>
+<path d="M612 322L630 292L668 284L704 296L716 322Z" fill="url(#v3s2-i)"/>
+<path d="M486 286L494 312M584 270L578 306M668 284L664 308M752 272L760 308" fill="none" stroke="#7fb9dc" stroke-width="3"/>
+</g>
+<path d="M430 326C520 312 700 312 810 326V336C700 330 520 330 430 336Z" fill="#fff" opacity=".6" stroke="none"/>
+<g class="scn-song" fill="none" stroke="#d4f0ff" stroke-width="4" opacity=".7">
+<path d="M500 214Q512 228 506 244M518 204Q534 226 524 250"/>
+</g>
+<g id="islandFriendSpot">
+<g transform="translate(531 255.1) scale(1.85)">
+<g class="scn-bluebell">
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M44 34C44 27 41 23 35 22M44 34C44 27 47 23 53 22" fill="none" stroke-width="7.500"/>
+<path d="M44 34C44 27 41 23 35 22M44 34C44 27 47 23 53 22" fill="none" stroke="#8fe0f5" stroke-width="3.500"/>
+<path d="M7 66C7 47 25 37 48 37C70 37 82 50 95 55C96 47 100 39 111 36C117 45 114 54 107 59C114 62 118 69 116 77C107 79 100 76 96 72C88 88 70 97 46 97C22 97 7 84 7 66Z" fill="url(#v3s2-fa)"/>
+<path d="M9 72C22 81 48 84 76 86C67 92 57 95 46 95.500C25 95.500 11 85 9 72Z" fill="url(#v3s2-fb)" stroke="none"/>
+<path d="M20 86Q36 91 58 91M15 80Q34 86 66 87" fill="none" stroke="#7fb9d8" stroke-width="1.800"/>
+<path d="M9 72Q18 78 32 73" fill="none" stroke-width="2.500"/>
+<path d="M50 74C48 85 55 96 68 97C73 90 70 79 62 73Z" fill="url(#v3s2-fa)"/>
+<path d="M66 41C72 32 79 31 83 33C80 38 81 43 84 48Z" fill="#3a8ebf" stroke-width="3"/>
+<ellipse cx="36" cy="70" rx="4.500" ry="2.800" fill="#f7a9c0" opacity=".7" stroke="none"/>
+<path d="M20 49Q25 45 30 47" fill="none" stroke="#2a6d9f" stroke-width="2.600"/>
+<g stroke="none">
+<ellipse cx="27" cy="60" rx="6.4" ry="7.3" fill="#14233a"/>
+<circle cx="29" cy="57.3" r="2.4" fill="#fff"/>
+<circle cx="24.8" cy="62.9" r="1.2" fill="#fff"/>
+</g>
+</g>
+</g>
+</g>
+<path d="M500 418C520 404 548 414 566 408C590 400 610 414 640 408C672 402 690 412 716 404C744 398 766 402 786 412C780 440 720 456 642 456C566 456 508 444 500 418Z" fill="#256fb4" stroke="none"/>
+<path d="M506 418C520 404 548 414 566 408C590 400 610 414 640 408C672 402 690 412 716 404C744 398 762 402 780 410" fill="none" stroke="#fff" stroke-width="6"/>
+</g>
+<g class="scn-waves" fill="none" stroke="#bfe4fb" stroke-width="4" opacity=".6">
+<path d="M560 478Q580 470 600 478M690 474Q712 466 734 474M300 262Q318 254 336 262M200 246Q214 240 228 246"/>
+</g>
+<path d="M-10 292L40 278L96 290L150 282L214 306L276 312L332 344L392 356L446 386L528 418L540 462L580 510H-10Z" fill="url(#v3s2-r)"/>
+<path d="M-10 292L40 278L96 290L150 282L214 306L276 312L332 344L392 356L446 386L500 408C430 420 380 392 330 380C250 360 120 330 -10 346Z" fill="#fff" stroke="none"/>
+<path d="M120 420L176 408L232 424M330 452L386 442L424 462M40 470L96 462" fill="none" stroke="#4b5f78" stroke-width="4" opacity=".6"/>
+</g>
 </svg>`;
-const PENGUIN_ISLANDS_SCENE_SVG = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Penguin Islands — an aurora-lit ice platform with a marching penguin parade and a small drum, with Pebble the puffin waddling along the ice to rejoin the group" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       PENGUIN ISLANDS — mission scene background
-       Sausage the Seal: Arctic Math Adventure
-       Same conventions as the other islands (flat vector, no
-       gradients, navy #1d3a4a outlines, viewBox 0 0 800 500).
-
-       A NOTE ON WHO'S WHO: the island's theme/scenery is a penguin
-       colony ("Guide the penguin parade"), but the actual named friend
-       — world.character "Pebble" — is a PUFFIN (animal id 2 in
-       js/data.js, ANIMAL_SVGS[2]), not one of the penguins. That's not a
-       data error like Octopus Cave's was; nothing else in the data
-       claims Pebble is a penguin. Read here as: Pebble is a puffin who
-       ended up among this penguin colony and is making her way back
-       to the group — so the scene shows BOTH: a background "parade"
-       of generic colony penguins (colours matching the existing
-       ISLAND_DECOR[3] emblem: navy #26364a body, gold #ffb847 beak),
-       and Pebble herself drawn in her own established colours
-       (ANIMAL_SVGS[2]: near-black #1a1a2a body, bright orange #ff8820
-       beak/flippers) so she's clearly a different bird, not a
-       recolour of the same one.
-
-       Pebble's whole path stays on solid ice (no swimming partway and
-       standing the rest) — the rig only moves her sideways, it can't
-       change her pose, so giving her one continuous standing/waddling
-       pose for the full distance was the only way to avoid an
-       "walking on water" moment partway through.
-
-       FRIEND: #islandFriendSpot is Pebble's permanent position for
-       the whole mission — she stays isolated on the ice, away from
-       the parade. Sausage (a separate top-level element,
-       #missionSealRig in index.html) is what now waddles/swims in
-       toward her as questions are answered; see syncMissionSeal() in
-       js/mission-scene.js.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="pi-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    .scn-cloud-a { animation: scn-drift-a 15s ease-in-out infinite; }
-    .scn-cloud-b { animation: scn-drift-b 12s ease-in-out infinite; }
-    @keyframes scn-drift-a { 0%,100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
-    @keyframes scn-drift-b { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-12px); } }
-
-    /* Aurora ribbons shimmering — this island's stand-in for the
-       lighthouse/lantern/song-rock "blinking light" beat */
-    .scn-aurora-1 { animation: scn-shimmer 4.2s ease-in-out infinite; }
-    .scn-aurora-2 { animation: scn-shimmer 5s   ease-in-out infinite; animation-delay: -1.6s; }
-    .scn-aurora-3 { animation: scn-shimmer 3.6s ease-in-out infinite; animation-delay: -.8s; }
-    @keyframes scn-shimmer { 0%,100% { opacity: .22; } 50% { opacity: .45; } }
-
-    /* A little parade drum, bopping to its own beat */
-    .scn-drum { transform-origin: 700px 462px; animation: scn-bop 1.1s ease-in-out infinite; }
-    @keyframes scn-bop { 0%,100% { transform: scaleY(1); } 40% { transform: scaleY(.88); } 55% { transform: scaleY(1.04); } }
-
-    /* The colony penguins waddling in their parade line */
-    .scn-waddle-mini { animation: scn-waddle-mini 1.6s ease-in-out infinite; }
-    @keyframes scn-waddle-mini { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-
-    /* Small fish leaping in the little inlet, with a synced splash */
-    .scn-fish   { transform-origin: 750px 452px; animation: scn-jump 3.2s ease-in-out infinite; }
-    .scn-splash { transform-origin: 736px 468px; animation: scn-splash 3.2s ease-in-out infinite; }
-    @keyframes scn-jump {
-      0%   { transform: translate(0,8px)  rotate(-4deg);  opacity: .9; }
-      16%  { transform: translate(-4px,-14px) rotate(-22deg); opacity: 1; }
-      30%  { transform: translate(-7px,-20px) rotate(-14deg); opacity: 1; }
-      46%  { transform: translate(-2px,-4px)  rotate(-4deg);  opacity: 1; }
-      58%  { transform: translate(0,8px)  rotate(-2deg);  opacity: .9; }
-      64%  { opacity: 0; }
-      96%  { opacity: 0; transform: translate(0,8px) rotate(-2deg); }
-      100% { transform: translate(0,8px)  rotate(-4deg);  opacity: .9; }
-    }
-    @keyframes scn-splash {
-      0%, 52% { transform: scale(.4); opacity: 0; }
-      60%     { transform: scale(1);  opacity: .6; }
-      72%     { transform: scale(1.5); opacity: 0; }
-      100%    { transform: scale(.4); opacity: 0; }
-    }
-
-    /* Pebble — idle waddle + a flipper wave (her flippers are orange,
-       unlike the colony penguins', which helps her read as different) */
-    .scn-pebble      { transform-origin: 645px 462px; animation: scn-waddle 2.4s ease-in-out infinite; }
-    .scn-pebble-wave { transform-origin: 665px 446px; animation: scn-wave 1.7s ease-in-out infinite; }
-    @keyframes scn-waddle { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-    @keyframes scn-wave   { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(30deg); } }
-  </style>
-
-  <g clip-path="url(#pi-canvas)">
-
-    <!-- ── Sky ─────────────────────────────────────────────── -->
-    <rect x="0" y="0" width="800" height="190" fill="#f7f7ff"/>
-    <rect x="0" y="140" width="800" height="50" fill="#d8dcf7"/>
-
-    <!-- ── Aurora, shimmering softly ────────────────────────── -->
-    <path class="scn-aurora-1" d="M0,110 Q100,70 200,100 T400,100 T600,100 T800,100 L800,140 Q600,115 400,135 T200,130 T0,140 Z" fill="#9ce8c8"/>
-    <path class="scn-aurora-2" d="M0,95 Q120,60 240,90 T480,88 T720,92 L800,100 L800,130 Q600,100 400,122 T160,118 T0,128 Z" fill="#c9b8f0"/>
-    <path class="scn-aurora-3" d="M0,128 Q140,98 280,118 T560,116 T800,120 L800,150 Q600,128 400,146 T200,142 T0,150 Z" fill="#a8c8f0"/>
-
-    <!-- ── Clouds, sparse — aurora is the sky's main event here ── -->
-    <g fill="#ffffff" stroke="#e4e6fa" stroke-width="2">
-      <g class="scn-cloud-a">
-        <ellipse cx="200" cy="50" rx="22" ry="10"/>
-        <circle cx="190" cy="46" r="9"/><circle cx="206" cy="42" r="11"/>
-      </g>
-      <g class="scn-cloud-b">
-        <ellipse cx="620" cy="55" rx="20" ry="9"/>
-        <circle cx="612" cy="52" r="8"/><circle cx="626" cy="49" r="10"/>
-      </g>
-    </g>
-
-    <!-- ── Distant ice floes near the horizon — the "Islands" part ── -->
-    <g fill="#eef4ff" stroke="#d4dcf2" stroke-width="2">
-      <ellipse cx="530" cy="178" rx="38" ry="12"/>
-      <ellipse cx="715" cy="182" rx="30" ry="10"/>
-    </g>
-
-    <!-- ── Gulls ────────────────────────────────────────────── -->
-    <g fill="none" stroke="#1d3a4a" stroke-width="2.5" stroke-linecap="round">
-      <path d="M540 90q9-10 18 0q9-10 18 0"/>
-      <path d="M295 75q7-8 14 0q7-8 14 0" stroke-width="2"/>
-    </g>
-
-    <!-- ── Sea, a band behind the ice platform ─────────────── -->
-    <rect x="0" y="190" width="800" height="130" fill="#7c8fe8"/>
-    <rect x="0" y="190" width="800" height="40" fill="#a8b8f5"/>
-    <path d="M0,280 Q40,268 80,280 T160,280 T240,280 T320,280 T400,280 T480,280 T560,280 T640,280 T720,280 T800,280" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
-
-    <!-- ── Ice platform — the whole parade ground, so Pebble's
-         path is solid the entire way (see header note) ──────── -->
-    <path d="M0,500 L0,330 Q100,312 200,326 T400,318 T600,328 T800,316 L800,440 Q760,420 700,440 L700,500 Z" fill="#f7faff" stroke="#dbe4f5" stroke-width="2.5"/>
-    <g stroke="#cdd8ec" stroke-width="2" opacity=".6">
-      <path d="M120 360 Q180 380 250 364" fill="none"/>
-      <path d="M420 340 Q480 360 540 346" fill="none"/>
-      <path d="M260 420 Q310 436 360 424" fill="none"/>
-    </g>
-    <!-- a small open-water inlet at the corner, for the fish to jump in -->
-    <path d="M700,440 Q760,420 800,440 L800,500 L700,500 Z" fill="#7c8fe8"/>
-    <path d="M700,440 Q760,420 800,440" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".4"/>
-
-    <!-- footprint trail across the ice -->
-    <g fill="#5c6b8a" opacity=".5">
-      <ellipse cx="160" cy="468" rx="6" ry="8"/><circle cx="155" cy="459" r="2.6"/><circle cx="164" cy="457" r="2.6"/>
-      <ellipse cx="230" cy="464" rx="6" ry="8"/><circle cx="225" cy="455" r="2.6"/><circle cx="234" cy="453" r="2.6"/>
-      <ellipse cx="320" cy="460" rx="6" ry="8"/><circle cx="315" cy="451" r="2.6"/><circle cx="324" cy="449" r="2.6"/>
-      <ellipse cx="400" cy="458" rx="6" ry="8"/><circle cx="395" cy="449" r="2.6"/><circle cx="404" cy="447" r="2.6"/>
-      <ellipse cx="490" cy="460" rx="6" ry="8"/><circle cx="485" cy="451" r="2.6"/><circle cx="494" cy="449" r="2.6"/>
-      <ellipse cx="570" cy="462" rx="6" ry="8"/><circle cx="565" cy="453" r="2.6"/><circle cx="574" cy="451" r="2.6"/>
-    </g>
-
-    <!-- small fish leaping in the inlet -->
-    <g class="scn-fish">
-      <ellipse cx="750" cy="452" rx="16" ry="9" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="2.2"/>
-      <path d="M735 452 720 443 723 452 720 461Z" fill="#ff9f4a" stroke="#1d3a4a" stroke-width="2.2" stroke-linejoin="round"/>
-    </g>
-    <g class="scn-splash" fill="none" stroke="#ffffff" stroke-linecap="round">
-      <ellipse cx="736" cy="468" rx="11" ry="3.5" opacity=".5" stroke-width="2.2"/>
-      <ellipse cx="736" cy="468" rx="18" ry="5" opacity=".3" stroke-width="2"/>
-    </g>
-
-    <!-- ── The penguin parade (background colony, generic colours) ── -->
-    <g fill="#26364a" stroke="#1d3a4a" stroke-width="1.8">
-      <g class="scn-waddle-mini" style="transform-origin:420px 460px; animation-delay:-.1s">
-        <ellipse cx="420" cy="460" rx="11" ry="17"/>
-        <ellipse cx="420" cy="463" rx="6" ry="11" fill="#ffffff" stroke="none"/>
-        <path d="M414 446 420 438 426 446Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="1.4"/>
-      </g>
-      <g class="scn-waddle-mini" style="transform-origin:465px 463px; animation-delay:-.5s">
-        <ellipse cx="465" cy="463" rx="11" ry="17"/>
-        <ellipse cx="465" cy="466" rx="6" ry="11" fill="#ffffff" stroke="none"/>
-        <path d="M459 449 465 441 471 449Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="1.4"/>
-      </g>
-      <g class="scn-waddle-mini" style="transform-origin:510px 460px; animation-delay:-.9s">
-        <ellipse cx="510" cy="460" rx="11" ry="17"/>
-        <ellipse cx="510" cy="463" rx="6" ry="11" fill="#ffffff" stroke="none"/>
-        <path d="M504 446 510 438 516 446Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="1.4"/>
-      </g>
-      <g class="scn-waddle-mini" style="transform-origin:555px 463px; animation-delay:-1.3s">
-        <ellipse cx="555" cy="463" rx="11" ry="17"/>
-        <ellipse cx="555" cy="466" rx="6" ry="11" fill="#ffffff" stroke="none"/>
-        <path d="M549 449 555 441 561 449Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="1.4"/>
-      </g>
-      <g class="scn-waddle-mini" style="transform-origin:600px 460px; animation-delay:-1.5s">
-        <ellipse cx="600" cy="460" rx="11" ry="17"/>
-        <ellipse cx="600" cy="463" rx="6" ry="11" fill="#ffffff" stroke="none"/>
-        <path d="M594 446 600 438 606 446Z" fill="#ffb847" stroke="#1d3a4a" stroke-width="1.4"/>
-      </g>
-    </g>
-
-    <!-- small parade drum -->
-    <g class="scn-drum">
-      <path d="M686 462 L686 478 Q700 486 714 478 L714 462Z" fill="#ff6f61" stroke="#1d3a4a" stroke-width="2.2"/>
-      <ellipse cx="700" cy="462" rx="14" ry="7" fill="#fff0d0" stroke="#1d3a4a" stroke-width="2.2"/>
-      <path d="M686 462 Q700 468 714 462" fill="none" stroke="#1d3a4a" stroke-width="1.4" opacity=".5"/>
-    </g>
-
-    <!-- ── Pebble the puffin — waddling along the ice to rejoin the
-         group. Colours match ANIMAL_SVGS[2] exactly (near-black
-         #1a1a2a body, bright orange #ff8820 beak AND flippers — the
-         orange flippers are the easiest "this isn't a penguin" tell
-         next to the colony's navy ones). ── -->
-    <!-- P-collision-audit: was translate(-525,0), landing Pebble inside the
-         seal rig's landing box (25%/40% bbox overlap at 375px/538px — worse
-         than Snow Beach's accepted 24%/16% baseline). Shifted right toward
-         the parade group (x420-600) — 0% overlap at both widths, and now
-         narratively closer to "rejoining the group". -255 cleared the seal
-         but left Pebble brushing the parade's first penguin (12% of her
-         box); -275 clears both — still 0%/8% seal overlap at 538/375px,
-         comfortably under Snow Beach's 16%/24% baseline. -->
-    <g id="islandFriendSpot" transform="translate(-275,0)">
-      <g class="scn-pebble">
-        <ellipse cx="645" cy="476" rx="22" ry="8" fill="#ff8820" opacity=".85"/>
-        <ellipse cx="645" cy="462" rx="22" ry="26" fill="#1a1a2a" stroke="#1d3a4a" stroke-width="2.4"/>
-        <ellipse cx="645" cy="465" rx="13" ry="18" fill="#f0f0f0"/>
-        <ellipse cx="645" cy="436" rx="16" ry="15" fill="#1a1a2a" stroke="#1d3a4a" stroke-width="2.4"/>
-        <circle cx="638" cy="433" r="4.6" fill="#1a1a2a"/><circle cx="652" cy="433" r="4.6" fill="#1a1a2a"/>
-        <circle cx="639.6" cy="431.4" r="1.5" fill="#fff"/><circle cx="653.6" cy="431.4" r="1.5" fill="#fff"/>
-        <path d="M639 443 Q645 448 651 443 Q649 439 645 437 Q641 439 639 443Z" fill="#ff8820" stroke="#1d3a4a" stroke-width="1.6"/>
-        <ellipse cx="623" cy="455" rx="7" ry="10" fill="#ff8820" stroke="#1d3a4a" stroke-width="1.8"/>
-        <g class="scn-pebble-wave">
-          <ellipse cx="665" cy="448" rx="7" ry="10" fill="#ff8820" stroke="#1d3a4a" stroke-width="1.8"/>
-        </g>
-      </g>
-    </g>
-
-  </g>
+const PENGUIN_ISLANDS_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Penguin Islands: Pebble the puffin on a broken-off floe, the penguin parade waiting on the ice shelf behind">
+<style>
+  .scn-pebble { transform-box: fill-box; transform-origin: 50% 100%; animation: scn-waddle 2.4s ease-in-out infinite; }
+  @keyframes scn-waddle { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  .scn-waves { animation: scn-slide 5s ease-in-out infinite; }
+  @keyframes scn-slide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+  .scn-aurora { animation: scn-shimmer 5s ease-in-out infinite; }
+  @keyframes scn-shimmer { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+  .scn-parade { animation: scn-march 1.6s ease-in-out infinite; }
+  @keyframes scn-march { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+</style>
+<defs>
+<radialGradient id="v3s3-fa" cx=".38" cy=".25" r=".85">
+<stop stop-color="#565d86"/>
+<stop offset="0.5" stop-color="#2f3452"/>
+<stop offset="1" stop-color="#181b30"/>
+</radialGradient>
+<radialGradient id="v3s3-fb" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#f3f5f8"/>
+<stop offset="1" stop-color="#bccbdc"/>
+</radialGradient>
+<radialGradient id="v3s3-fc" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffb65c"/>
+<stop offset="0.6" stop-color="#ff8820"/>
+<stop offset="1" stop-color="#d9600f"/>
+</radialGradient>
+<linearGradient id="v3s3-sky" x2="0" y2="1">
+<stop offset="0" stop-color="#27418f"/>
+<stop offset="0.5" stop-color="#6d7fd2"/>
+<stop offset="0.85" stop-color="#e9bfe2"/>
+<stop offset="1" stop-color="#ffdfe2"/>
+</linearGradient>
+<linearGradient id="v3s3-sea" x2="0" y2="1">
+<stop offset="0" stop-color="#a9bdf2"/>
+<stop offset="0.3" stop-color="#6480d6"/>
+<stop offset="1" stop-color="#33489e"/>
+</linearGradient>
+<linearGradient id="v3s3-g" x2="0" y2="1">
+<stop offset="0" stop-color="#eaf0ff"/>
+<stop offset="1" stop-color="#a9bdeb"/>
+</linearGradient>
+<linearGradient id="v3s3-t" x2="0" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#dfe7fd"/>
+</linearGradient>
+<linearGradient id="v3s3-s" x2="0" y2="1">
+<stop offset="0" stop-color="#b6c5f8"/>
+<stop offset="1" stop-color="#6a80da"/>
+</linearGradient>
+<linearGradient id="v3s3-m" x2="0" y2="1">
+<stop offset="0" stop-color="#eef0ff"/>
+<stop offset="1" stop-color="#a3aee4"/>
+</linearGradient>
+<linearGradient id="v3s3-a">
+<stop stop-color="#5ff0c4" stop-opacity="0"/>
+<stop offset=".4" stop-color="#5ff0c4"/>
+<stop offset=".75" stop-color="#b58cf5"/>
+<stop offset="1" stop-color="#b58cf5" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V220H0Z" fill="url(#v3s3-sky)"/>
+<g class="scn-aurora">
+<path d="M180 128C300 84 380 158 500 118C610 82 690 106 800 84V108C700 132 610 116 508 154C390 194 300 128 180 156Z" fill="url(#v3s3-a)" opacity=".5"/>
+</g>
+<path d="M0 214V150L58 116L104 156L150 134L226 186L262 174L340 214Z" fill="url(#v3s3-m)"/>
+<path d="M58 116L66 164L36 214H0V150ZM150 134L156 184L128 214H196L226 186Z" fill="#8290d2" opacity=".5"/>
+<path d="M0 210H800V500H0Z" fill="url(#v3s3-sea)"/>
+</g>
+<g stroke="none">
+<path d="M384 292C480 304 700 304 800 292V276H384Z" fill="#33489e" opacity=".3"/>
+</g>
+<path d="M372 256L398 240L452 230L560 224L690 226L830 218V282L700 288L590 284L470 288L392 278Z" fill="url(#v3s3-s)"/>
+<path d="M372 256L398 240L452 230L560 224L690 226L830 218V254L700 262L590 258L470 264Z" fill="url(#v3s3-t)" stroke="none"/>
+<path d="M372 256L470 264L590 258L700 262L830 254" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M372 256L398 240L452 230L560 224L690 226L830 218V282L700 288L590 284L470 288L392 278Z" fill="none"/>
+<g class="scn-parade">
+<g transform="translate(478 252) scale(0.92)" stroke-width="3.3">
+<ellipse cx="3" cy="1" rx="20" ry="4" fill="#5b6cb8" opacity=".5" stroke="none"/>
+<path d="M-17-22V-78" fill="none" stroke-width="5"/>
+<path d="M-17-78L-50-68L-17-56Z" fill="#ff6b7d"/>
+<path d="M-9 0H-1M3 0H11" stroke="#ff9a3c" stroke-width="6"/>
+<path d="M0-62C14-62 18-50 18-38V-20C18-6 10-1 0-1C-10-1-18-6-18-20V-38C-18-50-14-62 0-62Z" fill="#33466c"/>
+<path d="M-4-46C-13-48-14-34-13-20C-12-8-8-5-2-5C5-5 9-10 9-21C9-32 6-45-4-46Z" fill="#fff" stroke="none"/>
+<circle cx="-7" cy="-40" r="3" fill="#17324f" stroke="none"/>
+<path d="M-14-36L-25-32L-14-29Z" fill="#ffa52e" stroke-width="2.500"/>
+</g>
+<g transform="translate(548 247) scale(0.92)" stroke-width="3.3">
+<ellipse cx="3" cy="1" rx="20" ry="4" fill="#5b6cb8" opacity=".5" stroke="none"/>
+<path d="M-9 0H-1M3 0H11" stroke="#ff9a3c" stroke-width="6"/>
+<path d="M0-62C14-62 18-50 18-38V-20C18-6 10-1 0-1C-10-1-18-6-18-20V-38C-18-50-14-62 0-62Z" fill="#33466c"/>
+<path d="M-4-46C-13-48-14-34-13-20C-12-8-8-5-2-5C5-5 9-10 9-21C9-32 6-45-4-46Z" fill="#fff" stroke="none"/>
+<circle cx="-7" cy="-40" r="3" fill="#17324f" stroke="none"/>
+<path d="M-14-36L-25-32L-14-29Z" fill="#ffa52e" stroke-width="2.500"/>
+</g>
+<g transform="translate(606 248) scale(0.92)" stroke-width="3.3">
+<ellipse cx="3" cy="1" rx="20" ry="4" fill="#5b6cb8" opacity=".5" stroke="none"/>
+<path d="M-9 0H-1M3 0H11" stroke="#ff9a3c" stroke-width="6"/>
+<path d="M0-62C14-62 18-50 18-38V-20C18-6 10-1 0-1C-10-1-18-6-18-20V-38C-18-50-14-62 0-62Z" fill="#33466c"/>
+<path d="M-4-46C-13-48-14-34-13-20C-12-8-8-5-2-5C5-5 9-10 9-21C9-32 6-45-4-46Z" fill="#fff" stroke="none"/>
+<circle cx="-7" cy="-40" r="3" fill="#17324f" stroke="none"/>
+<path d="M-14-36L-25-32L-14-29Z" fill="#ffa52e" stroke-width="2.500"/>
+</g>
+<g transform="translate(664 247) scale(0.92)" stroke-width="3.3">
+<ellipse cx="3" cy="1" rx="20" ry="4" fill="#5b6cb8" opacity=".5" stroke="none"/>
+<path d="M-9 0H-1M3 0H11" stroke="#ff9a3c" stroke-width="6"/>
+<path d="M0-62C14-62 18-50 18-38V-20C18-6 10-1 0-1C-10-1-18-6-18-20V-38C-18-50-14-62 0-62Z" fill="#33466c"/>
+<path d="M-4-46C-13-48-14-34-13-20C-12-8-8-5-2-5C5-5 9-10 9-21C9-32 6-45-4-46Z" fill="#fff" stroke="none"/>
+<circle cx="-7" cy="-40" r="3" fill="#17324f" stroke="none"/>
+<path d="M-14-36L-25-32L-14-29Z" fill="#ffa52e" stroke-width="2.500"/>
+</g>
+<g transform="translate(722 246) scale(0.92)" stroke-width="3.3">
+<ellipse cx="3" cy="1" rx="20" ry="4" fill="#5b6cb8" opacity=".5" stroke="none"/>
+<path d="M-9 0H-1M3 0H11" stroke="#ff9a3c" stroke-width="6"/>
+<path d="M0-62C14-62 18-50 18-38V-20C18-6 10-1 0-1C-10-1-18-6-18-20V-38C-18-50-14-62 0-62Z" fill="#33466c"/>
+<path d="M-4-46C-13-48-14-34-13-20C-12-8-8-5-2-5C5-5 9-10 9-21C9-32 6-45-4-46Z" fill="#fff" stroke="none"/>
+<circle cx="-7" cy="-40" r="3" fill="#17324f" stroke="none"/>
+<path d="M-14-36L-25-32L-14-29Z" fill="#ffa52e" stroke-width="2.500"/>
+</g>
+</g>
+<g class="scn-waves" fill="none" stroke="#dfe8ff" stroke-width="4" opacity=".6">
+<path d="M300 262Q318 255 336 262M430 318Q450 310 470 318M752 330Q770 323 788 330M724 470Q746 462 768 470M206 238Q220 233 234 238"/>
+</g>
+<path d="M-10 296C80 284 180 292 280 306L372 318L430 344L500 358L528 388L580 404L596 436L646 458L664 510H-10Z" fill="url(#v3s3-s)"/>
+<path d="M-10 296C80 284 180 292 280 306L372 318L430 344L500 358L522 378L566 392L578 424L624 446L636 510H-10Z" fill="url(#v3s3-g)" stroke="none"/>
+<path d="M372 318L430 344L500 358L522 378L566 392L578 424L624 446L636 510" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M-14 296C80 284 180 292 280 306L372 318L430 344L500 358L528 388L580 404L596 436L646 458L664 514" fill="none"/>
+<path d="M-10 330C60 306 150 306 250 322C160 326 70 340 -10 362Z" fill="#fff" opacity=".7" stroke="none"/>
+<path d="M20 452Q80 440 140 450M330 474Q380 464 430 472" fill="none" stroke="#8fa5de" stroke-width="4" opacity=".6"/>
+<g class="scn-prints" fill="#8da1da" opacity=".8" stroke="none">
+<ellipse cx="290" cy="452" rx="11" ry="5.500"/>
+<ellipse cx="330" cy="436" rx="11" ry="5.500"/>
+<ellipse cx="372" cy="448" rx="11" ry="5.500"/>
+<ellipse cx="412" cy="430" rx="11" ry="5.500"/>
+<ellipse cx="454" cy="438" rx="11" ry="5.500"/>
+<ellipse cx="492" cy="418" rx="11" ry="5.500"/>
+</g>
+<g transform="translate(676 386) scale(1.1)" stroke-width="3.64">
+<ellipse cx="0" cy="22" rx="104" ry="24" fill="#0f5f86" opacity=".28" stroke="none"/>
+<path d="M-104 28Q-84 46-44 50M50 50Q92 44 108 26" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+<path d="M-88-2L-66-16L-18-22L36-21L72-13L88 3L82 18L44 30L-14 32L-62 25L-80 14Z" fill="url(#v3s3-s)"/>
+<path d="M-88-2L-62 10L-14 15L44 13L88 3L72-13L36-21L-18-22L-66-16Z" fill="url(#v3s3-t)" stroke="none"/>
+<path d="M-88-2L-62 10L-14 15L44 13L88 3" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M-88-2L-66-16L-18-22L36-21L72-13L88 3L82 18L44 30L-14 32L-62 25L-80 14Z" fill="none"/>
+</g>
+<g id="islandFriendSpot">
+<g transform="translate(676 385)">
+<ellipse cx="4" cy="1" rx="57.599999999999994" ry="9.6" fill="#1c4a78" opacity=".3" stroke="none"/>
+</g>
+<g transform="translate(604 263.8) scale(1.2)" >
+<g class="scn-pebble">
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<use href="#v3s3-fr" stroke="#d6eefb" stroke-width="7"/>
+<g id="v3s3-fr">
+<path d="M46 95C36 92 31 100 35 103C42 106 53 105 56 100C56 96 52 94 46 95Z" fill="url(#v3s3-fc)"/>
+<path d="M33 62C19 60 11 74 17 89C27 93 37 86 40 72Z" fill="url(#v3s3-fc)"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M46 95C36 92 31 100 35 103C42 106 53 105 56 100C56 96 52 94 46 95Z" fill="url(#v3s3-fc)"/>
+<path d="M33 62C19 60 11 74 17 89C27 93 37 86 40 72Z" fill="url(#v3s3-fc)"/>
+</g>
+<path d="M60 40C82 40 93 55 93 71C93 89 80 99 60 99C40 99 27 89 27 71C27 55 38 40 60 40Z" fill="url(#v3s3-fa)"/>
+<ellipse cx="60" cy="37" rx="28" ry="25" fill="url(#v3s3-fa)"/>
+</g>
+<path d="M60 60C74 60 80 68 80 77C80 89 72 95 60 95C48 95 40 89 40 77C40 68 46 60 60 60Z" fill="url(#v3s3-fb)" stroke="none"/>
+<ellipse cx="60" cy="37" rx="28" ry="25" fill="url(#v3s3-fa)"/>
+<path d="M58 28C48 19 35 24 35 38C35 49 45 56 56 55Z" fill="url(#v3s3-fb)" stroke="none"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M58 28C48 19 35 24 35 38C35 49 45 56 56 55Z" fill="url(#v3s3-fb)" stroke="none"/>
+</g>
+<g stroke="none">
+<ellipse cx="45.5" cy="37" rx="5.6" ry="6.4" fill="#14233a"/>
+<circle cx="47.3" cy="34.6" r="2.1" fill="#fff"/>
+<circle cx="43.5" cy="39.5" r="1" fill="#fff"/>
+</g>
+<g stroke="none">
+<ellipse cx="74.5" cy="37" rx="5.6" ry="6.4" fill="#14233a"/>
+<circle cx="76.3" cy="34.6" r="2.1" fill="#fff"/>
+<circle cx="72.5" cy="39.5" r="1" fill="#fff"/>
+</g>
+<path d="M47 50C50 43 54 38 60 38C66 38 70 43 73 50C69 58 65 62 60 62C55 62 51 58 47 50Z" fill="url(#v3s3-fc)" stroke-width="2.500"/>
+<path d="M55 44.500Q60 41.500 65 44.500" fill="none" stroke="#ffd98a" stroke-width="3.500"/>
+<path d="M47.500 50Q60 57 72.500 50" fill="none" stroke-width="2.200"/>
+</g>
+</g>
+</g>
+</g>
+</g>
 </svg>`;
 
-const POLAR_ACADEMY_SCENE_SVG   = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Polar Academy — a snowy ice-domed schoolhouse with falling snowflakes, where Miska the polar bear is stuck in a snowdrift on her way to the door" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       POLAR ACADEMY — mission scene background
-       Sausage the Seal: Arctic Math Adventure
-       Same conventions as the other islands (flat vector, no
-       gradients, navy/slate outlines, viewBox 0 0 800 500). Palette
-       pulled straight from worlds[5].palette (#ffffff / #8bd5ff) —
-       crisp snow-and-sky-blue, distinct from every other island's
-       warmer or deeper tones so far.
-
-       The academy building (ice dome + flag + a little stack of
-       slate "books" by the door) sits right-of-centre as the
-       DESTINATION Miska can't reach — not where she's stuck. She's
-       out front in a snowdrift instead, which both explains why
-       she's stuck (buried, can't walk) and keeps her near
-       #islandFriendSpot's usual left-side position so Sausage's
-       swim-in distance matches every other island.
-
-       FRIEND: #islandFriendSpot is Miska's permanent position for
-       the whole mission — pinned in the snowdrift partway to the
-       academy door. Sausage (a separate top-level element,
-       #missionSealRig in index.html) is what swims/waddles in as
-       questions are answered; see syncMissionSeal() in js/mission-scene.js.
-       Colours match ANIMAL_SVGS[3] exactly (body #f4f0e8, eyes
-       #1a2030, nose #2a1a14) so she's recognizably the same Miska
-       seen on her rescue card.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="pa-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    /* Snowflakes drifting down, each at a slightly different speed/
-       delay so they don't fall in visible lockstep */
-    .scn-flake-1 { animation: scn-fall 6s linear infinite; }
-    .scn-flake-2 { animation: scn-fall 7.4s linear infinite; animation-delay: -2.4s; }
-    .scn-flake-3 { animation: scn-fall 5.6s linear infinite; animation-delay: -1.1s; }
-    .scn-flake-4 { animation: scn-fall 6.8s linear infinite; animation-delay: -3.6s; }
-    @keyframes scn-fall {
-      0%   { transform: translateY(0) rotate(0deg);   opacity: .85; }
-      100% { transform: translateY(380px) rotate(70deg); opacity: .2; }
-    }
-
-    /* The academy's round windows give a faint warm pulse, like a
-       lamp inside — small life/welcome cue on an otherwise empty
-       building */
-    .scn-window { animation: scn-window-glow 3.2s ease-in-out infinite; }
-    @keyframes scn-window-glow { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
-
-    /* Miska — idle bob, same proven trick as every other friend */
-    .scn-miska { transform-origin: 0px 2px; animation: scn-bob 3.6s ease-in-out infinite; }
-    @keyframes scn-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-
-    /* The flag on the academy roof, a light flutter */
-    .scn-flag { transform-origin: 0px 0px; animation: scn-flutter 2.4s ease-in-out infinite; }
-    @keyframes scn-flutter { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.85); } }
-  </style>
-
-  <g clip-path="url(#pa-canvas)">
-
-    <!-- ── Sky ───────────────────────────────────────────────────── -->
-    <rect width="800" height="320" fill="#cdeeff"/>
-    <rect y="280" width="800" height="220" fill="#eaf6ff"/>
-
-    <!-- ── Distant snowy peaks ───────────────────────────────────── -->
-    <g fill="#d8eefc">
-      <path d="M380 300 L470 200 L560 300Z"/>
-      <path d="M0 300 L70 220 L150 300Z"/>
-    </g>
-    <g fill="#bfe2f5">
-      <path d="M420 300 L490 230 L570 300Z" opacity=".7"/>
-      <path d="M20 300 L80 240 L160 300Z" opacity=".7"/>
-    </g>
-
-    <!-- ── The academy: an ice-domed schoolhouse ────────────────── -->
-    <g transform="translate(160,0)">
-      <path d="M300 300 L300 230 Q400 160 500 230 L500 300Z" fill="#eaf8ff" stroke="#7fb8d8" stroke-width="3"/>
-      <rect x="300" y="280" width="200" height="60" fill="#d8eefc" stroke="#7fb8d8" stroke-width="3"/>
-      <path d="M380 340 L380 290 Q400 278 420 290 L420 340Z" fill="#bfe2f5" stroke="#7fb8d8" stroke-width="2.5"/>
-      <circle class="scn-window" cx="350" cy="255" r="16" fill="#8bd5ff" stroke="#7fb8d8" stroke-width="2.5"/>
-      <circle class="scn-window" cx="450" cy="255" r="16" fill="#8bd5ff" stroke="#7fb8d8" stroke-width="2.5"/>
-      <g fill="#eaf8ff" stroke="#9cd0ec" stroke-width="1.5">
-        <path d="M305 228 L313 228 L309 248Z"/>
-        <path d="M325 226 L334 226 L329 252Z"/>
-        <path d="M466 226 L475 226 L470 250Z"/>
-        <path d="M487 228 L495 228 L491 246Z"/>
-      </g>
-      <line x1="400" y1="160" x2="400" y2="130" stroke="#7fb8d8" stroke-width="3"/>
-      <path class="scn-flag" d="M400 130 L430 138 L400 146Z" fill="#8bd5ff"/>
-      <!-- a stack of ice-slate "books" by the door — small worldbuilding -->
-      <rect x="440" y="318" width="34" height="8" rx="2" fill="#bfe2f5" stroke="#7fb8d8" stroke-width="1.5"/>
-      <rect x="443" y="310" width="28" height="8" rx="2" fill="#d8eefc" stroke="#7fb8d8" stroke-width="1.5"/>
-      <rect x="441" y="302" width="32" height="8" rx="2" fill="#eaf8ff" stroke="#7fb8d8" stroke-width="1.5"/>
-    </g>
-
-    <!-- ── Snowdrift floor ───────────────────────────────────────── -->
-    <path d="M0,400 Q150,378 300,398 T600,396 T800,392 L800,500 L0,500Z" fill="#ffffff"/>
-    <path d="M0,400 Q150,378 300,398 T600,396 T800,392" fill="none" stroke="#d4ecfa" stroke-width="3" opacity=".8"/>
-
-    <!-- ── Small standalone icicle cluster for texture, away from
-         the academy ── -->
-    <g fill="#eaf8ff" stroke="#bfe2f5" stroke-width="1.5">
-      <path d="M610 460 L622 460 L616 488Z"/>
-      <path d="M626 458 L636 458 L631 482Z"/>
-    </g>
-
-    <!-- ── Falling snowflakes ────────────────────────────────────── -->
-    <g stroke="#fff" stroke-width="2" fill="none">
-      <path class="scn-flake-1" d="M120 60v16M112 68h16M115 63l10 10M125 63l-10 10"/>
-      <path class="scn-flake-2" d="M540 40v14M533 47h14M536 42l8 8M544 42l-8 8"/>
-      <path class="scn-flake-3" d="M700 70v16M692 78h16M695 73l10 10M705 73l-10 10"/>
-      <path class="scn-flake-4" d="M260 50v12M254 56h12M256 52l8 8M262 52l-8 8"/>
-    </g>
-
-    <!-- ── MISKA — stuck in a snowdrift partway to the academy door,
-         blocked by the storm. Colours match ANIMAL_SVGS[3] exactly. ── -->
-    <!-- P-collision-audit: had no outer transform, landing Miska inside the
-         seal rig's landing box (38%/24% bbox overlap at 538px/375px — worse
-         than Snow Beach's accepted 16%/24% baseline). Shifted right toward
-         the academy door (still clear of the building, which starts at
-         local x460) — down to 7%/19%, both better than baseline. -->
-    <g id="islandFriendSpot" transform="translate(300,0)">
-      <g transform="translate(95,330)">
-        <g class="scn-miska">
-          <ellipse cx="0" cy="58" rx="40" ry="14" fill="#fff" opacity=".9"/>
-          <ellipse cx="0" cy="2" rx="40" ry="32" fill="#f4f0e8" stroke="#d8d0c0" stroke-width="2.5"/>
-          <path d="M-38 8 Q-52 5 -48 25 Q-32 28 -30 14Z" fill="#ece8e0" stroke="#d8d0c0" stroke-width="2.2"/>
-          <path d="M38 8 Q52 5 48 25 Q32 28 30 14Z" fill="#ece8e0" stroke="#d8d0c0" stroke-width="2.2"/>
-          <ellipse cx="0" cy="-24" rx="28" ry="24" fill="#f4f0e8" stroke="#d8d0c0" stroke-width="2.5"/>
-          <ellipse cx="-14" cy="-42" rx="10" ry="9" fill="#f4f0e8" stroke="#d8d0c0" stroke-width="2.2"/>
-          <ellipse cx="14" cy="-42" rx="10" ry="9" fill="#f4f0e8" stroke="#d8d0c0" stroke-width="2.2"/>
-          <circle cx="-11" cy="-26" r="6" fill="#1a2030"/><circle cx="-9" cy="-28" r="2" fill="#fff"/>
-          <circle cx="11" cy="-26" r="6" fill="#1a2030"/><circle cx="13" cy="-28" r="2" fill="#fff"/>
-          <ellipse cx="0" cy="-15" rx="10" ry="7" fill="#e0d8c8"/>
-          <ellipse cx="-1" cy="-16" rx="5" ry="3.5" fill="#2a1a14"/>
-          <path d="M-8 -9 Q0 -3 8 -9" fill="none" stroke="#8a7060" stroke-width="2" stroke-linecap="round"/>
-        </g>
-      </g>
-      <!-- the drift pinning her — drawn after Miska, low, so it visually
-           buries her lower body/paws -->
-      <path d="M25 392 Q60 364 95 372 Q130 364 165 392 L165 412 L25 412Z" fill="#fdfeff" stroke="#d4ecfa" stroke-width="2"/>
-    </g>
-
-  </g>
+const POLAR_ACADEMY_SCENE_SVG   = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Polar Academy: Miska the bear stuck in a snowdrift on the path to the lit school">
+<style>
+  .scn-miska { animation: scn-bob 3.6s ease-in-out infinite; }
+  @keyframes scn-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .scn-aurora { animation: scn-shimmer 5s ease-in-out infinite; }
+  @keyframes scn-shimmer { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+  .scn-window { animation: scn-glow 3.2s ease-in-out infinite; }
+  @keyframes scn-glow { 0%,100% { opacity: 1; } 50% { opacity: .75; } }
+  .scn-stars { animation: scn-twinkle 2.8s ease-in-out infinite; }
+  @keyframes scn-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+</style>
+<defs>
+<radialGradient id="v3s5-fa" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#f7f3ea"/>
+<stop offset="1" stop-color="#c3cdd6"/>
+</radialGradient>
+<radialGradient id="v3s5-fb" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#efeae0"/>
+<stop offset="1" stop-color="#b9c4ce"/>
+</radialGradient>
+<linearGradient id="v3s5-sky" x2="0" y2="1">
+<stop offset="0" stop-color="#0a2350"/>
+<stop offset="0.6" stop-color="#17508a"/>
+<stop offset="1" stop-color="#4aa3bd"/>
+</linearGradient>
+<linearGradient id="v3s5-g" x2="0" y2="1">
+<stop offset="0" stop-color="#d6eafb"/>
+<stop offset="1" stop-color="#86aedb"/>
+</linearGradient>
+<linearGradient id="v3s5-h" x2="0" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#9cc6e6"/>
+</linearGradient>
+<linearGradient id="v3s5-c" x2="0" y2="1">
+<stop offset="0" stop-color="#4d78ab"/>
+<stop offset="1" stop-color="#1b3a61"/>
+</linearGradient>
+<linearGradient id="v3s5-y" x2="0" y2="1">
+<stop offset="0" stop-color="#ffedaa"/>
+<stop offset="1" stop-color="#ffb93c"/>
+</linearGradient>
+<radialGradient id="v3s5-l">
+<stop stop-color="#ffd873" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#ffd873" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="v3s5-a">
+<stop stop-color="#5ff0a8" stop-opacity="0"/>
+<stop offset=".5" stop-color="#5ff0a8"/>
+<stop offset="1" stop-color="#5ff0a8" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V300H0Z" fill="url(#v3s5-sky)"/>
+<g class="scn-aurora">
+<path d="M250 150C360 90 430 170 560 116C650 82 720 110 800 92V124C720 142 650 116 570 154C440 208 370 130 250 186Z" fill="url(#v3s5-a)" opacity=".4"/>
+</g>
+<g class="scn-stars" fill="#fff">
+<circle cx="300" cy="108" r="2.500"/>
+<circle cx="352" cy="92" r="2"/>
+<circle cx="620" cy="150" r="2.500"/>
+<circle cx="730" cy="160" r="2"/>
+<circle cx="270" cy="190" r="2"/>
+<circle cx="560" cy="88" r="2"/>
+</g>
+<path d="M0 290V210L70 160L130 206L190 176L300 262L420 236L560 268L680 220L800 252V300Z" fill="#6fa3cf"/>
+<path d="M70 160L84 206L50 250L0 262V210ZM190 176L198 220L180 262H300Z" fill="#4a7fb3" opacity=".6"/>
+<path d="M0 282C160 256 330 262 480 270C620 276 720 262 800 270V500H0Z" fill="#b8d6f0"/>
+</g>
+<g transform="translate(640 290) scale(0.85)" stroke-width="4.1">
+<path d="M-5 0V-14H5V0Z" fill="#6b4a35"/>
+<path d="M0-96L34-12H-34Z" fill="#1f6d6a"/>
+<path d="M0-96L15-58L6-62L0-54L-7-62L-15-58ZM-23-40L-14-44L-4-34L6-44L14-36L23-40L27-28H-27Z" fill="#fff" stroke="none"/>
+</g>
+<g transform="translate(752 296) scale(1.05)" stroke-width="3.3">
+<path d="M-5 0V-14H5V0Z" fill="#6b4a35"/>
+<path d="M0-96L34-12H-34Z" fill="#1f6d6a"/>
+<path d="M0-96L15-58L6-62L0-54L-7-62L-15-58ZM-23-40L-14-44L-4-34L6-44L14-36L23-40L27-28H-27Z" fill="#fff" stroke="none"/>
+</g>
+<g transform="translate(700 302) scale(1.2)" stroke-width="2.9">
+<path d="M-5 0V-14H5V0Z" fill="#6b4a35"/>
+<path d="M0-96L34-12H-34Z" fill="#1f6d6a"/>
+<path d="M0-96L15-58L6-62L0-54L-7-62L-15-58ZM-23-40L-14-44L-4-34L6-44L14-36L23-40L27-28H-27Z" fill="#fff" stroke="none"/>
+</g>
+<ellipse cx="478" cy="292" rx="180" ry="56" fill="url(#v3s5-l)" stroke="none"/>
+<ellipse cx="480" cy="316" rx="124" ry="12" fill="#3a6aa3" opacity=".4" stroke="none"/>
+<path d="M370 312C362 246 410 208 474 208C540 208 588 246 582 312C520 324 430 324 370 312Z" fill="url(#v3s5-h)"/>
+<path d="M376 276Q396 284 416 284M392 246Q420 254 440 252M536 284Q560 282 576 274M528 250Q548 248 562 242M404 286V308M552 286V306" fill="none" stroke="#7fb0d4" stroke-width="3"/>
+<g class="scn-window">
+<circle cx="418" cy="268" r="13" fill="url(#v3s5-y)"/>
+<circle cx="532" cy="268" r="13" fill="url(#v3s5-y)"/>
+<path d="M446 319V294C446 262 504 262 504 294V319C486 322 464 322 446 319Z" fill="url(#v3s5-y)"/>
+</g>
+<path d="M440 196V214C452 226 496 226 508 214V196Z" fill="url(#v3s5-c)"/>
+<path d="M474 164L552 190L474 216L396 190Z" fill="url(#v3s5-c)"/>
+<path d="M474 189Q520 188 538 197V214" fill="none" stroke="#ffd45a" stroke-width="5"/>
+<circle cx="538" cy="218" r="5" fill="#ffd45a" stroke-width="3"/>
+<path d="M-10 322C120 300 260 330 400 346C540 362 680 336 810 344V510H-10Z" fill="url(#v3s5-g)" stroke="none"/>
+<path d="M446 321C436 356 470 380 540 398C600 414 620 440 600 510H470C500 460 470 440 430 420C370 392 390 350 446 321Z" fill="#fff" opacity=".6" stroke="none"/>
+<path d="M-10 324C120 302 260 332 400 348" fill="none" stroke="#fff" stroke-width="5"/>
+<g id="islandFriendSpot">
+<g transform="translate(582.8 308.6) scale(1.42)">
+<g class="scn-miska">
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="37" cy="24" r="10.5" fill="url(#v3s5-fb)"/>
+<circle cx="35.5" cy="22" r="5.5" fill="#efb3a6" stroke="none"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<circle cx="37" cy="24" r="10.5" fill="url(#v3s5-fb)"/>
+<circle cx="35.5" cy="22" r="5.5" fill="#efb3a6" stroke="none"/>
+</g>
+<path d="M60 46C88 46 101 62 101 79C101 94 84 100 60 100C36 100 19 94 19 79C19 62 32 46 60 46Z" fill="url(#v3s5-fa)"/>
+<path d="M32 67C44 82 76 82 88 67L82 58H38Z" fill="#a9bac8" opacity=".6" stroke="none"/>
+<ellipse cx="60" cy="87" rx="19" ry="11" fill="#fff" opacity=".8" stroke="none"/>
+<path d="M27 73C13 73 5 86 10 97C19 103 35 101 38 89C38 79 34 73 27 73Z" fill="url(#v3s5-fb)"/>
+<path d="M17 92L16 98M25 93V100" fill="none" stroke-width="2"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M27 73C13 73 5 86 10 97C19 103 35 101 38 89C38 79 34 73 27 73Z" fill="url(#v3s5-fb)"/>
+<path d="M17 92L16 98M25 93V100" fill="none" stroke-width="2"/>
+</g>
+<path d="M60 17C80 17 92 29 92 45C92 62 79 71 60 71C41 71 28 62 28 45C28 29 40 17 60 17Z" fill="url(#v3s5-fa)"/>
+<ellipse cx="60" cy="56" rx="14.5" ry="11" fill="#e7dfd1" stroke="none"/>
+<ellipse cx="60" cy="54.500" rx="13" ry="8.500" fill="#fbf8f1" stroke="none"/>
+<ellipse cx="39" cy="54" rx="4.6" ry="3" fill="#f7b3a8" opacity=".7" stroke="none"/>
+<path d="M44 31Q48 28 51 30" fill="none" stroke="#a59c8d" stroke-width="2.4"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<ellipse cx="39" cy="54" rx="4.6" ry="3" fill="#f7b3a8" opacity=".7" stroke="none"/>
+<path d="M44 31Q48 28 51 30" fill="none" stroke="#a59c8d" stroke-width="2.4"/>
+</g>
+<g stroke="none">
+<ellipse cx="47" cy="42" rx="5.8" ry="6.6" fill="#14233a"/>
+<circle cx="48.9" cy="39.6" r="2.1" fill="#fff"/>
+<circle cx="45" cy="44.6" r="1" fill="#fff"/>
+</g>
+<g stroke="none">
+<ellipse cx="73" cy="42" rx="5.8" ry="6.6" fill="#14233a"/>
+<circle cx="74.9" cy="39.6" r="2.1" fill="#fff"/>
+<circle cx="71" cy="44.6" r="1" fill="#fff"/>
+</g>
+<path d="M52.500 49.500Q60 45.500 67.500 49.500Q66 56 60 56Q54 56 52.500 49.500Z" fill="#2b2430" stroke="none"/>
+<ellipse cx="57.500" cy="50" rx="2.200" ry="1.200" fill="#fff" opacity=".7" stroke="none"/>
+<path d="M60 56V59M52 60Q56 65 60 60Q64 65 68 60" fill="none" stroke-width="2.2"/>
+</g>
+</g>
+</g>
+<path d="M548 470C546 438 572 426 596 432C612 408 640 420 652 428C672 412 704 414 712 432C738 418 780 436 784 470C740 486 590 486 548 470Z" fill="url(#v3s5-h)"/>
+<path d="M572 452Q584 440 600 444M716 444Q736 438 752 450" fill="none" stroke="#8db9dc" stroke-width="4"/>
+</g>
+<g>
+<ellipse cx="520" cy="472" rx="26" ry="5" fill="#3a6aa3" opacity=".45" stroke="none"/>
+<path d="M498 460L530 452L544 462L512 471Z" fill="#ff7b6b"/>
+<path d="M498 460V466L512 477L544 468V462L512 471Z" fill="#fff" stroke-width="3"/>
+</g>
+<path d="M50 460Q90 450 130 460M250 476Q290 466 330 476" fill="none" stroke="#6f97c9" stroke-width="4" opacity=".6"/>
+</g>
 </svg>`;
 
-const OCTOPUS_CAVE_SCENE_SVG    = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Octopus Cave — an underwater grotto lit by shafts of light from above, with glowing coral, a drifting jellyfish, and Professor Octo the octopus wedged near a carved riddle-stone" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       OCTOPUS CAVE — mission scene background
-       Sausage the Seal: Arctic Math Adventure
-       Same conventions as the other islands (flat vector, no
-       gradients, navy #1d3a4a outlines, viewBox 0 0 800 500) — but
-       the first fully UNDERWATER scene, since this island is a cave
-       grotto rather than a surface/beach/ice location. Depth comes
-       from three flat water bands instead of sky+sea, plus a pair of
-       translucent light shafts standing in for the "sky" beat.
-
-       DATA FIX: worlds[4].animal now correctly points at id 9
-       (Octopus, ANIMAL_SVGS[9]) instead of id 4 (Walrus) — see the
-       diff that added the Octopus species. Professor Octo's
-       colours here are pulled directly from ANIMAL_SVGS[9] (mantle
-       #35c9c0, dark tentacles #2aa89c, highlight #6fe0d4) so he
-       matches his own rescue-card/town art exactly, same rule as
-       every other friend. The round glasses are new here (not part
-       of the small ANIMAL_SVGS icon) — a nod to his "*adjusts
-       glasses*" rescue dialogue line, so the visual personality and
-       the text personality reinforce each other.
-
-       FRIEND: #islandFriendSpot is Octo's permanent position for the
-       whole mission — wedged by the cave wall with one tentacle
-       pinned under a fallen rock (why he's stuck, not just resting).
-       Sausage (a separate top-level element, #missionSealRig in
-       index.html) is what swims toward him as questions are
-       answered; see syncMissionSeal() in js/mission-scene.js.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="oc-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    /* Light shafts from the cave opening above — this island's stand-in
-       for the other islands' sky/aurora beat, same slow shimmer trick */
-    .scn-ray-a { animation: scn-shimmer 7s ease-in-out infinite; }
-    .scn-ray-b { animation: scn-shimmer 5.4s ease-in-out infinite; animation-delay: -2s; }
-    @keyframes scn-shimmer { 0%,100% { opacity: .8; } 50% { opacity: 1; } }
-
-    /* Small fish school drifting slowly side to side, deeper in the cave */
-    .scn-fish-a { animation: scn-fish-drift 5s ease-in-out infinite; }
-    .scn-fish-b { animation: scn-fish-drift 4.2s ease-in-out infinite; animation-delay: -1.4s; }
-    .scn-fish-c { animation: scn-fish-drift 4.6s ease-in-out infinite; animation-delay: -2.6s; }
-    @keyframes scn-fish-drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
-
-    /* Kelp swaying at the cave floor — same proven sway as Whale Coast */
-    .scn-kelp-1 { transform-origin: 178px 500px; animation: scn-sway 3.6s ease-in-out infinite; }
-    .scn-kelp-2 { transform-origin: 202px 500px; animation: scn-sway 3.1s ease-in-out infinite; animation-delay: -1s; }
-    @keyframes scn-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-
-    /* Bioluminescent coral and the carved riddle-stone — same soft
-       pulse-glow as the song-rock/aurora beats on other islands */
-    .scn-glow-halo { animation: scn-rock-glow 2.6s ease-in-out infinite; }
-    .scn-glow-tip  { animation: scn-rock-pulse 2.6s ease-in-out infinite; }
-    @keyframes scn-rock-glow  { 0%,100% { opacity: .18; transform: scale(1); } 50% { opacity: .4; transform: scale(1.3); } }
-    @keyframes scn-rock-pulse { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
-
-    /* Jellyfish — bell pulses, tentacles trail behind. Origins are in
-       the LOCAL coordinate space of each path (this group already
-       sits inside its own translate(660,210) wrapper) — each tentacle
-       pivots from where it actually meets the bell. */
-    .scn-jelly-bell { transform-origin: 0px 0px;   animation: scn-pulse 2.2s ease-in-out infinite; }
-    .scn-jelly-t1 { transform-origin: -14px 0px; animation: scn-sway 2.6s ease-in-out infinite; }
-    .scn-jelly-t2 { transform-origin: 0px 0px;   animation: scn-sway 2.9s ease-in-out infinite; animation-delay: -.9s; }
-    .scn-jelly-t3 { transform-origin: 14px 0px;  animation: scn-sway 2.4s ease-in-out infinite; animation-delay: -.4s; }
-    @keyframes scn-pulse { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.82); } }
-
-    /* Bubbles rising from the cave floor, fading as they go */
-    .scn-bubble-1 { animation: scn-bubble-rise 3.6s ease-in infinite; }
-    .scn-bubble-2 { animation: scn-bubble-rise 4.2s ease-in infinite; animation-delay: -1.4s; }
-    .scn-bubble-3 { animation: scn-bubble-rise 3s   ease-in infinite; animation-delay: -.7s; }
-    .scn-bubble-4 { animation: scn-bubble-rise 4.6s ease-in infinite; animation-delay: -2.3s; }
-    .scn-bubble-5 { animation: scn-bubble-rise 3.3s ease-in infinite; animation-delay: -1.9s; }
-    @keyframes scn-bubble-rise {
-      0%   { opacity: 0; transform: translateY(0) scale(.7); }
-      12%  { opacity: .6; }
-      85%  { opacity: .15; }
-      100% { opacity: 0; transform: translateY(-90px) scale(1.1); }
-    }
-
-    /* Professor Octo — idle bob, plus one tentacle giving a slow
-       thoughtful curl (his "thinking it over" tell) */
-    .scn-octo         { transform-origin: 0px 32px;  animation: scn-bob 3.4s ease-in-out infinite; }
-    .scn-octo-tentacle{ transform-origin: 26px 52px; animation: scn-think 3.8s ease-in-out infinite; }
-    @keyframes scn-bob   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    @keyframes scn-think { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
-  </style>
-
-  <g clip-path="url(#oc-canvas)">
-
-    <!-- ── Water depth bands — darkest at the floor, lightest near
-         the cave opening, standing in for the sky/sea split the
-         surface islands use ── -->
-    <rect x="0" y="0"   width="800" height="500" fill="#163f4d"/>
-    <rect x="0" y="0"   width="800" height="190" fill="#2f6f7a"/>
-    <rect x="0" y="150" width="800" height="170" fill="#225a68"/>
-
-    <!-- ── Light shafts from the cave opening above ─────────────── -->
-    <g fill="#f4e8ff">
-      <path class="scn-ray-a" d="M460 0 L620 500 L520 500 L420 0Z" opacity=".16"/>
-      <path class="scn-ray-b" d="M510 0 L600 500 L530 500 L470 0Z" opacity=".16"/>
-    </g>
-    <path d="M440 0 L560 500 L500 500 L410 0Z" fill="#ffffff" opacity=".1"/>
-
-    <!-- ── Cave walls framing both sides, plus a few ceiling
-         stalactites ── -->
-    <g fill="#2c2440" stroke="#1d3a4a" stroke-width="3" stroke-linejoin="round">
-      <path d="M0,0 L0,500 L130,500 Q150,360 110,260 Q150,170 95,70 Q120,30 70,0Z"/>
-      <path d="M800,0 L800,500 L660,500 Q645,380 690,290 Q650,190 705,90 Q675,40 730,0Z"/>
-    </g>
-    <g fill="#2c2440" stroke="#1d3a4a" stroke-width="2.5" stroke-linejoin="round">
-      <path d="M260,0 L284,0 L272,58Z"/>
-      <path d="M340,0 L358,0 L349,40Z"/>
-      <path d="M540,0 L562,0 L551,46Z"/>
-    </g>
-
-    <!-- ── Small fish school drifting deeper in the cave ────────── -->
-    <g fill="#bfe8e0" stroke="#1d3a4a" stroke-width="2">
-      <g class="scn-fish-a"><ellipse cx="300" cy="130" rx="11" ry="6"/><path d="M291 130 280 124 283 130 280 136Z"/><circle cx="307" cy="128" r="1.3" fill="#1d3a4a"/></g>
-      <g class="scn-fish-b"><ellipse cx="330" cy="148" rx="9" ry="5"/><path d="M323 148 314 143 316 148 314 153Z"/><circle cx="336" cy="146.5" r="1.1" fill="#1d3a4a"/></g>
-      <g class="scn-fish-c"><ellipse cx="270" cy="158" rx="8" ry="4.5"/><path d="M264 158 256 154 258 158 256 162Z"/><circle cx="275" cy="157" r="1" fill="#1d3a4a"/></g>
-    </g>
-
-    <!-- ── Kelp at the cave floor ────────────────────────────────── -->
-    <g fill="#2a9c88" stroke="#1d3a4a" stroke-width="1.8">
-      <path class="scn-kelp-1" d="M170 500 Q158 450 178 404 Q192 450 182 500Z"/>
-      <path class="scn-kelp-2" d="M190 500 Q182 442 202 398 Q210 446 200 500Z"/>
-    </g>
-
-    <!-- ── Bioluminescent coral cluster ──────────────────────────── -->
-    <g>
-      <circle class="scn-glow-halo" cx="565" cy="438" r="22" fill="#9ce8d8"/>
-      <path d="M556 460 Q553 432 565 414 Q577 432 574 460Z" fill="#35c9c0"/>
-      <path d="M546 460 Q546 438 556 424 Q564 440 562 460Z" fill="#2aa89c"/>
-      <path d="M576 460 Q578 440 569 426 Q561 440 564 460Z" fill="#2aa89c"/>
-      <circle class="scn-glow-tip" cx="565" cy="416" r="4" fill="#d8f8f0"/>
-    </g>
-
-    <!-- ── Carved riddle-stone, lit by the shaft above — a nod to
-         "Solve Professor Octo's riddles" ── -->
-    <g>
-      <ellipse cx="430" cy="476" rx="60" ry="22" fill="#1a3540" stroke="#1d3a4a" stroke-width="2.6"/>
-      <g class="scn-glow-tip" stroke="#bdf6ec" stroke-width="2.4" fill="none" stroke-linecap="round">
-        <circle cx="402" cy="470" r="8"/>
-        <path d="M425 462 Q436 466 432 476 Q428 484 418 480 Q412 474 420 466"/>
-        <path d="M450 478 L458 470 M450 478 L458 486"/>
-      </g>
-    </g>
-
-    <!-- ── Jellyfish drifting ────────────────────────────────────── -->
-    <g transform="translate(660,210)" opacity=".6">
-      <path class="scn-jelly-bell" d="M-22 0 Q-22 -20 0 -20 Q22 -20 22 0Z" fill="#d8b8f8"/>
-      <path class="scn-jelly-t1" d="M-14 0 Q-12 22 -16 40" fill="none" stroke="#d8b8f8" stroke-width="2.5" stroke-linecap="round"/>
-      <path class="scn-jelly-t2" d="M0 0 Q2 24 -2 44" fill="none" stroke="#d8b8f8" stroke-width="2.5" stroke-linecap="round"/>
-      <path class="scn-jelly-t3" d="M14 0 Q16 20 12 38" fill="none" stroke="#d8b8f8" stroke-width="2.5" stroke-linecap="round"/>
-    </g>
-
-    <!-- ── Bubbles rising from the floor ─────────────────────────── -->
-    <g fill="#cdf3ff">
-      <circle class="scn-bubble-1" cx="500" cy="420" r="5"/>
-      <circle class="scn-bubble-2" cx="515" cy="380" r="3.5"/>
-      <circle class="scn-bubble-3" cx="490" cy="340" r="4"/>
-      <circle class="scn-bubble-4" cx="160" cy="300" r="4.5"/>
-      <circle class="scn-bubble-5" cx="700" cy="350" r="4"/>
-    </g>
-
-    <!-- ── Cave floor ────────────────────────────────────────────── -->
-    <path d="M0,460 Q120,440 240,458 T480,458 T720,452 L800,460 L800,500 L0,500Z" fill="#10303c"/>
-
-    <!-- ── Professor Octo the octopus — wedged by the wall, colours
-         match ANIMAL_SVGS[9] exactly (mantle #35c9c0, dark tentacles
-         #2aa89c, highlight #6fe0d4) so he's recognizably the same
-         Octo seen on his rescue card. Round glasses are this scene's
-         own touch, tying back to his "*adjusts glasses*" line. ── -->
-    <!-- P-collision-audit: had no outer transform, landing Octo inside the
-         seal rig's landing box (40% bbox overlap at 538px — worse than Snow
-         Beach's accepted 16% baseline). Shifted right, clear of the
-         riddle-stone (x370-490 local) and kelp (x170-210) — 0% overlap at
-         both 375/538px widths. -->
-    <g id="islandFriendSpot" transform="translate(300,0)">
-      <g transform="translate(95,330)">
-        <g class="scn-octo">
-          <path d="M-30 50 Q-44 60 -40 76 Q-32 84 -24 74 Q-18 62 -26 52Z" fill="#2aa89c"/>
-          <g class="scn-octo-tentacle">
-            <path d="M30 50 Q44 60 40 76 Q32 84 24 74 Q18 62 26 52Z" fill="#2aa89c"/>
-          </g>
-          <ellipse cx="0" cy="32" rx="34" ry="30" fill="#35c9c0" stroke="#1d3a4a" stroke-width="3"/>
-          <ellipse cx="-10" cy="16" rx="17" ry="13" fill="#6fe0d4" opacity=".55"/>
-          <path d="M-16 56 Q-24 70 -18 84 Q-10 88 -7 76 Q-6 64 -12 56Z" fill="#35c9c0" stroke="#1d3a4a" stroke-width="2.6"/>
-          <path d="M16 56 Q24 70 18 84 Q10 88 7 76 Q6 64 12 56Z" fill="#35c9c0" stroke="#1d3a4a" stroke-width="2.6"/>
-          <circle cx="-12" cy="28" r="7.5" fill="#1a2030"/><circle cx="-9.8" cy="25.8" r="2.3" fill="#fff"/>
-          <circle cx="12" cy="28" r="7.5" fill="#1a2030"/><circle cx="14.2" cy="25.8" r="2.3" fill="#fff"/>
-          <g fill="none" stroke="#eafdff" stroke-width="2.2" opacity=".9">
-            <circle cx="-12" cy="28" r="11"/><circle cx="12" cy="28" r="11"/><line x1="-1" y1="28" x2="1" y2="28"/>
-          </g>
-          <path d="M-9 42 Q0 48 9 42" fill="none" stroke="#1a8a80" stroke-width="2.2" stroke-linecap="round"/>
-        </g>
-      </g>
-      <!-- the rock pinning him, deliberately OUTSIDE .scn-octo so it
-           stays put on the floor while he bobs -->
-      <g stroke="#1a3540" stroke-width="1.6" opacity=".5">
-        <ellipse cx="135" cy="412" rx="16" ry="11" fill="#22404c" stroke="#1d3a4a" stroke-width="2.5"/>
-        <line x1="125" y1="408" x2="140" y2="406"/>
-      </g>
-    </g>
-
-  </g>
+const OCTOPUS_CAVE_SCENE_SVG    = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Octopus Cave: Professor Octo on the cave floor, a fallen riddle stone on his tentacle">
+<style>
+  .scn-octo { animation: scn-bob 3.4s ease-in-out infinite; }
+  @keyframes scn-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .scn-rays { animation: scn-shimmer 7s ease-in-out infinite; }
+  @keyframes scn-shimmer { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+  .scn-kelp { transform-box: fill-box; transform-origin: 50% 100%; animation: scn-sway 3.6s ease-in-out infinite; }
+  @keyframes scn-sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+  .scn-bubbles { animation: scn-rise 4.2s ease-in-out infinite; }
+  @keyframes scn-rise { 0% { transform: translateY(14px); opacity: 0; } 30%,70% { opacity: .85; } 100% { transform: translateY(-34px); opacity: 0; } }
+</style>
+<defs>
+<radialGradient id="v3s4-fa" cx=".38" cy=".25" r=".85">
+<stop stop-color="#9af0e6"/>
+<stop offset="0.6" stop-color="#35c9c0"/>
+<stop offset="1" stop-color="#16878c"/>
+</radialGradient>
+<linearGradient id="v3s4-w" x2="0" y2="1">
+<stop offset="0" stop-color="#0f3a4c"/>
+<stop offset="1" stop-color="#14586a"/>
+</linearGradient>
+<linearGradient id="v3s4-r" x2="0" y2="1">
+<stop offset="0" stop-color="#3a2d63"/>
+<stop offset="1" stop-color="#241c46"/>
+</linearGradient>
+<linearGradient id="v3s4-g" x2="0" y2="1">
+<stop offset="0" stop-color="#3f7f86"/>
+<stop offset="1" stop-color="#17424f"/>
+</linearGradient>
+<linearGradient id="v3s4-s" x2="0" y2="1">
+<stop offset="0" stop-color="#b9a7dc"/>
+<stop offset="1" stop-color="#7763a8"/>
+</linearGradient>
+<radialGradient id="v3s4-l">
+<stop stop-color="#8ff5e4" stop-opacity="0.75"/>
+<stop offset="1" stop-color="#8ff5e4" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="v3s4-o" x2="0" y2="1">
+<stop offset="0" stop-color="#c4fff0"/>
+<stop offset="1" stop-color="#3fb7bd"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V500H0Z" fill="url(#v3s4-w)"/>
+<path d="M372 118C420 78 520 78 566 126C606 168 604 246 580 300H360C330 240 332 160 372 118Z" fill="url(#v3s4-o)" opacity=".75"/>
+<path d="M360 300C352 268 372 246 396 262C410 232 444 236 452 266C480 250 506 262 510 286C534 268 566 274 580 300Z" fill="#2f8f99"/>
+<g class="scn-rays">
+<path d="M430 100L520 96L770 440H520Z" fill="#c4fff0" opacity=".16"/>
+<path d="M470 98L500 97L690 430H590Z" fill="#c4fff0" opacity=".16"/>
+</g>
+</g>
+<path d="M-10-10H250C230 40 262 70 226 110C190 146 214 196 176 232C150 262 160 292 140 330H-10Z" fill="url(#v3s4-r)"/>
+<path d="M810-10H700C716 40 690 84 716 122C746 160 728 206 752 246C770 280 756 306 770 340H810Z" fill="url(#v3s4-r)"/>
+<path d="M214 34Q204 60 216 80M168 160Q160 184 146 196M748 60Q742 84 754 100" fill="none" stroke="#6b58a0" stroke-width="4"/>
+<path d="M-10 330C90 300 200 304 320 312C460 320 620 300 810 326V510H-10Z" fill="url(#v3s4-g)"/>
+<path d="M-10 332C90 304 200 308 320 316C460 324 620 304 810 330V350C620 326 460 344 320 334C200 326 90 326 -10 352Z" fill="#7cc4bd" opacity=".45" stroke="none"/>
+<ellipse cx="630" cy="430" rx="170" ry="36" fill="url(#v3s4-l)" stroke="none"/>
+<g class="scn-kelp">
+<path d="M738 352C724 320 750 300 738 262C764 290 752 322 756 352ZM760 354C756 326 780 312 776 282C796 310 780 330 780 356Z" fill="#2fae8e"/>
+</g>
+<g id="islandFriendSpot">
+<ellipse cx="616" cy="441" rx="72" ry="12" fill="#0b2b3a" opacity=".35" stroke="none"/>
+<g transform="translate(522 288.5) scale(1.5)">
+<g class="scn-octo">
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M34 66C22 68 12 78 14 91C16 101 28 103 31 95C32 89 26 88 26 92" fill="none" stroke-width="15"/>
+<path d="M34 66C22 68 12 78 14 91C16 101 28 103 31 95C32 89 26 88 26 92" fill="none" stroke="#2aa89c" stroke-width="9"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M34 66C22 68 12 78 14 91C16 101 28 103 31 95C32 89 26 88 26 92" fill="none" stroke-width="15"/>
+<path d="M34 66C22 68 12 78 14 91C16 101 28 103 31 95C32 89 26 88 26 92" fill="none" stroke="#2aa89c" stroke-width="9"/>
+</g>
+<path d="M42 66C43 82 34 86 34 95C35 105 50 106 54 97C56 92 57 88 60 88C63 88 64 92 66 97C70 106 85 105 86 95C86 86 77 82 78 66Z" fill="url(#v3s4-fa)"/>
+<g fill="#c9fbf4" stroke="#16878c" stroke-width="1.200">
+<circle cx="43" cy="96" r="2.500"/>
+<circle cx="47.500" cy="89" r="2.200"/>
+<circle cx="77" cy="96" r="2.500"/>
+<circle cx="72.500" cy="89" r="2.200"/>
+</g>
+<path d="M60 10C84 10 97 27 97 46C97 58 91 66 84 73C76 80 44 80 36 73C29 66 23 58 23 46C23 27 36 10 60 10Z" fill="url(#v3s4-fa)"/>
+<g fill="#1f9d9b" opacity=".55" stroke="none">
+<circle cx="60" cy="19" r="3"/>
+<circle cx="68" cy="23" r="2.200"/>
+<circle cx="53" cy="24" r="1.800"/>
+</g>
+<g stroke="none">
+<ellipse cx="46" cy="46" rx="7" ry="8" fill="#14233a"/>
+<circle cx="48.2" cy="43.1" r="2.6" fill="#fff"/>
+<circle cx="43.5" cy="49.1" r="1.3" fill="#fff"/>
+</g>
+<g stroke="none">
+<ellipse cx="74" cy="46" rx="7" ry="8" fill="#14233a"/>
+<circle cx="76.2" cy="43.1" r="2.6" fill="#fff"/>
+<circle cx="71.5" cy="49.1" r="1.3" fill="#fff"/>
+</g>
+<ellipse cx="35" cy="61" rx="4.500" ry="2.800" fill="#f79fb2" opacity=".75" stroke="none"/>
+<path d="M38 28Q45 24 51 28" fill="none" stroke="#14747a" stroke-width="2.800"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<ellipse cx="35" cy="61" rx="4.500" ry="2.800" fill="#f79fb2" opacity=".75" stroke="none"/>
+<path d="M38 28Q45 24 51 28" fill="none" stroke="#14747a" stroke-width="2.800"/>
+</g>
+<path d="M51 61Q60 70 69 61" fill="none" stroke-width="2.600"/>
+</g>
+</g>
+</g>
+<g fill="none">
+<g stroke="#f4fffd" stroke-width="5">
+<circle cx="591" cy="357" r="17"/>
+<circle cx="633" cy="357" r="17"/>
+<path d="M608 357H616"/>
+</g>
+</g>
+</g>
+<g>
+<ellipse cx="722" cy="464" rx="76" ry="10" fill="#0b2b3a" opacity=".5" stroke="none"/>
+<path d="M656 446L672 402L700 388L784 414L790 448L770 466L676 464Z" fill="url(#v3s4-s)"/>
+<path d="M672 402L700 388L784 414L776 424L684 410Z" fill="#ddd0f3" stroke="none"/>
+<g fill="none" stroke="#4a3a7a" stroke-width="5">
+<circle cx="694" cy="434" r="9"/>
+<path d="M718 446L729 426L740 448ZM754 434H772V450H754Z"/>
+</g>
+</g>
+<g class="scn-bubbles" fill="#d9fff8" stroke="#6fd0cc" stroke-width="2" opacity=".85">
+<circle cx="528" cy="318" r="7"/>
+<circle cx="516" cy="284" r="5"/>
+<circle cx="530" cy="256" r="4"/>
+</g>
+<path d="M60 462Q90 454 120 462M300 474Q336 464 372 474M452 470Q474 464 496 470" fill="none" stroke="#0f3543" stroke-width="4" opacity=".6"/>
+</g>
 </svg>`;
 
-const NORTHERN_KINGDOM_SCENE_SVG = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Northern Kingdom — a crowned ice castle on a rise under a violet aurora, with a loaded supply sled on the road and Nova the narwhal beached on the snow beside it" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       NORTHERN KINGDOM — mission scene background
-       Sausage the Seal: Arctic Math Adventure
-       Same conventions as the other islands (flat vector, no
-       gradients, navy/slate outlines, viewBox 0 0 800 500). Palette
-       pulled straight from worlds[6].palette (#ffe5ee / #b78cff) —
-       rose-and-violet royal twilight, the only purple island.
-
-       The castle sits right-of-centre as the DESTINATION the
-       supplies have to reach, matching worlds[6].subtitle ("Carry
-       supplies to the castle"). The loaded sled is stalled on the
-       road below it, which is the problem Sausage turns up to fix.
-
-       FRIEND: #islandFriendSpot is Nova's permanent position for the
-       whole mission — beached on the snow left of the castle and
-       clear of the seal rig's landing box, which is both why she
-       needs rescuing and what keeps her readable. Colours and
-       silhouette match ANIMAL_SVGS[6] (body #7868c8, belly #a898e8,
-       tusk #e0d0f8, eye #1a2030) so she is recognizably the same
-       Nova from her rescue card.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="nk-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    /* Aurora curtains over the castle — slow, offset drifts so the sky
-       never reads as a static backdrop */
-    .nk-aurora-1 { animation: nk-drift 11s ease-in-out infinite; }
-    .nk-aurora-2 { animation: nk-drift 14s ease-in-out infinite; animation-delay: -4s; }
-    .nk-aurora-3 { animation: nk-drift 9s  ease-in-out infinite; animation-delay: -7s; }
-    @keyframes nk-drift {
-      0%,100% { transform: translateX(0) scaleY(1);    opacity: .55; }
-      50%     { transform: translateX(26px) scaleY(1.12); opacity: .8; }
-    }
-
-    /* Castle windows lit from inside — the kingdom is awake and waiting */
-    .nk-window { animation: nk-lamp 3.6s ease-in-out infinite; }
-    .nk-window-b { animation: nk-lamp 3.6s ease-in-out infinite; animation-delay: -1.8s; }
-    @keyframes nk-lamp { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
-
-    /* Pennants on the towers */
-    .nk-pennant   { transform-origin: 0px 0px; animation: nk-flutter 2.2s ease-in-out infinite; }
-    .nk-pennant-b { transform-origin: 0px 0px; animation: nk-flutter 2.2s ease-in-out infinite; animation-delay: -1.1s; }
-    @keyframes nk-flutter { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.82); } }
-
-    /* Nova — idle bob, same proven trick as every other friend */
-    .nk-nova { transform-origin: 0px 2px; animation: nk-bob 3.8s ease-in-out infinite; }
-    @keyframes nk-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-
-
-    /* The crown finial above the keep gives a slow royal glint */
-    .nk-crown { animation: nk-glint 4.2s ease-in-out infinite; }
-    @keyframes nk-glint { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
-  </style>
-
-  <g clip-path="url(#nk-canvas)">
-
-    <!-- ── Twilight sky ──────────────────────────────────────────── -->
-    <rect width="800" height="330" fill="#c9aee8"/>
-    <rect y="200" width="800" height="140" fill="#e2cdf4"/>
-    <rect y="290" width="800" height="60" fill="#ffe5ee" opacity=".7"/>
-
-    <!-- ── Stars ─────────────────────────────────────────────────── -->
-    <g fill="#fff6fb">
-      <circle cx="70"  cy="52"  r="2.5" opacity=".9"/>
-      <circle cx="180" cy="90"  r="2"   opacity=".7"/>
-      <circle cx="300" cy="44"  r="2.2" opacity=".85"/>
-      <circle cx="470" cy="78"  r="2"   opacity=".6"/>
-      <circle cx="620" cy="40"  r="2.6" opacity=".9"/>
-      <circle cx="720" cy="96"  r="2"   opacity=".7"/>
-      <circle cx="392" cy="120" r="1.8" opacity=".55"/>
-    </g>
-
-    <!-- ── Aurora curtains ───────────────────────────────────────── -->
-    <g fill="none" stroke-linecap="round">
-      <path class="nk-aurora-1" d="M-40 150 Q180 96 400 142 T860 116" stroke="#ffffff" stroke-width="18" opacity=".45"/>
-      <path class="nk-aurora-2" d="M-40 194 Q220 142 460 186 T860 158" stroke="#ffe5ee" stroke-width="12" opacity=".5"/>
-      <path class="nk-aurora-3" d="M-40 116 Q240 72 520 108 T860 84"   stroke="#8be0d8" stroke-width="10" opacity=".35"/>
-    </g>
-
-    <!-- ── Distant peaks ─────────────────────────────────────────── -->
-    <g fill="#b193dd">
-      <path d="M0 340 L90 246 L184 340Z"/>
-      <path d="M636 340 L714 262 L800 340Z"/>
-    </g>
-    <g fill="#c9b0ea" opacity=".9">
-      <path d="M120 340 L196 272 L276 340Z"/>
-      <path d="M560 340 L628 284 L700 340Z"/>
-    </g>
-
-    <!-- ── The castle on its rise, right-of-centre ───────────────── -->
-    <g transform="translate(500,0)">
-      <!-- rise the castle stands on -->
-      <path d="M-60 372 Q60 316 190 340 Q250 352 268 376 L268 400 L-60 400Z" fill="#e6dcf6" stroke="#c6b2e6" stroke-width="2.5"/>
-
-      <!-- keep -->
-      <rect x="34" y="196" width="118" height="150" rx="6" fill="#efe6fb" stroke="#a98cd8" stroke-width="3"/>
-      <path d="M34 200 L34 176 L52 190 L70 176 L88 190 L106 176 L124 190 L142 176 L152 190 L152 200Z" fill="#dcc9f4" stroke="#a98cd8" stroke-width="2.5"/>
-      <!-- side towers -->
-      <rect x="-6" y="228" width="44" height="118" rx="5" fill="#e6dcf6" stroke="#a98cd8" stroke-width="3"/>
-      <rect x="148" y="228" width="44" height="118" rx="5" fill="#e6dcf6" stroke="#a98cd8" stroke-width="3"/>
-      <path d="M-6 232 L-6 212 L6 222 L18 212 L30 222 L38 212 L38 232Z" fill="#dcc9f4" stroke="#a98cd8" stroke-width="2.5"/>
-      <path d="M148 232 L148 212 L160 222 L172 212 L184 222 L192 212 L192 232Z" fill="#dcc9f4" stroke="#a98cd8" stroke-width="2.5"/>
-      <!-- gate -->
-      <path d="M74 346 L74 296 Q93 278 112 296 L112 346Z" fill="#8f6fc4" stroke="#6f4fa4" stroke-width="2.5"/>
-      <!-- lit windows -->
-      <circle class="nk-window"   cx="62"  cy="240" r="11" fill="#ffe5ee" stroke="#a98cd8" stroke-width="2.5"/>
-      <circle class="nk-window-b" cx="124" cy="240" r="11" fill="#ffe5ee" stroke="#a98cd8" stroke-width="2.5"/>
-      <rect class="nk-window-b" x="10" y="262" width="16" height="26" rx="7" fill="#ffe5ee" stroke="#a98cd8" stroke-width="2"/>
-      <rect class="nk-window"   x="164" y="262" width="16" height="26" rx="7" fill="#ffe5ee" stroke="#a98cd8" stroke-width="2"/>
-      <!-- crown finial over the keep -->
-      <g class="nk-crown" transform="translate(93,150)">
-        <path d="M-26 22 L-26 -2 L-13 10 L0 -8 L13 10 L26 -2 L26 22Z" fill="#ffd45a" stroke="#e0a828" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="0" cy="-13" r="4" fill="#ff9dc0"/>
-      </g>
-      <!-- pennants -->
-      <line x1="16" y1="212" x2="16" y2="182" stroke="#a98cd8" stroke-width="3"/>
-      <path class="nk-pennant" d="M16 182 L46 191 L16 200Z" fill="#ff9dc0"/>
-      <line x1="170" y1="212" x2="170" y2="182" stroke="#a98cd8" stroke-width="3"/>
-      <path class="nk-pennant-b" d="M170 182 L200 191 L170 200Z" fill="#8be0d8"/>
-    </g>
-
-    <!-- ── Snow ground ───────────────────────────────────────────── -->
-    <path d="M0,398 Q160,378 320,396 T640,392 T800,386 L800,500 L0,500Z" fill="#f6eefc"/>
-    <path d="M0,398 Q160,378 320,396 T640,392 T800,386" fill="none" stroke="#d9c9ee" stroke-width="3" opacity=".85"/>
-
-    <!-- ── The supply road up to the gate ────────────────────────── -->
-    <path d="M300 486 Q460 452 592 400" fill="none" stroke="#e6dcf6" stroke-width="16" stroke-linecap="round" opacity=".75"/>
-    <path d="M300 486 Q460 452 592 400" fill="none" stroke="#cbb6e8" stroke-width="2.5" stroke-dasharray="14 16" stroke-linecap="round" opacity=".8"/>
-
-    <!-- ── The stalled supply sled — the mission, in one prop ────── -->
-    <g transform="translate(150,404)">
-      <rect x="-6"  y="-42" width="44" height="30" rx="4" fill="#e2b98c" stroke="#b98f5e" stroke-width="2.5"/>
-      <rect x="38"  y="-34" width="36" height="22" rx="4" fill="#d8a97a" stroke="#b98f5e" stroke-width="2.5"/>
-      <rect x="8"   y="-64" width="32" height="24" rx="4" fill="#eecfa6" stroke="#b98f5e" stroke-width="2.5"/>
-      <line x1="-6" y1="-27" x2="38" y2="-27" stroke="#b98f5e" stroke-width="2"/>
-      <line x1="8"  y1="-52" x2="40" y2="-52" stroke="#b98f5e" stroke-width="2"/>
-      <rect x="-14" y="-12" width="96" height="9" rx="4" fill="#a98cd8" stroke="#7f63ae" stroke-width="2.5"/>
-      <path d="M-14 -3 L-24 8 M82 -3 L92 8" stroke="#7f63ae" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-26 8 L94 8" stroke="#7f63ae" stroke-width="4" stroke-linecap="round"/>
-    </g>
-
-    <!-- ── Banner poles lining the road ──────────────────────────── -->
-    <g stroke="#a98cd8" stroke-width="3" stroke-linecap="round">
-      <line x1="286" y1="440" x2="286" y2="386"/>
-      <line x1="438" y1="424" x2="438" y2="372"/>
-    </g>
-    <path class="nk-pennant"   d="M286 386 L316 395 L286 404Z" fill="#ffd45a"/>
-    <path class="nk-pennant-b" d="M438 372 L468 381 L438 390Z" fill="#ff9dc0"/>
-
-    <!-- ── NOVA — beached on the ice, which is both why she needs rescuing
-         and what keeps her readable. She was previously drawn in a pool of
-         open water, but a small flat-coloured ellipse at this scale reads as
-         a purple stain on the snow rather than as water. Silhouette follows
-         ANIMAL_SVGS[6] so she is the same Nova as on her rescue card: long
-         body, tail fluke right, eye and spiral tusk left. ── -->
-    <g id="islandFriendSpot" transform="translate(300,0)">
-      <g transform="translate(64,398) scale(1.3)">
-        <!-- contact shadow, so she sits ON the snow instead of hovering -->
-        <ellipse cx="0" cy="26" rx="48" ry="9" fill="#a98cd8" opacity=".28"/>
-        <g class="nk-nova">
-          <ellipse cx="0" cy="2" rx="40" ry="23" fill="#7868c8"/>
-          <ellipse cx="-4" cy="8" rx="28" ry="12" fill="#a898e8" opacity=".45"/>
-          <!-- tail fluke -->
-          <path d="M38 2 Q54 -10 58 2 Q54 14 38 2Z" fill="#7868c8"/>
-          <path d="M40 -3 Q50 -8 49 2Z" fill="#5848a8"/>
-          <path d="M40 7  Q50 12 49 2Z" fill="#5848a8"/>
-          <!-- eye + smile -->
-          <circle cx="-26" cy="-4" r="7" fill="#1a2030"/><circle cx="-23.5" cy="-6.5" r="2.5" fill="#fff"/>
-          <path d="M-38 6 Q-31 11 -22 8" fill="none" stroke="#5848a8" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- the spiral tusk: the one feature that says narwhal, so it is
-               drawn long and angled up where nothing overlaps it -->
-          <path d="M-40 -6 Q-56 -26 -72 -50 Q-66 -56 -61 -49 Q-48 -26 -34 -8Z" fill="#e0d0f8"/>
-          <path d="M-40 -6 L-72 -50" fill="none" stroke="#c0b0e0" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M-50 -19 L-45 -24 M-58 -30 L-53 -35 M-65 -41 L-60 -45" stroke="#c0b0e0" stroke-width="1.3" stroke-linecap="round"/>
-        </g>
-      </g>
-    </g>
-
-  </g>
+const NORTHERN_KINGDOM_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Northern Kingdom: Nova the narwhal stopped by ice on the river to the castle, a raft of supplies behind her">
+<style>
+  .scn-nova { animation: scn-bob 3.8s ease-in-out infinite; }
+  .scn-raft { animation: scn-bob 4.4s ease-in-out infinite; }
+  @keyframes scn-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+</style>
+<defs>
+<radialGradient id="v3s6-fa" cx=".38" cy=".25" r=".85">
+<stop stop-color="#b9acf0"/>
+<stop offset="0.6" stop-color="#7868c8"/>
+<stop offset="1" stop-color="#463894"/>
+</radialGradient>
+<linearGradient id="v3s6-fb" x2="0" y2="1">
+<stop stop-color="#f6f1ff"/>
+<stop offset="1" stop-color="#c6b9f0"/>
+</linearGradient>
+<linearGradient id="v3s6-fc" x2="0" y2="1">
+<stop stop-color="#fff6da"/>
+<stop offset="1" stop-color="#e6cf94"/>
+</linearGradient>
+<linearGradient id="v3s6-sky" x2="0" y2="1">
+<stop offset="0" stop-color="#6d2a78"/>
+<stop offset="0.5" stop-color="#c4588f"/>
+<stop offset="0.85" stop-color="#ffb7a0"/>
+<stop offset="1" stop-color="#ffe0b0"/>
+</linearGradient>
+<linearGradient id="v3s6-g" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe4ea"/>
+<stop offset="1" stop-color="#dd9dc0"/>
+</linearGradient>
+<linearGradient id="v3s6-w" x2="0" y2="1">
+<stop offset="0" stop-color="#d987c4"/>
+<stop offset="0.4" stop-color="#8a4fb0"/>
+<stop offset="1" stop-color="#4e2c86"/>
+</linearGradient>
+<linearGradient id="v3s6-h" x2="0" y2="1">
+<stop offset="0" stop-color="#fff3f4"/>
+<stop offset="1" stop-color="#eab4cf"/>
+</linearGradient>
+<linearGradient id="v3s6-a" x2="0" y2="1">
+<stop offset="0" stop-color="#fff7fb"/>
+<stop offset="1" stop-color="#e0b9e0"/>
+</linearGradient>
+<linearGradient id="v3s6-b" x2="0" y2="1">
+<stop offset="0" stop-color="#a468d8"/>
+<stop offset="1" stop-color="#6a3aa8"/>
+</linearGradient>
+<linearGradient id="v3s6-i" x2="0" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#dcc0ee"/>
+</linearGradient>
+<radialGradient id="v3s6-l">
+<stop stop-color="#ffe7a8" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V260H0Z" fill="url(#v3s6-sky)"/>
+<circle cx="470" cy="216" r="150" fill="url(#v3s6-l)"/>
+<path d="M0 250V196L70 148L132 194L188 168L300 250ZM600 250L680 176L724 200L770 168L800 188V250Z" fill="#c987b8"/>
+<path d="M70 148L84 196L50 250H0V196ZM188 168L196 214L170 250H300ZM770 168L762 210L786 250H800V188Z" fill="#9a5a9c" opacity=".6"/>
+<path d="M0 246H800V500H0Z" fill="url(#v3s6-w)"/>
+</g>
+<path d="M330 258C370 226 420 212 480 214C550 214 600 230 640 260C560 274 410 274 330 258Z" fill="url(#v3s6-h)"/>
+<g stroke-width="3.500">
+<path d="M420 226V160H436V170H450V160H466V170H480V160H496V170H510V160H526V226Z" fill="url(#v3s6-a)"/>
+<path d="M396 228V142H426V228ZM520 228V142H550V228ZM456 164V124H490V164Z" fill="url(#v3s6-a)"/>
+<path d="M390 144L411 104L432 144ZM514 144L535 104L556 144ZM450 126L473 86L496 126Z" fill="url(#v3s6-b)"/>
+<path d="M458 226V204C458 188 488 188 488 204V226Z" fill="#6a3aa8"/>
+<path d="M411 164V176M535 164V176M473 138V148" fill="none" stroke="#ffd45a" stroke-width="6"/>
+</g>
+<path d="M458 227C450 246 470 252 474 268H496C500 250 484 244 488 227Z" fill="#fff" opacity=".85" stroke="none"/>
+<g class="scn-raft">
+<ellipse cx="744" cy="352" rx="66" ry="12" fill="#3a2070" opacity=".4" stroke="none"/>
+<path d="M686 336L704 324L780 322L804 338L790 354L704 356Z" fill="url(#v3s6-i)"/>
+<path d="M686 336L712 343L804 338" fill="none" stroke="#fff" stroke-width="3"/>
+<g stroke-width="3.500">
+<path d="M708 337h30v-30h-30Z" fill="#d99a5b"/>
+<path d="M711 334L735 310" fill="none" stroke="#8a5530" stroke-width="3"/>
+<path d="M742 336h34v-34h-34Z" fill="#d99a5b"/>
+<path d="M745 333L773 305" fill="none" stroke="#8a5530" stroke-width="3"/>
+<path d="M724 306h26v-26h-26Z" fill="#d99a5b"/>
+<path d="M727 303L747 283" fill="none" stroke="#8a5530" stroke-width="3"/>
+</g>
+</g>
+<path d="M722 346Q734 366 728 380" fill="none" stroke="#8a5530" stroke-width="5"/>
+<g id="islandFriendSpot">
+<g transform="translate(536 286.4) scale(1.6)">
+<g class="scn-nova">
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M17 55L6 11C6 7 10 6 13 9L38 47Z" fill="url(#v3s6-fc)"/>
+<path d="M10 22L18 17M13 33L25 27M16 44L32 37" fill="none" stroke="#a98d55" stroke-width="2.400"/>
+<path d="M9 70C9 53 26 43 48 43C69 43 82 54 95 58C97 51 102 45 112 44C116 52 113 59 107 63C113 67 116 73 113 80C105 82 99 78 95 74C87 89 69 98 47 98C24 98 9 87 9 70Z" fill="url(#v3s6-fa)"/>
+<path d="M11 76C24 84 48 87 74 88C66 93 57 96 47 96.500C27 96.500 14 88 11 76Z" fill="url(#v3s6-fb)" stroke="none"/>
+<g fill="#4f40a0" opacity=".7" stroke="none">
+<circle cx="58" cy="52" r="2.600"/>
+<circle cx="68" cy="55" r="2"/>
+<circle cx="66" cy="63" r="2.600"/>
+<circle cx="77" cy="62" r="2.200"/>
+<circle cx="76" cy="71" r="1.800"/>
+<circle cx="48" cy="50" r="1.800"/>
+</g>
+<path d="M12 76Q21 82 33 77" fill="none" stroke-width="2.500"/>
+<path d="M50 77C48 87 54 97 66 98C71 92 69 82 62 76Z" fill="url(#v3s6-fa)"/>
+<ellipse cx="38" cy="75" rx="4.500" ry="2.800" fill="#ffa6cf" opacity=".75" stroke="none"/>
+<path d="M23 55Q28 51 33 53" fill="none" stroke="#463894" stroke-width="2.600"/>
+<g stroke="none">
+<ellipse cx="29.5" cy="65" rx="6" ry="6.8" fill="#14233a"/>
+<circle cx="31.4" cy="62.5" r="2.2" fill="#fff"/>
+<circle cx="27.4" cy="67.7" r="1.1" fill="#fff"/>
+</g>
+</g>
+</g>
+</g>
+<path d="M512 432C522 420 540 428 560 422C586 414 610 428 636 420C664 414 690 424 712 416C730 412 742 420 748 430C730 456 680 466 620 466C560 466 512 456 500 432Z" fill="#6a3c9c" stroke="none"/>
+<path d="M514 430C522 420 540 428 560 422C586 414 610 428 636 420C664 414 690 424 712 416C726 412 736 418 742 426" fill="none" stroke="#fff" stroke-width="6"/>
+</g>
+<g>
+<path d="M520 480L536 458L576 452L604 466L610 484L560 494ZM632 486L650 464L690 460L716 474L712 492L660 498Z" fill="url(#v3s6-i)"/>
+<path d="M736 470L750 448L784 444L810 456V482L760 486Z" fill="url(#v3s6-i)"/>
+<path d="M576 452L570 480M690 460L684 488M784 444L780 474" fill="none" stroke="#b48fd0" stroke-width="3"/>
+</g>
+<path d="M-10 300C80 282 190 290 280 308C350 322 400 340 440 372C480 394 510 414 526 440C540 462 544 490 546 510H-10Z" fill="url(#v3s6-g)"/>
+<path d="M-10 304C80 286 190 294 280 312C350 326 400 344 436 376C380 362 330 346 270 340C180 330 80 330 -10 346Z" fill="#fff" opacity=".75" stroke="none"/>
+<path d="M40 462Q84 450 128 460M250 474Q300 462 350 472" fill="none" stroke="#c07aa8" stroke-width="4" opacity=".6"/>
+</g>
 </svg>`;
 
-const ARCTIC_CHAMPION_SCENE_SVG = `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Arctic Champion — a golden dawn over the Guardian's podium, ringed with bunting and rising stars, where Tumble the sea otter sits on the ice holding a champion's shell" role="img">
-
-  <!-- ════════════════════════════════════════════════════════════
-       ARCTIC CHAMPION — mission scene background
-       Sausage the Seal: Arctic Math Adventure
-       Same conventions as the other islands (flat vector, no
-       gradients, navy/slate outlines, viewBox 0 0 800 500). Palette
-       pulled straight from worlds[7].palette (#fff8b8 / #2dd6a6) —
-       gold-and-green, the warmest sky in the game, because this is
-       the campaign finale and it should not look like another cold
-       island.
-
-       The Guardian's podium sits right-of-centre as the DESTINATION,
-       matching worlds[7].subtitle ("Become Guardian of the Arctic")
-       and the Guardian ceremony that completeMission() fires when
-       this island's fifth mission lands. Bunting, sunburst rays and
-       rising stars carry the "final celebration" read.
-
-       FRIEND: #islandFriendSpot is Tumble's permanent position for
-       the whole mission — sitting up on the ice holding the
-       champion's shell he is waiting to hand over. Drawn FRONT-ON,
-       pose for pose with ANIMAL_SVGS[8] (body #5c3a28, head #7a5038,
-       muzzle #c8a080, eye #1a2030), because that is the picture the
-       child already met on his rescue card.
-       ════════════════════════════════════════════════════════════ -->
-
-  <defs>
-    <clipPath id="ac-canvas"><rect x="0" y="0" width="800" height="500"/></clipPath>
-  </defs>
-
-  <style>
-    /* Sunburst behind the podium — a very slow turn, so the finale sky
-       reads as alive without ever pulling the eye off the problem text */
-    .ac-rays { transform-origin: 596px 300px; animation: ac-turn 48s linear infinite; }
-    @keyframes ac-turn { to { transform: rotate(360deg); } }
-
-    /* Stars rising toward the podium */
-    .ac-star-1 { animation: ac-rise 5.2s ease-in-out infinite; }
-    .ac-star-2 { animation: ac-rise 6.4s ease-in-out infinite; animation-delay: -2.1s; }
-    .ac-star-3 { animation: ac-rise 4.6s ease-in-out infinite; animation-delay: -3.4s; }
-    .ac-star-4 { animation: ac-rise 7s   ease-in-out infinite; animation-delay: -1.2s; }
-    @keyframes ac-rise {
-      0%   { transform: translateY(10px) scale(.8); opacity: .25; }
-      50%  { transform: translateY(-16px) scale(1); opacity: .95; }
-      100% { transform: translateY(-42px) scale(.8); opacity: 0; }
-    }
-
-    /* The Guardian's star on the podium — a steady champion's pulse */
-    .ac-trophy { transform-origin: 0px 0px; animation: ac-pulse 3s ease-in-out infinite; }
-    @keyframes ac-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-
-    /* Bunting */
-    .ac-bunting   { transform-origin: 0px 0px; animation: ac-sway 3.2s ease-in-out infinite; }
-    .ac-bunting-b { transform-origin: 0px 0px; animation: ac-sway 3.2s ease-in-out infinite; animation-delay: -1.6s; }
-    @keyframes ac-sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
-
-    /* Tumble — floating bob, a touch slower than the land friends so he
-       reads as riding the swell rather than hopping */
-    .ac-tumble { transform-origin: 0px 2px; animation: ac-float 4.4s ease-in-out infinite; }
-    @keyframes ac-float {
-      0%,100% { transform: translateY(0) rotate(-1.5deg); }
-      50%     { transform: translateY(-5px) rotate(1.5deg); }
-    }
-  </style>
-
-  <g clip-path="url(#ac-canvas)">
-
-    <!-- ── Golden dawn sky ───────────────────────────────────────── -->
-    <rect width="800" height="340" fill="#ffeaa0"/>
-    <rect y="150" width="800" height="190" fill="#fff8b8"/>
-    <rect y="280" width="800" height="70" fill="#d8f4dc"/>
-
-    <!-- ── Sunburst behind the podium ────────────────────────────── -->
-    <g class="ac-rays" fill="#ffd45a" opacity=".38">
-      <path d="M596 300 L520 -20 L672 -20Z"/>
-      <path d="M596 300 L300 120 L340 -10Z"/>
-      <path d="M596 300 L880 130 L850 -10Z"/>
-      <path d="M596 300 L250 340 L250 250Z"/>
-      <path d="M596 300 L940 340 L940 250Z"/>
-    </g>
-
-    <!-- ── Distant green-lit peaks ───────────────────────────────── -->
-    <g fill="#9fe3c4">
-      <path d="M0 348 L96 250 L196 348Z"/>
-      <path d="M600 348 L700 244 L800 348Z"/>
-    </g>
-    <g fill="#6fd3ae" opacity=".85">
-      <path d="M120 348 L206 276 L296 348Z"/>
-      <path d="M486 348 L566 286 L648 348Z"/>
-    </g>
-
-    <!-- ── The Guardian's podium, right-of-centre ────────────────── -->
-    <g transform="translate(596,0)">
-      <!-- tiered ice steps -->
-      <rect x="-96" y="356" width="192" height="34" rx="6" fill="#dff6ec" stroke="#7fc9ab" stroke-width="3"/>
-      <rect x="-74" y="322" width="148" height="36" rx="6" fill="#eafbf4" stroke="#7fc9ab" stroke-width="3"/>
-      <rect x="-52" y="286" width="104" height="38" rx="6" fill="#f6fffb" stroke="#7fc9ab" stroke-width="3"/>
-      <!-- pedestal column -->
-      <rect x="-24" y="206" width="48" height="82" rx="5" fill="#eafbf4" stroke="#7fc9ab" stroke-width="3"/>
-      <rect x="-38" y="194" width="76" height="16" rx="5" fill="#dff6ec" stroke="#7fc9ab" stroke-width="3"/>
-      <!-- the Guardian's star, waiting to be claimed -->
-      <g transform="translate(0,150)">
-        <g class="ac-trophy">
-          <path d="M0 -34 L11 -11 L36 -8 L18 9 L23 34 L0 22 L-23 34 L-18 9 L-36 -8 L-11 -11Z"
-                fill="#ffd45a" stroke="#e0a828" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="0" cy="0" r="8" fill="#fff8b8"/>
-        </g>
-      </g>
-      <line x1="0" y1="180" x2="0" y2="194" stroke="#7fc9ab" stroke-width="3"/>
-      <!-- step numbers as tiny laurel ticks, purely decorative -->
-      <g fill="#7fc9ab">
-        <circle cx="-70" cy="373" r="3"/><circle cx="70" cy="373" r="3"/>
-        <circle cx="-52" cy="340" r="3"/><circle cx="52" cy="340" r="3"/>
-      </g>
-    </g>
-
-    <!-- ── Bunting strung across the top of the scene ────────────── -->
-    <path d="M-10 74 Q200 140 400 92 T810 116" fill="none" stroke="#2dd6a6" stroke-width="3"/>
-    <g>
-      <path class="ac-bunting"   d="M110 108 L134 108 L122 136Z" fill="#ff9dc0"/>
-      <path class="ac-bunting-b" d="M196 124 L220 124 L208 152Z" fill="#ffd45a"/>
-      <path class="ac-bunting"   d="M284 124 L308 124 L296 152Z" fill="#8be0d8"/>
-      <path class="ac-bunting-b" d="M372 100 L396 100 L384 128Z" fill="#ff9dc0"/>
-      <path class="ac-bunting"   d="M472 92  L496 92  L484 120Z" fill="#ffd45a"/>
-      <path class="ac-bunting-b" d="M584 100 L608 100 L596 128Z" fill="#8be0d8"/>
-      <path class="ac-bunting"   d="M692 110 L716 110 L704 138Z" fill="#ff9dc0"/>
-    </g>
-
-    <!-- ── Rising stars ──────────────────────────────────────────── -->
-    <g fill="#ffd45a">
-      <path class="ac-star-1" d="M150 250 L156 264 L171 266 L160 276 L163 291 L150 284 L137 291 L140 276 L129 266 L144 264Z" opacity=".9"/>
-      <path class="ac-star-2" d="M330 210 L335 221 L347 223 L338 231 L340 243 L330 237 L320 243 L322 231 L313 223 L325 221Z" opacity=".8"/>
-      <path class="ac-star-3" d="M700 230 L705 241 L717 243 L708 251 L710 263 L700 257 L690 263 L692 251 L683 243 L695 241Z" opacity=".85"/>
-      <path class="ac-star-4" d="M446 178 L450 187 L460 188 L453 195 L455 205 L446 200 L437 205 L439 195 L432 188 L442 187Z" opacity=".75"/>
-    </g>
-
-    <!-- ── Snow ground ───────────────────────────────────────────── -->
-    <path d="M0,402 Q170,380 340,398 T660,394 T800,388 L800,500 L0,500Z" fill="#f4fffa"/>
-    <path d="M0,402 Q170,380 340,398 T660,394 T800,388" fill="none" stroke="#c7ead9" stroke-width="3" opacity=".9"/>
-
-    <!-- ── A path of pressed snow leading to the steps ───────────── -->
-    <path d="M300 490 Q440 456 500 412" fill="none" stroke="#e4f7ee" stroke-width="18" stroke-linecap="round" opacity=".8"/>
-    <path d="M300 490 Q440 456 500 412" fill="none" stroke="#a9dfc7" stroke-width="2.5" stroke-dasharray="14 16" stroke-linecap="round" opacity=".75"/>
-
-    <!-- ── TUMBLE — sitting up on the ice holding the champion\'s shell.
-         Drawn FRONT-ON to match ANIMAL_SVGS[8] pose for pose, because that
-         is the picture the child already met on his rescue card; the earlier
-         side-on floating pose was unrecognisable at this size (play-testers
-         read it as a bear). The open-water lead is gone for the same reason
-         Nova\'s pool is: a small flat ellipse reads as a green stain. ── -->
-    <g id="islandFriendSpot" transform="translate(290,0)">
-      <g transform="translate(64,392) scale(1.22)">
-        <!-- contact shadow -->
-        <ellipse cx="0" cy="36" rx="44" ry="9" fill="#2a9c86" opacity=".22"/>
-        <g class="ac-tumble">
-          <!-- body + the two dark paws, exactly as on the rescue card -->
-          <ellipse cx="0" cy="8" rx="36" ry="28" fill="#5c3a28"/>
-          <path d="M-35 16 Q-48 18 -44 32 Q-30 34 -28 20Z" fill="#4c2a18"/>
-          <path d="M35 16 Q48 18 44 32 Q30 34 28 20Z" fill="#4c2a18"/>
-          <!-- head -->
-          <ellipse cx="0" cy="-14" rx="24" ry="20" fill="#7a5038"/>
-          <ellipse cx="-20" cy="-28" rx="6.5" ry="6" fill="#5c3a28"/>
-          <ellipse cx="20" cy="-28" rx="6.5" ry="6" fill="#5c3a28"/>
-          <ellipse cx="0" cy="-11" rx="15" ry="12" fill="#c8a080"/>
-          <circle cx="-11" cy="-17" r="6" fill="#1a2030"/><circle cx="-9" cy="-19" r="2.2" fill="#fff"/>
-          <circle cx="11" cy="-17" r="6" fill="#1a2030"/><circle cx="13" cy="-19" r="2.2" fill="#fff"/>
-          <ellipse cx="0" cy="-6" rx="7" ry="4.5" fill="#3a2018"/>
-          <path d="M-7 -1 Q0 4 7 -1" fill="none" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
-          <!-- whiskers — the cue that separates an otter from a bear cub -->
-          <g stroke="#e8d8c8" stroke-width="1.6" stroke-linecap="round" opacity=".9">
-            <path d="M-15 -8 L-30 -11 M-15 -5 L-30 -4 M15 -8 L30 -11 M15 -5 L30 -4"/>
-          </g>
-          <!-- the champion\'s shell, held on his belly the way the card shows -->
-          <g transform="translate(0,16)">
-            <path d="M0 8 Q-16 4 -13 -8 Q0 -18 13 -8 Q16 4 0 8Z" fill="#ffe0ea" stroke="#e0a8bc" stroke-width="2.2"/>
-            <path d="M0 8 L-7 -10 M0 8 L0 -13 M0 8 L7 -10" stroke="#e0a8bc" stroke-width="1.5" stroke-linecap="round"/>
-          </g>
-        </g>
-      </g>
-    </g>
-
-  </g>
+const ARCTIC_CHAMPION_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Arctic Champion: Tumble the otter on a lone ice pillar, the bridge to the winners' podium broken">
+<style>
+  .scn-tumble { animation: scn-bob 4.4s ease-in-out infinite; }
+  @keyframes scn-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .scn-star { transform-box: fill-box; transform-origin: 50% 50%; animation: scn-pulse 3s ease-in-out infinite; }
+  @keyframes scn-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .scn-flags { transform-box: fill-box; transform-origin: 50% 0; animation: scn-flutter 3.2s ease-in-out infinite; }
+  @keyframes scn-flutter { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.08); } }
+</style>
+<defs>
+<radialGradient id="v3s7-fa" cx=".38" cy=".25" r=".85">
+<stop stop-color="#8f6246"/>
+<stop offset="0.6" stop-color="#5c3a28"/>
+<stop offset="1" stop-color="#3a2115"/>
+</radialGradient>
+<radialGradient id="v3s7-fb" cx=".38" cy=".25" r=".85">
+<stop stop-color="#a87556"/>
+<stop offset="0.6" stop-color="#7a5038"/>
+<stop offset="1" stop-color="#4f3020"/>
+</radialGradient>
+<radialGradient id="v3s7-fc" cx=".38" cy=".25" r=".85">
+<stop stop-color="#f3d8bd"/>
+<stop offset="0.6" stop-color="#dcb795"/>
+<stop offset="1" stop-color="#b78a68"/>
+</radialGradient>
+<linearGradient id="v3s7-fd" x2="0" y2="1">
+<stop stop-color="#fff0b8"/>
+<stop offset="1" stop-color="#eeb04c"/>
+</linearGradient>
+<linearGradient id="v3s7-sky" x2="0" y2="1">
+<stop offset="0" stop-color="#075a55"/>
+<stop offset="0.5" stop-color="#27a583"/>
+<stop offset="0.85" stop-color="#d5f0a0"/>
+<stop offset="1" stop-color="#fff6b8"/>
+</linearGradient>
+<linearGradient id="v3s7-g" x2="0" y2="1">
+<stop offset="0" stop-color="#dffbea"/>
+<stop offset="1" stop-color="#7fd0ae"/>
+</linearGradient>
+<linearGradient id="v3s7-c" x2="0" y2="1">
+<stop offset="0" stop-color="#4fc7a4"/>
+<stop offset="0.5" stop-color="#14796d"/>
+<stop offset="1" stop-color="#07413f"/>
+</linearGradient>
+<linearGradient id="v3s7-i" x2="0" y2="1">
+<stop offset="0" stop-color="#f2fff8"/>
+<stop offset="1" stop-color="#8fdcc2"/>
+</linearGradient>
+<linearGradient id="v3s7-s" x2="0" y2="1">
+<stop offset="0" stop-color="#a5ecd4"/>
+<stop offset="1" stop-color="#2a9c86"/>
+</linearGradient>
+<linearGradient id="v3s7-y" x2="0" y2="1">
+<stop offset="0" stop-color="#fff2a0"/>
+<stop offset="1" stop-color="#f5a92e"/>
+</linearGradient>
+<radialGradient id="v3s7-l">
+<stop stop-color="#fff3a0" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#fff3a0" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">
+<path d="M0 0H800V270H0Z" fill="url(#v3s7-sky)"/>
+<circle cx="486" cy="190" r="170" fill="url(#v3s7-l)"/>
+<path d="M0 262V190L64 140L120 184L176 156L290 262Z" fill="#7fcdb0"/>
+<path d="M64 140L78 190L40 262H0V190ZM176 156L186 206L160 262H290Z" fill="#3f9d86" opacity=".6"/>
+<path d="M640 262L716 176L752 204L800 170V262Z" fill="#7fcdb0"/>
+<path d="M716 176L722 216L700 262H800V240L752 204Z" fill="#3f9d86" opacity=".6"/>
+<path d="M0 256H800V500H0Z" fill="url(#v3s7-c)"/>
+</g>
+<path d="M300 268C380 248 640 246 830 262V318L780 326L720 316L650 332L570 318L500 330L420 316L350 306Z" fill="url(#v3s7-s)"/>
+<path d="M300 268C380 248 640 246 830 262V282C700 296 420 296 300 268Z" fill="url(#v3s7-g)" stroke="none"/>
+<path d="M300 268C420 296 700 296 830 282" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M372 272V172" fill="none" stroke-width="8"/>
+<path d="M372 272V172" fill="none" stroke="#ffd45a" stroke-width="3"/>
+<path d="M604 274V174" fill="none" stroke-width="8"/>
+<path d="M604 274V174" fill="none" stroke="#ffd45a" stroke-width="3"/>
+<g class="scn-flags">
+<path d="M372 172Q488 212 604 174" fill="none" stroke-width="3"/>
+<path d="M394 179L418 186L402 204ZM436 190L460 194L446 212ZM520 194L544 190L534 212ZM560 187L584 180L578 203Z" fill="#ff6b7d" stroke-width="3"/>
+</g>
+<ellipse cx="490" cy="284" rx="90" ry="7" fill="#14796d" opacity=".4" stroke="none"/>
+<path d="M410 282V258H458V232H522V250H570V282C520 288 460 288 410 282Z" fill="url(#v3s7-i)"/>
+<path d="M458 258V283M522 250V283" fill="none" stroke="#4fb596" stroke-width="3"/>
+<g class="scn-star">
+<path d="M490 166L500 188L524 191L506 207L511 231L490 219L469 231L474 207L456 191L480 188Z" fill="url(#v3s7-y)"/>
+</g>
+<path d="M566 414L590 398L650 388L716 392L764 406L774 422L756 450L762 510H586L592 458Z" fill="url(#v3s7-s)"/>
+<path d="M566 414L590 398L650 388L716 392L764 406L774 422L720 434L640 436L592 428Z" fill="url(#v3s7-i)" stroke="none"/>
+<path d="M566 414L592 428L640 436L720 434L774 422" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M640 436L646 510M720 434L712 510" fill="none" stroke="#1d8571" stroke-width="3"/>
+<path d="M566 414L590 398L650 388L716 392L764 406L774 422L756 450L762 510H586L592 458Z" fill="none"/>
+<g id="islandFriendSpot">
+<ellipse cx="672" cy="417" rx="68.16" ry="11.36" fill="#14796d" opacity=".35" stroke="none"/>
+<g transform="translate(582.8 272.6) scale(1.42)">
+<g class="scn-tumble">
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 93C31 91 24 99 29 103C37 106 51 105 54 99Z" fill="url(#v3s7-fa)"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M42 93C31 91 24 99 29 103C37 106 51 105 54 99Z" fill="url(#v3s7-fa)"/>
+</g>
+<path d="M60 44C83 44 95 60 95 77C95 93 81 100 60 100C39 100 25 93 25 77C25 60 37 44 60 44Z" fill="url(#v3s7-fa)"/>
+<ellipse cx="60" cy="81" rx="21" ry="16" fill="#a87c5e" stroke="none"/>
+<path d="M36 64C46 77 74 77 84 64L78 56H42Z" fill="#2c170e" opacity=".4" stroke="none"/>
+<circle cx="34" cy="26" r="7" fill="url(#v3s7-fa)"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<circle cx="34" cy="26" r="7" fill="url(#v3s7-fa)"/>
+</g>
+<path d="M60 14C79 14 90 26 90 42C90 58 78 67 60 67C42 67 30 58 30 42C30 26 41 14 60 14Z" fill="url(#v3s7-fb)"/>
+<path d="M60 33C66 25 82 27 82 42C82 56 72 63 60 63C48 63 38 56 38 42C38 27 54 25 60 33Z" fill="url(#v3s7-fc)" stroke="none"/>
+<ellipse cx="44" cy="51" rx="4.200" ry="2.700" fill="#ee8f78" opacity=".6" stroke="none"/>
+<path d="M42 53L28 50M42 56.500L30 59" fill="none" stroke-width="1.500"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<ellipse cx="44" cy="51" rx="4.200" ry="2.700" fill="#ee8f78" opacity=".6" stroke="none"/>
+<path d="M42 53L28 50M42 56.500L30 59" fill="none" stroke-width="1.500"/>
+</g>
+<g stroke="none">
+<ellipse cx="48.5" cy="41" rx="5.4" ry="6.2" fill="#14233a"/>
+<circle cx="50.2" cy="38.7" r="2" fill="#fff"/>
+<circle cx="46.6" cy="43.4" r="1" fill="#fff"/>
+</g>
+<g stroke="none">
+<ellipse cx="71.5" cy="41" rx="5.4" ry="6.2" fill="#14233a"/>
+<circle cx="73.2" cy="38.7" r="2" fill="#fff"/>
+<circle cx="69.6" cy="43.4" r="1" fill="#fff"/>
+</g>
+<path d="M52.500 48.500Q60 44.500 67.500 48.500Q66 54.500 60 54.500Q54 54.500 52.500 48.500Z" fill="#3a2018" stroke="none"/>
+<path d="M53 57Q57 61 60 57Q63 61 67 57" fill="none" stroke-width="2.200"/>
+<path d="M54 96L52 91C42 86 43 73 60 72C77 73 78 86 68 91L66 96Z" fill="url(#v3s7-fd)" stroke-width="2.500"/>
+<path d="M60 91V76M56 90L50 79M64 90L70 79" fill="none" stroke="#b9782a" stroke-width="2"/>
+<path d="M27 74C33 71 45 76 50 83C51 89 46 92 41 90C33 88 26 82 27 74Z" fill="url(#v3s7-fb)"/>
+<g transform="matrix(-1 0 0 1 120 0)">
+<path d="M27 74C33 71 45 76 50 83C51 89 46 92 41 90C33 88 26 82 27 74Z" fill="url(#v3s7-fb)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<path d="M-10 302C80 282 180 290 270 306L352 322L420 350L488 362L506 396L544 414L530 460L552 510H-10Z" fill="url(#v3s7-s)"/>
+<path d="M-10 302C80 282 180 290 270 306L352 322L420 350L488 362L506 396L544 414C520 428 510 440 512 460L520 510H-10Z" fill="url(#v3s7-g)" stroke="none"/>
+<path d="M544 414C520 428 510 440 512 460L520 510" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M-10 306C80 286 180 294 270 310L352 326C260 336 120 324 -10 348Z" fill="#fff" opacity=".7" stroke="none"/>
+<path d="M-10 302C80 282 180 290 270 306L352 322L420 350L488 362L506 396L544 414L530 460L552 510" fill="none"/>
+<path d="M40 464Q84 452 128 462M250 476Q300 464 350 474" fill="none" stroke="#4fae90" stroke-width="4" opacity=".6"/>
+<g class="scn-bridge">
+<g fill="#c98d57" stroke-width="3">
+<path d="M509 392L531 398L527 408L505 402ZM520 409L538 421L531 429L514 417ZM528 427L540 443L531 449L520 433Z"/>
+<path d="M586 396L564 403L567 413L589 406ZM575 414L558 427L565 435L581 422ZM569 432L557 449L566 454L577 438Z"/>
+</g>
+<path d="M508 372V402M588 376V406" fill="none" stroke-width="11"/>
+<path d="M508 372V402M588 376V406" fill="none" stroke="#c98d57" stroke-width="5"/>
+<path d="M508 376Q534 386 539 444M588 380Q562 390 556 448" fill="none" stroke-width="4"/>
+</g>
+</g>
 </svg>`;
 
 const ISLAND_SCENES = {
