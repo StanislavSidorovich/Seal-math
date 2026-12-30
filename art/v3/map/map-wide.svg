@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Arctic sea under an evening sky">
+<defs>
+<linearGradient id="v3mapwide-a" x2="0" y2="1">
+<stop offset="0" stop-color="#1d5f9c"/>
+<stop offset="0.6" stop-color="#6fc0d2"/>
+<stop offset="1" stop-color="#ffe3b0"/>
+</linearGradient>
+<linearGradient id="v3mapwide-b" x2="0" y2="1">
+<stop offset="0" stop-color="#a6e6df"/>
+<stop offset="0.16" stop-color="#5fcbd4"/>
+<stop offset="0.5" stop-color="#2b9fc0"/>
+<stop offset="1" stop-color="#15568c"/>
+</linearGradient>
+<linearGradient id="v3mapwide-m" x2="0" y2="1">
+<stop offset="0" stop-color="#fbfeff"/>
+<stop offset="1" stop-color="#a9cfe4"/>
+</linearGradient>
+<linearGradient id="v3mapwide-l">
+<stop stop-color="#6ff0c4" stop-opacity="0"/>
+<stop offset=".4" stop-color="#6ff0c4"/>
+<stop offset=".8" stop-color="#b58cf5"/>
+<stop offset="1" stop-color="#b58cf5" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M0 0H960V114H0Z" fill="url(#v3mapwide-a)"/>
+<path d="M48 35.84C288 2.24 480 67.2 960 15.680000000000001V42.56C528 96.32 307.2 33.6 48 67.2Z" fill="url(#v3mapwide-l)" opacity=".45"/>
+<path d="M0 113V74L60 30L112 66L170 38L268 113Z" fill="url(#v3mapwide-m)"/>
+<path d="M60 30L72 72L44 113H0V74ZM170 38L180 80L150 113H268Z" fill="#83b4d1" opacity=".55"/>
+<path d="M356 113L430 74L470 88L520 62L604 113Z" fill="url(#v3mapwide-m)" opacity=".8"/>
+<path d="M676 113L756 56L796 78L866 26L960 82V113Z" fill="url(#v3mapwide-m)"/>
+<path d="M866 26L860 76L892 113H960V82ZM756 56L760 113H830L796 78Z" fill="#83b4d1" opacity=".55"/>
+<path d="M0 112H960V610H0Z" fill="url(#v3mapwide-b)"/>
+<path d="M0 112H960V115H0Z" fill="#fff" opacity=".7"/>
+<path d="M0 320C260 280 620 360 960 310V610H0Z" fill="#15568c" opacity=".16"/>
+<path d="M0 460C300 420 640 510 960 450V610H0Z" fill="#0d3a6b" opacity=".2"/>
+<g class="map-waves" fill="none" stroke="#e2f8fb" stroke-width="3" stroke-linecap="round" opacity=".45">
+<path d="M214 150q12-6 24 0t24 0"/>
+<path d="M452 140q12-6 24 0t24 0"/>
+<path d="M704 146q12-6 24 0t24 0"/>
+<path d="M30 270q15-7.5 30 0t30 0"/>
+<path d="M330 300q15-7.5 30 0t30 0"/>
+<path d="M600 286q15-7.5 30 0t30 0"/>
+<path d="M880 300q15-7.5 30 0t30 0"/>
+<path d="M218 420q17-8.5 34 0t34 0"/>
+<path d="M466 360q16-8 32 0t32 0"/>
+<path d="M720 430q17-8.5 34 0t34 0"/>
+<path d="M60 578q18-9 36 0t36 0"/>
+<path d="M420 580q18-9 36 0t36 0"/>
+<path d="M860 580q18-9 36 0t36 0"/>
+</g>
+<g transform="translate(20 336) scale(0.62)">
+<ellipse cy="14" rx="66" ry="14" fill="#0b4f7a" opacity=".25"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L48 14L8 20L-40 15Z" fill="#8cc9e4"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L10 9L-30 8Z" fill="#f4fbff"/>
+</g>
+<g transform="translate(430 372) scale(0.5)">
+<ellipse cy="14" rx="66" ry="14" fill="#0b4f7a" opacity=".25"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L48 14L8 20L-40 15Z" fill="#8cc9e4"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L10 9L-30 8Z" fill="#f4fbff"/>
+</g>
+<g transform="translate(944 330) scale(0.6)">
+<ellipse cy="14" rx="66" ry="14" fill="#0b4f7a" opacity=".25"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L48 14L8 20L-40 15Z" fill="#8cc9e4"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L10 9L-30 8Z" fill="#f4fbff"/>
+</g>
+<g transform="translate(238 540) scale(0.7)">
+<ellipse cy="14" rx="66" ry="14" fill="#0b4f7a" opacity=".25"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L48 14L8 20L-40 15Z" fill="#8cc9e4"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L10 9L-30 8Z" fill="#f4fbff"/>
+</g>
+<g transform="translate(716 560) scale(0.75)">
+<ellipse cy="14" rx="66" ry="14" fill="#0b4f7a" opacity=".25"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L48 14L8 20L-40 15Z" fill="#8cc9e4"/>
+<path d="M-54 0L-38-12L4-16L42-11L56 2L10 9L-30 8Z" fill="#f4fbff"/>
+</g>
+</svg>
