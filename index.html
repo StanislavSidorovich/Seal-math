@@ -9,6 +9,7 @@
   <title>Arctic Math Rescue</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-mobile.css">
+  <link rel="stylesheet" href="css/laptop.css">
   <link rel="stylesheet" href="css/fishbay.css">
   <link rel="stylesheet" href="css/explain.css">
   <link rel="stylesheet" href="css/town.css">
@@ -304,12 +305,14 @@
             <svg class="seal-svg seal-avatar idle" id="customSeal" viewBox="0 0 260 220" aria-label="Customized Sausage" data-i18n-aria="customSealName"><use href="#sausage-body"/><g class="seal-overlays" id="customSealOverlays"></g></svg>
             <div class="equipped-list" id="equippedList"></div>
           </div>
-          <div>
+          <div class="closet-side">
             <div class="section-head">
               <h2 data-i18n="mySealPanel">My Seal</h2>
               <p data-i18n="mySealPanelDesc">Choose Sausage's costume, accessory, and pet. Equipped rewards appear in missions and town.</p>
             </div>
             <div class="closet-grid" id="closetGrid"></div>
+            <!-- Laptop only: the picked item and its one action (css/laptop.css) -->
+            <div class="closet-detail" id="closetDetail" aria-live="polite"></div>
           </div>
         </div>
       </section>
@@ -361,6 +364,7 @@
             <h2 data-i18n="dailyChallengePanel">Daily Challenge</h2>
             <!-- P9: narrative text set by JS -->
             <p id="dailyText">Complete 5 rescue problems today for a bonus treasure.</p>
+            <div class="daily-pips" id="dailyPips" aria-hidden="true"></div>
             <div class="daily-bonus" id="dailyBonus">Today's treasure: Mystery Shell</div>
             <button class="primary" id="dailyBtn">Play Daily Challenge</button>
             <!-- P9: collected daily specials -->
@@ -368,6 +372,8 @@
           </div>
           <div id="streakSummary" class="streak-summary" aria-live="polite"></div>
           <div class="streak" id="streakGrid" aria-label="Seven day streak" data-i18n-aria="streakName"></div>
+          <!-- Laptop only: the same week as a path over the ice; it takes the place of the two above -->
+          <div class="streak-path" id="streakPath"></div>
         </div>
       </section>
 

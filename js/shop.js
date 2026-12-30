@@ -36,6 +36,67 @@ function buyItem(id) {
   }
 }
 
+// On a laptop the closet is a grid of tiles with one panel under it: the tile
+// picked here is the one the panel talks about. Phones never see either.
+let _closetPick = null;
+
+function closetTileState(item) {
+  if (isEquipped(item)) return `✓ ${t("wornNow")}`;
+  if (state.shop.includes(item.id)) return t("inCloset");
+  return item.earnedOnly ? `🏆 ${t("closetPrize")}` : coinsLabel(item.cost);
+}
+
+function renderClosetDetail() {
+  const item = shop.find(s => s.id === _closetPick) || shop[0];
+  const owned = state.shop.includes(item.id);
+  const worn = isEquipped(item);
+  const short = item.cost - state.coins;
+  const text = owned ? `${t("wornOn")}: ${itemZones(item).map(z => t("zone_" + z)).join(" + ")}.`
+    : item.earnedOnly ? t("earnedOnlyLocked")
+    : `${t("costsCoins").replace("{cost}", coinsLabel(item.cost))} ${short > 0
+        ? t("coinsShort").replace("{n}", coinsLabel(short)) : t("coinsEnough")}`;
+  const act = owned ? (worn ? "off" : "on") : item.earnedOnly ? "map" : "buy";
+  const label = { off: t("unequip"), on: t("equip"), map: t("toTheMap"), buy: t("toRewards") }[act];
+  $("closetDetail").innerHTML = `${costumeSvg(item.id)}<div><h3>${shopName(item)}</h3><p>${text}</p></div>
+    <button class="${act === "off" ? "secondary" : "primary"}" data-closet-act="${act}">${label}</button>`;
+  document.querySelectorAll("[data-pick]").forEach(b =>
+    b.setAttribute("aria-pressed", String(Number(b.dataset.pick) === item.id)));
+}
+
+function closetAction(act) {
+  if (act === "map") { switchView("adventure"); return; }
+  if (act === "buy") {
+    const id = _closetPick;
+    switchView("rewards");
+    document.querySelector(`[data-shop="${id}"]`)?.closest(".item-card").scrollIntoView({ block: "center" });
+    return;
+  }
+  toggleEquip(shop.find(s => s.id === _closetPick));
+  document.querySelector("[data-closet-act]")?.focus();   // redrawn, so give the keyboard its place back
+}
+
+// S9: an item already worn comes off (back to bare Sausage for that zone).
+function toggleEquip(item) {
+  if (!item) return;
+  if (isEquipped(item)) {
+    unequipItem(item);
+  } else {
+    // P14: only the items sharing a zone come off, and the toast names
+    // them — silently losing a hat you liked is what made this confusing.
+    const replaced = equipWithZoneCheck(item);
+    if (replaced.length) {
+      const names = replaced.map(shopName).join(", ");
+      toast(currentLang === "ru"
+        ? `«${shopName(item)}» и «${names}» занимают одно место — теперь на Сосиске «${shopName(item)}».`
+        : `${shopName(item)} and ${names} share the same spot — wearing ${shopName(item)} now.`);
+    }
+  }
+  react("excited");
+  save();
+  renderCloset();
+  applySealLook();
+}
+
 function renderCloset() {
   // P14: one chip per body zone, not per item type — several zones can be
   // filled at once. A two-zone item (the Guardian Cape) shows under both of
@@ -71,37 +132,26 @@ function renderCloset() {
     const active = isEquipped(item);
     const lockedText = item.earnedOnly ? t("earnedOnlyLocked") : t("buyInRewards").replace("{cost}", coinsLabel(item.cost, "coinAcc"));
     const wornOn = itemZones(item).map(zoneLabel).join(" + ");
-    return `<article class="item-card ${owned?"":"locked"}">${costumeSvg(item.id)}<h3>${shopName(item)}</h3>
+    return `<article class="item-card ${owned?"":"locked"} ${active?"worn":""}">${costumeSvg(item.id)}<h3>${shopName(item)}</h3>
+      <button class="tile-pick" data-pick="${item.id}" aria-label="${shopName(item)}, ${closetTileState(item)}"></button>
+      <span class="tile-state" aria-hidden="true">${closetTileState(item)}</span>
       <p>${owned?`${t("wornOn")}: ${wornOn}`:lockedText}</p>
       <button class="equip-btn ${active?"active":""}" data-equip="${item.id}" ${owned?"":"disabled"} aria-label="${active?t("unequip"):t("equip")+" "+shopName(item)}">${active?t("unequip"):t("equip")}</button></article>`;
   }).join("");
+  if (_closetPick === null) _closetPick = (shop.find(isEquipped) || shop[0]).id;
+  renderClosetDetail();
   const closetGrid = $("closetGrid");
   if (closetGrid && !closetGrid.dataset.bound) {
     closetGrid.dataset.bound = "1";
     closetGrid.addEventListener("click", e => {
+      const pick = e.target.closest("[data-pick]");
+      if (pick) { _closetPick = Number(pick.dataset.pick); renderClosetDetail(); return; }
       const btn = e.target.closest("[data-equip]");
-      if (!btn || btn.disabled) return;
-      const item = shop[Number(btn.dataset.equip)];
-      if (!item) return;
-      // S9: clicking an already-equipped item now unequips it (back to bare
-      // Sausage for that zone) instead of being a one-way-only action.
-      if (isEquipped(item)) {
-        unequipItem(item);
-      } else {
-        // P14: only the items sharing a zone come off, and the toast names
-        // them — silently losing a hat you liked is what made this confusing.
-        const replaced = equipWithZoneCheck(item);
-        if (replaced.length) {
-          const names = replaced.map(shopName).join(", ");
-          toast(currentLang === "ru"
-            ? `«${shopName(item)}» и «${names}» занимают одно место — теперь на Сосиске «${shopName(item)}».`
-            : `${shopName(item)} and ${names} share the same spot — wearing ${shopName(item)} now.`);
-        }
-      }
-      react("excited");
-      save();
-      renderCloset();
-      applySealLook();
+      if (btn && !btn.disabled) toggleEquip(shop[Number(btn.dataset.equip)]);
+    });
+    $("closetDetail").addEventListener("click", e => {
+      const btn = e.target.closest("[data-closet-act]");
+      if (btn) closetAction(btn.dataset.closetAct);
     });
   }
 }

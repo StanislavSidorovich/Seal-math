@@ -154,6 +154,14 @@ const STRINGS = {
     // P14: body zones — the closet's slots are now parts of the seal.
     zone_head:"Head", zone_face:"Face", zone_neck:"Neck", zone_back:"Back", zone_body:"Body", zone_pet:"Pet",
     zoneEmpty:"free", wornOn:"Worn on", buyInRewards:"Buy in Rewards for {cost}.",
+    // The closet on a laptop: tile marks and the panel of the picked item
+    wornNow:"Wearing", inCloset:"In the closet", closetPrize:"Prize", costsCoins:"It costs {cost}.",
+    coinsShort:"You need {n} more.", coinsEnough:"You have enough!", toRewards:"Go to Rewards", toTheMap:"Go to the map",
+    // The seven-day path on a laptop
+    dayWord:"Day", streakNow:"In a row", streakStart:"Start a new streak today!", streakGoal:"{n} more to the badge “{badge}”",
+    streakDone:"done", streakEveryDay:"Every day: solve 5 problems and take the treasure, coins and fish.",
+    streakFreezeOne:"+1 freeze", streakFreezeHave:"Freezes: {n}. One saves your streak if you miss a day.",
+    streakFreezeNone:"No freezes left: a missed day starts the streak again.",
     guardianTitle:"🏆 Guardian of the Arctic!",
     guardianBody:"You braved every island and calmed the Great Arctic Storm. Sausage is now the Guardian of the Arctic — and earned an exclusive Guardian Cape, found only here. Go equip it in My Seal!",
     // Town
@@ -429,6 +437,14 @@ const STRINGS = {
     earnedOnlyLocked:"🏆 Открывается за победу над Великой Арктической Бурей на острове «Арктический чемпион».",
     zone_head:"Голова", zone_face:"Лицо", zone_neck:"Шея", zone_back:"Спина", zone_body:"Тело", zone_pet:"Питомец",
     zoneEmpty:"свободно", wornOn:"Надевается на", buyInRewards:"Купить в «Наградах» за {cost}.",
+    // The closet on a laptop
+    wornNow:"Надето", inCloset:"В шкафу", closetPrize:"Приз", costsCoins:"Стоит {cost}.",
+    coinsShort:"Не хватает: {n}.", coinsEnough:"Монет хватает!", toRewards:"В «Награды»", toTheMap:"На карту",
+    // The seven-day path on a laptop
+    dayWord:"День", streakNow:"Подряд", streakStart:"Начни новую серию сегодня!", streakGoal:"Ещё {n} до значка «{badge}»",
+    streakDone:"выполнено", streakEveryDay:"Каждый день: реши 5 задач и забери сокровище, монеты и рыбок.",
+    streakFreezeOne:"+1 заморозка", streakFreezeHave:"Заморозок: {n}. Одна спасёт серию, если пропустишь день.",
+    streakFreezeNone:"Заморозок нет: пропустишь день, и серия начнётся заново.",
     guardianTitle:"🏆 Хранитель Арктики!",
     guardianBody:"Ты прошёл все острова и успокоил Великую Арктическую Бурю. Сосиска теперь Хранитель Арктики — и получил особый Плащ Хранителя, который больше нигде не получить. Надень его в разделе «Мой Тюлень»!",
     // Town

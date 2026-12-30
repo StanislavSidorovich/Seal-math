@@ -20,7 +20,7 @@ const opt = (name, def) => args.find(a => a.startsWith(`--${name}=`))?.split("="
 const OUT = path.resolve(ROOT, args.find(a => !a.startsWith("--")) || "screenshots/fit");
 const SUFFIX = opt("suffix", "") && `-${opt("suffix")}`;
 const LANG = opt("lang", "ru");
-const SIZES = opt("sizes", "360x640,412x915,800x1280,640x360,851x393,1024x600,1280x720,1280x800,1366x625,1920x940")
+const SIZES = opt("sizes", "360x640,412x915,800x1280,640x360,851x393,1024x600,1280x720,1280x800,1366x625,1366x650,1536x730,1920x940")
   .split(",").map(s => s.split("x").map(Number));
 const ONLY = opt("only", "").split(",").filter(Boolean);
 
@@ -49,6 +49,17 @@ const LONGEST = `(() => {
   el.classList.toggle("is-long", best.text.length > 40);
   el.classList.toggle("is-xlong", best.text.length > 80);
   $("answers").innerHTML = [118, 109, 127, 100].map(n => '<button class="answer">' + n + "</button>").join("");
+})()`;
+
+// The island and mission whose words fill the quest panel most.
+const LONGEST_QUEST = `(() => {
+  const q = document.querySelector(".quest-scroll"), size = () => [...q.children].reduce((h, c) => h + c.offsetHeight, 0);
+  let best = [-1]; state.unlockedWorld = 7;
+  for (let i = 0; i < 8; i++) for (let m = 0; m < 5; m++) for (const level of [1, 99]) {
+    selectedWorld = i; state.missions["w" + i] = m; state.level = level; renderQuest();
+    if (size() > best[0]) best = [size(), i, m, level];
+  }
+  [, selectedWorld, state.missions["w" + best[1]], state.level] = best; renderMap(); renderQuest();
 })()`;
 
 const mission = `switchView("adventure"); selectedWorld = 2; renderMap(); renderQuest(); startMission(false)`;
@@ -87,8 +98,16 @@ const townTaps = ".town-school, .town-fishing, .town-building, .town-friend";
 // `wide` = also needed on laptops, where the whole screen fits without scrolling.
 // `clear` = a card that may touch nothing of `need` (its own buttons aside).
 // `need` = what the child taps (or must read) on that screen.
+// `wide` = more of the same on a laptop (css/laptop.css), where the whole view
+// must also fit: no page scroll, no inner scroll, nothing out of its card.
 const SCREENS = {
-  map:       { run: `switchView("adventure")`, need: "#startChallengeBtn, #miniGameBtn" },
+  map:       { run: `switchView("adventure")`, need: "#startChallengeBtn, #miniGameBtn", wide: ".island" },
+  quest:     { run: `switchView("adventure"); ${LONGEST_QUEST}`, need: "#startChallengeBtn, #miniGameBtn", wide: "#questText, #dialogBox, .progress-stack > div:last-child, #levelNumber" },
+  album:     { run: `state.animals = animals.map(a => a.id); state.animalFeeds = Object.fromEntries(animals.map(a => [a.id, 125])); switchView("album")`, need: ".topbar", wide: ".feed-btn, #albumGrid p" },
+  daily:     { run: `state.specialCosmetics = [...dailySpecialNames]; state.streak = { count: 2, last: new Date(Date.now() - 864e5).toISOString().slice(0, 10), days: [], freezeTokens: 1, longestStreak: 2 }; switchView("daily")`,
+               need: ".topbar", wide: "#dailyBtn, .floe-label, .daily-badge" },
+  parents:   { run: `Object.keys(state.topics).forEach((k, i) => state.topics[k] = { correct: 9, wrong: 3 + i, time: 0, fast: 0 }); parentGateVerified = true; switchView("parent")`,
+               need: ".topbar", wide: "#parent button, #saveBox, .stat-card, .topic-bar-row" },
   mission:   { run: mission, need: "#backToMapBtn, #problemText, .answer, #hintBtn" },
   longest:   { run: `${mission}; ${LONGEST}`, need: "#backToMapBtn, #problemText, .answer, #hintBtn" },
   hint:      { run: `${mission}; ${LONGEST}; $("hintBtn").click()`, need: "#backToMapBtn, #problemText, .answer, #hintText" },
@@ -121,7 +140,7 @@ const SCREENS = {
   townfull:  { run: `${town(ALL(8), ALL(10), ALL(5))}; ALL_FED; showTownTab("decor")`.replace("ALL_FED", "state.animalFeeds = Object.fromEntries(state.animals.map(i => [i, 12])); renderTown()"),
                need: townTaps, apart: TOWN, wide: "#luckyCatchEntryBtn, #schoolEntryBtn, .town-buy" },
   towncard:  { run: `${town([0, 1, 2], [], [])}; pickBuilding(5)`, need: ".town-card-close", wide: ".town-school" },
-  closet:    { run: `switchView("seal")`, need: "#customSeal" },
+  closet:    { run: `switchView("seal")`, need: "#customSeal", wide: ".tile-pick, [data-closet-act], .equipped-summary-chip" },
   catchfish: { run: game("startCatchFish"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn" },
   penguin:   { run: game("startFindPenguin"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn, .penguin-hud" },
   iceslide:  { run: game("startIceSlide"), need: "#closeMiniBtn, #slideLeft, #slideRight" },
@@ -152,16 +171,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Runs in the page.
 function inspect([need, clear, apart, wide]) {
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const laptop = wide && vw > vh && vw >= 1024 && vh >= 540;
   const bad = [], seen = [];
   const card = clear && document.querySelector(clear), c = card?.getBoundingClientRect();
   if (clear && !c?.height) bad.push(`${clear} not shown`);
   const say = document.querySelector(".explain-say");
   if (say?.offsetHeight && say.scrollHeight > say.clientHeight + 1) bad.push("words under the picture cut off");
-  const laptop = vw > vh && vw >= 960 && vh >= 540;
-  if (wide && laptop) {
-    need += ", " + wide;
-    if (document.documentElement.scrollHeight > vh + 1) bad.push(`page scrolls ${document.documentElement.scrollHeight - vh}px`);
-  }
   if (apart) {
     const things = [...document.querySelectorAll(apart)].map(el => {
       // Shadow and light are allowed to touch; the bench stands under the garland.
@@ -174,6 +189,24 @@ function inspect([need, clear, apart, wide]) {
       const x = Math.min(a.r, b.r) - Math.max(a.l, b.l), y = Math.min(a.b, b.b) - Math.max(a.t, b.t);
       if (x > 1 && y > 1 && !(a.name === "decor 2" && b.name === "decor 4")) bad.push(`${a.name} on ${b.name} ${Math.round(x)}x${Math.round(y)}`);
     }));
+  }
+  if (laptop) {
+    need += ", " + wide;
+    const page = document.documentElement, view = document.querySelector(".view.active");
+    if (page.scrollHeight > vh + 1) bad.push(`page scrolls by ${page.scrollHeight - vh}`);
+    for (const el of view.querySelectorAll("*")) {
+      const over = el.scrollHeight - el.clientHeight;
+      if (over > 1 && el.clientHeight && el.id !== "saveBox" && /auto|scroll/.test(getComputedStyle(el).overflowY))
+        bad.push(`${el.id || el.className} scrolls by ${over}`);
+    }
+    for (const box of view.querySelectorAll(".item-card, .stat-card, .parent-chart-area, .closet-detail, .path-sea, .seal-preview, .section-head")) {
+      const b = box.getBoundingClientRect();
+      for (const el of box.querySelectorAll("h2, h3, p, button, .feed-count, .tile-state, .floe-label, .topic-bar-row, .equipped-summary")) {
+        const r = el.getBoundingClientRect();
+        if (r.height && (r.bottom > b.bottom + 4 || r.top < b.top - 4 || r.right > b.right + 4 || r.left < b.left - 4))
+          bad.push(`${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" out of its card`);
+      }
+    }
   }
   for (const el of document.querySelectorAll(need)) {
     const r = el.getBoundingClientRect();
@@ -198,7 +231,11 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const report = {}, errors = new Set();
 const names = Object.keys(SCREENS).filter(n => !ONLY.length || ONLY.includes(n));
 
-for (const name of names) {
+// Two screens at a time, 24 pages: with more the browser falls behind and pages
+// are measured and photographed half drawn.
+const queue = [...names];
+const worker = async () => { while (queue.length) await checkScreen(queue.shift()); };
+async function checkScreen(name) {
   const shot = SCREENS[name], files = [];
   await Promise.all(SIZES.map(async ([w, h]) => {
     const size = `${w}x${h}`;
@@ -253,6 +290,7 @@ for (const name of names) {
     return `${w}x${h} ${r.bad.length ? "[" + r.bad.join("; ") + "]" : r.seen.length ? "ok" : "NOTHING FOUND"}`;
   }).join(" | "));
 }
+await Promise.all([worker(), worker()]);
 
 await browser.close();
 server.close();

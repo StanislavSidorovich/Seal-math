@@ -27,6 +27,7 @@ const ASSETS_TO_CACHE = [
   "./index.html",
   "./styles.css",
   "./styles-mobile.css",
+  "./css/laptop.css",
   "./js/core.js",
   "./js/strings.js",
   "./js/i18n.js",

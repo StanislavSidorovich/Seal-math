@@ -13,6 +13,7 @@ via Capacitor.
 | `styles.css` | Main stylesheet. |
 | `css/town.css` | The town, loaded after both stylesheets. |
 | `styles-mobile.css` | Loaded *after* styles.css — phone overrides win on source order. |
+| `css/laptop.css` | Loaded after both — one-screen layouts from 1024px wide, landscape. |
 | `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
 | `tests/` | Node test suite, no DOM. `npm test`. |
 | `scripts/build-www.mjs` | Assembles `www/` for Capacitor. |
@@ -223,10 +224,26 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   its canvas for a tall box. From 769px wide the map stands beside the quest
   panel and `.quest-scroll` scrolls so the two buttons stay in view. Header and
   tabs leave during a mission or mini-game up to 820px tall. After changing any
-  layout run `node scripts/fit-check.mjs`: ten sizes, every screen a child
+  layout run `node scripts/fit-check.mjs`: twelve sizes, every screen a child
   taps, fails when a control is off screen or covered. index.html has fallback
   `<style>` rules after both stylesheets, so overriding `.profile-*` needs a
   more specific selector.
+- **From 1024px wide, landscape, every main screen is one screen tall**
+  (`css/laptop.css`, windows from 540px high): Adventure, My Seal, Album, Daily,
+  Parents. Rows share the height with `minmax(0, 1fr)` and type is sized by
+  `vh`, so a longer text takes room from the pictures. Town, Rewards and all
+  smaller or upright screens are not touched there. What a laptop shows and a
+  phone does not (`.tile-pick`, `.closet-detail`, `.daily-pips`, `.streak-path`,
+  `.dash-empty`) is in the DOM everywhere and hidden at the top of that file.
+  `fit-check` fails if one of these screens scrolls or a text leaves its card.
+- **My Seal on a laptop is a grid of tiles and one panel**: a tap picks
+  (`_closetPick`), the panel says what the thing is and holds its only action.
+  Buying stays in Rewards. Wearing goes through `toggleEquip()` on every screen.
+- **The seven-day path promises what is really paid** (`streakWeek()` in
+  `js/rewards.js`): the bonus counts the streak *before* today, a badge is shown
+  only while it is not yet won, each day's treasure comes from its date. Change
+  the payout in `completeMission()` or `updateStreak()` and change it there too;
+  `tests/daily-path.test.js` compares the two.
 - **Equipment slots are body zones, not item types.** `state.equipped` is keyed
   by `EQUIP_ZONES` (`head` / `face` / `neck` / `back` / `pet`), so a hat,
   goggles, a scarf, a cape and a pet are all worn at once and only genuine
