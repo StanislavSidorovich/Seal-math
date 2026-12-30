@@ -35,7 +35,9 @@ some topic-aware distractors, friends shown in the town).
    fixes, recorded sounds, landscape layout, seal motion, Fish Bay scene: **done
    and live 30 Dec**, calm music, picture explanations of mistakes, laptop
    screens, the new town and new costumes too (cache v24), also at
-   seal.simexio.com. In progress: end of the mini-games; then rewards. Together they ship as **2.7**, to Google Play as well.
+   seal.simexio.com. **2.7 (20)**: live on
+   the web (cache v26), sent to Google Play for review 30 Dec 2026. The rewards
+   rework is next, as **2.8**.
 5. **3.0** is what waits for Sabrina: hands-on Fish Bay missions 3-5 and Whale
    Coast, plus narration.
 6. Idea, not approved: one entrance for this game and Seal Island (HUB.md 12).

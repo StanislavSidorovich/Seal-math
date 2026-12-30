@@ -340,8 +340,9 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 ## Current state
 
 **v2.7** (`versionCode 20`, `CACHE_VERSION v26`, `manifest.json` 2.7) —
-prepared 30 Dec 2026, **AAB not built or uploaded yet**. It ships to Play
-instead of 2.6, which was never uploaded. Since 2.5: the 13 playtest fixes,
+AAB uploaded and **sent to Google for review 30 Dec 2026** (open testing, with
+the new listing; it publishes itself once approved). It ships instead of 2.6,
+which was never uploaded. Since 2.5: the 13 playtest fixes,
 new art for friends, islands, map and town, the 12 seal items redrawn, a
 picture that explains a mistake, recorded sounds and calm music with a switch,
 landscape and laptop layouts without scrolling. The rewards rework is not in
@@ -349,7 +350,7 @@ it. The Fish Bay prototype ships switched off and is not mentioned in the
 store. Store texts and the AAB walkthrough: `fixes/release-2.7/` in the main
 checkout (gitignored). Current plan and queue: [HUB.md](HUB.md).
 
-What is live on Google Play is still 2.5:
+Until Google approves it, Google Play still shows 2.5:
 
 **v2.5** (`versionCode 18`, `CACHE_VERSION v15`, `manifest.json` 2.5). In
 **open testing** on Google Play. **2.5 (18)** AAB + the 2026-09 screenshot
