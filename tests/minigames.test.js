@@ -59,7 +59,11 @@ const PLAY = {
   catchfish: g => g.added.filter(el => el.className === "mini-target").forEach(f => f.on.click()),
   penguin: g => g.added.filter(el => el.className === "iceberg-btn").slice(-5).forEach(b => b.disabled || b.on.click()),
   slide: g => g.anims.splice(0).forEach(a => a.onfinish?.()),
-  snowball: g => g.anims.splice(0).forEach(a => a.onfinish?.()),
+  // One ball lands at a time, so others are still in the air behind it.
+  snowball: g => {
+    if (g.waiting.some(w => w && w.cb.name === "spawnBall")) return;
+    let a; while ((a = g.anims.shift()) && !a.onfinish); a?.onfinish();
+  },
   pairs: g => {
     const cards = g.added.filter(el => el.className === "pairs-card");
     for (const a of cards) {
