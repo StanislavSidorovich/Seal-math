@@ -284,7 +284,7 @@
       <section class="view" id="seal">
         <div class="seal-room">
           <div class="seal-preview">
-            <svg class="seal-svg seal-avatar excited" id="customSeal" viewBox="0 0 260 220" aria-label="Customized Sausage" data-i18n-aria="customSealName"><use href="#sausage-body"/><g class="seal-overlays" id="customSealOverlays"></g></svg>
+            <svg class="seal-svg seal-avatar idle" id="customSeal" viewBox="0 0 260 220" aria-label="Customized Sausage" data-i18n-aria="customSealName"><use href="#sausage-body"/><g class="seal-overlays" id="customSealOverlays"></g></svg>
             <div class="equipped-list" id="equippedList"></div>
           </div>
           <div>
@@ -688,6 +688,28 @@
     <symbol id="sausage-body-v2" viewBox="0 0 260 220">
       <use href="#sausage-body-v2-art" width="1254" height="1254"
            transform="translate(-18.05,-26.14) scale(0.2166)"/>
+    </symbol>
+
+    <!-- The same v2 art in two halves for the live seal (js/seal.js): the head
+         turns about (79.6, 62.3), the centre of the circle the cut follows. The
+         torso reaches 1.2 units under the head so no light shows in the cut. -->
+    <clipPath id="seal-cut-head">
+      <circle cx="79.6" cy="62.3" r="43"/>
+      <path d="M-20-20H300V76.6H-20ZM-20 70H40.2V100H-20Z"/>
+    </clipPath>
+    <clipPath id="seal-cut-torso">
+      <path d="M300 76.6H118.9A41.8 41.8 0 0 1 40.3 76.6L40.2 100H-20V240H300Z"/>
+    </clipPath>
+    <symbol id="sausage-head" viewBox="0 0 260 220">
+      <g clip-path="url(#seal-cut-head)"><use href="#sausage-body-v2"/></g>
+    </symbol>
+    <symbol id="sausage-torso" viewBox="0 0 260 220">
+      <g clip-path="url(#seal-cut-torso)"><use href="#sausage-body-v2"/></g>
+    </symbol>
+    <symbol id="sausage-lids" viewBox="0 0 260 220">
+      <ellipse cx="52.6" cy="48.4" rx="8.6" ry="9.2" fill="#eef4f8"/>
+      <ellipse cx="94.6" cy="53" rx="9.6" ry="9.6" fill="#eef4f8"/>
+      <path d="M45.4 49.6Q52.4 56 59.4 51.2M86.6 54.4Q94 61 102.4 55.4" fill="none" stroke="#3a2e28" stroke-width="1.9" stroke-linecap="round"/>
     </symbol>
 
     <!-- ═══════════════════════════════════════════════════

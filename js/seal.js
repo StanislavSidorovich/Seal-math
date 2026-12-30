@@ -2,17 +2,25 @@
 // either version of the seal.
 
 // ── Sausage blink timer ───────────────────────────────────────
+// The lids are part of the live seal (see liveSealMarkup). One timer blinks
+// every copy that is on the page; now and then he blinks twice.
+const BLINK_MS = 130;
 function startBlinkTimer() {
+  const shut = on => document.querySelectorAll(".seal-lids")
+    .forEach(el => el.classList.toggle("shut", on));
+  const once = () => { shut(true); setTimeout(() => shut(false), BLINK_MS); };
   const blink = () => {
-    const sealEl = document.querySelector(".seal-svg-wrap");
-    if (sealEl) {
-      sealEl.classList.add("seal-blinking");
-      setTimeout(() => sealEl.classList.remove("seal-blinking"), 200);
+    if (!document.hidden && !prefersLessMotion()) {
+      once();
+      if (Math.random() < .25) setTimeout(once, BLINK_MS * 2.5);
     }
-    // blink every 3–7 seconds
-    setTimeout(blink, 3000 + Math.random() * 4000);
+    setTimeout(blink, 2600 + Math.random() * 3600);
   };
-  setTimeout(blink, 2000 + Math.random() * 3000);
+  setTimeout(blink, 1500 + Math.random() * 2000);
+}
+
+function prefersLessMotion() {
+  return !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 }
 
 // ── Seal reaction poses ───────────────────────────────────────
@@ -27,6 +35,9 @@ function sealPose(pose) {
 }
 
 // ─── Seal reactions ───────────────────────────────────────────────────────────
+// One timer per seal: with a loose setTimeout an earlier reaction ended a later
+// one halfway, and the seal snapped back to rest.
+const _reactTimers = {};
 function react(type) {
   ["heroSeal","missionSeal","customSeal"].forEach(id => {
     const el = $(id);
@@ -34,7 +45,8 @@ function react(type) {
     el.classList.remove("happy","sad","excited","victory","swim","surprised","thinking","wriggle");
     void el.offsetWidth;
     el.classList.add(type);
-    setTimeout(() => {
+    clearTimeout(_reactTimers[id]);
+    _reactTimers[id] = setTimeout(() => {
       el.classList.remove(type);
       el.classList.add(id === "missionSeal" ? "swim" : "idle");
     }, type === "victory" ? 1800 : 1100);
@@ -140,12 +152,16 @@ const SEAL_RIG = {
 // `authored` names the seal the art was drawn against, and defaults to "v1"
 // because everything from the original shop was. New art is drawn for the seal
 // that actually ships, so it says "v2" and needs neither a retarget nor a `k`.
+//
+// `rides:"head"` puts the part in the live seal's head group, so it turns with
+// the head. Head and eyes parts always do; at the neck, what is wound around it
+// (scarf, bow tie) does and what hangs down the back (capes) does not.
 const OVERLAY_PARTS = {
   "costume-telnyashka":    { anchor:"body", z:  5, authored:"v2" },
   "costume-superhero":     { anchor:"neck", z: 10 },
   "costume-guardiancape":  { anchor:"neck", z: 10 },
-  "accessory-scarf":       { anchor:"neck", z: 20 },
-  "accessory-bowtie":      { anchor:"neck", z: 20 },
+  "accessory-scarf":       { anchor:"neck", z: 20, rides:"head" },
+  "accessory-bowtie":      { anchor:"neck", z: 20, rides:"head" },
   "costume-pirate":        { anchor:"head", z: 30, k: 1.3 },
   "costume-king":          { anchor:"head", z: 30, k: 1.3 },
   "costume-wizard":        { anchor:"head", z: 30, k: 1.3 },
@@ -167,6 +183,43 @@ function setSealArt(version) {
   sealArtVersion = SEAL_RIG[version] ? version : "v1";
   const ref = $("sealArtRef");
   if (ref) ref.setAttribute("href", "#sausage-body-" + sealArtVersion);
+  if (sealArtVersion === "v2") LIVE_SEALS.forEach(bringToLife);
+}
+
+// ─── The live seal ───────────────────────────────────────────────────────────
+// The three big seals are drawn as two halves of the same art, #sausage-torso
+// and #sausage-head (index.html), so the head can turn. The cut runs along a
+// circle and the head turns about that circle's centre (.seal-head in
+// styles.css), so the cut slides along itself and never opens. v1 has no neck
+// to cut at and stays one still picture.
+const LIVE_SEALS = ["heroSeal", "missionSeal", "customSeal"];
+
+// Two stacked <svg> elements, not two groups of one: a browser moves a whole
+// element as a ready picture but redraws a moving group on every frame.
+const LIVE_SEAL_MARKUP = `<div class="seal-live" aria-hidden="true">
+  <svg class="seal-torso" viewBox="0 0 260 220"><use href="#sausage-torso"/><g class="seal-wear-torso"></g></svg>
+  <svg class="seal-head" viewBox="0 0 260 220"><use href="#sausage-head"/>
+    <g class="seal-lids"><use href="#sausage-lids"/></g><g class="seal-wear-head"></g></svg>
+</div>`;
+
+// The plain <svg> of index.html becomes a <div> with the same id, classes and
+// label, so reactions and page styles find it as before.
+function bringToLife(id) {
+  const svg = $(id);
+  const wear = $(id + "Overlays");
+  if (!svg?.replaceWith || !wear || svg.querySelector(".seal-live") || svg.tagName === "DIV") return;
+  const box = document.createElement("div");
+  for (const { name, value } of [...svg.attributes]) if (name !== "viewBox") box.setAttribute(name, value);
+  if (svg.hasAttribute("aria-label")) box.setAttribute("role", "img");
+  box.classList.add("seal-box");
+  box.innerHTML = LIVE_SEAL_MARKUP + `<svg hidden></svg>`;
+  svg.replaceWith(box);
+  box.lastElementChild.appendChild(wear);
+}
+
+function ridesHead(symbol) {
+  const part = OVERLAY_PARTS[symbol];
+  return part.rides === "head" || part.anchor === "head" || part.anchor === "eyes";
 }
 
 // Similarity transform taking a part from the pose it was drawn for (v1) to
@@ -312,19 +365,28 @@ function overlayFitsSeal(symbol) {
   return !!rig[part.anchor] && !!(SEAL_RIG[part.authored || "v1"] || {})[part.anchor];
 }
 
+function fillWear(group, parts) {
+  group.textContent = "";
+  parts.forEach(sym => {
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#" + sym);
+    const t = overlayTransform(sym);
+    if (t) use.setAttribute("transform", t);
+    group.appendChild(use);
+  });
+}
+
 function applySealLook() {
   const parts = equippedOverlayParts();
-
-  ["heroSeal","missionSeal","customSeal","travelSeal"].forEach(prefix => {
+  [...LIVE_SEALS, "travelSeal"].forEach(prefix => {
     const group = $(prefix + "Overlays");
     if (!group) return;
-    group.textContent = "";
-    parts.forEach(sym => {
-      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-      use.setAttribute("href", "#" + sym);
-      const t = overlayTransform(sym);
-      if (t) use.setAttribute("transform", t);
-      group.appendChild(use);
-    });
+    // Always the full outfit: Fish Bay copies it from the mission seal. On a
+    // live seal this group is hidden and the two below are what is seen.
+    fillWear(group, parts);
+    const live = $(prefix)?.querySelector?.(".seal-live");
+    if (!live) return;
+    fillWear(live.querySelector(".seal-wear-torso"), parts.filter(p => !ridesHead(p)));
+    fillWear(live.querySelector(".seal-wear-head"),  parts.filter(ridesHead));
   });
 }
