@@ -28,6 +28,7 @@ const FILES = [
   "styles.css",
   "styles-mobile.css",
   "css/laptop.css",
+  "js/move.js",
   "js/core.js",
   "js/strings.js",
   "js/i18n.js",
