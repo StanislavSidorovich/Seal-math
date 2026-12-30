@@ -18,7 +18,7 @@ prototype, queue; in Russian) and
 since 2.5: phase 0 is done, nothing in phases 1-5 is finished (partly there:
 some topic-aware distractors, friends shown in the town).
 
-**Proposed new order, waiting for the owner's OK:**
+**New order, approved by the owner on 30 Dec 2026:**
 
 1. **2.6 bug release** (Sonnet): HUB.md section 2.
 2. **Phase 3 prototype first, in 2D**, on **Fish Bay**: carrying and borrowing
@@ -113,9 +113,9 @@ thinnest part today: the child gets "Ответ: 4" plus one generic hint line.
 ## Phase 3 — maths inside the action (Opus, high: new mechanic)
 
 Prototype on **one island** first, give it to Sabrina, and only then roll out.
-Proposed island: **Fish Bay**, design in HUB.md section 5 (30 Dec 2026).
+Approved island: **Fish Bay**, design in HUB.md section 5 (30 Dec 2026).
 
-- [ ] *(proposed: only after the 2D prototype succeeds)* **Port the Seal
+- [ ] *(only after the 2D prototype succeeds)* **Port the Seal
       Hospital seal + penguin** (procedural Three.js,
       `15. threejs/js/seal.js`, toon material + back-face outline). Same owner,
       so there is no licensing question. Three.js r128 is vendored (~600 KB), fine for
