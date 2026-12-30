@@ -687,7 +687,9 @@ function closeLuckyCatch() {
 
 function finishMiniGame(caught, type) {
   if ($("miniGame").hidden) return;
-  if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
+  // The round is over: nothing it still has pending may draw on the result card
+  // (Catch Fish places its fish a frame after it starts).
+  stopMiniGame();
   state.miniGamesPlayed++;
   state.coins += Math.min(caught, 5);
   if (caught >= 5) {
