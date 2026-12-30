@@ -44,6 +44,7 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 | `scenes.js` | `ISLAND_SCENES`, the eight mission scenes |
 | `map.js` | World map, island icons, quest panel |
 | `mission-scene.js` | Placing the scene, the seal's trip to the friend, trail, storm, fish |
+| `explain.js` | The picture after a mistake: problem → model → steps, the return queue, the screen (`css/explain.css`) |
 | `mission.js` | A mission from start to win |
 | `rewards.js` | Win window, achievements, daily challenge, streak |
 | `town.js`, `album.js`, `shop.js`, `school.js` | One screen each; `shop.js` also has the closet, `town.js` the decorations |
@@ -265,6 +266,21 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   permanent empty "Тело: свободно" slot the child can never fill. Whoever
   redraws the shirt should draw it *for v2* (`authored:"v2"`, no `k`) and give
   it the outline a garment needs before re-listing it.
+- **After a mistake a picture explains** (`js/explain.js`). First miss: a still
+  picture that must not hold the answer. Second: the same picture in 2–4 steps,
+  «Понятно» on the last one, which no timer closes. It covers the *scene* and
+  takes the place of the used answers, never something to tap. A plan is plain
+  data (`{ hint, steps }`, items in 320×160 units; the same `id` in two steps
+  makes the item travel), and in the last step the `v` of the `ans:true` items
+  add up to the answer: `tests/explain.test.js` holds every topic to that.
+- **A new form of problem needs a model.** `modelOf()` reads the text, or
+  `about` (template number and numbers) for word, two-step, logic and fraction
+  comparing, and works the answer out again. Reorder a template and you must
+  reorder `STORIES` / `STORIES2`. No model or another answer means no picture:
+  the old text reveal and the smart hint card come instead.
+- **`state.comeBack`** (at most 3): a problem missed twice returns two or three
+  questions later and once in the next mission, in place of a question, never on
+  top. Tables return as they were, the rest with other numbers of the same kind.
 - **Every delayed step inside a mission goes through `missionStep(fn, ms)`**,
   never a bare `setTimeout`. Leaving calls `cancelMissionStep()` (via
   `leaveMissionScreen()`), and the step waits while the "leave?" dialog or

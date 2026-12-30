@@ -31,6 +31,7 @@ function backToOpenIsland() {
 function leaveMissionScreen() {
   cancelMissionStep();
   closeSmartHint();
+  Explain.hide();
   trip.active = false;
   window.FishBay?.hide();
   backToOpenIsland();
@@ -115,6 +116,7 @@ function startMission(daily, resumeTrip = null) {
     if (kept) trip.held = kept;   // another mission first: keep it for later
     window.FishBay?.prepareTrip(trip);
     _missionNews = [];
+    Explain.newMission();
   }
   delete trip.fromBay;
   // What this mission has really paid out; the win window shows exactly this.
@@ -165,12 +167,13 @@ function startMission(daily, resumeTrip = null) {
 }
 
 function makeProblem() {
+  Explain.hide();
   if (window.FishBay?.show()) return;
   const world   = worlds[trip.world];
-  const topic   = chooseTopic(world.topics);
   const details = md(trip.mission) || md(0);
   const wName   = t(`world${world.id}`) || world.name;
-  currentProblem = generateProblem(topic);
+  // What was missed twice comes back in the place of an ordinary question.
+  currentProblem = Explain.comeBack() || generateProblem(chooseTopic(world.topics));
   currentProblem.started = Date.now();
   // P18: the eyebrow used to read "<island> - <mission>", and the strip
   // immediately below it repeats "Mission N: <mission>". On a 360px phone
@@ -178,7 +181,7 @@ function makeProblem() {
   // of height, so the eyebrow now carries only what the strip does not: the
   // island.
   $("topicLabel").innerHTML    = currentLang === "learn"
-    ? `${wName}<span class="learn-ru">${topicLabelRu(topic)}</span>`
+    ? `${wName}<span class="learn-ru">${topicLabelRu(currentProblem.topic)}</span>`
     : wName;
   $("missionTitle").textContent  = trip.daily ? t("dailyRescue") : `${t("missionOf")} ${trip.mission+1}: ${details.title}`;
   if (trip.mission === 4) {
@@ -236,7 +239,7 @@ function answer(value, btn) {
       btn.disabled = true;
       btn.classList.add("wrong");
     }
-    showRetryNudge();
+    showRetryNudge(trip.proto ? "" : Explain.hint(currentProblem, value));
     react("thinking");
     playSound("wrong");
     speak("wrong");
@@ -244,6 +247,7 @@ function answer(value, btn) {
   }
   currentProblem.done = true;
   hideRetryNudge();
+  Explain.hide();
 
   const topic   = currentProblem.topic;
   const elapsed = Math.max(1, Math.floor((Date.now() - currentProblem.started) / 1000));
@@ -297,9 +301,13 @@ function answer(value, btn) {
     speak("wrong");
     announceResult(false, currentProblem.answer, currentProblem.topic);
     if (!trip.proto) {   // the prototype shows the solution on its own objects
-      showCorrectReveal(currentProblem);
-      maybeShowSmartHint(topic);   // S5: smart hint after 2+ mistakes
-      showContinueButton();
+      Explain.missed(currentProblem);
+      // The words alone are for a problem the pictures do not know.
+      if (!Explain.solve(currentProblem, value, makeProblem)) {
+        showCorrectReveal(currentProblem);
+        maybeShowSmartHint(topic);   // S5: smart hint after 2+ mistakes
+        showContinueButton();
+      }
     }
   }
 
@@ -316,10 +324,10 @@ function answer(value, btn) {
 
 // P7: soft nudge shown after the first wrong tap — encourages a retry
 // without revealing the answer or penalizing stats yet.
-function showRetryNudge() {
+function showRetryNudge(line) {
   const el = $("retryNudge");
   if (!el) return;
-  el.textContent = `🤔 ${t("tryAgainNudge")}`;
+  el.textContent = `🤔 ${line || t("tryAgainNudge")}`;
   el.hidden = false;
 }
 function hideRetryNudge() {

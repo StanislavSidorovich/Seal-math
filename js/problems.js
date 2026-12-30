@@ -85,7 +85,8 @@ function generateWordProblem(level) {
   }
 
   const prob = tpl.make(a, b, char, isRu);
-  return { topic:"word", text:prob.text, answer:prob.answer, hint:prob.hint };
+  return { topic:"word", text:prob.text, answer:prob.answer, hint:prob.hint,
+    about:{ tpl:wordTemplates.indexOf(tpl), op:tpl.op, nums:[a, b] } };
 }
 
 function chooseTopic(topics) {
@@ -132,6 +133,7 @@ function difficultyBoost(topic) {
 function generateProblem(topic) {
   const boost = difficultyBoost(topic);
   let a, b, x, answer, text, hint;
+  let about;   // what the numbers mean, where the text alone does not tell (js/explain.js)
   const rand = max => Math.floor(Math.random() * Math.max(1, max)) + 1;
   const isRu = currentLang === "ru";
 
@@ -196,28 +198,28 @@ function generateProblem(topic) {
           const max   = Math.max(...vals);
           return isRu
             ? { text:`У Пипа ${ruN(vals[0],"fish")}. У Нори ${ruN(vals[1],"fish")}. У Пебл ${ruN(vals[2],"fish")}. Сколько рыбок у того, у кого их больше всех?`,
-                answer:max, hint:"Сравни все три числа и найди самое большое." }
+                answer:max, about:{ op:"max", nums:vals }, hint:"Сравни все три числа и найди самое большое." }
             : { text:`${chars[0]} has ${vals[0]} fish. ${chars[1]} has ${vals[1]} fish. ${chars[2]} has ${vals[2]} fish. What is the largest number of fish anyone has?`,
-                answer:max, hint:"Compare all three numbers and find the biggest." };
+                answer:max, about:{ op:"max", nums:vals }, hint:"Compare all three numbers and find the biggest." };
         },
         // simple puffin logic (original, keep variety)
         () => {
           const a=rand(8), b=rand(8);
           return isRu
-            ? { text:`Один тупик принёс ${ruN(a,"fishAcc")}, другой — ${ruN(b,"fishAcc")}. Потом они нашли ещё 2. Сколько всего рыбок?`, answer:a+b+2, hint:"Сложи все три группы рыб." }
-            : { text:`Two puffins bring ${a} fish and ${b} fish, then find 2 more. Total?`, answer:a+b+2, hint:"Add all three groups of fish." };
+            ? { text:`Один тупик принёс ${ruN(a,"fishAcc")}, другой — ${ruN(b,"fishAcc")}. Потом они нашли ещё 2. Сколько всего рыбок?`, answer:a+b+2, about:{ op:"add3", nums:[a,b,2] }, hint:"Сложи все три группы рыб." }
+            : { text:`Two puffins bring ${a} fish and ${b} fish, then find 2 more. Total?`, answer:a+b+2, about:{ op:"add3", nums:[a,b,2] }, hint:"Add all three groups of fish." };
         },
         // ordering / median
         () => {
           const a=rand(20)+5, b=rand(20)+5, c=rand(20)+5;
           const sorted=[a,b,c].sort((x,y)=>x-y);
           return isRu
-            ? { text:`У Сосиски ${ruN(a,"fish")}, у Пипа ${ruN(b,"fish")}, у Нори ${ruN(c,"fish")}. Какое из этих чисел посередине?`, answer:sorted[1], hint:"Расставь числа по порядку и найди то, что в середине." }
-            : { text:`Sausage has ${a} fish, Pip has ${b}, Nori has ${c}. What is the middle (median) amount?`, answer:sorted[1], hint:"Put the numbers in order and find the middle one." };
+            ? { text:`У Сосиски ${ruN(a,"fish")}, у Пипа ${ruN(b,"fish")}, у Нори ${ruN(c,"fish")}. Какое из этих чисел посередине?`, answer:sorted[1], about:{ op:"median", nums:[a,b,c] }, hint:"Расставь числа по порядку и найди то, что в середине." }
+            : { text:`Sausage has ${a} fish, Pip has ${b}, Nori has ${c}. What is the middle (median) amount?`, answer:sorted[1], about:{ op:"median", nums:[a,b,c] }, hint:"Put the numbers in order and find the middle one." };
         },
       ];
       const lf = logicForms[Math.floor(Math.random()*logicForms.length)]();
-      text=lf.text; answer=lf.answer; hint=lf.hint; break;
+      text=lf.text; answer=lf.answer; hint=lf.hint; about=lf.about; break;
     }
 
     // P1 FIXED equations — each form stores its own answer, no string inspection
@@ -306,7 +308,7 @@ function generateProblem(topic) {
 
     default: return generateProblem("add20");
   }
-  return { topic, text, answer, hint };
+  return { topic, text, answer, hint, ...(about && { about }) };
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -373,17 +375,19 @@ function generateTwoStep() {
   // detect multiply template by index
   const idx = twoStepTemplates.indexOf(tpl);
   const isRu = currentLang === "ru";
-  let prob;
+  let prob, nums = [a, b, c];
   if (idx === 6 || idx === 7) {
+    nums = [mulA, mulB, mulC];
     prob = tpl(mulA, mulB, mulC, char, isRu);
   } else if (idx === 8) {
     const addA=rand(15)+3, addB=rand(12)+2, mult=rand(3)+2;
+    nums = [addA, addB, mult];
     prob = tpl(addA, addB, mult, char, isRu);
   } else {
     prob = tpl(a, b, c, char, isRu);
   }
 
-  return { topic:"twoStep", text:prob.text, answer:prob.answer, hint:prob.hint };
+  return { topic:"twoStep", text:prob.text, answer:prob.answer, hint:prob.hint, about:{ tpl:idx, nums } };
 }
 
 // ── Advanced equations ────────────────────────────────────────
@@ -464,6 +468,7 @@ function generateFracCompare() {
       ? `Какая дробь больше: ${aStr} или ${bStr}? Если они равны, нажми «Поровну».`
       : `Which is larger: ${aStr} or ${bStr}? If they are equal, tap “Equal”.`,
     answer:p.answer,
+    about:{ nums:[an, ad, bn, bd] },
     hint: isRu ? p.hintRu : p.hint,
     optionLabels: isRu ? {0:"Поровну",1:aStr,2:bStr} : {0:"Equal",1:aStr,2:bStr}
   };

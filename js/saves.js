@@ -337,6 +337,7 @@ function defaultState() {
     miniGamesPlayed:0, rareTreasures:0, visitors:[], specialCosmetics:[],
     dialogueHistory:{}, dailySpecial:"", doubleRewardsUntil:0, mysteryVisits:0, animalFeeds:{},
     onboarded: false, tourDone: false, gameVersion: GAME_VERSION, guardianCrowned:false,
+    comeBack: [],   // problems missed twice, see js/explain.js
     activeTrip: null
   };
 }
