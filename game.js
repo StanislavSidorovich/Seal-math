@@ -381,12 +381,13 @@ const dailyNarrativesRu = [
 // problems. Nominative form is used as a sentence subject; genitive is
 // used after "у" (possessive "X has..."), matching the declension style
 // already established for these characters elsewhere in the game (e.g.
-// "у Колбаски", "у Пипа", "у Нори" in the logic topic). Names that read
+// "у Сосиски", "у Пипа", "у Нори" in the logic topic). Names that read
 // as foreign loanwords in Russian (Nori, Bluebell, Pebble, Nova) stay
 // indeclinable, same as already done for Nori/Pebble; native-sounding
-// names (Колбаска, Пип, Миска, Тамбл) take regular Russian declension.
+// names (Сосиска, Пип, Миска, Тамбл) take regular Russian declension. The
+// hero is a boy seal (Тюлень), so verbs about Сосиска are masculine.
 const NAME_RU = {
-  Sausage:          { nom:"Колбаска",      gen:"Колбаски" },
+  Sausage:          { nom:"Сосиска",       gen:"Сосиски" },
   Pip:              { nom:"Пип",           gen:"Пипа" },
   Nori:             { nom:"Нори",          gen:"Нори" },
   Bluebell:         { nom:"Блюбелл",       gen:"Блюбелл" },
@@ -395,7 +396,35 @@ const NAME_RU = {
   Miska:            { nom:"Миска",         gen:"Миски" },
   Nova:             { nom:"Нова",          gen:"Нова" },
   Tumble:           { nom:"Тамбл",         gen:"Тамбла" },
+  Wally:            { nom:"Уолли",         gen:"Уолли" },
+  Frost:            { nom:"Фрост",         gen:"Фроста" },
+  Octo:             { nom:"Окто",          gen:"Окто" },
 };
+// The name to show for a friend or character in the current language.
+function charName(name) {
+  return currentLang === "ru" && NAME_RU[name] ? NAME_RU[name].nom : name;
+}
+
+// Russian noun forms: after 1, after 2–4, after 5+.
+const RU_NOUNS = {
+  fish:["рыбка","рыбки","рыбок"], fishAcc:["рыбку","рыбки","рыбок"],
+  coin:["монета","монеты","монет"], star:["звезда","звезды","звёзд"],
+  penguin:["пингвин","пингвина","пингвинов"], snowball:["снежок","снежка","снежков"],
+  seal:["тюлень","тюленя","тюленей"], box:["ящик","ящика","ящиков"],
+  treasure:["сокровище","сокровища","сокровищ"], candle:["свеча","свечи","свечей"],
+  time:["раз","раза","раз"], basket:["корзина","корзины","корзин"],
+  boat:["лодка","лодки","лодок"], day:["день","дня","дней"],
+  treat:["снежное угощение","снежных угощения","снежных угощений"],
+  goldAcc:["золотую монету","золотые монеты","золотых монет"],
+  stone:["камень","камня","камней"], piece:["штуку","штуки","штук"],
+};
+function ruForm(n, forms) {
+  const mod10 = n % 10, mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return forms[0];
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return forms[1];
+  return forms[2];
+}
+function ruN(n, noun) { return `${n} ${ruForm(n, RU_NOUNS[noun])}`; }
 function ruCh(ch, grammaticalCase) {
   const forms = NAME_RU[ch];
   return forms ? forms[grammaticalCase] : ch;
@@ -434,61 +463,61 @@ function questionsLeftLabel(n) {
 const wordTemplates = [
   // Addition
   { op:"add", make:(a,b,ch,isRu) => isRu
-      ? { text:`У Колбаски было ${a} рыбок, а у ${ruCh(ch,"gen")} было ${b}. Сколько рыбок всего?`, answer:a+b, hint:"Слово «вместе» значит сложить." }
+      ? { text:`Сосиска поймал ${ruN(a,"fishAcc")}, а ${ruCh(ch,"nom")} — ${ruN(b,"fishAcc")}. Сколько рыбок всего?`, answer:a+b, hint:"Слово «вместе» значит сложить." }
       : { text:`Sausage caught ${a} fish and ${ch} caught ${b}. How many fish together?`, answer:a+b, hint:"Together means add." } },
   { op:"add", make:(a,b,ch,isRu) => isRu
-      ? { text:`На одной льдине ${a} пингвинов, а на другой ${b}. Сколько пингвинов всего?`, answer:a+b, hint:"Сосчитай обе группы вместе." }
+      ? { text:`На одной льдине ${ruN(a,"penguin")}, а на другой — ${ruN(b,"penguin")}. Сколько пингвинов всего?`, answer:a+b, hint:"Сосчитай обе группы вместе." }
       : { text:`There are ${a} penguins on one iceberg and ${b} on another. How many penguins in total?`, answer:a+b, hint:"Count both groups together." } },
   { op:"add", make:(a,b,ch,isRu) => isRu
-      ? { text:`У ${ruCh(ch,"gen")} было ${a} снежков на левом холме и ${b} на правом. Сколько снежков всего?`, answer:a+b, hint:"Сложи обе группы." }
+      ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"snowball")} на левом холме и ${ruN(b,"snowball")} на правом. Сколько снежков всего?`, answer:a+b, hint:"Сложи обе группы." }
       : { text:`${ch} found ${a} snowballs on the left hill and ${b} on the right hill. How many altogether?`, answer:a+b, hint:"Add the two groups." } },
   { op:"add", make:(a,b,ch,isRu) => isRu
-      ? { text:`В воде плавает ${a} тюленей, и ещё ${b} прыгают в воду. Сколько тюленей в воде теперь?`, answer:a+b, hint:"Прибавь тех, кто прыгнул в воду." }
+      ? { text:`В воде ${ruN(a,"seal")}, а на льду — ${ruN(b,"seal")}. Тюлени со льда тоже прыгают в воду. Сколько тюленей теперь в воде?`, answer:a+b, hint:"Прибавь тех, кто прыгнул в воду." }
       : { text:`${a} seals are swimming and ${b} more jump in. How many seals are in the water now?`, answer:a+b, hint:"Add the ones that jumped in." } },
   { op:"add", make:(a,b,ch,isRu) => isRu
-      ? { text:`На лодке ${a} ящиков, и ещё ${b} грузят у пристани. Сколько ящиков теперь на лодке?`, answer:a+b, hint:"Прибавь новые ящики к старым." }
+      ? { text:`На лодке ${ruN(a,"box")}, а на пристани — ещё ${ruN(b,"box")}. Их тоже грузят на лодку. Сколько ящиков теперь на лодке?`, answer:a+b, hint:"Прибавь новые ящики к старым." }
       : { text:`The boat carries ${a} crates and picks up ${b} more at the dock. How many crates on board?`, answer:a+b, hint:"Add the new crates to the old ones." } },
   { op:"add", make:(a,b,ch,isRu) => isRu
-      ? { text:`В понедельник нашли ${a} сокровищ, а во вторник ${b}. Сколько сокровищ нашли всего?`, answer:a+b, hint:"Сложи количество за оба дня." }
+      ? { text:`В понедельник нашли ${ruN(a,"treasure")}, а во вторник — ${ruN(b,"treasure")}. Сколько сокровищ нашли всего?`, answer:a+b, hint:"Сложи количество за оба дня." }
       : { text:`${a} treasures were found on Monday and ${b} on Tuesday. How many treasures found in total?`, answer:a+b, hint:"Add both days' totals." } },
   // Subtraction
   { op:"sub", make:(a,b,ch,isRu) => isRu
-      ? { text:`У ${ruCh(ch,"gen")} было ${a} рыбок, и ${b} из них достались друзьям. Сколько рыбок осталось у ${ruCh(ch,"gen")}?`, answer:a-b, hint:"Поделиться значит отнять." }
+      ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"fish")}. Из них друзьям досталось ${b}. Сколько рыбок осталось у ${ruCh(ch,"gen")}?`, answer:a-b, hint:"Поделиться значит отнять." }
       : { text:`${ch} had ${a} fish but shared ${b} with friends. How many fish does ${ch} have left?`, answer:a-b, hint:"Sharing means taking away." } },
   { op:"sub", make:(a,b,ch,isRu) => isRu
-      ? { text:`На льду было ${a} пингвинов. ${b} из них нырнули в океан. Сколько пингвинов осталось на льду?`, answer:a-b, hint:"Отними тех, кто нырнул." }
+      ? { text:`На льду ${ruN(a,"penguin")}. Из них в океан нырнуло ${b}. Сколько пингвинов осталось на льду?`, answer:a-b, hint:"Отними тех, кто нырнул." }
       : { text:`There were ${a} penguins on the ice. ${b} dived into the ocean. How many are left on the ice?`, answer:a-b, hint:"Subtract the ones that dived away." } },
   { op:"sub", make:(a,b,ch,isRu) => isRu
-      ? { text:`У Колбаски было ${a} снежков. Ветер унёс ${b} из них. Сколько снежков осталось?`, answer:a-b, hint:"Отними то, что унёс ветер." }
+      ? { text:`У Сосиски ${ruN(a,"snowball")}. Ветер унёс ${b} из них. Сколько снежков осталось?`, answer:a-b, hint:"Отними то, что унёс ветер." }
       : { text:`Sausage had ${a} snowballs. A gust of wind blew away ${b}. How many snowballs are left?`, answer:a-b, hint:"Take away what the wind stole." } },
   { op:"sub", make:(a,b,ch,isRu) => isRu
-      ? { text:`На маяке было ${a} свечей. ${b} из них погасли во время бури. Сколько свечей всё ещё горит?`, answer:a-b, hint:"Отними погасшие свечи." }
+      ? { text:`На маяке ${ruN(a,"candle")}. Во время бури из них погасло ${b}. Сколько свечей всё ещё горит?`, answer:a-b, hint:"Отними погасшие свечи." }
       : { text:`The lighthouse had ${a} candles. ${b} burned out during the storm. How many are still lit?`, answer:a-b, hint:"Subtract the candles that went out." } },
   { op:"sub", make:(a,b,ch,isRu) => isRu
-      ? { text:`На этой неделе кита «видели» ${a} раз, но ${b} из этих раз оказались просто облаками. Сколько раз видели настоящего кита?`, answer:a-b, hint:"Отними ложные наблюдения." }
+      ? { text:`На этой неделе кита «видели» ${ruN(a,"time")}. Из них просто облаком оказались: ${b}. Сколько раз видели настоящего кита?`, answer:a-b, hint:"Отними ложные наблюдения." }
       : { text:`A whale was spotted ${a} times this week, but ${b} sightings were just clouds. Real sightings?`, answer:a-b, hint:"Take away the false sightings." } },
   // Multiplication
   { op:"mul", make:(a,b,ch,isRu) => isRu
-      ? { text:`У ${ruCh(ch,"gen")} есть ${a} корзин, и в каждой по ${b} рыбок. Сколько рыбок всего?`, answer:a*b, hint:"Равные группы — умножай!" }
+      ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"basket")}, и в каждой по ${ruN(b,"fish")}. Сколько рыбок всего?`, answer:a*b, hint:"Равные группы — умножай!" }
       : { text:`${ch} has ${a} baskets with ${b} fish in each basket. How many fish altogether?`, answer:a*b, hint:"Equal groups — multiply!" } },
   { op:"mul", make:(a,b,ch,isRu) => isRu
-      ? { text:`${a} лодок, и в каждой по ${b} пингвинов. Сколько пингвинов на всех лодках?`, answer:a*b, hint:"В каждой лодке одинаковое количество." }
+      ? { text:`${ruN(a,"boat")}, и в каждой по ${ruN(b,"penguin")}. Сколько пингвинов на всех лодках?`, answer:a*b, hint:"В каждой лодке одинаковое количество." }
       : { text:`${a} boats each carry ${b} penguins. How many penguins are on the boats in total?`, answer:a*b, hint:"Each boat has the same number." } },
   { op:"mul", make:(a,b,ch,isRu) => isRu
-      ? { text:`Колбаска съезжает с горки ${a} раз в день, и так ${b} дней подряд. Сколько всего раз она съехала?`, answer:a*b, hint:"Каждый день одинаковое количество." }
+      ? { text:`Сосиска съезжает с горки ${ruN(a,"time")} в день, и так ${ruN(b,"day")} подряд. Сколько всего раз он съехал?`, answer:a*b, hint:"Каждый день одинаковое количество." }
       : { text:`Sausage slides down the hill ${a} times a day for ${b} days. How many slides total?`, answer:a*b, hint:"Same amount each day." } },
   { op:"mul", make:(a,b,ch,isRu) => isRu
       ? { text:`Есть ${a} иглу, и в каждом живёт по ${b} тюленей. Сколько тюленей всего?`, answer:a*b, hint:"Умножь, чтобы сосчитать равные группы." }
       : { text:`There are ${a} igloos with ${b} seals living in each one. How many seals in total?`, answer:a*b, hint:"Multiply to count equal groups." } },
   // Division
   { op:"div", make:(a,b,ch,isRu) => isRu
-      ? { text:`У ${ruCh(ch,"gen")} есть ${a*b} рыбок, чтобы поровну разделить между ${b} друзьями. Сколько рыбок получит каждый друг?`, answer:a, hint:"Разделить значит поделить поровну." }
+      ? { text:`У ${ruCh(ch,"gen")} ${ruN(a*b,"fish")}. Их нужно поровну разделить между ${b} друзьями. Сколько рыбок получит каждый друг?`, answer:a, hint:"Разделить значит поделить поровну." }
       : { text:`${ch} has ${a*b} fish to share equally among ${b} friends. How many fish does each friend get?`, answer:a, hint:"Divide means sharing equally." } },
   { op:"div", make:(a,b,ch,isRu) => isRu
-      ? { text:`${a*b} пингвинов встают в ряды по ${b}. Сколько получилось рядов?`, answer:a, hint:`Подумай, сколько групп по ${b} получится.` }
+      ? { text:`Всего пингвинов: ${a*b}. Они встают в ряды по ${b}. Сколько получилось рядов?`, answer:a, hint:`Подумай, сколько групп по ${b} получится.` }
       : { text:`${a*b} penguins march into rows of ${b}. How many rows are there?`, answer:a, hint:`Think how many groups of ${b} fit.` } },
   { op:"div", make:(a,b,ch,isRu) => isRu
-      ? { text:`Колбаска испекла ${a*b} снежных угощений и разложила по ${b} штук на каждую тарелку. Сколько получилось тарелок?`, answer:a, hint:"Раздели угощения на количество на тарелке." }
+      ? { text:`Сосиска испёк ${ruN(a*b,"treat")} и разложил по ${ruN(b,"piece")} на каждую тарелку. Сколько получилось тарелок?`, answer:a, hint:"Раздели угощения на количество на тарелке." }
       : { text:`Sausage baked ${a*b} snowball treats and put ${b} on each plate. How many plates?`, answer:a, hint:"Divide the treats by the plate size." } }
 ];
 
@@ -650,9 +679,58 @@ function switchToProfile(id) {
   parentGateVerified = false; // re-lock the Parent tab for the newly active player
 }
 
+function isPlainObject(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+
+// A saved state from an old version or a hand-edited backup: every field of the
+// wrong kind is dropped (the default takes its place), everything else is kept.
+function cleanState(saved) {
+  const raw  = isPlainObject(saved) ? { ...saved } : {};
+  const base = defaultState();
+  const num  = v => {
+    const n = typeof v === "string" && v.trim() ? Number(v) : v;
+    return typeof n === "number" && Number.isFinite(n) && n >= 0 ? n : undefined;
+  };
+  const numbers = (obj, template) => {
+    const out = { ...template };
+    if (!isPlainObject(obj)) return out;
+    Object.entries(obj).forEach(([k, v]) => {
+      if (typeof template[k] === "string" || Array.isArray(template[k]) || typeof template[k] === "boolean") {
+        if (typeof v === typeof template[k] && Array.isArray(v) === Array.isArray(template[k])) out[k] = v;
+      } else if (num(v) !== undefined) out[k] = num(v);
+    });
+    return out;
+  };
+  Object.entries(base).forEach(([key, def]) => {
+    if (!(key in raw) || key === "equipped" || key === "activeTrip") return;
+    const v = raw[key];
+    if (typeof def === "number") { if (num(v) === undefined) delete raw[key]; else raw[key] = num(v); }
+    else if (Array.isArray(def)) { if (!Array.isArray(v)) delete raw[key]; }
+    else if (isPlainObject(def)) { if (!isPlainObject(v)) delete raw[key]; }
+    else if (typeof v !== typeof def) delete raw[key];
+  });
+  const ids = (list, max) => [...new Set((list || []).map(Number))].filter(n => Number.isInteger(n) && n >= 0 && n < max);
+  if (raw.buildings)    raw.buildings    = ids(raw.buildings, buildings.length);
+  if (raw.animals)      raw.animals      = ids(raw.animals, animals.length);
+  if (raw.shop)         raw.shop         = ids(raw.shop, shop.length);
+  if (raw.achievements) raw.achievements = ids(raw.achievements, achievementNames.length);
+  if (raw.decorations)  raw.decorations  = ids(raw.decorations, decorations.length);
+  if (raw.unlockedWorld !== undefined) raw.unlockedWorld = Math.min(Math.floor(raw.unlockedWorld), worlds.length - 1);
+  if (raw.level !== undefined) raw.level = Math.max(1, Math.floor(raw.level));
+  if (raw.missions)    raw.missions    = numbers(raw.missions, {});
+  if (raw.animalFeeds) raw.animalFeeds = numbers(raw.animalFeeds, {});
+  if (raw.streak)      raw.streak      = numbers(raw.streak, base.streak);
+  if (raw.daily)       raw.daily       = numbers(raw.daily, base.daily);
+  raw.topics = Object.fromEntries(Object.keys({ ...base.topics, ...(isPlainObject(raw.topics) ? raw.topics : {}) })
+    .map(t => [t, numbers(raw.topics?.[t], { correct:0, wrong:0, time:0, fast:0 })]));
+  const trip_ = raw.activeTrip;
+  raw.activeTrip = isPlainObject(trip_) && worlds[trip_.world] &&
+    ["mission","solved","needed"].every(k => Number.isFinite(trip_[k])) ? trip_ : null;
+  return raw;
+}
+
 function loadProfileState(profile) {
   const base = defaultState();
-  const raw  = profile.state || {};
+  const raw  = cleanState(profile.state);
   const merged = { ...base, ...raw };
   merged.topics   = { ...base.topics,   ...(raw.topics   || {}) };
   Object.keys(base.topics).forEach(t => merged.topics[t] = { ...base.topics[t], ...(raw.topics||{})[t] });
@@ -981,53 +1059,6 @@ const RESCUE_DIALOGUES_RU = {
   Tumble:        ["ШЛЁП! Это я прыгаю от радости, {name}!", "Я плыл сюда на льдине, ожидая героя вроде тебя!", "Морские выдры будут вечно петь песни о {name}!"],
 };
 
-function showRescueCelebration(worldId, playerName) {
-  const world     = worlds[worldId];
-  const charName  = world?.character || "Friend";
-  const emoji     = ["🐧","🐟","🐳","🐧","🐙","🦭","🦊","🦦","🦭"][worldId] || "🌟";
-  const dialogues = (currentLang === "ru" ? RESCUE_DIALOGUES_RU[charName] : RESCUE_DIALOGUES[charName]) || [`Thank you, ${playerName}!`];
-  const quote     = dialogues[Math.floor(Math.random()*dialogues.length)]
-                      .replace(/{name}/g, playerName || "Explorer");
-
-  $("rescueCelChar").textContent  = emoji;
-  $("rescueCharName").textContent = charName;
-  $("rescueCelQuote").textContent = `"${quote}"`;
-  $("rescueCelRewards").innerHTML =
-    `<span class="rescue-cel-chip">+50 🐟</span>
-     <span class="rescue-cel-chip">+10 ⭐</span>
-     <span class="rescue-cel-chip">+${worldId+1} 🪙</span>`;
-
-  spawnConfetti();
-  const modal = $("rescueCelebration");
-  if (modal) modal.hidden = false;
-}
-
-function spawnConfetti() {
-  const container = $("rescueConfetti");
-  if (!container) return;
-  container.innerHTML = "";
-  const colors = ["#27c7de","#4fd6a8","#ffd166","#f4a261","#e76f51","#a8dadc"];
-  for (let i = 0; i < 28; i++) {
-    const el = document.createElement("div");
-    el.className = "confetti-piece";
-    el.style.cssText = `
-      left:${Math.random()*100}%;
-      top:${-8 + Math.random()*16}px;
-      background:${colors[Math.floor(Math.random()*colors.length)]};
-      animation-duration:${0.9 + Math.random()*1.1}s;
-      animation-delay:${Math.random()*.5}s;
-      transform:rotate(${Math.random()*360}deg);
-      border-radius:${Math.random()>.5?"50%":"3px"};
-    `;
-    container.appendChild(el);
-  }
-}
-
-function closeRescueCelebration() {
-  const modal = $("rescueCelebration");
-  if (modal) modal.hidden = true;
-}
-
 // ── Sausage blink timer ───────────────────────────────────────
 function startBlinkTimer() {
   const blink = () => {
@@ -1107,7 +1138,13 @@ function showTitleScreen(onPlay) {
   }
 }
 
+let _backgroundStarted = false; // surprise + blink loops, one each per run
+
 function launchGame() {
+  // Whatever the previous player left on screen is not this player's.
+  leaveMissionScreen();
+  _missionNews = [];
+  $("miniGame").hidden = true;
   const app = $("app");
   if (app) app.hidden = false;
   const ps = $("profileScreen");
@@ -1125,7 +1162,7 @@ function launchGame() {
   startTimer();
   attachTimeTracking();
   checkAchievements();
-  randomSurprise();
+  if (!_backgroundStarted) randomSurprise();
   if (state.activeTrip) {
     // App process was killed (or the tab closed) mid-mission — resume it
     // instead of dropping the player back at the map (P16, see startMission()
@@ -1142,7 +1179,9 @@ function launchGame() {
   updateProfileTopbar();
   // S5: start idle animations
   sealPose("idle");
-  startBlinkTimer();
+  if (!_backgroundStarted) startBlinkTimer();
+  _backgroundStarted = true;
+  syncPlayMode();
 }
 
 // S5: briefingNext handler (avoids naming conflict with DOM element id)
@@ -1152,6 +1191,7 @@ function briefingNext_handle() { briefingNext(); }
 // PROFILE SCREEN
 // ═══════════════════════════════════════════════════════════════
 function showProfileScreen() {
+  cancelMissionStep();
   const app = $("app");
   const ps  = $("profileScreen");
   if (app) app.hidden = true;
@@ -1200,14 +1240,14 @@ function renderProfileList() {
     const last = p.lastPlayed ? formatLastPlayed(p.lastPlayed) : t("lastNever");
     const safeName = escapeHtml(p.name);
     return `<div class="profile-card" data-pid="${p.id}">
-      <button class="profile-play-btn" data-pid="${p.id}" aria-label="Play as ${safeName}">
+      <button class="profile-play-btn" data-pid="${p.id}" aria-label="${t("playAs")} ${safeName}">
         <span class="profile-card-emoji">${p.emoji}</span>
         <div class="profile-card-info">
           <strong class="profile-card-name">${safeName}</strong>
           <span class="profile-card-sub">${t("profLevel")} ${p.state?.level||1} · ${p.state?.animals?.length||0}/${animals.length} ${t("profFriends")} · ${last}</span>
         </div>
       </button>
-      <button class="profile-edit-btn" data-pid="${p.id}" aria-label="Edit ${safeName}">✏️</button>
+      <button class="profile-edit-btn" data-pid="${p.id}" aria-label="${t("editLabel")} ${safeName}">✏️</button>
     </div>`;
   }).join("");
 
@@ -1397,7 +1437,7 @@ function showWelcomeBack() {
                                      (ru ? `Возвращайся завтра, чтобы начать серию!` : `Come back tomorrow to start a streak!`);
   overlay.innerHTML = `
     <div class="welcome-back-box">
-      <div class="wb-seal">${animalSvgLarge(1,"Pip")}</div>
+      <div class="wb-seal">${animalSvgLarge(1,charName("Pip"))}</div>
       <h2 class="wb-title">${ru ? "С возвращением!" : "Welcome back!"}</h2>
       <div class="wb-stats">
         <div class="wb-stat"><span class="wb-num">${wName}</span><span class="wb-lbl">${ru ? "текущий остров" : "current island"}</span></div>
@@ -1414,8 +1454,16 @@ function showWelcomeBack() {
 }
 
 // ─── Events ──────────────────────────────────────────────────────────────────
+// Once per page load: launchGame() runs again after every player switch, and a
+// second set of listeners made each tap act twice (the mute button undid itself).
+let _eventsAttached = false;
 function attachEvents() {
-  $("startChallengeBtn").addEventListener("click", () => startMission(false));
+  if (_eventsAttached) return;
+  _eventsAttached = true;
+  $("startChallengeBtn").addEventListener("click", () => {
+    const next = nextIslandOffer();
+    if (next === null) startMission(false); else chooseIsland(next);
+  });
   $("dailyBtn").addEventListener("click",          () => startMission(true));
   $("miniGameBtn").addEventListener("click",       startMiniGame);
   $("closeMiniBtn").addEventListener("click",      closeMiniGame);
@@ -1484,14 +1532,6 @@ function attachEvents() {
   });
   document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
   document.addEventListener("pointerdown", initAudio, { once:true });
-  // S5: Rescue celebration close
-  const rescueCelClose = $("rescueCelClose");
-  if (rescueCelClose) rescueCelClose.addEventListener("click", () => {
-    closeRescueCelebration();
-    // show standard reward after celebration
-    showReward(null, null, false);
-  });
-
   // S5: Island briefing buttons
   const briefingNext = $("briefingNext");
   const briefingSkip = $("briefingSkip");
@@ -1560,7 +1600,6 @@ function handleBackRequest() {
     ["exitMissionModal",   closeExitMissionModal],
     ["parentGateModal",    closeParentGate],
     ["profileEditModal",   closeProfileEdit],
-    ["rescueCelebration",  closeRescueCelebration],
     ["briefingModal",      closeBriefing],
     ["onboardingModal",    closeOnboarding],
     ["tourOverlay",        endTour],
@@ -1671,6 +1710,7 @@ function switchView(id) {
   renderHeader();
   const renderer = SECTION_RENDERERS[id];
   if (renderer) renderer();
+  syncPlayMode();
 }
 
 function showParentGate() {
@@ -1729,7 +1769,7 @@ function renderHeader() {
   $("starCount").textContent  = state.stars;
   $("levelNumber").textContent= state.level;
   $("xpMeter").style.width   = `${state.xp % 100}%`;
-  $("muteBtn").title          = state.muted ? "Sound off" : "Sound on";
+  $("muteBtn").title          = state.muted ? t("soundOff") : t("soundOn");
   $("muteBtn").style.opacity  = state.muted ? ".55" : "1";
   const badge = $("guardianBadge");
   if (badge) badge.hidden = !state.guardianCrowned;
@@ -1753,7 +1793,7 @@ function renderMap() {
     const levelBadge = locked
       ? ` <small class="island-level">${currentLang === "ru" ? "Ур." : "Lv"} ${recommendedLevels[world.id]}</small>`
       : "";
-    return `<button class="island island-${world.id} ${locked?"locked":""} ${world.id===selectedWorld?"selected":""}" data-world="${world.id}" aria-label="${wName}, ${done} of 5 missions complete${locked?" - locked":""}">
+    return `<button class="island island-${world.id} ${locked?"locked":""} ${world.id===selectedWorld?"selected":""}" data-world="${world.id}" aria-label="${wName}, ${t("missionsDone").replace("{n}", done)}${locked?", "+t("islandLocked"):""}">
       ${islandSvg(world,locked)}<span>${world.id+1}. ${wName}${levelBadge}</span>
     </button>`;
   }).join("");
@@ -3683,6 +3723,8 @@ function setupIslandScene(scene, worldId) {
       bg.innerHTML = svg;
       bg.dataset.world = String(worldId);
     }
+    // The art carries an English description; say the island name instead.
+    bg.querySelector?.("svg")?.setAttribute("aria-label", t(`world${worldId}`));
     bg.hidden = false;
   } else {
     bg.hidden = true;
@@ -3820,14 +3862,24 @@ function renderQuest() {
   const rec = recommendedLevels[selectedWorld];
   const wSub = currentLang === "ru" ? (w.subtitleRu || w.subtitle) : w.subtitle;
   $("questText").textContent     = `${wSub}. ${details.story} ${t("recommendedLevel")} ${rec}.`;
-  $("dialogBox").textContent     = state.level < rec ? t("underleveledHint").replace("{character}", w.character).replace("{rec}", rec) : dialogFor(w, mission);
+  $("dialogBox").textContent     = state.level < rec ? t("underleveledHint").replace("{character}", charName(w.character)).replace("{rec}", rec) : dialogFor(w, mission);
   $("islandProgressText").textContent  = `${t("islandProgress")} ${islandPct}%`;
   $("islandMeter").style.width   = `${islandPct}%`;
   $("missionProgressText").textContent = done >= 5 ? t("islandComplete") : `${t("missionOf")} ${mission+1} / 5`;
   $("missionMeter").style.width  = `${done >= 5 ? 100 : 0}%`;
   $("nextRewardText").textContent = `${t("objective")}: ${details.objective}. ${t("rewardLabel")}: ${details.reward}.`;
-  $("startChallengeBtn").textContent = done >= 5 ? t("replayMission") : `${t("startMission")} ${mission+1}`;
+  updateStartButton();
+  const next = nextIslandOffer();
+  if (next !== null) $("dialogBox").textContent = `${t("newIsland")}: ${t(`world${next}`)}!`;
   updateSealQuickBubble(done, mission, rec);
+}
+
+function updateStartButton() {
+  const done = completedMissions();
+  const next = nextIslandOffer();
+  $("startChallengeBtn").textContent =
+    next !== null ? `${t("sailTo")}: ${t(`world${next}`)} ⛵` :
+    done >= 5     ? t("replayMission") : `${t("startMission")} ${nextMission()+1}`;
 }
 
 // Small 2-4 word nudge chip beside the seal's head, for players who can't
@@ -3852,6 +3904,7 @@ function dialogFor(world, mission) {
   // arc: a faint distant voice, then them speaking for themselves while
   // stranded, then a grateful companion — closing the loop with the
   // "storm scattered everyone" premise from onboarding.
+  const who = charName(world.character);
   const nb = nextBuilding();
   // The EN line already says "build the …", so the fallback is "town", not
   // "the town" (it read "build the the town" once every building was up).
@@ -3859,26 +3912,75 @@ function dialogFor(world, mission) {
   const buildLabel = nb ? buildingName(nb) : (currentLang === "ru" ? "город" : "town");
   const buildLabelRu = nb ? `«${buildLabel}»` : buildLabel;
   const linesEn = [
-    `${world.character}: I hear something out there, Sausage — almost like a tiny cry on the wind. Let's follow the clues.`,
-    `${world.character}: Over here! I'm stuck and so cold... three good answers and that sled will reach me!`,
-    `${world.character}: Phew, thank you! Let's help build the ${buildLabel} for whoever the storm scattered next.`,
-    `${world.character}: I spotted something shiny while I was waiting to be found. Let's dig it out together!`,
-    `${world.character}: One more push, Sausage. After this, the storm that scattered us all will finally rest.`
+    `${who}: I hear something out there, Sausage — almost like a tiny cry on the wind. Let's follow the clues.`,
+    `${who}: Over here! I'm stuck and so cold... three good answers and that sled will reach me!`,
+    `${who}: Phew, thank you! Let's help build the ${buildLabel} for whoever the storm scattered next.`,
+    `${who}: I spotted something shiny while I was waiting to be found. Let's dig it out together!`,
+    `${who}: One more push, Sausage. After this, the storm that scattered us all will finally rest.`
   ];
   const linesRu = [
-    `${world.character}: Я что-то слышу, Тюлень — будто тихий зов на ветру. Пойдём по следам.`,
-    `${world.character}: Я тут! Застрял и так замёрз... три верных ответа — и нарты доберутся до меня!`,
-    `${world.character}: Уф, спасибо! Поможем построить ${buildLabelRu} для тех, кого буря разбросала вслед за мной.`,
-    `${world.character}: Я заметил что-то блестящее, пока ждал спасения. Давай выкопаем это вместе!`,
-    `${world.character}: Ещё немного, Тюлень. После этого буря, что разбросала всех нас, наконец утихнет.`
+    `${who}: Я что-то слышу, Тюлень — будто тихий зов на ветру. Пойдём по следам.`,
+    `${who}: Я тут! Застрял и так замёрз... три верных ответа — и нарты доберутся до меня!`,
+    `${who}: Уф, спасибо! Поможем построить ${buildLabelRu} для тех, кого буря разбросала вслед за мной.`,
+    `${who}: Я заметил что-то блестящее, пока ждал спасения. Давай выкопаем это вместе!`,
+    `${who}: Ещё немного, Тюлень. После этого буря, что разбросала всех нас, наконец утихнет.`
   ];
   const lines = currentLang === "ru" ? linesRu : linesEn;
   return lines[mission] || (currentLang === "ru"
-    ? `${world.character}: Теперь этот остров в безопасности благодаря тебе. Хочешь исследовать его снова за дополнительное сокровище?`
-    : `${world.character}: This island is safe now, thanks to you. Want to explore it again for extra treasure?`);
+    ? `${who}: Теперь этот остров в безопасности благодаря тебе. Хочешь исследовать его снова за дополнительное сокровище?`
+    : `${who}: This island is safe now, thanks to you. Want to explore it again for extra treasure?`);
 }
 
 // ─── Mission ─────────────────────────────────────────────────────────────────
+// The pause between a right answer and the next question (or the win). Leaving
+// the mission cancels it, so a late timer can never finish a mission the child
+// walked away from — or the one they started afterwards.
+let _stepTimer = null;
+function cancelMissionStep() {
+  if (_stepTimer) { clearTimeout(_stepTimer); _stepTimer = null; }
+}
+function missionStep(fn, ms) {
+  cancelMissionStep();
+  _stepTimer = setTimeout(() => {
+    _stepTimer = null;
+    if (!trip.active) return;
+    // Still deciding in the "leave?" dialog, or looking at another tab: wait.
+    const asking = $("exitMissionModal");
+    const view = document.querySelector(".view.active");
+    if ((asking && !asking.hidden) || (view && view.id && view.id !== "adventure")) return missionStep(fn, 400);
+    fn();
+  }, ms);
+}
+
+// Back to the map screen without counting anything.
+function leaveMissionScreen() {
+  cancelMissionStep();
+  trip.active = false;
+  $("challenge").hidden = true;
+  const heroEl = document.querySelector(".hero");
+  if (heroEl) heroEl.hidden = false;
+  const old = $("backToMapBtn");
+  if (old) old.remove();
+  syncPlayMode();
+}
+
+// On phones the header and tabs make way for the mission or the mini-game.
+function syncPlayMode() {
+  if (!document.body || !document.body.classList) return;
+  const view = document.querySelector(".view.active");
+  const onAdventure = !view || !view.id || view.id === "adventure";
+  document.body.classList.toggle("in-mission", onAdventure && !$("challenge").hidden);
+  document.body.classList.toggle("in-mini", onAdventure && !$("miniGame").hidden);
+}
+
+// The island to sail to once this one is finished, or null. Only until the
+// child makes a start there — after that the old island offers a replay again.
+function nextIslandOffer() {
+  const next = selectedWorld + 1;
+  return completedMissions(selectedWorld) >= 5 && next < worlds.length &&
+    next === state.unlockedWorld && completedMissions(next) === 0 ? next : null;
+}
+
 function exitMission() {
   const modal = $("exitMissionModal");
   if (modal) modal.hidden = false;
@@ -3888,15 +3990,11 @@ function exitMission() {
 function confirmExitMission() {
   const modal = $("exitMissionModal");
   if (modal) modal.hidden = true;
-  trip.active = false;
+  leaveMissionScreen();
   state.activeTrip = null;
   save(true);
-  $("challenge").hidden = true;
-  const heroEl = document.querySelector(".hero");
-  if (heroEl) heroEl.hidden = false;
-  const old = $("backToMapBtn");
-  if (old) old.remove();
   renderQuest();
+  flushMissionNews();
 }
 
 function closeExitMissionModal() {
@@ -3906,15 +4004,26 @@ function closeExitMissionModal() {
 
 function startMission(daily, resumeTrip = null) {
   if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
+  cancelMissionStep();
   switchView("adventure");
+  const stack = $("toastStack");
+  if (stack) stack.innerHTML = "";
   if (resumeTrip) {
     // Resuming after the app process was killed mid-mission (see launchGame())
     // — reuse the exact in-progress trip instead of starting over at Q1.
-    trip = resumeTrip;
+    trip = { ...resumeTrip, active:true };
     selectedWorld = trip.world;
   } else {
     const mission = daily ? 0 : nextMission();
     trip = { active:true, world:selectedWorld, mission, solved:0, needed:5+(mission>2?2:0), correct:0, daily, mistakes:0, stormIntensity:100, combo:0 };
+    _missionNews = [];
+  }
+  // What this mission has really paid out; the win window shows exactly this.
+  trip.earned = { fish:0, coins:0, stars:0, ...(trip.earned || {}) };
+  // Killed between the last right answer and the win screen: finish it now.
+  if (resumeTrip && (trip.mission === 4 ? trip.stormIntensity <= 0 : trip.solved >= trip.needed)) {
+    completeMission();
+    return;
   }
   state.activeTrip = { ...trip };
   save();
@@ -3975,6 +4084,7 @@ function startMission(daily, resumeTrip = null) {
     ga.innerHTML = islandGroundAccentSvg(w.id);
   }
   react("swim");
+  syncPlayMode();
   makeProblem();
 }
 
@@ -4078,13 +4188,14 @@ function makeProblem() {
   const choices = shuffle([currentProblem.answer, ...wrongAnswers(currentProblem)]);
   const labels  = currentProblem.optionLabels; // e.g. fracCompare: show the fraction, not its numeric code
   $("answers").innerHTML = choices.map((v,i) =>
-    `<button class="answer" data-value="${v}" aria-label="Answer: ${labels ? labels[v] : v}" tabindex="${i===0?0:-1}">${labels ? labels[v] : v}</button>`
+    `<button class="answer" data-value="${v}" aria-label="${t("answerAria")}: ${labels ? labels[v] : v}" tabindex="${i===0?0:-1}">${labels ? labels[v] : v}</button>`
   ).join("");
   document.querySelectorAll(".answer").forEach(btn =>
     btn.addEventListener("click", () => answer(Number(btn.dataset.value), btn))
   );
-  // focus first answer for keyboard users
-  $("answers").querySelector(".answer")?.focus();
+  // Keyboard users start on the first answer. Never on a touch screen: there
+  // the focus frame looked like the game had already picked it for the child.
+  if (hasKeyboardPointer()) $("answers").querySelector(".answer")?.focus();
   $("missionMeter").style.width = `${Math.round((trip.solved/trip.needed)*100)}%`;
 }
 
@@ -4195,7 +4306,7 @@ function generateProblem(topic) {
           const vals  = [rand(10)+1, rand(10)+1, rand(10)+1];
           const max   = Math.max(...vals);
           return isRu
-            ? { text:`У ${chars[0]} ${vals[0]} рыбок. У ${chars[1]} ${vals[1]} рыбок. У ${chars[2]} ${vals[2]} рыбок. Сколько рыбок у того, у кого их больше всех?`,
+            ? { text:`У Пипа ${ruN(vals[0],"fish")}. У Нори ${ruN(vals[1],"fish")}. У Пебл ${ruN(vals[2],"fish")}. Сколько рыбок у того, у кого их больше всех?`,
                 answer:max, hint:"Сравни все три числа и найди самое большое." }
             : { text:`${chars[0]} has ${vals[0]} fish. ${chars[1]} has ${vals[1]} fish. ${chars[2]} has ${vals[2]} fish. What is the largest number of fish anyone has?`,
                 answer:max, hint:"Compare all three numbers and find the biggest." };
@@ -4204,7 +4315,7 @@ function generateProblem(topic) {
         () => {
           const a=rand(8), b=rand(8);
           return isRu
-            ? { text:`Два тупика принесли ${a} рыб и ${b} рыб, а потом нашли ещё 2. Сколько всего?`, answer:a+b+2, hint:"Сложи все три группы рыб." }
+            ? { text:`Один тупик принёс ${ruN(a,"fishAcc")}, другой — ${ruN(b,"fishAcc")}. Потом они нашли ещё 2. Сколько всего рыбок?`, answer:a+b+2, hint:"Сложи все три группы рыб." }
             : { text:`Two puffins bring ${a} fish and ${b} fish, then find 2 more. Total?`, answer:a+b+2, hint:"Add all three groups of fish." };
         },
         // ordering / median
@@ -4212,7 +4323,7 @@ function generateProblem(topic) {
           const a=rand(20)+5, b=rand(20)+5, c=rand(20)+5;
           const sorted=[a,b,c].sort((x,y)=>x-y);
           return isRu
-            ? { text:`У Колбаски ${a} рыб, у Пипа ${b}, у Нори ${c}. Какое число посередине (медиана)?`, answer:sorted[1], hint:"Расставь числа по порядку и найди то, что в середине." }
+            ? { text:`У Сосиски ${ruN(a,"fish")}, у Пипа ${ruN(b,"fish")}, у Нори ${ruN(c,"fish")}. Какое из этих чисел посередине?`, answer:sorted[1], hint:"Расставь числа по порядку и найди то, что в середине." }
             : { text:`Sausage has ${a} fish, Pip has ${b}, Nori has ${c}. What is the middle (median) amount?`, answer:sorted[1], hint:"Put the numbers in order and find the middle one." };
         },
       ];
@@ -4316,34 +4427,34 @@ function generateProblem(topic) {
 // ── Two-step word problems ────────────────────────────────────
 const twoStepTemplates = [
   (a,b,c,ch,isRu) => isRu
-    ? { text:`Колбаска поймал ${a} рыбок. Он отдал ${b} из них друзьям. Потом поймал ещё ${c}. Сколько рыбок у него теперь?`, answer:a-b+c, hint:`Сначала отними отданных рыбок, потом прибавь новых.` }
+    ? { text:`Сосиска поймал ${ruN(a,"fishAcc")}. Друзьям он отдал ${b} из них. Потом поймал ещё ${c}. Сколько рыбок у него теперь?`, answer:a-b+c, hint:`Сначала отними отданных рыбок, потом прибавь новых.` }
     : { text:`Sausage caught ${a} fish. He gave ${b} to ${ch}. Then he caught ${c} more. How many fish does he have now?`,   answer:a-b+c, hint:`First subtract the fish given away, then add the new ones.` },
   (a,b,c,ch,isRu) => isRu
-    ? { text:`У ${ruCh(ch,"gen")} было ${a} снежков. ${b} растаяли на солнце. Потом добавилось ещё ${c} новых. Сколько снежков теперь?`, answer:a-b+c, hint:`Отними растаявшие, потом прибавь новые.` }
+    ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"snowball")}. Растаяло на солнце: ${b}. Потом слепили ещё: ${c}. Сколько снежков теперь?`, answer:a-b+c, hint:`Отними растаявшие, потом прибавь новые.` }
     : { text:`${ch} had ${a} snowballs. ${b} melted in the sun. Then she made ${c} new ones. How many snowballs now?`,        answer:a-b+c, hint:`Subtract the melted ones, then add the new ones.` },
   (a,b,c,ch,isRu) => isRu
-    ? { text:`На льду было ${a} пингвинов. ${b} из них нырнули в воду. Потом приплыло ещё ${c}. Сколько пингвинов сейчас?`, answer:a-b+c, hint:`Отними тех, кто уплыл, потом прибавь новых.` }
+    ? { text:`На льду ${ruN(a,"penguin")}. Из них в воду нырнуло ${b}. Потом приплыло ещё ${c}. Сколько пингвинов сейчас?`, answer:a-b+c, hint:`Отними тех, кто уплыл, потом прибавь новых.` }
     : { text:`There were ${a} penguins on the ice. ${b} dived away. Then ${c} more arrived. How many penguins are there?`,    answer:a-b+c, hint:`Take away those that left, then add the arrivals.` },
   (a,b,c,ch,isRu) => isRu
-    ? { text:`Колбаска нашёл ${a} золотых монет. Он потратил ${b} на рынке. Потом получил ещё ${c} в подарок. Сколько монет у него теперь?`, answer:a-b+c, hint:`Отними потраченное, потом прибавь подарок.` }
+    ? { text:`Сосиска нашёл ${ruN(a,"goldAcc")}. На рынке он потратил ${b}. Потом получил в подарок ещё ${c}. Сколько монет у него теперь?`, answer:a-b+c, hint:`Отними потраченное, потом прибавь подарок.` }
     : { text:`Sausage found ${a} treasure coins. He spent ${b} at the market. ${ch} gave him ${c} more. How many coins?`,    answer:a-b+c, hint:`Subtract what was spent, then add the gift.` },
   (a,b,c,ch,isRu) => isRu
-    ? { text:`В воде плавало ${a} тюленей. ${b} из них выбрались отдохнуть на лёд. Потом ${c} вернулись обратно. Сколько тюленей плавает сейчас?`, answer:a-b+c, hint:`Отними тех, кто отдыхал, прибавь тех, кто вернулся.` }
+    ? { text:`В воде ${ruN(a,"seal")}. Отдохнуть на лёд выбралось ${b}. Потом вернулось ${c}. Сколько тюленей плавает сейчас?`, answer:a-b+c, hint:`Отними тех, кто отдыхал, прибавь тех, кто вернулся.` }
     : { text:`${a} seals were swimming. ${b} went to rest on the ice. Then ${c} came back. How many are swimming now?`,       answer:a-b+c, hint:`Take away those that rested, add the ones that returned.` },
   (a,b,c,ch,isRu) => isRu
-    ? { text:`На лодке было ${a} ящиков. Она сгрузила ${b} у пристани и взяла ${c} новых. Сколько ящиков на лодке теперь?`, answer:a-b+c, hint:`Отними сгруженные ящики, прибавь новые.` }
+    ? { text:`На лодке ${ruN(a,"box")}. У пристани сгрузили ${b}, а погрузили ещё ${c}. Сколько ящиков на лодке теперь?`, answer:a-b+c, hint:`Отними сгруженные ящики, прибавь новые.` }
     : { text:`The boat had ${a} crates. It dropped off ${b} at the dock and picked up ${c} new ones. How many crates now?`,  answer:a-b+c, hint:`Subtract the crates dropped off, add the new ones.` },
   // multiply then add
   (a,b,c,ch,isRu) => isRu
-    ? { text:`У ${ruCh(ch,"gen")} есть ${a} корзин по ${b} рыбок в каждой. На берегу нашлось ещё ${c} рыбок. Сколько рыбок всего?`, answer:a*b+c, hint:`Умножь, чтобы найти рыбок в корзинах, потом прибавь лишних.` }
+    ? { text:`У ${ruCh(ch,"gen")} ${ruN(a,"basket")}, в каждой по ${ruN(b,"fish")}. На берегу нашлось ещё ${ruN(c,"fish")}. Сколько рыбок всего?`, answer:a*b+c, hint:`Умножь, чтобы найти рыбок в корзинах, потом прибавь лишних.` }
     : { text:`${ch} has ${a} baskets with ${b} fish each. She finds ${c} more fish on the shore. How many fish in total?`,   answer:a*b+c, hint:`Multiply to find fish in baskets, then add the extra ones.` },
   (a,b,c,ch,isRu) => isRu
-    ? { text:`Есть ${a} лодок, и в каждой по ${b} пингвинов. Ещё ${c} пингвинов запрыгнули на борт. Сколько пингвинов всего?`, answer:a*b+c, hint:`Сначала умножь, потом прибавь лишних пингвинов.` }
+    ? { text:`${ruN(a,"boat")}, и в каждой по ${ruN(b,"penguin")}. Потом на борт запрыгнуло ещё ${c}. Сколько пингвинов всего?`, answer:a*b+c, hint:`Сначала умножь, потом прибавь лишних пингвинов.` }
     : { text:`There are ${a} boats with ${b} penguins each. ${c} more penguins jump aboard. How many penguins total?`,       answer:a*b+c, hint:`Multiply first, then add the extra penguins.` },
   // add then multiply
   (a,b,c,ch,isRu) => isRu
-    ? { text:`У Колбаски и ${ruCh(ch,"gen")} вместе ${a} + ${b} рыбок. Они хотят утроить это количество. Сколько получится?`, answer:(a+b)*c, hint:`Сначала сложи, потом умножь на ${c}.` }
-    : { text:`Sausage and ${ch} together have ${a} + ${b} fish. They want to triple that amount. What is the total?`,        answer:(a+b)*c, hint:`Add first, then multiply by ${c}.` },
+    ? { text:`Сосиска поймал ${ruN(a,"fishAcc")}, а ${ruCh(ch,"nom")} — ${ruN(b,"fishAcc")}. Они хотят, чтобы всех рыбок стало в ${c} раза больше. Сколько получится?`, answer:(a+b)*c, hint:`Сначала сложи, потом умножь на ${c}.` }
+    : { text:`Sausage and ${ch} together have ${a} + ${b} fish. They want ${c} times as many. What is the total?`,        answer:(a+b)*c, hint:`Add first, then multiply by ${c}.` },
 ];
 
 function generateTwoStep() {
@@ -4585,13 +4696,13 @@ function answer(value, btn) {
     announceResult(true, currentProblem.answer, currentProblem.topic);
     if (trip.mission === 4) {
       adjustStorm(-18);
-      setTimeout(() => trip.stormIntensity <= 0 ? clearStorm() : makeProblem(), 1000);
+      missionStep(() => trip.stormIntensity <= 0 ? clearStorm() : makeProblem(), 1000);
     } else {
       $("questionsLeft").textContent = questionsLeftLabel(Math.max(0, trip.needed-trip.solved));
       $("missionMeter").style.width  = `${Math.round((trip.solved/trip.needed)*100)}%`;
       $("missionTrailMarker").style.left = `${missionTrailPos(trip.solved, trip.needed)}%`;
       syncMissionSeal();
-      setTimeout(() => trip.solved >= trip.needed ? completeMission() : makeProblem(), 1000);
+      missionStep(() => trip.solved >= trip.needed ? completeMission() : makeProblem(), 1000);
     }
   } else {
     state.wrong++;
@@ -4684,14 +4795,20 @@ function showContinueButton() {
   btn.id = "continueBtn";
   btn.className = "continue-btn";
   btn.textContent = t("nextQuestion");
-  btn.setAttribute("aria-label", "Continue to next question");
+  btn.setAttribute("aria-label", t("continueAria"));
   btn.addEventListener("click", () => {
     btn.remove();
     el.hidden = true;
     makeProblem();
   });
   el.appendChild(btn);
-  btn.focus();
+  if (hasKeyboardPointer()) btn.focus();
+  // A long explanation must not leave the only way on below the edge.
+  btn.scrollIntoView?.({ block:"nearest" });
+}
+
+function hasKeyboardPointer() {
+  return !!window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
 }
 
 // P10: live region announcement
@@ -4699,8 +4816,8 @@ function announceResult(correct, answer, topic) {
   const region = $("a11yLive");
   if (!region) return;
   region.textContent = correct
-    ? "Correct! Well done."
-    : `Not quite. The answer was ${topic==="equations"?"x = ":""}${answer}. Keep going!`;
+    ? t("announceCorrect")
+    : t("announceWrong").replace("{answer}", `${topic==="equations"?"x = ":""}${answer}`);
 }
 
 function gainRewards() {
@@ -4716,13 +4833,20 @@ function gainRewards() {
   state.coins += coinsGain;
   state.stars += starsGain;
   state.xp    += xpGain;
+  addEarned(fishGain, coinsGain, starsGain);
   while (state.xp >= 100) {
     state.xp -= 100;
     state.level++;
     playSound("level");
-    toast(`Level ${state.level}! 🎉`);
+    announce(t("levelUp").replace("{n}", state.level));
   }
   return { fish:fishGain, coins:coinsGain, stars:starsGain, xp:xpGain };
+}
+
+function addEarned(fish, coins, stars) {
+  if (!trip.active) return;
+  const e = trip.earned || (trip.earned = { fish:0, coins:0, stars:0 });
+  e.fish += fish; e.coins += coins; e.stars += stars;
 }
 
 // S15: storm fully calmed — let the flash play, say something fitting,
@@ -4735,7 +4859,7 @@ function clearStorm() {
   if (cloudsEl) { cloudsEl.style.opacity = "0"; }
   playSound("perfect");
   toast(currentLang === "ru" ? "Буря стихла! ☀️" : "The storm has calmed! ☀️");
-  setTimeout(() => {
+  missionStep(() => {
     if (el)      { el.hidden = true; el.classList.remove("calm-flash"); }
     if (cloudsEl) cloudsEl.hidden = true;
     completeMission();
@@ -4743,6 +4867,12 @@ function clearStorm() {
 }
 
 function completeMission() {
+  cancelMissionStep();
+  // Achievements and level-ups from here on go into the win window.
+  _holdNews = true;
+  const earned = { fish:0, coins:0, stars:0, ...(trip.earned || {}) };
+  trip.earned = earned;
+  const notes = [];
   $("challenge").hidden = true;
   const heroEl = document.querySelector(".hero");
   if (heroEl) heroEl.hidden = false;
@@ -4752,6 +4882,7 @@ function completeMission() {
   // state.activeTrip, which would wrongly resume it on the next app launch.
   trip.active = false;
   state.activeTrip = null;
+  syncPlayMode();
   if (trip.mistakes === 0) state.perfectTrips++;
 
   const world    = worlds[trip.world];
@@ -4762,6 +4893,7 @@ function completeMission() {
   let animal   = null;
   let building = null;
   let rare     = false;
+  let newIsland = null;
   const isCampaignFinale = trip.world === 7 && newDone >= 5 && !state.guardianCrowned;
 
   if (!state.animals.includes(world.animal) && newDone >= 2) {
@@ -4779,15 +4911,13 @@ function completeMission() {
       // comfortably matches ~100-110 correct answers across the campaign,
       // so no rebalancing was needed — just removing the bug.
       state.stars -= building.cost;
-      // P8: building celebration
-      celebrateBuilding(building);
     } else {
       // P8: tell player how many stars they still need
       const next = buildings.find(b => !state.buildings.includes(b.id));
       if (next) {
         const need = Math.max(0, next.cost - state.stars);
         // QA S-03: read "Need 1 more stars" before.
-        toast(currentLang === "ru"
+        notes.push(currentLang === "ru"
           ? `Ещё ${need} ⭐ до постройки: ${buildingName(next)}!`
           : `Need ${need} more ${need === 1 ? "star" : "stars"} to build ${buildingName(next)}!`);
       }
@@ -4797,9 +4927,11 @@ function completeMission() {
     rare = true;
     state.rareTreasures++;
     state.coins += 25;
+    earned.coins += 25;
   }
   if (newDone >= 5 && trip.world === state.unlockedWorld && state.unlockedWorld < worlds.length-1) {
     state.unlockedWorld++;
+    newIsland = state.unlockedWorld;
   }
   if (isCampaignFinale) {
     state.guardianCrowned = true;
@@ -4814,55 +4946,30 @@ function completeMission() {
     const streakBonus = Math.min(20, state.streak.count * 3);
     state.coins += 20 + streakBonus;
     state.fish  += 15 + streakBonus;
+    earned.coins += 20 + streakBonus;
+    earned.fish  += 15 + streakBonus;
     if (!state.specialCosmetics.includes(state.dailySpecial)) state.specialCosmetics.push(state.dailySpecial);
     updateStreak();
   }
+  if (!trip.daily && newDone < 5 && newDone % 2 === 0) notes.push(t("miniUnlocked"));
 
   react("victory");
   sealPose("victory");   // S5: victory animation
   speak("reward");
-  playSound("perfect");
+  playSound(building ? "build" : "perfect");
   confetti();
 
-  // S5: rescue celebration when a new friend is rescued
-  if (animal) {
-    const prof      = getActiveProfile();
-    const playerName= prof?.name || "Explorer";
-    setTimeout(() => showRescueCelebration(trip.world, playerName), 400);
-  } else if (isCampaignFinale) {
-    showGuardianCeremony();
-  } else {
-    showReward(animal, building, rare);
-  }
   checkAchievements();
+  _holdNews = false;
+  showReward(animal, building, rare, { earned, newIsland, notes, news:_missionNews.splice(0), finale:isCampaignFinale });
   save(true);
   renderMap();
   renderAll();
-  if (!trip.daily && newDone < 5 && newDone % 2 === 0) setTimeout(() => toast(currentLang === "ru" ? "Между миссиями открыта мини-игра!" : "Bonus game unlocked between missions!"), 900);
-}
-
-// P8: Building celebration modal moment
-function celebrateBuilding(building) {
-  setTimeout(() => {
-    const el = $("buildingCelebration");
-    if (!el) return;
-    el.innerHTML = `<div class="building-celebrate-box">
-      ${buildingSvg(building.id)}
-      <h3>${building.name} built!</h3>
-      <p>Arctic Town just got bigger! 🏙️</p>
-    </div>`;
-    el.hidden = false;
-    playSound("build");
-    confetti();
-    setTimeout(() => { el.hidden = true; }, 3000);
-  }, 600);
 }
 
 function encouragement(reward) {
   const rewardLine = reward
-    ? (currentLang === "ru"
-        ? `+${reward.fish} рыбок, +${reward.coins} монет, +${reward.stars} ⭐`
-        : `+${reward.fish} fish, +${reward.coins} coins, +${reward.stars} star${reward.stars===1?"":"s"}`)
+    ? rewardBits(reward).join(", ")
     : (currentLang === "ru" ? "+4 рыбки, +2 монеты, +1 звезда" : "+4 fish, +2 coins, +1 star");
   const lines = currentLang === "ru"
     ? ["Тюлень плывёт вперёд!","Отличный спасательный ход!", rewardLine, "Остров становится светлее!","Отличная мысль!"]
@@ -5224,85 +5331,70 @@ function confetti() {
   }
 }
 
-// ─── Rescue animation — animal swims in, waves, then modal opens ─────────────
-function playRescueAnimation(animal, onDone) {
-  const overlay = $("rescueAnimOverlay");
-  if (!overlay) { onDone(); return; }
+// ─── Reward window ───────────────────────────────────────────
+// The one window after a mission: the rescued friend, what was really paid
+// out, the new building, achievements and the way to a new island.
+function showReward(animal, building, rare, extra = {}) {
+  const earned = extra.earned || trip.earned || { fish:0, coins:0, stars:0 };
+  const finale = !!extra.finale;
+  const friend = animal ? charName(animal.name) : "";
+  $("rewardTitle").textContent = finale ? t("guardianTitle")
+    : animal ? `${friend} ${t("rescued")}` : (rare ? t("rareTreasure") : t("missionComplete"));
 
-  overlay.innerHTML = `
-    <div class="rescue-anim-stage">
-      <div class="rescue-wave-bg"></div>
-      <div class="rescue-animal-wrap" id="rescueAnimalWrap">
-        ${animalSvgLarge(animal.id, animal.species)}
-        <div class="rescue-speech">"${rescueLine()}"</div>
-      </div>
-      <div class="rescue-sausage-wrap">
-        <svg class="rescue-sausage-svg" viewBox="0 0 260 220">
-          <use href="#sausage-body"/>
-        </svg>
-      </div>
-      <div class="rescue-sparkles" id="rescueSparkles"></div>
-    </div>`;
-  overlay.hidden = false;
-
-  // Spawn sparkles
-  const spk = $("rescueSparkles");
-  for (let i=0;i<18;i++) {
-    const s = document.createElement("div");
-    s.className = "rescue-sparkle";
-    s.style.left = `${10+Math.random()*80}%`;
-    s.style.top  = `${10+Math.random()*70}%`;
-    s.style.animationDelay = `${Math.random()*1.2}s`;
-    s.textContent = ["✨","⭐","💫","🌟"][i%4];
-    spk.appendChild(s);
+  let html = "";
+  if (finale) {
+    const cape = shop.find(s => s.className === "guardiancape");
+    html += `<div class="rescue-card">${cape ? costumeSvg(cape.id) : ""}<p class="rescue-fact">${t("guardianBody")}</p></div>`;
   }
-
-  playSound("perfect");
-  confetti();
-
-  // After 2.8s: close overlay and open reward modal
-  setTimeout(() => {
-    overlay.hidden = true;
-    overlay.innerHTML = "";
-    onDone();
-  }, 2800);
-}
-
-// ─── Reward modal ─────────────────────────────────────────────────────────────
-function showReward(animal, building, rare) {
-  const isRu = currentLang === "ru";
-  const openModal = () => {
-    $("rewardTitle").textContent = animal ? `${animal.name} ${t("rescued")}` : (rare ? t("rareTreasure") : t("missionComplete"));
-    const bits = [`+${trip.needed*4} ${t("fish")}`, `+${trip.needed*2} ${t("coins")}`, `+${trip.needed} ${t("stars")}`];
-    if (animal)   bits.push(isRu ? `спасён ${animal.name}` : `rescued ${animal.name}`);
-    if (building) bits.push(isRu ? `построено: ${buildingNamesRu[building.id] || building.name}` : `built ${building.name}`);
-    if (rare)     bits.push(isRu ? "+25 монет редкого сокровища" : "+25 rare treasure coins");
-    const speciesLabel = isRu ? (animalSpeciesRu[animal?.id] || animal?.species) : animal?.species;
-    const factLabel    = isRu ? (animalFactRu[animal?.id] || animal?.fact) : animal?.fact;
-    const rescue = animal
-      ? `<div class="rescue-card">${animalSvgLarge(animal.id, animal.species)}<strong>${isRu ? `${animal.name} — ${speciesLabel}` : `${animal.name} the ${speciesLabel}`}</strong><p class="rescue-fact">${factLabel}</p></div>`
-      : "";
-    $("rewardText").innerHTML = `${rescue}<div class="loot-chest" aria-hidden="true"></div><p class="reward-bits">${bits.join(" · ")}</p>`;
-    $("rewardModal").hidden = false;
-    if (animal) setTimeout(() => { if (!$("rewardModal").hidden) switchView("town"); }, 4200);
-  };
-
   if (animal) {
-    playRescueAnimation(animal, openModal);
-  } else {
-    openModal();
+    const isRu = currentLang === "ru";
+    const species = isRu ? (animalSpeciesRu[animal.id] || animal.species) : animal.species;
+    const fact    = isRu ? (animalFactRu[animal.id] || animal.fact) : animal.fact;
+    html += `<div class="rescue-card">${animalSvgLarge(animal.id, species)}
+      <strong>${isRu ? `${friend} — ${species}` : `${friend} the ${species}`}</strong>
+      ${rescueQuote(animal)}
+      <p class="rescue-fact">${fact}</p>
+      <p class="rescue-town">${t("joinedTown")}</p></div>`;
   }
+  html += `<p class="reward-bits">${rewardBits(earned).join(" · ")}</p>`;
+  if (building) {
+    html += `<div class="reward-building">${buildingSvg(building.id)}<p>${t("builtLabel")}: ${buildingName(building)} (−${building.cost} ⭐)</p></div>`;
+  }
+  const lines = [...(extra.notes || []), ...(extra.news || [])];
+  if (lines.length) html += `<ul class="reward-news">${lines.map(l => `<li>${l}</li>`).join("")}</ul>`;
+  $("rewardText").innerHTML = html;
+
+  const next = $("rewardNext");
+  const hasNext = extra.newIsland !== null && extra.newIsland !== undefined;
+  next.hidden = !hasNext;
+  next.innerHTML = hasNext
+    ? `<p>${t("newIsland")}: <b>${t(`world${extra.newIsland}`)}</b>!</p><button class="primary" id="goIslandBtn">${t("sailThere")} ⛵</button>`
+    : "";
+  if (hasNext) {
+    const go = next.querySelector("#goIslandBtn");
+    if (go) go.addEventListener("click", () => {
+      $("rewardModal").hidden = true;
+      switchView("adventure");
+      chooseIsland(extra.newIsland);
+      window.scrollTo(0, 0);
+    });
+  }
+  $("rewardClose").className = hasNext ? "secondary" : "primary";
+  $("rewardText").scrollTop = 0;
+  $("rewardModal").hidden = false;
 }
 
-// Campaign finale — reuses the same reward-modal shell as showReward() (no
-// new markup needed) but with dedicated content: announces the Guardian
-// title and the exclusive Guardian Cape, which was already granted +
-// auto-equipped by completeMission() right before this is called.
-function showGuardianCeremony() {
-  const cape = shop.find(s => s.className === "guardiancape");
-  $("rewardTitle").textContent = t("guardianTitle");
-  $("rewardText").innerHTML = `<div class="rescue-card">${cape ? costumeSvg(cape.id) : ""}<p class="rescue-fact">${t("guardianBody")}</p></div>`;
-  $("rewardModal").hidden = false;
+function rewardBits(e) {
+  return currentLang === "ru"
+    ? [`+${ruN(e.fish, "fish")} 🐟`, `+${ruN(e.coins, "coin")} 🪙`, `+${ruN(e.stars, "star")} ⭐`]
+    : [`+${e.fish} fish 🐟`, `+${e.coins} coin${e.coins === 1 ? "" : "s"} 🪙`, `+${e.stars} star${e.stars === 1 ? "" : "s"} ⭐`];
+}
+
+function rescueQuote(animal) {
+  const bank = (currentLang === "ru" ? RESCUE_DIALOGUES_RU : RESCUE_DIALOGUES)[animal.name];
+  if (!bank) return "";
+  const player = escapeHtml(getActiveProfile()?.name || t("explorer"));
+  return `<p class="rescue-quote">«${bank[Math.floor(Math.random()*bank.length)].replace(/{name}/g, player)}»</p>`;
 }
 
 // S7: ghost silhouette of the next building Sausage hasn't unlocked yet.
@@ -5438,7 +5530,7 @@ function renderTown() {
       if (!state.buildings.includes(b.id)) return "";
       const [left,bottom,depth] = positions[i];
       const finale = b.id === 7 ? " is-finale" : "";
-      return `<button class="town-building${finale}${depthClass(depth)}" style="left:${left}%;bottom:${bottom}%" data-building="${b.id}" aria-label="${b.name}">${buildingSvg(b.id)}</button>`;
+      return `<button class="town-building${finale}${depthClass(depth)}" style="left:${left}%;bottom:${bottom}%" data-building="${b.id}" aria-label="${buildingName(b)}">${buildingSvg(b.id)}</button>`;
     }).join("") +
     `<button class="town-building town-school" style="left:${SCHOOL_POS[0]}%;bottom:${SCHOOL_POS[1]}%" data-school="1" aria-label="${currentLang==="ru"?"Морская школа — таблица и правила":"Sea School — times table and rules"}"><span class="town-school-label">${currentLang==="ru"?"🎓 Школа":"🎓 School"}</span>${schoolBuildingSvg()}</button>` +
     townGhostHtml(positions) +
@@ -5452,7 +5544,7 @@ function renderTown() {
       const canFeed = state.fish >= FEED_COST;
       const badge   = feeds > 0 ? `❤️${feeds}` : "🐟";
       const label   = currentLang === "ru"
-        ? `Покормить ${a ? a.name : "друга"} — ${FEED_COST} рыбки`
+        ? `Покормить: ${a ? charName(a.name) : "друг"} — ${FEED_COST} рыбки`
         : `Feed ${a ? a.name : "friend"} — ${FEED_COST} fish`;
       // Friends walk the front of the scene in two staggered depths. The old
       // 8%-per-friend step was narrower than a friend is wide, so nine of them
@@ -5538,12 +5630,12 @@ function renderAlbum() {
     const rescued = state.animals.includes(a.id);
     const feeds   = (state.animalFeeds && state.animalFeeds[a.id]) || 0;
     const feedRow = rescued ? `<div class="feed-row">
-        <button class="feed-btn" data-feed="${a.id}" ${state.fish<FEED_COST?"disabled":""} aria-label="${currentLang==="ru"?`Покормить ${a.name} — ${FEED_COST} рыбки`:`Feed ${a.name} — ${FEED_COST} fish`}">🐟 ${currentLang==="ru"?"Покормить":"Feed"} (${FEED_COST})</button>
+        <button class="feed-btn" data-feed="${a.id}" ${state.fish<FEED_COST?"disabled":""} aria-label="${currentLang==="ru"?`Покормить: ${charName(a.name)} — ${FEED_COST} рыбки`:`Feed ${a.name} — ${FEED_COST} fish`}">🐟 ${currentLang==="ru"?"Покормить":"Feed"} (${FEED_COST})</button>
         ${feeds>0 ? `<span class="feed-count">${currentLang==="ru"?"Покормлен":"Fed"} ${feeds}×</span>` : ""}
       </div>` : "";
     const speciesLabel = currentLang === "ru" ? (animalSpeciesRu[a.id] || a.species) : a.species;
     const factLabel    = currentLang === "ru" ? (animalFactRu[a.id] || a.fact) : a.fact;
-    return `<article class="item-card ${rescued?"":"locked"}">${animalSvg(a.id)}<h3>${rescued?a.name:t("hiddenFriend")}</h3>
+    return `<article class="item-card ${rescued?"":"locked"}">${animalSvg(a.id)}<h3>${rescued?charName(a.name):t("hiddenFriend")}</h3>
       <p>${rescued?`${speciesLabel}: ${factLabel}`:t("completeStory")}</p>
       ${feedRow}</article>`;
   }).join("");
@@ -5570,8 +5662,8 @@ function feedAnimal(id) {
   playSound("coin");
   react("excited");
   toast(milestone
-    ? (currentLang === "ru" ? `${a.name} ${milestone.ru}` : `${a.name} ${milestone.en}`)
-    : (currentLang === "ru" ? `${a.name} рад рыбке! 🐟` : `${a.name} enjoyed the fish! 🐟`));
+    ? `${charName(a.name)} ${currentLang === "ru" ? milestone.ru : milestone.en}`
+    : (currentLang === "ru" ? `${charName(a.name)} рад рыбке! 🐟` : `${a.name} enjoyed the fish! 🐟`));
   checkAchievements();
   save();
   renderAlbum();
@@ -5790,7 +5882,7 @@ function renderDashboard() {
     || (attempted.length ? t("noWeakTopics") : t("playToDiscover"));
   const minutes     = Math.round((state.timePlayed+(Date.now()-state.startedAt)/1000)/60);
   const missionTotal= Object.values(state.missions).reduce((a,b)=>a+b,0);
-  const langDisplay = currentLang === "learn" ? "📖 Learning" : currentLang === "ru" ? "🇷🇺 Russian" : "🇺🇸 English";
+  const langDisplay = currentLang === "learn" ? "📖 Learning" : currentLang === "ru" ? "🇷🇺 Русский" : "🇺🇸 English";
 
   // S6: Accuracy ring
   const circ     = Math.PI * 2 * 34;
@@ -5809,7 +5901,7 @@ function renderDashboard() {
           </svg>
           <div class="accuracy-ring-text">
             <span class="accuracy-ring-pct">${accuracy}%</span>
-            <span class="accuracy-ring-lbl">acc</span>
+            <span class="accuracy-ring-lbl">${t("accShort")}</span>
           </div>
         </div>
         <div class="accuracy-stats-list">
@@ -5910,6 +6002,7 @@ function startMiniGame() {
   if (heroEl) heroEl.hidden = true;
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
+  syncPlayMode();
   const gameIndex = (state.miniGamesPlayed + miniSkipOffset) % 5;
   if      (gameIndex === 0) startCatchFish();
   else if (gameIndex === 1) startFindPenguin();
@@ -5928,6 +6021,7 @@ function closeMiniGame() {
   if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
   const heroEl = document.querySelector(".hero");
   if (heroEl) heroEl.hidden = false;
+  syncPlayMode();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -6202,7 +6296,7 @@ function startTreasureHunt() {
         const bonus = Math.max(5, 15-attempts*2);
         state.coins += bonus;
         playSound("coin");
-        toast(currentLang === "ru" ? `Сокровище! +${bonus} монет 🎁` : `Treasure! +${bonus} coins 🎁`);
+        toast(currentLang === "ru" ? `Сокровище! +${ruN(bonus,"coin")} 🎁` : `Treasure! +${bonus} coins 🎁`);
         renderHeader();
         if (miniGameTimer) clearTimeout(miniGameTimer);
         miniGameTimer = setTimeout(() => finishMiniGame(5, "treasure"), 1200);
@@ -6222,7 +6316,7 @@ function startTreasureHunt() {
           const bonus = 3;
           state.coins += bonus;
           playSound("coin");
-          toast(currentLang === "ru" ? `Нашёл! +${bonus} монет 🎁` : `Found it! +${bonus} coins 🎁`);
+          toast(currentLang === "ru" ? `Нашёл! +${ruN(bonus,"coin")} 🎁` : `Found it! +${bonus} coins 🎁`);
           renderHeader();
           if (miniGameTimer) clearTimeout(miniGameTimer);
           miniGameTimer = setTimeout(() => finishMiniGame(3, "treasure"), 1400);
@@ -6483,7 +6577,7 @@ function startLuckyCatch() {
     fish.style.setProperty("--swim-dur", `${4200 + i * 500}ms`);
     fish.style.animationDelay = `${i * 0.35}s`;
     fish.dataset.correct = (val === problem.answer) ? "1" : "0";
-    fish.setAttribute("aria-label", `Catch the fish showing ${val}`);
+    fish.setAttribute("aria-label", `${t("catchFishWith")} ${val}`);
     fish.addEventListener("animationend", () => {
       if (fish.dataset.resolved) return;
       fish.dataset.resolved = "1";
@@ -7176,7 +7270,7 @@ function finishMiniGame(caught, type) {
   const isRu = currentLang === "ru";
   const resultMsg = caught >= 5 ? t("miniWellDone") : t("miniGoodEffort");
   const coinsBit  = isRu
-    ? `+${Math.min(caught,5)} монет${caught >= 5 ? " и +2 звезды!" : ""}`
+    ? `+${ruN(Math.min(caught,5),"coin")}${caught >= 5 ? " и +2 звезды!" : ""}`
     : `+${Math.min(caught,5)} coins${caught >= 5 ? " and +2 stars earned!" : ""}`;
   stage.innerHTML = `
     <div class="mini-result">
@@ -7330,7 +7424,7 @@ function startIceSlide() {
     const won = score >= 6 && !outOfLives;
     if (won) {
       state.coins += 4; state.stars++;
-      toast(`${t("miniSlideWin").replace("{n}", score)} ⭐`);
+      toast(`${t("miniSlideWin").replace("{n}", currentLang === "ru" ? ruN(score,"stone") : score)} ⭐`);
     } else if (outOfLives) {
       toast(`${t("miniSlideOut")} 🪨`);
     } else {
@@ -7519,7 +7613,7 @@ function startMatchPairs() {
     card.className = "pairs-card";
     card.dataset.emoji = emoji;
     card.dataset.idx   = idx;
-    card.setAttribute("aria-label", `Card ${idx+1}`);
+    card.setAttribute("aria-label", `${t("cardLabel")} ${idx+1}`);
     card.textContent   = emoji;
 
     card.addEventListener("click", () => {
@@ -7551,7 +7645,7 @@ function startMatchPairs() {
             state.stars += 2;
             playSound("level");
             confetti();
-            toast(`${t("matchPairs_win") || "All pairs matched!"} +${bonus} coins ⭐`);
+            toast(`${t("matchPairs_win")} +${currentLang === "ru" ? ruN(bonus,"coin") : `${bonus} coins`} ⭐`);
             save();
             if (miniGameTimer) clearTimeout(miniGameTimer);
             miniGameTimer = setTimeout(() => finishMiniGame(5, "pairs"), 900);
@@ -7628,7 +7722,7 @@ function speak(kind) {
   const options = lines.filter(l => !recent.slice(-avoidCount).includes(l));
   const line = (options.length?options:lines)[Math.floor(Math.random()*(options.length?options.length:lines.length))];
   state.dialogueHistory[kind] = [...recent.slice(-(avoidCount+2)), line];
-  if ($("dialogBox")) $("dialogBox").textContent = `${world.character}: ${line}`;
+  if ($("dialogBox")) $("dialogBox").textContent = `${charName(world.character)}: ${line}`;
 }
 
 // ─── Achievements ─────────────────────────────────────────────────────────────
@@ -7656,7 +7750,7 @@ function checkAchievements() {
     if (ok && !state.achievements.includes(i)) {
       state.achievements.push(i);
       playSound("achievement");
-      toast(`${t("achievementToast")}: ${achievementName(i)} 🏆`);
+      announce(`${t("achievementToast")}: ${achievementName(i)} 🏆`);
     }
   });
 }
@@ -7681,7 +7775,7 @@ function updateStreak() {
   } else if (state.streak.last === dayBefore && state.streak.freezeTokens > 0 && state.streak.count > 0) {
     state.streak.freezeTokens--;
     state.streak.count++;
-    toast(currentLang === "ru"
+    announce(currentLang === "ru"
       ? "Заморозка серии спасла твою серию! ❄️"
       : "A streak freeze saved your streak! ❄️");
   } else {
@@ -7694,7 +7788,7 @@ function updateStreak() {
   const milestones = [14, 30, 60, 100];
   if (milestones.includes(state.streak.count)) {
     state.streak.freezeTokens = Math.min(3, state.streak.freezeTokens + 1);
-    toast(currentLang === "ru"
+    announce(currentLang === "ru"
       ? `${state.streak.count} дней подряд! +1 заморозка серии ❄️`
       : `${state.streak.count}-day streak! +1 streak freeze ❄️`);
   }
@@ -7924,7 +8018,36 @@ function tone(freq, len, wave="sine", vol=.18) {
   osc.stop(audioCtx.currentTime+len+.03);
 }
 
+// During a mission nothing may sit on the answer buttons: passing messages show
+// as one line inside the scene, achievements wait for the end of the mission.
+let _missionNews = [];
+let _holdNews = false;
+let _noteTimer = null;
+
+function announce(message) {
+  if (trip.active || _holdNews) _missionNews.push(message); else toast(message);
+}
+function flushMissionNews() {
+  _missionNews.splice(0).forEach(toast);
+}
+function showMissionNote(message) {
+  const scene = document.querySelector(".challenge-scene");
+  if (!scene) return;
+  let note = scene.querySelector(".mission-note");
+  if (!note) {
+    note = document.createElement("div");
+    note.className = "mission-note";
+    note.setAttribute("role", "status");
+    scene.appendChild(note);
+  }
+  note.textContent = message;
+  note.hidden = false;
+  clearTimeout(_noteTimer);
+  _noteTimer = setTimeout(() => { note.hidden = true; }, 1800);
+}
+
 function toast(message) {
+  if (trip.active && !$("challenge").hidden) { showMissionNote(message); return; }
   const el = document.createElement("div");
   el.className   = "toast";
   el.textContent = message;
@@ -8343,8 +8466,14 @@ function importProgress() {
     if (!raw || typeof raw !== "object") throw new Error("Invalid save");
     // Support both old single-state format and new profile format
     const imported = raw.state || raw;
-    if (!imported || typeof imported !== "object") throw new Error("Invalid save");
-    state = { ...defaultState(), ...imported, startedAt: Date.now() };
+    // Something with no progress in it is not a save, and must not wipe one.
+    if (!isPlainObject(imported) ||
+        !["solved","fish","coins","stars","level","missions","topics"].some(k => k in imported)) {
+      throw new Error("Invalid save");
+    }
+    state = loadProfileState({ state: imported });
+    state.activeTrip = null;
+    leaveMissionScreen();
     const curr = getActiveProfile();
     if (curr) { curr.state = state; saveProfiles(profiles); }
     selectedWorld = Math.min(state.unlockedWorld, worlds.length-1);
@@ -8356,7 +8485,7 @@ function importProgress() {
 }
 
 function resetStatistics() {
-  if (!confirm("Reset learning statistics but keep adventure rewards and progress?")) return;
+  if (!confirm(t("confirmResetStats"))) return;
   Object.keys(state.topics).forEach(t => state.topics[t] = { correct:0, wrong:0, time:0, fast:0 });
   state.solved = 0; state.correct = 0; state.wrong = 0;
   state.timePlayed = 0; state.startedAt = Date.now();
@@ -8365,7 +8494,7 @@ function resetStatistics() {
 }
 
 function newAdventure() {
-  if (!confirm("Start a new adventure while keeping purchased rewards and achievements?")) return;
+  if (!confirm(t("confirmNewAdventure"))) return;
   const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted };
   state = { ...defaultState(), ...keep, startedAt:Date.now(), dailySpecial:dailySpecialName(), onboarded:true };
   selectedWorld = 0;
@@ -8374,7 +8503,7 @@ function newAdventure() {
 }
 
 function resetEverything() {
-  if (!confirm("Reset everything for this player? This cannot be undone.")) return;
+  if (!confirm(t("confirmResetAll"))) return;
   state = defaultState();
   state.dailySpecial = dailySpecialName();
   selectedWorld = 0;
@@ -8600,6 +8729,69 @@ let currentLang = "en"; // will be overwritten by profile lang on launchGame()
 
 const STRINGS = {
   en: {
+    newIsland:"New island unlocked",
+    sailThere:"Sail there",
+    sailTo:"Sail on",
+    builtLabel:"built",
+    joinedTown:"Joined Arctic Town!",
+    explorer:"Explorer",
+    miniUnlocked:"Bonus game unlocked between missions!",
+    levelUp:"Level {n}! 🎉",
+    answerAria:"Answer",
+    continueAria:"Continue to next question",
+    announceCorrect:"Correct! Well done.",
+    announceWrong:"Not quite. The answer was {answer}. Keep going!",
+    missionsDone:"{n} of 5 missions complete",
+    soundOn:"Sound on",
+    soundOff:"Sound off",
+    playAs:"Play as",
+    editLabel:"Edit",
+    accShort:"acc",
+    catchFishWith:"Catch the fish showing",
+    cardLabel:"Card",
+    confirmResetStats:"Reset learning statistics but keep adventure rewards and progress?",
+    confirmNewAdventure:"Start a new adventure while keeping purchased rewards and achievements?",
+    confirmResetAll:"Reset everything for this player? This cannot be undone.",
+    luckyTitle:"🎣 Lucky Catch",
+    aboutTabAboutLbl:"About",
+    aboutTabPrivacyLbl:"Privacy",
+    aboutTabCreditsLbl:"Credits",
+    aboutIntro:"An educational math game for children aged 6–11. Help Sausage the Seal rescue friends across the Arctic Ocean by solving math problems.",
+    aboutFree:"🐟 Free to play. No ads. No in-app purchases. All data stays on your device.",
+    aboutFeedback:"For feedback:",
+    privacyTitle:"Privacy Policy",
+    privacy1:"This app does not collect, store, or share any personal data. All game progress is saved locally on your device only.",
+    privacy2:"We do not use analytics, advertising networks, or third-party SDKs that collect data.",
+    privacy3:"This app is designed for children. No account registration is required. No data leaves your device.",
+    privacyUpdated:"Last updated: June 2026",
+    creditsDesign:"Game Design & Development",
+    creditsDesignWho:"Stanislav (indie developer)",
+    creditsArt:"Art & Characters",
+    creditsArtWho:"SVG illustrations created for this project",
+    creditsSound:"Sound",
+    creditsSoundWho:"Web Audio API · No third-party assets",
+    creditsBuilt:"Built with vanilla JavaScript, HTML & CSS. No frameworks. 🧊",
+    closeBtn:"Close",
+    switchPlayer:"Switch player",
+    guardianName:"Guardian of the Arctic",
+    switchLang:"Switch language",
+    openSections:"Open sections",
+    sectionsName:"Sections",
+    gameSections:"Game sections",
+    playerRewards:"Player rewards",
+    toggleSound:"Toggle sound",
+    aboutName:"About",
+    mapName:"Arctic world map",
+    sealName:"Sausage the seal",
+    challengeName:"Math challenge",
+    chooseAnswer:"Choose your answer",
+    miniName:"Bonus mini-game",
+    customSealName:"Customized Sausage",
+    streakName:"Seven day streak",
+    saveBoxName:"Exported or imported save data",
+    closeTip:"Close tip",
+    welcomeBackName:"Welcome back",
+    tourName:"Quick tour",
     // Nav
     adventure:"Adventure", mysSeal:"My Seal", town:"Town", album:"Album",
     rewards:"Rewards", daily:"Daily", parent:"Parent",
@@ -8706,7 +8898,7 @@ const STRINGS = {
     keepExploring:"Keep Exploring", keepExploringMap:"Keep Exploring 🗺️",
     answerIs:"The answer is", nextQuestion:"Next Question →", joinedTown:"Joined Arctic Town!",
     missionComplete:"Mission Complete!", rareTreasure:"Rare Treasure!",
-    rescued:"Rescued!",
+    rescued:"rescued!",
     // Surprise (town) events
     surpriseDoubleRewards:"Double Rewards! The next 2 minutes sparkle. ✨",
     surpriseChest:"Mystery treasure chest! +18 coins 🎁",
@@ -8780,6 +8972,69 @@ const STRINGS = {
     sealNudgeM4:"Calm the storm! 🌊",
   },
   ru: {
+    newIsland:"Открыт новый остров",
+    sailThere:"Плыть туда",
+    sailTo:"Плыть дальше",
+    builtLabel:"построено",
+    joinedTown:"Теперь живёт в Арктическом городе!",
+    explorer:"Путешественник",
+    miniUnlocked:"Между миссиями открыта мини-игра!",
+    levelUp:"Уровень {n}! 🎉",
+    answerAria:"Ответ",
+    continueAria:"Перейти к следующему вопросу",
+    announceCorrect:"Верно! Молодец.",
+    announceWrong:"Не совсем. Правильный ответ: {answer}. Продолжай!",
+    missionsDone:"пройдено миссий: {n} из 5",
+    soundOn:"Звук включён",
+    soundOff:"Звук выключен",
+    playAs:"Играть за",
+    editLabel:"Изменить",
+    accShort:"верно",
+    catchFishWith:"Поймай рыбку с числом",
+    cardLabel:"Карточка",
+    confirmResetStats:"Сбросить статистику учёбы? Награды и прогресс останутся.",
+    confirmNewAdventure:"Начать приключение заново? Покупки и достижения останутся.",
+    confirmResetAll:"Сбросить всё для этого игрока? Вернуть будет нельзя.",
+    luckyTitle:"🎣 Удачный улов",
+    aboutTabAboutLbl:"Об игре",
+    aboutTabPrivacyLbl:"Данные",
+    aboutTabCreditsLbl:"Авторы",
+    aboutIntro:"Обучающая игра по математике для детей 6–11 лет. Помоги тюленю Сосиске спасти друзей в Арктике, решая задачи.",
+    aboutFree:"🐟 Бесплатно. Без рекламы и покупок. Все данные остаются на твоём устройстве.",
+    aboutFeedback:"Для отзывов:",
+    privacyTitle:"Политика конфиденциальности",
+    privacy1:"Приложение не собирает, не хранит у себя и никому не передаёт личные данные. Прогресс сохраняется только на этом устройстве.",
+    privacy2:"Мы не используем аналитику, рекламные сети и чужие модули, собирающие данные.",
+    privacy3:"Приложение сделано для детей. Регистрация не нужна. Данные не покидают устройство.",
+    privacyUpdated:"Обновлено: июнь 2026",
+    creditsDesign:"Идея и разработка",
+    creditsDesignWho:"Станислав (независимый разработчик)",
+    creditsArt:"Рисунки и персонажи",
+    creditsArtWho:"Нарисованы специально для этой игры",
+    creditsSound:"Звук",
+    creditsSoundWho:"Создаётся самой игрой, без чужих записей",
+    creditsBuilt:"Сделано на JavaScript, HTML и CSS без сторонних библиотек. 🧊",
+    closeBtn:"Закрыть",
+    switchPlayer:"Сменить игрока",
+    guardianName:"Хранитель Арктики",
+    switchLang:"Сменить язык",
+    openSections:"Открыть разделы",
+    sectionsName:"Разделы",
+    gameSections:"Разделы игры",
+    playerRewards:"Награды игрока",
+    toggleSound:"Включить или выключить звук",
+    aboutName:"Об игре",
+    mapName:"Карта Арктики",
+    sealName:"Тюлень Сосиска",
+    challengeName:"Задание по математике",
+    chooseAnswer:"Выбери ответ",
+    miniName:"Мини-игра",
+    customSealName:"Наряженный Сосиска",
+    streakName:"Серия за семь дней",
+    saveBoxName:"Копия сохранения",
+    closeTip:"Закрыть подсказку",
+    welcomeBackName:"С возвращением",
+    tourName:"Короткий тур",
     // Nav
     adventure:"Приключение", mysSeal:"Мой Тюлень", town:"Город", album:"Альбом",
     rewards:"Награды", daily:"Каждый день", parent:"Родителям",
@@ -8811,10 +9066,10 @@ const STRINGS = {
     miniWellDone:"Отлично!", miniGoodEffort:"Хорошая попытка!",
     miniPlayAgain:"Играть снова", miniNextGame:"Следующая игра", miniReturnMap:"На карту",
     miniDodged:"Уклонился", miniCaught:"Поймал", miniSkip:"Другая игра",
-    miniSlideWin:"Ледяная горка! Уклонился от {n} камней! +4 монеты",
+    miniSlideWin:"Ледяная горка! Уклонился: {n}! +4 монеты",
     miniSlideTry:"Уклонился от {n} камней. Хорошая попытка!",
     miniSlideOut:"Ой! Сердечки кончились — попробуй ещё!",
-    miniSnowWin:"Снежки пойманы! {n} штук! +3 монеты",
+    miniSnowWin:"Снежки пойманы: {n}! +3 монеты",
     miniSnowTry:"Поймал {n}. Скользкие снежинки!",
     // Rewards / shop
     costumesAndPets:"Костюмы и питомцы", spendCoins:"Трать монеты на образы для Сосиски.",
@@ -8824,11 +9079,11 @@ const STRINGS = {
     equippedOnSausage:"Надето на Тюленя.", ownedEquipInMySeal:"Куплено. Надень в разделе «Мой Тюлень».",
     ownedTapToEquip:"Куплено. Нажми, чтобы надеть.",
     visibleReward:"Заметная награда для Тюленя.", unlockedAndEquipped:"открыт и надет!",
-    earnedOnlyLocked:"🏆 Открывается за победу над Великой Арктической Бурей на острове Arctic Champion.",
+    earnedOnlyLocked:"🏆 Открывается за победу над Великой Арктической Бурей на острове «Арктический чемпион».",
     zone_head:"Голова", zone_face:"Лицо", zone_neck:"Шея", zone_back:"Спина", zone_body:"Тело", zone_pet:"Питомец",
     zoneEmpty:"свободно", wornOn:"Надевается на", buyInRewards:"Купить в «Наградах» за {cost} монет.",
     guardianTitle:"🏆 Хранитель Арктики!",
-    guardianBody:"Ты прошёл все острова и успокоил Великую Арктическую Бурю. Колбаска теперь Хранитель Арктики — и получил эксклюзивный Плащ Хранителя, который больше нигде не получить. Надень его в разделе «Мой Тюлень»!",
+    guardianBody:"Ты прошёл все острова и успокоил Великую Арктическую Бурю. Сосиска теперь Хранитель Арктики — и получил эксклюзивный Плащ Хранителя, который больше нигде не получить. Надень его в разделе «Мой Тюлень»!",
     // Town
     arcticTown:"Арктический город", townDesc:"Здания появляются по мере зарабатывания звёзд и спасения друзей.",
     townDecorations:"Украшения города", townDecorationsDesc:"Трать монеты на уютные мелочи для Арктического города.",
@@ -8882,7 +9137,7 @@ const STRINGS = {
     keepExploring:"Продолжить!", keepExploringMap:"Продолжить! 🗺️",
     answerIs:"Ответ:", nextQuestion:"Следующий вопрос →", joinedTown:"Теперь в Арктическом городе!",
     missionComplete:"Миссия выполнена!", rareTreasure:"Редкое сокровище!",
-    rescued:"Спасён!",
+    rescued:"спасён!",
     // Surprise (town) events
     surpriseDoubleRewards:"Двойные награды! Следующие 2 минуты сверкают. ✨",
     surpriseChest:"Таинственный сундук с сокровищами! +18 монет 🎁",
@@ -9018,7 +9273,6 @@ function applyLangToDOM() {
   });
   // Update buttons that are static
   const btnMap = {
-    startChallengeBtn: t("startMission"),
     miniGameBtn:       t("playBonus"),
     closeMiniBtn:      `← ${t("returnToMap")}`,
     skipMiniBtn:       `${t("miniSkip")} 🎮`,
@@ -9049,6 +9303,14 @@ function applyLangToDOM() {
       el.textContent = t(el.dataset.i18n);
     });
   }
+
+  // Screen-reader names and tooltips of static markup.
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    el.title = t(el.dataset.i18nTitle);
+  });
 
   // Placeholders (input/textarea) — plain translation, no bilingual wrapping.
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {

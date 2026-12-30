@@ -47,9 +47,36 @@
   .quest-panel { gap: 12px; padding: 14px; border-radius: 18px; }
   .seal-svg { width: min(160px, 55%); }
 
+  /* During a mission or a mini-game the header makes way for the game. */
+  body.in-mission .topbar, body.in-mission .tabs,
+  body.in-mini .topbar, body.in-mini .tabs { display: none; }
+
+  /* The mini-game takes exactly the screen, so its controls are never below
+     the edge: the stage gets whatever the title leaves over. */
+  body.in-mini .mini-game:not([hidden]) {
+    display: flex; flex-direction: column; margin-top: 0;
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+  }
+  body.in-mini .mini-game .section-head { padding: 6px 12px; margin: 0 0 6px; }
+  body.in-mini .mini-game .section-head h2 { font-size: 1.1rem; margin: 0; }
+  body.in-mini .mini-game .section-head p { font-size: .8rem; margin: 2px 0 0; line-height: 1.25; }
+  body.in-mini .mini-back-btn { margin-bottom: 6px; }
+  body.in-mini .mini-stage { flex: 1 1 0; min-height: 0; margin: 0; }
+  body.in-mini .pairs-info { margin: 0 0 4px; }
+
   /* ── Challenge ────────────────────────────────────── */
   .challenge { grid-template-columns: 1fr; gap: 12px; padding: 12px; margin-top: 10px; }
   .challenge-scene { min-height: 160px; }
+  /* Full card width. The art is drawn to be cropped, so a short screen trims
+     its height instead of shrinking it to a thumbnail. */
+  .challenge-scene.has-custom-bg {
+    aspect-ratio: auto; width: 100%; min-height: 0; align-self: stretch;
+    height: min(calc((100vw - 36px) * .625), 32vh);
+  }
+  /* The trail starts to the right of the "Map" button. */
+  .challenge-scene .mission-trail { left: 118px; top: 8px; }
+  .back-to-map-btn { top: 2px; left: 6px; }
   .small-seal { width: 110px; }
   #problemText { font-size: clamp(1.8rem, 9vw, 3rem); }
   /* Word problems are whole sentences, not "7 × 8 = ?". At the headline size
@@ -79,6 +106,7 @@
     background: rgba(255, 255, 255, .97);
     box-shadow: 0 -4px 18px rgba(23, 78, 108, .14);
   }
+  .toast-stack { left: 12px; right: 12px; bottom: 92px; justify-items: end; }
   .quest-actions .primary   { flex: 2 1 0; min-width: 0; }
   .quest-actions .secondary { flex: 1 1 0; min-width: 0; font-size: .82rem; line-height: 1.15; }
   /* Room for the bar so it never covers the end of the map. The padding goes
@@ -123,8 +151,7 @@
    are the task, so the scene is what shrinks. The art is authored to slice,
    so a shorter box crops it rather than distorting it. */
 @media (max-width: 768px) and (max-height: 720px) {
-  .challenge-scene,
-  .challenge-scene.has-custom-bg { min-height: 120px; max-height: 20vh; }
+  .challenge-scene:not(.has-custom-bg) { min-height: 120px; max-height: 20vh; }
   .mission-strip { padding: 8px 12px; }
   .challenge { gap: 8px; padding: 10px; }
   .problem-box { gap: 8px; }
@@ -154,7 +181,9 @@
   .island { width: min(100%, 120px); }
   .seal-svg { width: min(140px, 50%); }
   .town-grid, .album-grid, .shop-grid,
-  .achievement-grid, .closet-grid, .decor-grid { grid-template-columns: repeat(2, 1fr); }
+  .achievement-grid, .closet-grid, .decor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item-card { padding: 10px; }
+  .item-card h3 { font-size: 1rem; }
 }
 
 /* ── Touch improvements ─────────────────────────────── */
@@ -196,7 +225,7 @@
 }
 .mini-result-icon { font-size: 3rem; line-height: 1; }
 .mini-result-msg  { font-size: 1.4rem; font-weight: 900; color: #17446a; }
-.mini-result-sub  { font-size: 1rem; color: #5f7487; font-weight: 700; }
+.mini-result-sub  { font-size: 1rem; color: #4c6072; font-weight: 700; }
 .mini-result-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 .mini-retry-btn       { min-width: 140px; }
 .mini-play-again-btn { min-width: 160px; }
@@ -245,8 +274,8 @@
   cursor: pointer;
 }
 .about-tab-btn.active {
-  background: #27c7de;
-  border-color: #27c7de;
+  background: #0f7b90;
+  border-color: #0f7b90;
   color: #fff;
 }
 .about-tab-panel p {

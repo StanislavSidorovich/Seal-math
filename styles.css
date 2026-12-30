@@ -9,7 +9,7 @@
   --coral: #ff7b7b;
   --violet: #856de8;
   --ink: #16334f;
-  --muted: #5f7487;
+  --muted: #4c6072;
   --shadow: 0 18px 40px rgba(24, 84, 125, .18);
 }
 
@@ -734,7 +734,7 @@ button { font: inherit; color: inherit; }
 .lucky-fish svg { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
 .lucky-fish-num {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-weight: 1000; font-size: .95rem; color: #6a3a00; text-shadow: 0 1px 0 rgba(255,255,255,.6);
+  font-weight: 1000; font-size: .95rem; color: #3d2100; text-shadow: 0 1px 0 rgba(255,255,255,.6);
 }
 .lucky-fish.hooked {
   animation-play-state: paused;
@@ -1262,11 +1262,18 @@ button { font: inherit; color: inherit; }
   box-shadow: var(--shadow);
   min-height: 150px;
 }
-.item-card.locked { opacity: .58; filter: grayscale(.8); }
+/* A locked card dims its picture, never its words: the text says how to get it. */
+.item-card.locked { background: #edf2f6; }
+.item-card.locked > svg, .item-card.locked .achievement-badge { opacity: .5; filter: grayscale(1); }
+.item-card.locked p { color: #46596b; }
+.item-card.locked h3::before { content: "🔒 "; }
+.item-card { min-width: 0; overflow-wrap: break-word; }
+.item-card .feed-row { flex-wrap: wrap; justify-content: center; }
+.item-card .feed-btn { white-space: nowrap; max-width: 100%; }
 .item-card svg { width: 96px; height: 96px; display: block; margin: 0 auto 8px; }
 .item-card h3, .stat-card h3 { margin: 0 0 6px; font-size: 1.2rem; }
 .item-card p, .stat-card p { margin: 0; color: var(--muted); line-height: 1.35; }
-.buy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.buy-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .buy-row button {
   border: 0;
   border-radius: 12px;
@@ -1358,7 +1365,16 @@ button { font: inherit; color: inherit; }
   resize: vertical;
 }
 
-.toast-stack { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 10px; z-index: 5; }
+/* Messages never take taps: a button under one still works. */
+.toast-stack { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 10px; z-index: 45; pointer-events: none; }
+/* The one-line message inside the mission scene, clear of the answers. */
+.mission-note {
+  position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
+  z-index: 6; pointer-events: none; max-width: 92%; width: max-content;
+  background: rgba(255,255,255,.95); border-radius: 12px; padding: 5px 12px;
+  font-weight: 900; font-size: .9rem; text-align: center; color: var(--deep);
+}
+.mission-note[hidden] { display: none; }
 .toast {
   background: #fff;
   border: 3px solid #fff5bc;
@@ -1381,6 +1397,11 @@ button { font: inherit; color: inherit; }
 .reward-modal[hidden] { display: none; }
 .reward-box {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
   width: min(440px, 100%);
   background: #fff;
   border: 5px solid #fff5bc;
@@ -1434,6 +1455,21 @@ button { font: inherit; color: inherit; }
   opacity: .45;
 }
 .reward-box > *:not(.burst) { position: relative; }
+.reward-box h2 { font-size: clamp(1.3rem, 6vw, 2rem); margin: 0; flex: none; }
+#rewardText { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+#rewardText p { margin: 6px 0; }
+#rewardText .rescue-card svg { width: 96px; height: 88px; }
+#rewardText .loot-chest { display: none; }
+.reward-box > button, .reward-next { flex: none; }
+.reward-box > button { min-height: 48px; }
+.reward-next { background: #e8fbff; border-radius: 14px; padding: 8px 10px; color: var(--deep); font-weight: 800; }
+.reward-next p { margin: 0 0 8px; color: var(--deep); }
+.reward-next button { width: 100%; }
+.reward-building { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--deep); }
+.reward-building svg { width: 64px; height: 58px; flex: none; }
+.reward-news { list-style: none; margin: 6px 0 0; padding: 0; font-size: .86rem; line-height: 1.45; }
+.rescue-quote { font-style: italic; color: var(--deep); }
+.about-close { width: 100%; margin-top: 14px; min-height: 46px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #16785c, #106349); color: #fff; font: inherit; font-size: 1rem; font-weight: 900; cursor: pointer; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 900px) {
@@ -1484,7 +1520,7 @@ button { font: inherit; color: inherit; }
 /* P2: answer button states */
 .answer.correct { background: #b7ffd9; border-color: #4fd6a8; }
 .answer.wrong   { background: #ffd1d1; animation: shake .32s ease; }
-.answer:focus   { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.answer:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
 
 /* P3: Onboarding modal */
 .onboarding-modal {
@@ -1932,6 +1968,8 @@ button { font: inherit; color: inherit; }
   cursor: crosshair;
   touch-action: none;
 }
+/* The score sits under the speed buttons, not on top of "Fast". */
+.mini-stage.mini-snowball .slide-score { top: 58px; }
 .snow-bucket {
   position: absolute;
   bottom: 16px;
@@ -2087,7 +2125,7 @@ button { font: inherit; color: inherit; }
   border: 0;
   min-height: 52px;
   border-radius: 16px;
-  background: linear-gradient(180deg, #27c7de, #1aa8bf);
+  background: linear-gradient(180deg, #0f7b90, #0b6678);
   color: #fff;
   font-weight: 1000;
   font-size: 1.05rem;
@@ -2096,9 +2134,9 @@ button { font: inherit; color: inherit; }
   transition: transform .12s ease;
   font: inherit;
 }
-.continue-btn:hover { background: linear-gradient(180deg, #30d4ec, #1fb8d0); }
+.continue-btn:hover { background: linear-gradient(180deg, #107f95, #0c6b7e); }
 .continue-btn:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgba(0,60,80,.18); }
-.continue-btn:focus { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.continue-btn:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
 
 /* correct-reveal layout with continue button */
 .correct-reveal {
@@ -2250,7 +2288,7 @@ button { font: inherit; color: inherit; }
 }
 .wb-num { font-size: 1.2rem; font-weight: 1000; color: var(--deep); }
 .wb-lbl { font-size: 11px; color: var(--muted); }
-.wb-streak { font-size: .95rem; font-weight: 800; color: #c87820; margin: 8px 0 4px; }
+.wb-streak { font-size: .95rem; font-weight: 800; color: #8a5210; margin: 8px 0 4px; }
 .wb-xp    { font-size: .9rem; color: var(--muted); margin: 0 0 16px; }
 .wb-btn   { width: 100%; }
 
@@ -2449,7 +2487,7 @@ button { font: inherit; color: inherit; }
 }
 .profile-lang-btn:hover { border-color: var(--aqua); transform: translateY(-1px); }
 .profile-lang-btn.active {
-  background: var(--aqua);
+  background: #0f7b90;
   color: #fff;
   border-color: var(--aqua);
   box-shadow: 0 2px 8px rgba(39,199,222,.35);
