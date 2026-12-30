@@ -159,7 +159,8 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   `#islandFriendSpot` (a bare group: no transform, no animation of its own) and
   from how the art lies on the screen, never a fixed percent. `SCENE_TRIPS`
   holds each scene's ground line and where its ground ends, in the art's
-  800×500 units: redraw a shore and you must change it there.
+  800×500 units: redraw a shore and you must change it there. His size is
+  `SEAL_UNITS` of the same units, never px, so he is always bigger than Nori.
   `tests/seal-trip.test.js` runs it over box shapes.
 - **Each motion of the mission seal has its own element**: `.mission-seal-rig`
   travels (place, lean and the flip to the right in one transform),
@@ -173,7 +174,8 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   group inside one svg is redrawn every frame. `#…Overlays` is hidden on a live
   seal and kept full, because Fish Bay copies `#missionSealOverlays`.
 - **Nori wears a coral hat everywhere** so the baby seal is not taken for a
-  second Sausage.
+  second Sausage. Nori is a girl («она»): a line that depends on the friend goes
+  through `ruGender()` in `js/i18n.js`.
 - **The map is laid out from the real island positions** (`islandArtBox`): the
   route, the seal beside the selected island. No fixed percentages.
 - **i18n**: `t(key)` + `STRINGS.en` / `STRINGS.ru`; static markup uses
@@ -199,8 +201,9 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 - **Wide and low screens have their own layout**, all of it at the end of
   `styles-mobile.css` inside `(orientation: landscape)`, so upright phones and
   tablets are not touched. A mission is two columns (scene left, question
-  right) exactly as tall as the screen; the scene picture keeps its right side,
-  where the friend stands. From 769px wide the map stands beside the quest
+  right) exactly as tall as the screen; the scene picture stands on the bottom of
+  its box, at most 1.35 of the box wide, and each scene has a strip of sky above
+  its canvas for a tall box. From 769px wide the map stands beside the quest
   panel and `.quest-scroll` scrolls so the two buttons stay in view. Header and
   tabs leave during a mission or mini-game up to 820px tall. After changing any
   layout run `node scripts/fit-check.mjs`: ten sizes, every screen a child
@@ -260,7 +263,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 - **Nothing pops up over the answers.** During a mission achievements and
   level-ups go through `announce()`, which holds them for the win window;
   short feedback goes through `showMissionNote()`, one line inside the scene.
-  `toast()` is for outside a mission.
+  `toast()` is for outside a mission. The smart hint card opens over the scene.
 - **One reward window, and it shows only what was credited.** Payouts add to
   `trip.earned`; `completeMission()` calls `showReward()` once, with the friend,
   building, news and next island all in it. A new payout must be added to

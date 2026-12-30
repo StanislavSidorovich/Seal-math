@@ -206,7 +206,7 @@ const STRINGS = {
     keepExploring:"Keep Exploring", keepExploringMap:"Keep Exploring 🗺️",
     answerIs:"The answer is", nextQuestion:"Next Question →",
     missionComplete:"Mission Complete!", rareTreasure:"Rare Treasure!",
-    rescued:"rescued!",
+    rescued:"rescued!", rescuedShe:"rescued!",
     // Surprise (town) events
     surpriseDoubleRewards:"Double Rewards! The next 2 minutes sparkle. ✨",
     surpriseChest:"Mystery treasure chest! +18 coins 🎁",
@@ -478,7 +478,7 @@ const STRINGS = {
     keepExploring:"Продолжить!", keepExploringMap:"Продолжить! 🗺️",
     answerIs:"Ответ:", nextQuestion:"Следующий вопрос →",
     missionComplete:"Миссия выполнена!", rareTreasure:"Редкое сокровище!",
-    rescued:"спасён!",
+    rescued:"спасён!", rescuedShe:"спасена!",
     // Surprise (town) events
     surpriseDoubleRewards:"Двойные награды! Следующие 2 минуты сверкают. ✨",
     surpriseChest:"Таинственный сундук с сокровищами! +18 монет 🎁",

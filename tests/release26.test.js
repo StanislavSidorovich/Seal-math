@@ -96,6 +96,11 @@ for (const setup of [
     const mute = run("animals.filter(a => !rescueQuote(a)).map(a => a.name)");
     check(`${lang}: every rescued friend has a quote`, mute.length === 0, mute.join(", "));
   }
+  // Nori is a girl: nothing she says or that is said of her may be masculine.
+  const nori = run(`[...RESCUE_DIALOGUES_RU.Nori, ...[0,1,2,3,4,5].map(m => dialogFor(worlds[1], m)), t(ruGender("Nori", "rescued", "rescuedShe"))]`);
+  const he = nori.filter(s => /(^|[^а-яё])(я (знал|ждал|заметил)|ждал|застрял|замёрз|спасён|рад)(?![а-яё])/i.test(s));
+  check("ru: Nori speaks of herself as a girl", he.length === 0 && nori.some(s => s.includes("спасена")), he.join(" | "));
+  check("ru: Pip still speaks as a boy", run("dialogFor(worlds[0], 1)").includes("Застрял и"));
 }
 
 // ── 5. Changing player stops a running mini-game ─────────────────────────────

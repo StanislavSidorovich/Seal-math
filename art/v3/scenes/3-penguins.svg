@@ -51,6 +51,7 @@
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#27418f"/>
 <path d="M0 0H800V220H0Z" fill="url(#v3s3-sky)"/>
 <g class="scn-aurora">
 <path d="M180 128C300 84 380 158 500 118C610 82 690 106 800 84V108C700 132 610 116 508 154C390 194 300 128 180 156Z" fill="url(#v3s3-a)" opacity=".5"/>

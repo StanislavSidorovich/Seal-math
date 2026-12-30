@@ -53,6 +53,7 @@
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#1c679f"/>
 <path d="M0 0H800V230H0Z" fill="url(#v3s0-sky)"/>
 <circle cx="462" cy="196" r="150" fill="url(#v3s0-glow)"/>
 <circle cx="462" cy="192" r="34" fill="#fff1a8"/>

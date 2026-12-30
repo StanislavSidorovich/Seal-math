@@ -92,6 +92,11 @@ function sealRoute(view, sealW, friendLeft, trip = {}) {
   };
 }
 
+// His size belongs to the drawing: SEAL_UNITS of the art's 800, so he stands the
+// same beside a friend on every screen, always bigger than baby Nori.
+const SEAL_UNITS = 270;
+function sealWidth(view) { return SEAL_UNITS * view.scale; }
+
 function routePoint(route, p) {
   return { x: route.from.x + (route.to.x - route.from.x) * p,
            y: route.from.y + (route.to.y - route.from.y) * p };
@@ -184,12 +189,13 @@ function syncMissionSeal() {
   const scene = document.querySelector(".challenge-scene");
   if (!trip || !rig || !scene) return;
   const view = sceneView(scene);
-  const sealW = rig.offsetWidth;
-  if (!view.w || !sealW) return;      // not on the screen yet
+  if (!view.w) return;                // not on the screen yet
   watchSceneSize(scene);
   const world = scene.querySelector("#challengeCustomBg")?.dataset.world;
   // The art goes up a moment before the first question; the old one is no guide.
   if (world !== undefined && Number(world) !== trip.world) return;
+  const sealW = sealWidth(view);
+  rig.style.width = `${sealW.toFixed(1)}px`;
   const p = missionProgress(trip);
   const point = routePoint(sealRoute(view, sealW, friendLeftSide(scene), SCENE_TRIPS[world]), p);
   const size = [view.w, view.h, view.scale, sealW].map(n => n.toFixed(1)).join();
@@ -265,15 +271,23 @@ function adjustStorm(delta) {
 }
 
 // ─── Animations ───────────────────────────────────────────────────────────────
+// Three little fish leap up behind Sausage's back and dive again. They live in
+// his own box, under him: they travel along and can cover neither his face nor
+// the friend. Percent of that box; the box is mirrored, so his tail is at 100%.
+const LEAPING_FISH = `<svg viewBox="0 0 44 26" aria-hidden="true"><g stroke="#17324f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M31 13L42 4Q39 13 42 22Z" fill="#ffb25e"/><path d="M33 13C26 25 9 25 2 13C9 1 26 1 33 13Z" fill="#ff9f4a"/>
+  <path d="M15 6Q19 13 15 20" fill="none" stroke="#c9601f" stroke-width="2"/><circle cx="9" cy="11" r="1.900" fill="#17324f" stroke="none"/></g></svg>`;
+
 function animateFish() {
-  const stream = $("fishStream");
-  for (let i=0; i<6; i++) {
+  const rig = $("missionSealRig");
+  [[50, 130, 0], [62, 165, .09], [74, 120, .18]].forEach(([left, rise, delay]) => {
     const fish = document.createElement("i");
-    fish.className   = "fish";
-    fish.style.left  = `${20+Math.random()*80}px`;
-    fish.style.bottom= `${30+Math.random()*80}px`;
-    fish.style.animationDelay = `${i*.05}s`;
-    stream.appendChild(fish);
-    setTimeout(() => fish.remove(), 1600);
-  }
+    fish.className = "seal-fish";
+    fish.innerHTML = LEAPING_FISH;
+    fish.style.left = `${left}%`;
+    fish.style.setProperty?.("--rise", `-${rise}%`);
+    fish.style.animationDelay = `${delay}s`;
+    rig.prepend(fish);
+    setTimeout(() => fish.remove(), 1200);
+  });
 }

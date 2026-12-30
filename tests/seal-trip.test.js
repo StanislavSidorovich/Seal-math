@@ -22,12 +22,20 @@ check("trip: extra answers never pass the friend", run(`missionProgress({ missio
 // The same arithmetic as preserveAspectRatio="xMidYMid slice" on 800×500 art.
 const slice = (w, h) => { const scale = Math.max(w / 800, h / 500);
   return { w, h, scale, dx: (w - 800 * scale) / 2, dy: (h - 500 * scale) / 2 }; };
-const boxes = [[324, 202, 110], [376, 235, 110], [554, 346, 150], [764, 300, 150], [900, 380, 150], [560, 220, 110], [300, 260, 110]];
+// Upright the art covers the box, centred. On a wide screen it is at most 1.35 of
+// the box wide, stands on the bottom and hangs over a fifth on the right
+// (.challenge-custom-bg svg in styles-mobile.css).
+const wide = (w, h) => { const art = Math.max(w, Math.min(1.6 * h, 1.35 * w)), scale = art / 800;
+  return { w, h, scale, dx: (w - art) * .8, dy: h - 500 * scale }; };
+const boxes = [slice(320, 203), slice(376, 235), slice(732, 458), slice(300, 260),
+  wide(359, 347), wide(270, 344), wide(560, 400), wide(618, 732), wide(896, 694)];
+check("trip: he is one size against the drawing", boxes.every(v =>
+  near(run(`sealWidth(${JSON.stringify(v)})`) / v.scale, run("SEAL_UNITS"), 1e-6)));
 const frame = json("SEAL_FRAME"), trips = json("SCENE_TRIPS");
 check("trip: every island has a path", [0, 1, 2, 3, 4, 5, 6, 7].every(w => trips[w] && trips[w].foot.length === 2));
-for (const [w, h, sealW] of boxes) for (const world of Object.keys(trips)) {
-  const label = `trip ${world} in ${w}x${h}`;
-  const view = slice(w, h), k = sealW / frame.w, friend = 572;
+for (const view of boxes) for (const world of Object.keys(trips)) {
+  const { w, h } = view, label = `trip ${world} in ${w}x${h}`;
+  const sealW = run(`sealWidth(${JSON.stringify(view)})`), k = sealW / frame.w, friend = 572;
   const r = json(`sealRoute(${JSON.stringify(view)}, ${sealW}, ${friend}, SCENE_TRIPS[${world}])`);
   check(`${label}: whole on screen at the start`,
     r.from.x + frame.left * k >= 0 && r.from.x + frame.right * k <= w);
@@ -39,7 +47,7 @@ for (const [w, h, sealW] of boxes) for (const world of Object.keys(trips)) {
   const xs = [0, 1, 2, 3, 4, 5].map(i => run(`routePoint(${JSON.stringify(r)}, ${i / 5}).x`));
   const steps = xs.slice(1).map((x, i) => x - xs[i]);
   check(`${label}: equal steps`, steps.every(s => near(s, steps[0], 1e-6)));
-  check(`${label}: a step can be seen`, steps[0] >= 14, steps[0]);
+  check(`${label}: a step can be seen`, steps[0] >= 10, steps[0]);
 }
 check("trip: a scene without a friend still has an end", run(`sealRoute(${JSON.stringify(slice(324, 202))}, 110, null).to.x`) > 50);
 

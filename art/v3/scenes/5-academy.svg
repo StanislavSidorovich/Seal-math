@@ -43,6 +43,7 @@
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#0a2350"/>
 <path d="M0 0H800V300H0Z" fill="url(#v3s5-sky)"/>
 <g class="scn-aurora">
 <path d="M250 150C360 90 430 170 560 116C650 82 720 110 800 92V124C720 142 650 116 570 154C440 208 370 130 250 186Z" fill="url(#v3s5-a)" opacity=".4"/>

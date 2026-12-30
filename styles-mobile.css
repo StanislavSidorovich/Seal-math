@@ -69,6 +69,10 @@
   /* ── Challenge ────────────────────────────────────── */
   .challenge { grid-template-columns: 1fr; gap: 12px; padding: 12px; margin-top: 10px; }
   .challenge-scene { min-height: 160px; }
+  .smart-hint-icon { display: none; }
+  .smart-hint-title { font-size: .86rem; margin-bottom: 1px; }
+  .smart-hint-text { font-size: .84rem; line-height: 1.28; margin-bottom: 4px; }
+  .smart-hint-example { font-size: .84rem; padding: 3px 8px; }
   /* Full card width. The art is drawn to be cropped, so a short screen trims
      its height instead of shrinking it to a thumbnail. */
   .challenge-scene.has-custom-bg {
@@ -78,7 +82,6 @@
   /* The trail starts to the right of the "Map" button. */
   .challenge-scene .mission-trail { left: 118px; top: 8px; }
   .back-to-map-btn { top: 2px; left: 6px; }
-  .small-seal { width: 110px; }
   #problemText { font-size: clamp(1.8rem, 9vw, 3rem); }
   /* Word problems are whole sentences, not "7 × 8 = ?". At the headline size
      above a typical one wrapped to five lines and pushed every answer button
@@ -312,12 +315,16 @@
   .challenge-scene, .challenge-scene.has-custom-bg {
     aspect-ratio: auto; width: auto; height: auto; min-height: 0; max-height: none; align-self: stretch;
   }
-  /* The picture covers the box without stretching and keeps its right side,
-     where the friend stands. */
+  /* The picture stands on the bottom of the box and is at most 1.35 of its
+     width: covering a tall box whole would crop away the seal's way to his
+     friend. What stays free above is filled by the scene's own sky, drawn above
+     its canvas. A fifth of what does not fit goes on the right, the rest left. */
+  .challenge-custom-bg { container-type: size; }
   .challenge-custom-bg svg {
-    position: absolute; right: 0; bottom: 0;
-    width: auto; height: auto; min-width: 100%; min-height: 100%; max-width: none;
-    aspect-ratio: 8 / 5;
+    --art: max(100cqw, min(160cqh, 135cqw));
+    position: absolute; bottom: 0; right: calc((100cqw - var(--art)) * .2);
+    width: var(--art); height: auto; max-width: none;
+    aspect-ratio: 8 / 5; overflow: visible;
   }
   .challenge-scene .mission-trail { left: 118px; top: 8px; }
   /* "safe": a long explanation starts at the top and scrolls, never cut. */
@@ -325,7 +332,6 @@
   .problem-box > * { flex-shrink: 0; }
   .hint { min-height: 44px; }
   .profile-modal-cancel { min-height: 44px; }
-  .smart-hint-close { min-width: 44px; min-height: 44px; }
 }
 @media (orientation: landscape) and (min-width: 900px) {
   .challenge:not([hidden]) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -353,7 +359,6 @@
   .problem-box:has(#correctReveal:not([hidden])) :is(.hint, .hint-text, .mission-strip) { display: none; }
   .correct-reveal { padding: 6px 10px; gap: 4px; }
   .continue-btn { min-height: 44px; margin-top: 2px; }
-  .smart-hint-panel { bottom: 8px; max-height: calc(100dvh - 16px); overflow-y: auto; }
 }
 
 /* ── The adventure screen and the other views ── */
@@ -564,6 +569,5 @@
   #problemText.is-xlong { font-size: 2.1rem; }
   .problem-box .answer { min-height: 116px; font-size: 2.8rem; }
   .hint { font-size: 1.15rem; min-height: 56px; }
-  .small-seal { width: 190px; }
   .mini-stage { max-width: 960px; }
 }

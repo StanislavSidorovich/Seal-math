@@ -3,6 +3,8 @@
 
 // Every scene comes from art/v3/scenes/, plus a <style> block with
 // its motion. Animated classes sit on inner <g>s with no transform attribute.
+// Each has a flat strip of its sky (in the cave, its rock) above the canvas, for
+// boxes taller than the art: see .challenge-custom-bg svg in styles-mobile.css.
 // ─── Custom per-island mission scenes ──────────────────────────────────────
 // v2 design: the friend (Nori/Pip/Bluebell/Pebble) stays put for the whole
 // mission at #islandFriendSpot — their stranded position, baked directly
@@ -87,6 +89,7 @@ const FISH_BAY_SCENE_SVG        = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#2388c4"/>
 <path d="M0 0H800V230H0Z" fill="url(#v3s1-sky)"/>
 <path d="M330 92C330 82 342 78 350 82C354 70 376 68 382 80C394 76 406 82 404 92ZM628 126C628 118 638 114 645 118C650 107 668 108 672 117C683 114 692 119 690 126Z" fill="#fff" opacity=".85"/>
 <path d="M150 218L196 168L226 184L262 150L312 192L334 184L366 218Z" fill="url(#v3s1-m)"/>
@@ -285,6 +288,7 @@ const SNOW_BEACH_SCENE_SVG      = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#1c679f"/>
 <path d="M0 0H800V230H0Z" fill="url(#v3s0-sky)"/>
 <circle cx="462" cy="196" r="150" fill="url(#v3s0-glow)"/>
 <circle cx="462" cy="192" r="34" fill="#fff1a8"/>
@@ -409,6 +413,7 @@ const WHALE_COAST_SCENE_SVG     = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#1668b8"/>
 <path d="M0 0H800V220H0Z" fill="url(#v3s2-sky)"/>
 <path d="M330 142C340 124 366 124 374 136C392 126 414 136 412 150H322C318 146 322 142 330 142Z" fill="#fff" opacity=".75"/>
 <path d="M0 214V176L60 160L120 172L190 190L250 214Z" fill="#8fb6d8"/>
@@ -528,6 +533,7 @@ const PENGUIN_ISLANDS_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#27418f"/>
 <path d="M0 0H800V220H0Z" fill="url(#v3s3-sky)"/>
 <g class="scn-aurora">
 <path d="M180 128C300 84 380 158 500 118C610 82 690 106 800 84V108C700 132 610 116 508 154C390 194 300 128 180 156Z" fill="url(#v3s3-a)" opacity=".5"/>
@@ -711,6 +717,7 @@ const POLAR_ACADEMY_SCENE_SVG   = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#0a2350"/>
 <path d="M0 0H800V300H0Z" fill="url(#v3s5-sky)"/>
 <g class="scn-aurora">
 <path d="M250 150C360 90 430 170 560 116C650 82 720 110 800 92V124C720 142 650 116 570 154C440 208 370 130 250 186Z" fill="url(#v3s5-a)" opacity=".4"/>
@@ -858,6 +865,7 @@ const OCTOPUS_CAVE_SCENE_SVG    = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#0f3a4c"/>
 <path d="M0 0H800V500H0Z" fill="url(#v3s4-w)"/>
 <path d="M372 118C420 78 520 78 566 126C606 168 604 246 580 300H360C330 240 332 160 372 118Z" fill="url(#v3s4-o)" opacity=".75"/>
 <path d="M360 300C352 268 372 246 396 262C410 232 444 236 452 266C480 250 506 262 510 286C534 268 566 274 580 300Z" fill="#2f8f99"/>
@@ -868,6 +876,8 @@ const OCTOPUS_CAVE_SCENE_SVG    = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </g>
 <path d="M-10-10H250C230 40 262 70 226 110C190 146 214 196 176 232C150 262 160 292 140 330H-10Z" fill="url(#v3s4-r)"/>
 <path d="M810-10H700C716 40 690 84 716 122C746 160 728 206 752 246C770 280 756 306 770 340H810Z" fill="url(#v3s4-r)"/>
+<path d="M-10 4V-620H300C330-420 230-300 262-160C280-90 256-40 245 4ZM810 4V-620H660C640-440 720-330 690-190C676-110 700-50 702 4Z" fill="#3a2d63" stroke="none"/>
+<path d="M300-620C330-420 230-300 262-160C280-90 256-40 245 4M660-620C640-440 720-330 690-190C676-110 700-50 702 4" fill="none"/>
 <path d="M214 34Q204 60 216 80M168 160Q160 184 146 196M748 60Q742 84 754 100" fill="none" stroke="#6b58a0" stroke-width="4"/>
 <path d="M-10 330C90 300 200 304 320 312C460 320 620 300 810 326V510H-10Z" fill="url(#v3s4-g)"/>
 <path d="M-10 332C90 304 200 308 320 316C460 324 620 304 810 330V350C620 326 460 344 320 334C200 326 90 326 -10 352Z" fill="#7cc4bd" opacity=".45" stroke="none"/>
@@ -1003,6 +1013,7 @@ const NORTHERN_KINGDOM_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" view
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#6d2a78"/>
 <path d="M0 0H800V260H0Z" fill="url(#v3s6-sky)"/>
 <circle cx="470" cy="216" r="150" fill="url(#v3s6-l)"/>
 <path d="M0 250V196L70 148L132 194L188 168L300 250ZM600 250L680 176L724 200L770 168L800 188V250Z" fill="#c987b8"/>
@@ -1137,6 +1148,7 @@ const ARCTIC_CHAMPION_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 </defs>
 <g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g stroke="none">
+<path d="M0-600H800V1H0Z" fill="#075a55"/>
 <path d="M0 0H800V270H0Z" fill="url(#v3s7-sky)"/>
 <circle cx="486" cy="190" r="170" fill="url(#v3s7-l)"/>
 <path d="M0 262V190L64 140L120 184L176 156L290 262Z" fill="#7fcdb0"/>

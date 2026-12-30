@@ -26,6 +26,11 @@ const NAME_RU = {
   Frost:            { nom:"Фрост",         gen:"Фроста" },
   Octo:             { nom:"Окто",          gen:"Окто" },
 };
+// The friends who are girls: verbs and adjectives about them, and their own "I",
+// are feminine. Everyone else is masculine.
+const SHE_RU = ["Nori"];
+function ruGender(name, he, she) { return SHE_RU.includes(name) ? she : he; }
+
 // The name to show for a friend or character in the current language.
 function charName(name) {
   return currentLang === "ru" && NAME_RU[name] ? NAME_RU[name].nom : name;

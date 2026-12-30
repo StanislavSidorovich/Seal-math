@@ -30,6 +30,7 @@ function backToOpenIsland() {
 // Back to the map screen without counting anything.
 function leaveMissionScreen() {
   cancelMissionStep();
+  closeSmartHint();
   trip.active = false;
   window.FishBay?.hide();
   backToOpenIsland();

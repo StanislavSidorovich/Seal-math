@@ -253,7 +253,18 @@
             <div class="mission-seal-rig" id="missionSealRig">
               <svg class="small-seal seal-avatar swim" id="missionSeal" viewBox="0 0 260 220" aria-hidden="true"><use href="#sausage-body"/><g class="seal-overlays" id="missionSealOverlays"></g></svg>
             </div>
-            <div class="fish-stream" id="fishStream"></div>
+            <!-- S5: SMART HINT PANEL (teachable moment) -->
+            <div class="smart-hint-panel" id="smartHintPanel" hidden aria-live="polite">
+              <div class="smart-hint-inner">
+                <span class="smart-hint-icon">💡</span>
+                <div class="smart-hint-content">
+                  <strong class="smart-hint-title" id="smartHintTitle">Quick tip</strong>
+                  <p class="smart-hint-text" id="smartHintText"></p>
+                  <div class="smart-hint-example" id="smartHintExample"></div>
+                </div>
+                <button class="smart-hint-close" id="smartHintClose" aria-label="Close tip" data-i18n-aria="closeTip">✕</button>
+              </div>
+            </div>
           </div>
           <div class="problem-box">
             <p class="eyebrow" id="topicLabel">Mission</p>
@@ -388,19 +399,6 @@
         <button class="secondary" id="briefingSkip">Skip</button>
         <button class="primary"   id="briefingNext">Next →</button>
       </div>
-    </div>
-  </div>
-
-  <!-- S5: SMART HINT PANEL (teachable moment) -->
-  <div class="smart-hint-panel" id="smartHintPanel" hidden aria-live="polite">
-    <div class="smart-hint-inner">
-      <span class="smart-hint-icon">💡</span>
-      <div class="smart-hint-content">
-        <strong class="smart-hint-title" id="smartHintTitle">Quick tip</strong>
-        <p class="smart-hint-text" id="smartHintText"></p>
-        <div class="smart-hint-example" id="smartHintExample"></div>
-      </div>
-      <button class="smart-hint-close" id="smartHintClose" aria-label="Close tip" data-i18n-aria="closeTip">✕</button>
     </div>
   </div>
 
