@@ -287,6 +287,8 @@ const SECTION_RENDERERS = {
 };
 
 function switchView(id) {
+  // Leaving the map ends a running mini-game, or it plays on unseen.
+  if (id !== "adventure" && !$("miniGame").hidden) closeMiniGame();
   // P11: simple parental gate — a quick math problem only an adult/older
   // child could reliably solve, shown once per app session (or until the
   // active profile changes). Keeps curious kids from wandering into the

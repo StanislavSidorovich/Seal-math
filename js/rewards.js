@@ -91,11 +91,17 @@ function renderAchievements() {
 }
 
 // ─── P9: Daily Challenge with narrative ──────────────────────────────────────
+// A daily mission belongs to the day it was started on: midnight in the middle
+// of it, on screen or waiting to be resumed, neither empties the count nor takes
+// the prize and the streak day away.
+function rollDaily(underway = (trip.active && trip.daily) || !!state.activeTrip?.daily) {
+  if (underway || state.daily.date === todayKey()) return;
+  state.daily        = { date:todayKey(), solved:0, claimed:false };
+  state.dailySpecial = dailySpecialName();
+}
+
 function renderDaily() {
-  if (state.daily.date !== todayKey()) {
-    state.daily     = { date:todayKey(), solved:0, claimed:false };
-    state.dailySpecial = dailySpecialName();
-  }
+  rollDaily();
   if (!state.dailySpecial) state.dailySpecial = dailySpecialName();
 
   // P9: pick a narrative based on day of week
@@ -254,18 +260,20 @@ function checkAchievements() {
 }
 
 function updateDaily(correct) {
-  if (state.daily.date !== todayKey()) state.daily = { date:todayKey(), solved:0, claimed:false };
+  rollDaily();
   if (correct && !state.daily.claimed) state.daily.solved++;
 }
 
 // P11: streak now has one auto-applied "freeze" that bridges a single missed
 // day instead of resetting to 1, and the ladder extends past 7 days with
 // milestone toasts + a bonus freeze token at each one (capped at 3 banked).
-function updateStreak() {
-  const today     = todayKey();
-  if (state.streak.last === today) return;
-  const yesterday  = new Date(Date.now()-86400000).toISOString().slice(0,10);
-  const dayBefore  = new Date(Date.now()-2*86400000).toISOString().slice(0,10);
+// `day` is the day the finished daily mission belongs to, which is yesterday
+// when it was played across midnight.
+function updateStreak(day = todayKey()) {
+  if (state.streak.last === day || day < state.streak.last) return;
+  const ago        = n => new Date(Date.parse(day) - n*86400000).toISOString().slice(0,10);
+  const yesterday  = ago(1);
+  const dayBefore  = ago(2);
   if (!state.streak.freezeTokens) state.streak.freezeTokens = 0;
 
   if (state.streak.last === yesterday) {
@@ -279,8 +287,8 @@ function updateStreak() {
   } else {
     state.streak.count = 1;
   }
-  state.streak.last  = today;
-  state.streak.days.push(today);
+  state.streak.last  = day;
+  state.streak.days.push(day);
   state.streak.longestStreak = Math.max(state.streak.longestStreak||0, state.streak.count);
 
   const milestones = [14, 30, 60, 100];

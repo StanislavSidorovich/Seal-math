@@ -111,6 +111,7 @@ function startMission(daily, resumeTrip = null) {
     trip = { ...resumeTrip, active:true };
     selectedWorld = trip.world;
   } else {
+    if (daily) rollDaily(false);
     const mission = daily ? 0 : nextMission();
     trip = { active:true, world:selectedWorld, mission, solved:0, needed:5+(mission>2?2:0), correct:0, daily, mistakes:0, stormIntensity:100, combo:0 };
     if (kept) trip.held = kept;   // another mission first: keep it for later
@@ -339,7 +340,7 @@ function hideRetryNudge() {
 function showCorrectReveal(problem) {
   const el = $("correctReveal");
   if (!el) return;
-  let answerText = `${t("answerIs")} ${problem.answer}`;
+  let answerText = `${t("answerIs")} ${problem.optionLabels?.[problem.answer] ?? problem.answer}`;
   if (problem.topic === "equations") answerText = `x = ${problem.answer}`;
 
   let vocabHtml = "";
@@ -409,7 +410,7 @@ function announceResult(correct, answer, topic) {
   if (!region) return;
   region.textContent = correct
     ? t("announceCorrect")
-    : t("announceWrong").replace("{answer}", `${topic==="equations"?"x = ":""}${answer}`);
+    : t("announceWrong").replace("{answer}", `${topic==="equations"?"x = ":""}${currentProblem?.optionLabels?.[answer] ?? answer}`);
 }
 
 function gainRewards() {
@@ -544,7 +545,7 @@ function completeMission() {
     earned.coins += 20 + streakBonus;
     earned.fish  += 15 + streakBonus;
     if (!state.specialCosmetics.includes(state.dailySpecial)) state.specialCosmetics.push(state.dailySpecial);
-    updateStreak();
+    updateStreak(state.daily.date);
   }
   if (trip.practice) notes.push(t("bayPractice"));
   else if (!trip.daily && newDone < 5 && newDone % 2 === 0) notes.push(t("miniUnlocked"));

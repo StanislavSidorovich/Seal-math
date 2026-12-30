@@ -59,6 +59,7 @@ function showTitleScreen(onPlay) {
 let _backgroundStarted = false; // surprise + blink loops, one each per run
 
 function launchGame() {
+  _onPlayersScreen = false;
   // Whatever the previous player left on screen is not this player's.
   leaveMissionScreen();
   _missionNews = [];

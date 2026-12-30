@@ -145,6 +145,11 @@ self.addEventListener("fetch", (event) => {
           const responseCopy = networkResponse.clone();
           event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseCopy)));
         }
+        // A broken server or gateway (5xx) is no better than no network: play
+        // the stored copy if there is one. A 404 stays what it is.
+        if (networkResponse.status >= 500) {
+          return fromCache(event.request).then((stored) => stored.type === "error" ? networkResponse : stored);
+        }
         return networkResponse;
       })
       .catch(() => fromCache(event.request))

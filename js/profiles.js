@@ -7,15 +7,17 @@ const PROFILE_EMOJIS  = ["🦭","🐧","🐻","🦊","🐳","🦁","🐼","🦋"
 // PROFILE SCREEN
 // ═══════════════════════════════════════════════════════════════
 function showProfileScreen() {
-  cancelMissionStep();
-  // A game left running would keep paying out while the players are swapped.
+  // Nothing keeps running while the players are swapped: a game would pay out,
+  // and Back would ask about a mission nobody can see. The mission itself is in
+  // state.activeTrip and resumes when its player comes back.
+  leaveMissionScreen();
   stopMiniGame();
   $("miniGame").hidden = true;
-  const hero = document.querySelector(".hero");
-  if (hero && $("challenge").hidden) hero.hidden = false;
   const app = $("app");
   const ps  = $("profileScreen");
   if (app) app.hidden = true;
+  _onPlayersScreen = true;
+  syncMusic();     // silent here: this screen has no switch for it
   if (ps)  ps.style.display = "";
   // Bind add button once
   const addBtn = $("profileAddBtn");

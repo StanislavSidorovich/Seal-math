@@ -203,7 +203,7 @@ const Explain = (() => {
         break;
       case "cmp": {
         const [an, ad, bn, bd] = m.n;
-        if (!ans) return L("Compare the coloured parts.", "Сравни закрашенные части.");
+        if (!ans) return L("Think how much of each bar to colour.", "Подумай, сколько закрасить на каждой полоске.");
         if (an === bn && v) return L("More pieces means smaller pieces.", "Больше кусочков — они мельче.");
         return "";
       }

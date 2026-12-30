@@ -26,6 +26,8 @@ function stopMiniGame() {
   if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
   if (_miniCleanup) _miniCleanup();
   _miniCleanup = null;
+  // Match Pairs keeps its move counter outside the stage.
+  document.querySelectorAll(".pairs-info").forEach(el => el.remove());
 }
 
 function startMiniGame() {
@@ -545,8 +547,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
       // same guard pattern as the always-on 30s fallback below.
       miniGameTimer = setTimeout(() => endRound(false, null), (PENGUIN_TIMER_SECONDS + 3) * 1000);
     } else {
-      timerEl.textContent = "⏱";
-      miniGameTimer = setTimeout(() => endRound(false, null), 30000);
+      timerEl.textContent = "⏱";     // no countdown shown, so none runs
     }
   }
 
@@ -564,6 +565,12 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
 // each round is a net fish sink even on success.
 const LUCKY_CATCH_COST = 15;
 let _luckyCatchResolved = false;
+// Which round is on screen. A delayed step of a round that was closed does nothing.
+let _luckyRound = 0;
+function luckyLater(fn, ms) {
+  const round = _luckyRound;
+  setTimeout(() => { if (round === _luckyRound) fn(); }, ms);
+}
 
 function canAffordLuckyCatch() { return state.fish >= LUCKY_CATCH_COST; }
 
@@ -587,6 +594,7 @@ function startLuckyCatch() {
   modal.hidden = false;
   syncMusic();
   _luckyCatchResolved = false;
+  _luckyRound++;
 
   // Pull the topic from everything unlocked so far, reusing the same
   // weakness-weighted picker the adaptive world already uses, so this
@@ -606,16 +614,18 @@ function startLuckyCatch() {
   const stageW  = stage.offsetWidth || 320;
   const choices = shuffle([problem.answer, ...wrongAnswers(problem)]);
 
+  const labels  = problem.optionLabels; // fraction comparing: the fraction, not its code
   choices.forEach((val, i) => {
+    const label = labels ? labels[val] : val;
     const fish = document.createElement("button");
-    fish.className = "lucky-fish";
-    fish.innerHTML = FISH_SVG + `<span class="lucky-fish-num">${val}</span>`;
+    fish.className = String(label).length > 3 ? "lucky-fish word" : "lucky-fish";
+    fish.innerHTML = FISH_SVG + `<span class="lucky-fish-num">${label}</span>`;
     fish.style.top = `${14 + i * 22}%`;
     fish.style.setProperty("--swim-dist", `${stageW + 140}px`);
     fish.style.setProperty("--swim-dur", `${4200 + i * 500}ms`);
     fish.style.animationDelay = `${i * 0.35}s`;
     fish.dataset.correct = (val === problem.answer) ? "1" : "0";
-    fish.setAttribute("aria-label", `${t("catchFishWith")} ${val}`);
+    fish.setAttribute("aria-label", `${t("catchFishWith")} ${label}`);
     fish.addEventListener("animationend", () => {
       if (fish.dataset.resolved) return;
       fish.dataset.resolved = "1";
@@ -634,13 +644,19 @@ function handleLuckyCatchTap(fishEl) {
     _luckyCatchResolved = true;
     fishEl.classList.add("hooked");
     playSound("fish");
-    setTimeout(() => finishLuckyCatch(true), 650);
+    // Paid on the tap: closing while the fish is reeled in loses nothing.
+    state.coins += 8;
+    state.stars += 3;
+    state.fish  += 3; // small trickle-back — still a net sink vs the 15-fish entry
+    save(true);
+    renderHeader();
+    luckyLater(() => finishLuckyCatch(true), 650);
   } else {
     fishEl.dataset.resolved = "1";
     fishEl.classList.add("escaped");
     playSound("wrong");
     react("sad");
-    setTimeout(() => { fishEl.remove(); checkLuckyCatchAllGone(); }, 260);
+    luckyLater(() => { fishEl.remove(); checkLuckyCatchAllGone(); }, 260);
   }
 }
 
@@ -654,9 +670,6 @@ function finishLuckyCatch(success) {
   _luckyCatchResolved = true;
   const resultEl = $("luckyCatchResult");
   if (success) {
-    state.coins += 8;
-    state.stars += 3;
-    state.fish  += 3; // small trickle-back — still a net sink vs the 15-fish entry
     playSound("perfect");
     confetti();
     react("excited");
@@ -674,10 +687,11 @@ function finishLuckyCatch(success) {
   checkAchievements();
   save();
   renderAll();
-  setTimeout(closeLuckyCatch, 2200);
+  luckyLater(closeLuckyCatch, 2200);
 }
 
 function closeLuckyCatch() {
+  _luckyRound++;
   const modal = $("luckyCatchModal");
   if (modal) modal.hidden = true;
   syncMusic();
@@ -863,8 +877,7 @@ function startIceSlide() {
     document.removeEventListener("keydown", keyHandler);
     const won = score >= 6 && !outOfLives;
     if (won) {
-      state.coins += 4; state.stars++;
-      toast(`${t("miniSlideWin").replace("{n}", currentLang === "ru" ? ruN(score,"stone") : score)} ⭐`);
+      toast(`${t("miniDodged")}: ${score} 🎉`);   // the reward is on the result card
     } else if (outOfLives) {
       toast(`${t("miniSlideOut")} 🪨`);
     } else {
@@ -984,9 +997,8 @@ function startSnowballCatch(initialSpeed) {
         ball.classList.add("ball-missed");
         setTimeout(() => ball.remove(), 200);
       }
-      const remaining = TOTAL - spawned;
-      const needed    = goal - caught;
-      if (remaining === 0 || (missed > TOTAL*0.5 && needed > remaining)) {
+      const remaining = TOTAL - caught - missed;   // not landed yet, in the air or to come
+      if (remaining === 0 || (missed > TOTAL*0.5 && goal - caught > remaining)) {
         endSnow();
       } else {
         setTimeout(spawnBall, 300+Math.random()*500);
@@ -999,8 +1011,7 @@ function startSnowballCatch(initialSpeed) {
     active = false;
     const won = caught >= goal;
     if (won) {
-      state.coins += 3; state.stars++;
-      toast(`${t("miniSnowWin").replace("{n}", caught)} ❄️`);
+      toast(`${t("miniCaught")}: ${caught} 🎉`);
     } else {
       toast(`${t("miniSnowTry").replace("{n}", caught)} ❄️`);
     }
@@ -1083,12 +1094,8 @@ function startMatchPairs() {
           renderHeader();
           if (matched >= GRID_SIZE) {
             // All matched — win!
-            const bonus = Math.max(5, 20 - Math.floor(moves * 0.3));
-            state.coins += bonus;
-            state.stars += 2;
             confetti();
-            toast(`${t("matchPairs_win")} +${currentLang === "ru" ? ruN(bonus,"coin") : `${bonus} coins`} ⭐`);
-            save();
+            toast(t("matchPairs_win"));
             if (miniGameTimer) clearTimeout(miniGameTimer);
             miniGameTimer = setTimeout(() => finishMiniGame(5, "pairs"), 900);
           }
