@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" overflow="visible">
+<defs>
+<linearGradient id="v3c-lens" x2=".6" y2="1"><stop stop-color="#7fe6ff"/><stop offset=".55" stop-color="#3fb6f2"/><stop offset="1" stop-color="#a06bea"/></linearGradient>
+</defs>
+<g transform="rotate(6.500 79.600 47)" stroke="#17324f" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">
+<path d="M109 46L118 43C120.500 47 121 52 120 56L110 60Z" fill="#e8505b"/><path d="M43 46L40 44C38 48 38 53 38.500 57L43 59Z" fill="#e8505b"/>
+<path d="M46 43.500C54 41.500 95 41.500 105 43.500C108.500 48 107.500 57 103 60C96 62 88 61 83 56C78 50.500 66 50 61.500 55.500C57 61 52 62 47 60C43.500 56 43 48 46 43.500Z" fill="url(#v3c-lens)" opacity=".42" stroke="none"/>
+<path d="M44 40C53 37 97 37 107 40C114 45 113 59 105.500 64C97 67 86 66 80 59.500C76 55 68 55 64.500 59.500C59 66 51 67 45 64C38 58 38 45 44 40ZM46.500 44C43.500 48.500 44 56 48 59.500C53 61.500 57 60 61 55C66 49.500 78 50 83.500 56C88.500 61.500 96 61.500 102.500 59.500C107 56.500 108 48.500 104.500 44C95 42 54.500 42 46.500 44Z" fill="#ff9b3d" fill-rule="evenodd" stroke-width="2"/>
+<path d="M49.500 51L55.500 45M53 54.500L62 45.500" fill="none" stroke="#fff" stroke-width="2.400" opacity=".9"/><path d="M98 56L104 49" fill="none" stroke="#fff" stroke-width="2.400" opacity=".9"/>
+</g>
+</svg>

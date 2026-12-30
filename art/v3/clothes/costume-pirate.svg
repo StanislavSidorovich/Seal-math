@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" overflow="visible">
+<defs>
+<radialGradient id="v3c-pirate" cx=".36" cy=".2" r=".9"><stop stop-color="#66749f"/><stop offset=".55" stop-color="#3a4468"/><stop offset="1" stop-color="#232a47"/></radialGradient>
+</defs>
+<g transform="rotate(6.500 79.600 47)" stroke="#17324f" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 27C34 8 54 -12 79 -12C104 -12 125 8 131 26C115 35 97 38 79 38C61 38 44 36 28 27Z" fill="url(#v3c-pirate)"/>
+<path d="M34.500 25C42 8 58 -7 79 -7C100 -7 117 8 124.500 24" fill="none" stroke="#ffcb45" stroke-width="3.200"/>
+<path d="M61 6L95 29M95 6L61 29" fill="none" stroke-width="7"/>
+<path d="M61 6L95 29M95 6L61 29" fill="none" stroke="#fff6e2" stroke-width="3.400"/>
+<path d="M78 2C88 2 92 9 91 15C90.500 19 88 20 86 21L85.500 27C81 29 75 29 70.500 27L70 21C68 20 65.500 19 65 15C64 9 68 2 78 2Z" fill="#fff6e2" stroke-width="2"/>
+<g stroke="none" fill="#17324f"><ellipse cx="72.500" cy="14" rx="3.300" ry="3.800"/><ellipse cx="83.500" cy="14" rx="3.300" ry="3.800"/><path d="M78 18L80 21.500H76Z"/></g>
+<path d="M76 25V27.500M80.500 25V27.500" fill="none" stroke-width="1.500"/>
+</g>
+</svg>

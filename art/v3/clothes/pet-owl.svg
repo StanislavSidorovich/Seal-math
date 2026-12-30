@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" overflow="visible">
+<defs>
+<radialGradient id="v3c-owl" cx=".36" cy=".2" r=".9"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#e8f3fa"/><stop offset="1" stop-color="#a9c8de"/></radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(217 216.500) scale(.94) translate(-214 -216.500)">
+<ellipse cx="214" cy="215" rx="21" ry="3.500" fill="#0b4a70" opacity=".16" stroke="none"/>
+<path d="M206 212V215.500M201.500 212.500L200 215.500M210 212.500L211 215.500M222 212V215.500M218 212.500L217 215.500M226.500 212.500L228 215.500" fill="none" stroke="#f0912e" stroke-width="2.600"/>
+<path d="M196 170C194 165 195 161 197 158C201 159 205 162 208 164C212 163 216 163 220 164C223 162 227 159 231 158C233 161 234 165 232 170C236 176 237 184 236 193C235 206 226 213 214 213C202 213 193 206 192 193C191 184 192 176 196 170Z" fill="url(#v3c-owl)"/>
+<path d="M194 187C189 193 189 202 194 208C199 204 201 196 199 188ZM234 187C239 193 239 202 234 208C229 204 227 196 229 188Z" fill="#cfe3f0" stroke-width="2.200"/>
+<path d="M208 193L210 195.500L212 193M216 193L218 195.500L220 193M212 200L214 202.500L216 200M204.500 200L206.500 202.500L208.500 200M219.500 200L221.500 202.500L223.500 200" fill="none" stroke="#7fa3bd" stroke-width="2"/>
+<g stroke-width="2"><circle cx="205" cy="177" r="8" fill="#ffd84d"/><circle cx="223" cy="177" r="8" fill="#ffd84d"/></g>
+<g stroke="none"><circle cx="205.500" cy="177.500" r="4.800" fill="#14233a"/><circle cx="222.500" cy="177.500" r="4.800" fill="#14233a"/><circle cx="207.200" cy="175.500" r="1.800" fill="#fff"/><circle cx="224.200" cy="175.500" r="1.800" fill="#fff"/></g>
+<path d="M210.500 183L217.500 183L214 189.500Z" fill="#ff9b3d" stroke-width="1.800"/>
+</g>
+</g>
+</svg>

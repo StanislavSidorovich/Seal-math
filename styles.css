@@ -173,6 +173,7 @@ button { font: inherit; color: inherit; }
   z-index: 2;
 }
 .travel-seal svg { width: 100%; animation: swimAcross 1.2s ease-in-out infinite; }
+.travel-seal svg, .floe-seal { overflow: visible; }   /* a hat is taller than his canvas */
 @keyframes swimAcross { 50% { transform: translateY(-7px) rotate(5deg); } }
 .island {
   align-self: center;
