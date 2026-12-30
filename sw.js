@@ -7,10 +7,15 @@
 // online always gets the latest version), and only fall back to the
 // cached copy when there's no connection (so it still works offline).
 //
-// IMPORTANT: bump CACHE_VERSION whenever the list of cached files changes
-// (e.g. a new icon or CSS file is added) — the activate handler below
-// deletes any cache that doesn't match the current version, so a bumped
-// version is what actually clears out old cached files.
+// The offline copy is always ONE complete version. The files listed below are
+// written to the cache only while a new worker installs, all or nothing, and
+// never one by one as the page loads them: the game is many scripts, and a
+// connection lost halfway would otherwise leave new files next to old ones.
+//
+// IMPORTANT, the price of that: bump CACHE_VERSION with EVERY release that
+// changes any of these files. Online players get the new files either way, but
+// without a bump the offline copy stays at the version it was installed with.
+// The activate handler deletes every cache of another version.
 const CACHE_VERSION = "v17";
 const CACHE_NAME = `sausage-seal-${CACHE_VERSION}`;
 
@@ -56,10 +61,14 @@ const ASSETS_TO_CACHE = [
   "./sealhor.jpeg"     // title screen, landscape
 ];
 
+const PRECACHED = new Set(ASSETS_TO_CACHE.map((path) => new URL(path, self.location.href).pathname));
+
 self.addEventListener("install", (event) => {
+  // "reload" goes past the browser's HTTP cache: GitHub Pages serves with
+  // max-age=600, and a copy from there may belong to the previous version.
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS_TO_CACHE))
+      .then((cache) => cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -78,6 +87,8 @@ self.addEventListener("fetch", (event) => {
   // Only handle simple same-origin GET requests — let everything else
   // (POST, cross-origin, etc.) go straight to the network untouched.
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   // `cache: "no-cache"` is what makes "network-first" actually mean it for the
   // files that change: a bare fetch() still goes through the browser's HTTP
@@ -91,7 +102,6 @@ self.addEventListener("fetch", (event) => {
   // visible stretch of empty blue behind the Play button on every single
   // launch, for files that never change anyway. Images keep normal HTTP
   // caching and stay instant.
-  const url = new URL(event.request.url);
   const isVolatile =
     event.request.mode === "navigate" ||
     /\.(?:html|js|css|json)$/i.test(url.pathname) ||
@@ -100,12 +110,25 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(event.request, isVolatile ? { cache: "no-cache" } : undefined)
       .then((networkResponse) => {
-        const responseCopy = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseCopy));
+        // Pictures outside the list are kept for offline as they are seen.
+        // Pages, code and everything in the list belong to the install step.
+        if (!isVolatile && !PRECACHED.has(url.pathname) && networkResponse.ok && networkResponse.type === "basic") {
+          const responseCopy = networkResponse.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseCopy)));
+        }
         return networkResponse;
       })
-      .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
-      )
+      .catch(() => fromCache(event.request))
   );
 });
+
+// Only this worker's own cache: another version may be installing next to it.
+// The page itself stands in for navigations only (e.g. "/?proto=bay"); a script
+// answered with HTML would be a syntax error instead of a plain failed load.
+async function fromCache(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  if (request.mode === "navigate") return (await cache.match("./index.html")) || Response.error();
+  return Response.error();
+}

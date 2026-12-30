@@ -13,9 +13,12 @@ require("./i18n.test");
 require("./seal-rig.test");
 require("./release26.test");
 require("./saves.test");
+const later = require("./sw.test");   // the only asynchronous suite
 require("./fishbay.test");
 
-const { pass, fail } = lib.counts;
-console.log(`\n─────────────────────────────────────`);
-console.log(`TOTAL: ${pass} passed, ${fail} failed`);
-process.exit(fail === 0 ? 0 : 1);
+later.catch(e => lib.check("sw.test.js runs to its end", false, e.stack)).then(() => {
+  const { pass, fail } = lib.counts;
+  console.log(`\n─────────────────────────────────────`);
+  console.log(`TOTAL: ${pass} passed, ${fail} failed`);
+  process.exit(fail === 0 ? 0 : 1);
+});

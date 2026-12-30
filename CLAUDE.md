@@ -12,7 +12,7 @@ via Capacitor.
 | `js/*.js` | The game, as plain scripts sharing globals. `index.html` lists them in load order; see "Script files" below. |
 | `styles.css` | Main stylesheet. |
 | `styles-mobile.css` | Loaded *after* styles.css — phone overrides win on source order. |
-| `sw.js` | Service worker. Network-first for code/markup, HTTP cache for images. |
+| `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
 | `tests/` | Node test suite, no DOM. `npm test`. |
 | `scripts/build-www.mjs` | Assembles `www/` for Capacitor. |
 | `android/` | Capacitor Android project. |
@@ -83,9 +83,9 @@ AAB is uploaded.
      tell which build they are on)
    - `versionCode` + `versionName` in `android/app/build.gradle`
    - `version` in `manifest.json`
-   - `CACHE_VERSION` in `sw.js` — **required whenever any cached asset changes**,
-     or players keep the old copies; the `activate` handler only evicts caches
-     whose name differs.
+   - `CACHE_VERSION` in `sw.js` — **required whenever any cached asset changes**.
+     The offline copy is written only when a new worker installs, so without a
+     bump online players get the new files and the offline copy stays old.
 3. `npm run release:android` — tests, rebuilds `www/`, then `cap sync android`
    in one step. Use this rather than the three commands separately: `www/` is
    gitignored, so a `cap sync` that skips the rebuild silently ships the

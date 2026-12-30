@@ -264,21 +264,27 @@ function cleanState(saved) {
   if (raw.daily)       raw.daily       = numbers(raw.daily, base.daily);
   raw.topics = Object.fromEntries(Object.keys({ ...base.topics, ...(isPlainObject(raw.topics) ? raw.topics : {}) })
     .map(t => [t, numbers(raw.topics?.[t], { correct:0, wrong:0, time:0, fast:0 })]));
-  raw.activeTrip = null;
-  const saved_ = saved?.activeTrip;
-  if (isPlainObject(saved_)) {
+  // speak() reads these as lists of recent lines.
+  if (raw.dialogueHistory) raw.dialogueHistory =
+    Object.fromEntries(Object.entries(raw.dialogueHistory).filter(([, lines]) => Array.isArray(lines)));
+  // A mission can hold another one, left half-way, to be offered again later;
+  // that one is started just like the first, so it is checked just the same.
+  const cleanTrip = saved_ => {
+    if (!isPlainObject(saved_)) return null;
     const [world, mission, solved, needed] = ["world","mission","solved","needed"].map(k => num(saved_[k]));
-    if (worlds.some(w => w.id === world) && [mission, solved, needed].every(n => n !== undefined)) {
-      raw.activeTrip = {
-        ...saved_, world, mission, solved, needed,
-        correct:  num(saved_.correct)  ?? 0,
-        mistakes: num(saved_.mistakes) ?? 0,
-        combo:    num(saved_.combo)    ?? 0,
-        stormIntensity: Math.min(100, num(saved_.stormIntensity) ?? 100),
-        earned: numbers(saved_.earned, { fish:0, coins:0, stars:0 }),
-      };
-    }
-  }
+    if (!worlds.some(w => w.id === world) || ![0, 1, 2, 3, 4].includes(mission) || solved === undefined || !(needed > 0)) return null;
+    const out = {
+      ...saved_, world, mission, solved, needed,
+      correct:  num(saved_.correct)  ?? 0,
+      mistakes: num(saved_.mistakes) ?? 0,
+      combo:    num(saved_.combo)    ?? 0,
+      stormIntensity: Math.min(100, num(saved_.stormIntensity) ?? 100),
+      earned: numbers(saved_.earned, { fish:0, coins:0, stars:0 }),
+    };
+    if ("held" in out) out.held = cleanTrip(out.held);
+    return out;
+  };
+  raw.activeTrip = cleanTrip(raw.activeTrip);
   return raw;
 }
 

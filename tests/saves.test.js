@@ -188,6 +188,63 @@ check("a new profile is born at the current version", game.json("createProfile('
   check("switching: the first player was saved", g.stored()[0].state.coins === 1 && g.stored()[0].state.equipped.head === 0);
 }
 
+{
+  const g = boot({ [PROFILES]: [SAVES["2.5"][0]] });
+  g.run(`parentGateVerified = true; selectProfile(profiles[0].id);`);
+  check("choosing a player locks the Parent tab again", g.run("parentGateVerified") === false);
+}
+
+// ── 5a. A new adventure keeps the whole wardrobe, a full reset nothing ───────
+{
+  const newer = clone(SAVES["2.6"][0]);
+  Object.assign(newer.state, { saveVersion: 99, unlockedWorld: 9, shop: [0, 6, 7, 40], animals: [1, 30], buildings: [0, 20],
+    achievements: [0, 1, 200], equipped: { head: 41, face: 6 }, specialCosmetics: { crown: 1 }, visitors: { today: 1 } });
+  const g = boot({ [PROFILES]: [newer] });
+  g.open(newer.id);
+  g.run("newAdventure(); save(true);");
+  const s = g.stored()[0].state;
+  check("new adventure: unknown shop, outfit, achievements kept", sameJson(s.setAside, {
+    shop: [40], equipped: { head: 41 }, achievements: [200], fields: { specialCosmetics: { crown: 1 } } }), JSON.stringify(s.setAside));
+  check("new adventure: newer version number kept, progress new", s.saveVersion === 99 && s.solved === 0 && s.shop.length === 3 && s.equipped.face === 6);
+  g.run("resetEverything();");
+  const r = g.stored()[0].state;
+  check("full reset: nothing left", !("setAside" in r) && r.shop.length === 0 && r.saveVersion === VERSION);
+  g.run("newAdventure();");
+  check("new adventure on an ordinary save adds nothing", g.run("!('setAside' in state) && state.saveVersion") === VERSION);
+}
+
+// ── 5b. Damaged details inside a good save ───────────────────────────────────
+{
+  const trip = { world: 1, mission: 2, solved: 1, needed: 5, correct: 1, daily: false };
+  const load = t => game.load({ solved: 1, activeTrip: t }).activeTrip;
+  for (const [name, bad] of [["mission 7", { mission: 7 }], ["mission 1.5", { mission: 1.5 }], ["needed 0", { needed: 0 }], ["no needed", { needed: null }], ["unknown island", { world: 55 }]]) {
+    check(`mission with ${name} is dropped`, load({ ...trip, ...bad }) === null);
+    const kept = load({ ...trip, held: { ...trip, ...bad } });
+    check(`held mission with ${name} is dropped, the other stays`, kept.solved === 1 && kept.held === null);
+  }
+  for (const junk of ["x", 5, [], {}, true]) check(`held ${JSON.stringify(junk)} is dropped`, load({ ...trip, held: junk }).held === null);
+  const good = load({ ...trip, held: { ...trip, world: 0, daily: true, fromBay: true, held: { ...trip, mission: 9 } } });
+  check("a good held mission stays", good.held.world === 0 && good.held.daily === true && good.held.fromBay === true && good.held.held === null);
+  check("no held field appears by itself", !("held" in load(trip)));
+
+  // The prototype is off, its saved mission holds a damaged one: the game starts.
+  const g = createGame({ fishbay: true });
+  const el = {};
+  g.documentStub.getElementById = id => el[id] || (el[id] = makeElement());
+  const save = { ...clone(SAVES["2.6"][0]), id: "h" };
+  save.state.activeTrip = { ...trip, mission: 0, proto: true, practice: true, held: { world: 77, mission: "x" } };
+  g.sandbox.localStorage.setItem(PROFILES, JSON.stringify([save]));
+  let crashed = null;
+  try { g.run(`initProfiles(); selectProfile("h");`); } catch (e) { crashed = e.stack; }
+  check("a damaged held mission does not stop the start", !crashed && g.run("state.activeTrip") === null, crashed);
+
+  const talk = boot();
+  talk.run(`state = loadProfileState({ state: { solved: 1, dialogueHistory: { town: "x", correct: 5, wrong: { a: 1 }, reward: ["kept"] } } });`);
+  check("damaged phrase history is dropped, good kept", sameJson(talk.json("state.dialogueHistory"), { reward: ["kept"] }));
+  try { talk.run(`["town", "correct", "wrong", "reward"].forEach(speak);`); } catch (e) { crashed = e.message; }
+  check("speaking works after it", !crashed, crashed);
+}
+
 // ── 6. Backups ───────────────────────────────────────────────────────────────
 {
   const src = boot({ [PROFILES]: SAVES["2.6-trip"] });

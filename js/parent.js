@@ -172,6 +172,14 @@ function resetStatistics() {
 function newAdventure() {
   if (!confirm(t("confirmNewAdventure"))) return;
   const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted };
+  // The same three lists have a part this version does not know (setAside in
+  // saves.js): it belongs to the wardrobe and stays with it.
+  const keptKeys = Object.keys(keep), was = state.setAside || {}, aside = {};
+  ["shop","equipped","achievements"].forEach(k => { if (was[k]) aside[k] = was[k]; });
+  const fields = Object.entries(was.fields || {}).filter(([k]) => keptKeys.includes(k));
+  if (fields.length) aside.fields = Object.fromEntries(fields);
+  if (Object.keys(aside).length) keep.setAside = aside;
+  keep.saveVersion = Math.max(state.saveVersion || 0, SAVE_VERSION);
   state = { ...defaultState(), ...keep, startedAt:Date.now(), dailySpecial:dailySpecialName(), onboarded:true };
   selectedWorld = 0;
   save(); renderMap(); renderAll();

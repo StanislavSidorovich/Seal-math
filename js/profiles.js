@@ -98,6 +98,7 @@ function selectProfile(id) {
   state = loadProfileState(prof);
   currentLang = prof.lang || "en";
   selectedWorld = Math.min(state.unlockedWorld, worlds.length - 1);
+  parentGateVerified = false; // re-lock the Parent tab for the newly active player
   launchGame();
 }
 
