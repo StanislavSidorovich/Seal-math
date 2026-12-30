@@ -87,3 +87,54 @@ for (const setup of [
   }
   check("RU problems: hero's name and noun forms", !bad, bad);
 }
+
+// ── 4. Every friend has something to say ─────────────────────────────────────
+{
+  const { run, setLang } = createGame();
+  for (const lang of ["en", "ru"]) {
+    setLang(lang);
+    const mute = run("animals.filter(a => !rescueQuote(a)).map(a => a.name)");
+    check(`${lang}: every rescued friend has a quote`, mute.length === 0, mute.join(", "));
+  }
+}
+
+// ── 5. Changing player stops a running mini-game ─────────────────────────────
+for (const [game, leave] of [["startIceSlide", "launchGame"], ["startSnowballCatch", "showProfileScreen"]]) {
+  const { run, documentStub } = createGame();
+  const elements = {};
+  documentStub.getElementById = id => elements[id] || (elements[id] = makeElement());
+  const live = new Set();
+  const track = el => {
+    el.addEventListener = (type, fn) => { if (/keydown|pointermove/.test(type)) live.add(fn); };
+    el.removeEventListener = (type, fn) => live.delete(fn);
+  };
+  track(documentStub);
+  elements.miniStage = makeElement();
+  track(elements.miniStage);
+  run(`profiles = [{ id:"p", name:"A", state: defaultState() }]; activeProfileId = "p"; state = profiles[0].state; ${game}();`);
+  const started = live.size, gen = run("miniGen");
+  try { run(`${leave}();`); } catch (e) { /* the shallow DOM stub ends the boot early */ }
+  check(`${game} → ${leave}: listeners removed`, started > 0 && live.size === 0, `${started} → ${live.size}`);
+  check(`${game} → ${leave}: loops and timer stopped`, run("miniGen") > gen && run("miniGameTimer") === null);
+  run("stopMiniGame();");
+}
+
+// ── 6. A damaged saved mission ───────────────────────────────────────────────
+{
+  const { run } = createGame();
+  const trip = t => run(`cleanState({ solved: 1, activeTrip: ${JSON.stringify(t)} }).activeTrip`);
+  const storm = trip({ world: "0", mission: 4, solved: 2, needed: 7 });
+  check("storm without intensity starts at 100", storm.stormIntensity === 100);
+  check("world written as text becomes a number", storm.world === 0);
+  check("text intensity becomes a number", trip({ world: 1, mission: 4, solved: 0, needed: 7, stormIntensity: "40" }).stormIntensity === 40);
+  check("unknown island drops the mission", trip({ world: "length", mission: 1, solved: 0, needed: 5 }) === null);
+}
+
+// ── 7. No word problem answers 0 ─────────────────────────────────────────────
+{
+  const { run, setLang } = createGame();
+  setLang("ru");
+  const zero = run(`(() => { for (const level of [2, 12]) { state.level = level;
+    for (let i = 0; i < 4000; i++) { const p = generateWordProblem(level); if (!(p.answer > 0)) return p.text; } } return null; })()`);
+  check("word problems never answer 0", !zero, zero);
+}

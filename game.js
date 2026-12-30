@@ -536,6 +536,7 @@ function generateWordProblem(level) {
     if (level < 4) { a = 2+Math.floor(Math.random()*8); b = 1+Math.floor(Math.random()*Math.min(a-1,7)); }
     else           { a = 10+Math.floor(Math.random()*20); b = 5+Math.floor(Math.random()*15); }
     if (tpl.op === "sub" && b > a) [a,b] = [b,a];
+    if (tpl.op === "sub" && a === b) a++;
   } else if (tpl.op === "mul") {
     a = 2+Math.floor(Math.random()*8); b = 2+Math.floor(Math.random()*8);
   } else { // div
@@ -722,9 +723,21 @@ function cleanState(saved) {
   if (raw.daily)       raw.daily       = numbers(raw.daily, base.daily);
   raw.topics = Object.fromEntries(Object.keys({ ...base.topics, ...(isPlainObject(raw.topics) ? raw.topics : {}) })
     .map(t => [t, numbers(raw.topics?.[t], { correct:0, wrong:0, time:0, fast:0 })]));
-  const trip_ = raw.activeTrip;
-  raw.activeTrip = isPlainObject(trip_) && worlds[trip_.world] &&
-    ["mission","solved","needed"].every(k => Number.isFinite(trip_[k])) ? trip_ : null;
+  raw.activeTrip = null;
+  const saved_ = saved?.activeTrip;
+  if (isPlainObject(saved_)) {
+    const [world, mission, solved, needed] = ["world","mission","solved","needed"].map(k => num(saved_[k]));
+    if (worlds.some(w => w.id === world) && [mission, solved, needed].every(n => n !== undefined)) {
+      raw.activeTrip = {
+        ...saved_, world, mission, solved, needed,
+        correct:  num(saved_.correct)  ?? 0,
+        mistakes: num(saved_.mistakes) ?? 0,
+        combo:    num(saved_.combo)    ?? 0,
+        stormIntensity: Math.min(100, num(saved_.stormIntensity) ?? 100),
+        earned: numbers(saved_.earned, { fish:0, coins:0, stars:0 }),
+      };
+    }
+  }
   return raw;
 }
 
@@ -1042,10 +1055,12 @@ const RESCUE_DIALOGUES = {
   Nori:          ["The fish are safe because of you, {name}!", "{name}! You solved every problem — I knew you could!", "I was waiting so long. Thank you, brave explorer!"],
   Bluebell:      ["BWOOSH! (That's whale for THANK YOU, {name}!)", "The whole ocean heard your clever answers!", "You're the best mathematician in the Arctic, {name}!"],
   Pebble:        ["The penguin parade can finally march again!", "{name}, your brain is bigger than this iceberg!", "I counted every answer — you were brilliant!"],
-  "Professor Octo":["Your calculations are… *adjusts glasses* …impeccable.", "I've tested 847 explorers. You, {name}, are exceptional.", "Fascinating! A young mathematician of real talent!"],
+  Octo:          ["Your calculations are… *adjusts glasses* …impeccable.", "I've tested 847 explorers. You, {name}, are exceptional.", "Fascinating! A young mathematician of real talent!"],
   Miska:         ["You passed the Polar Academy test, {name}!", "I've never seen such determination. You've earned this!", "The Arctic has a new champion. Welcome to the academy!"],
-  Nova:          ["{name}! I ran three times around the island with joy!", "A fox's nose knows a clever mind — and yours is the cleverest!", "You found me! I was hiding but honestly… I'm so glad."],
+  Nova:          ["{name}! I ran three times around the island with joy!", "My tusk is pointing at the cleverest mind in the Arctic — yours!", "You found me! I was hiding but honestly… I'm so glad."],
   Tumble:        ["SPLASH! That's me jumping for joy, {name}!", "I floated here on an ice floe waiting for a hero like you!", "The sea otters will sing songs about {name} forever!"],
+  Wally:         ["My whiskers are tingling with joy, {name}!", "I kept my tusks on the ice and waited. You came, {name}!", "Big thanks from a big walrus, {name}!"],
+  Frost:         ["A fox's nose knows a clever mind — and yours is the cleverest!", "You found me, {name}! White fox on white snow — well spotted!", "My tail is wagging for you, {name}!"],
 };
 // S8: RU mirror — same characters/keys/order, picked via rescueDialoguesFor().
 const RESCUE_DIALOGUES_RU = {
@@ -1053,10 +1068,12 @@ const RESCUE_DIALOGUES_RU = {
   Nori:          ["Рыбки в безопасности благодаря тебе, {name}!", "{name}! Ты решил все задачи — я знал, что ты справишься!", "Я так долго ждал. Спасибо тебе, смелый путешественник!"],
   Bluebell:      ["БУУУХ! (Это по-китовьи значит СПАСИБО, {name}!)", "Весь океан услышал твои умные ответы!", "Ты лучший математик Арктики, {name}!"],
   Pebble:        ["Парад пингвинов снова может шагать!", "{name}, твой мозг больше этого айсберга!", "Я считал каждый твой ответ — ты был великолепен!"],
-  "Professor Octo":["Твои вычисления… *поправляет очки* …безупречны.", "Я проверил 847 путешественников. Ты, {name}, особенный.", "Восхитительно! Юный математик с настоящим талантом!"],
+  Octo:          ["Твои вычисления… *поправляет очки* …безупречны.", "Я проверил 847 путешественников. Ты, {name}, особенный.", "Восхитительно! Юный математик с настоящим талантом!"],
   Miska:         ["Ты прошёл испытание Полярной академии, {name}!", "Я никогда не видел такой решительности. Ты заслужил это!", "У Арктики новый чемпион. Добро пожаловать в академию!"],
-  Nova:          ["{name}! Я три раза обежал остров от радости!", "Лисий нюх чувствует умный ум — а твой самый умный!", "Ты нашёл меня! Я прятался, но, честно говоря… я так рад."],
+  Nova:          ["{name}! Я три раза обежал остров от радости!", "Мой бивень показывает на самого умного в Арктике — на тебя!", "Ты нашёл меня! Я прятался, но, честно говоря… я так рад."],
   Tumble:        ["ШЛЁП! Это я прыгаю от радости, {name}!", "Я плыл сюда на льдине, ожидая героя вроде тебя!", "Морские выдры будут вечно петь песни о {name}!"],
+  Wally:         ["У меня даже усы дрожат от радости, {name}!", "Я держался бивнями за льдину и ждал. Ты пришёл, {name}!", "Большое спасибо от большого моржа, {name}!"],
+  Frost:         ["Лисий нюх чувствует умный ум — а твой самый умный!", "Ты нашёл меня, {name}! Белого песца на белом снегу!", "Мой хвост так и машет тебе, {name}!"],
 };
 
 // ── Sausage blink timer ───────────────────────────────────────
@@ -1144,6 +1161,7 @@ function launchGame() {
   // Whatever the previous player left on screen is not this player's.
   leaveMissionScreen();
   _missionNews = [];
+  stopMiniGame();
   $("miniGame").hidden = true;
   const app = $("app");
   if (app) app.hidden = false;
@@ -1192,6 +1210,11 @@ function briefingNext_handle() { briefingNext(); }
 // ═══════════════════════════════════════════════════════════════
 function showProfileScreen() {
   cancelMissionStep();
+  // A game left running would keep paying out while the players are swapped.
+  stopMiniGame();
+  $("miniGame").hidden = true;
+  const hero = document.querySelector(".hero");
+  if (hero && $("challenge").hidden) hero.hidden = false;
   const app = $("app");
   const ps  = $("profileScreen");
   if (app) app.hidden = true;
@@ -5990,6 +6013,15 @@ let miniGen = 0;
 // achievements, so bumping it on a skip would award progress for a game the
 // child never actually played.
 let miniSkipOffset = 0;
+// Detaches whatever the running game hung outside its own DOM nodes.
+let _miniCleanup = null;
+
+function stopMiniGame() {
+  miniGen++;                       // stop any in-flight spawn loop
+  if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
+  if (_miniCleanup) _miniCleanup();
+  _miniCleanup = null;
+}
 
 function startMiniGame() {
   $("miniGame").hidden  = false;
@@ -6001,7 +6033,7 @@ function startMiniGame() {
   const heroEl = document.querySelector(".hero");
   if (heroEl) heroEl.hidden = true;
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
+  stopMiniGame();
   syncPlayMode();
   const gameIndex = (state.miniGamesPlayed + miniSkipOffset) % 5;
   if      (gameIndex === 0) startCatchFish();
@@ -6017,8 +6049,7 @@ function startMiniGame() {
 // un-hide `.hero`, or the child lands on a page with no island map at all.
 function closeMiniGame() {
   $("miniGame").hidden = true;
-  miniGen++;                       // stop any in-flight spawn loop
-  if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
+  stopMiniGame();
   const heroEl = document.querySelector(".hero");
   if (heroEl) heroEl.hidden = false;
   syncPlayMode();
@@ -6504,6 +6535,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
         timerEl.classList.toggle("urgent", secondsLeft <= 5);
         if (secondsLeft <= 0) endRound(false, null);
       }, 1000);
+      _miniCleanup = clearCountdown;
       // Safety net in case the tab is backgrounded and setInterval stalls —
       // same guard pattern as the always-on 30s fallback below.
       miniGameTimer = setTimeout(() => endRound(false, null), (PENGUIN_TIMER_SECONDS + 3) * 1000);
@@ -7363,6 +7395,7 @@ function startIceSlide() {
     if (e.key==="ArrowRight") moveRight();
   };
   document.addEventListener("keydown", keyHandler);
+  _miniCleanup = () => { active = false; document.removeEventListener("keydown", keyHandler); };
 
   // Spawn rocks from top
   function spawnRock() {
@@ -7484,18 +7517,20 @@ function startSnowballCatch(initialSpeed) {
   stage.appendChild(scoreEl);
 
   // Drag / click to move bucket
-  stage.addEventListener("pointermove", e => {
+  const moveBucket = e => {
     if (!active) return;
     const rect = stage.getBoundingClientRect();
     bucketX = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width)*100));
     bucket.style.left = bucketX+"%";
-  });
-  stage.addEventListener("click", e => {
-    if (!active) return;
-    const rect = stage.getBoundingClientRect();
-    bucketX = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width)*100));
-    bucket.style.left = bucketX+"%";
-  });
+  };
+  stage.addEventListener("pointermove", moveBucket);
+  stage.addEventListener("click", moveBucket);
+  // The stage node is shared by all games, so its listeners must come off.
+  _miniCleanup = () => {
+    active = false;
+    stage.removeEventListener("pointermove", moveBucket);
+    stage.removeEventListener("click", moveBucket);
+  };
 
   function spawnBall() {
     if (!active || spawned >= TOTAL || gen !== miniGen) return;
@@ -7571,6 +7606,7 @@ function startSnowballCatch(initialSpeed) {
     btn.addEventListener("click", () => {
       speedBar.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      stopMiniGame();
       startSnowballCatch(Number(btn.dataset.speed));
     });
   });
