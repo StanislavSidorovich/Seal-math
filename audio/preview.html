@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звуки 3.0 — послушать</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 16px/1.45 system-ui, "Segoe UI", sans-serif; background: #eef6fb; color: #10324a; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 24px 0 8px; }
+  p { margin: 4px 0 12px; }
+  .card { background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 3px #0002; }
+  .card b { display: block; }
+  .card small { display: block; color: #4a6678; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button, select { min-height: 52px; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  button { border: 2px solid #1d6fa5; background: #1d6fa5; color: #fff; padding: 8px 12px; }
+  button.old { background: #fff; color: #1d6fa5; }
+  button:disabled { border-color: #c3d2dc; background: #eef2f5; color: #5d7282; cursor: default; }
+  button[aria-pressed="true"] { background: #137a4b; border-color: #137a4b; color: #fff; }
+  select { width: 100%; border: 2px solid #c3d2dc; background: #fff; padding: 0 10px; margin-bottom: 10px; }
+  label { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+  input[type=range] { flex: 1; min-height: 48px; }
+  input[type=checkbox] { width: 28px; height: 28px; }
+  #status { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Звуки для версии 3.0</h1>
+  <p>«Было» — как звучит игра сейчас. «Стало» — новый вариант. «Ещё раз» на той же кнопке может дать другой вариант звука. В игру новые звуки пока не подключены.</p>
+  <p id="status">Нажмите любую кнопку, чтобы включить звук.</p>
+
+  <div class="card">
+    <label>Громкость <input id="volume" type="range" min="0" max="100" value="100"></label>
+    <label><input id="sfxOn" type="checkbox" checked> Звуки действий включены</label>
+  </div>
+
+  <h2>Действия</h2>
+  <div id="list"></div>
+
+  <h2>Музыка и море (проба)</h2>
+  <div class="card">
+    <b>Стало</b>
+    <small>Два отдельных выключателя. Медленные аккорды и редкие колокольчики без ритма; море — тихие волны. Дайте поиграть хотя бы минуту.</small>
+    <div class="row">
+      <button id="music" aria-pressed="false">Музыка: выключена</button>
+      <button id="waves" aria-pressed="false">Море: выключено</button>
+    </div>
+  </div>
+  <div class="card">
+    <b>Было</b>
+    <small>Нынешний фон острова: волны, голос зверя и короткий мотив раз в полминуты.</small>
+    <select id="island" aria-label="Остров">
+      <option value="0">Остров 1: чайка и колокольчики</option>
+      <option value="1">Остров 2: чайка и маримба</option>
+      <option value="2">Остров 3: кит</option>
+      <option value="3">Остров 4: пингвин и барабаны</option>
+      <option value="4">Остров 5: пузыри</option>
+      <option value="5">Остров 6: искры</option>
+      <option value="6">Остров 7: рожки</option>
+      <option value="7">Остров 8: фанфары</option>
+    </select>
+    <button id="oldBg" class="old" aria-pressed="false">Включить старый фон</button>
+  </div>
+</main>
+
+<script src="../js/audio.js"></script>
+<script src="preview-old.js"></script>
+<script>
+(function () {
+  "use strict";
+  const ACTIONS = [
+    ["correct", "Верный ответ", "Три варианта по очереди, чтобы не надоедало.", "correct"],
+    ["wrong", "Ошибка", "Два мягких низких тона вместо жужжания.", "wrong"],
+    ["coin", "Монета", "", "coin"],
+    ["achievement", "Награда", "", "achievement"],
+    ["level", "Новый уровень", "", "level"],
+    ["build", "Постройка", "Три стука по дереву и звон.", "build"],
+    ["perfect", "Победа в миссии", "", "perfect"],
+    ["tap", "Касание", "", "tap"],
+    ["lid", "Крышка ящика", "Новый звук, раньше его не было.", null],
+    ["fish", "Рыбка", "Новый звук, раньше его не было.", null]
+  ];
+  const $ = id => document.getElementById(id);
+
+  for (const [name, title, note, old] of ACTIONS) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = "<b></b><small></small><div class='row'><button class='old'></button><button></button></div>";
+    card.querySelector("b").textContent = title;
+    card.querySelector("small").textContent = note;
+    const [before, after] = card.querySelectorAll("button");
+    before.textContent = old ? "Было" : "Было: тишина";
+    before.disabled = !old;
+    before.dataset.old = old || "";
+    after.textContent = "Стало";
+    after.dataset.name = name;
+    if (old) before.addEventListener("click", () => OldAudio.play(old));
+    after.addEventListener("click", () => SealAudio.play(name));
+    $("list").appendChild(card);
+  }
+
+  $("volume").addEventListener("input", e => {
+    SealAudio.setVolume(e.target.value / 100);
+    OldAudio.setVolume(e.target.value / 100);
+  });
+  $("sfxOn").addEventListener("change", e => SealAudio.sfx.setEnabled(e.target.checked));
+
+  function toggle(button, loop, onText, offText) {
+    button.addEventListener("click", () => {
+      const on = button.getAttribute("aria-pressed") !== "true";
+      if (on) { loop.setEnabled(true); loop.start(); } else loop.stop();
+      button.setAttribute("aria-pressed", on);
+      button.textContent = on ? onText : offText;
+    });
+  }
+  toggle($("music"), SealAudio.music, "Музыка: играет", "Музыка: выключена");
+  toggle($("waves"), SealAudio.ambience, "Море: играет", "Море: выключено");
+
+  function oldBackground(on) {
+    if (on) OldAudio.startBackground(Number($("island").value)); else OldAudio.stopBackground();
+    $("oldBg").setAttribute("aria-pressed", on);
+    $("oldBg").textContent = on ? "Старый фон играет — выключить" : "Включить старый фон";
+  }
+  $("oldBg").addEventListener("click", () => oldBackground($("oldBg").getAttribute("aria-pressed") !== "true"));
+  $("island").addEventListener("change", () => {
+    if ($("oldBg").getAttribute("aria-pressed") === "true") oldBackground(true);
+  });
+
+  document.addEventListener("click", () => {
+    SealAudio.load().then(r => {
+      $("status").textContent = r.failed.length
+        ? "Не загрузились файлы: " + r.failed.join(", ") + " (вместо них играет запасной звук)."
+        : "Звук включён.";
+    });
+  });
+})();
+</script>
+</body>
+</html>
