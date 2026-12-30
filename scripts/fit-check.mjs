@@ -59,6 +59,23 @@ const game = fn => `switchView("adventure"); $("miniGame").hidden = false; $("ch
 const TIP = `_consecutiveMistakes = 1; maybeShowSmartHint(Object.keys(smartHintsFor("add10") && (currentLang === "ru" ? SMART_HINTS_RU : SMART_HINTS))
   .sort((a, b) => (h => h.title + h.example)(smartHintsFor(b)).length - (h => h.title + h.example)(smartHintsFor(a)).length)[0])`;
 
+// A mistake with a picture (js/explain.js): the longest problem of a topic that
+// has one, then `misses` wrong answers and, for the solution, `next` taps on.
+const PICTURE = (topic, misses, next = 0) => `(() => {
+  let best = null;
+  for (let i = 0; i < 1500; i++) {
+    const p = generateProblem("${topic}");
+    if (Explain.plan(p) && (!best || p.text.length > best.text.length)) best = p;
+  }
+  state.comeBack = [];
+  const real = generateProblem; generateProblem = () => best; makeProblem(); generateProblem = real;
+  const wrong = [...document.querySelectorAll(".answer")].filter(b => +b.dataset.value !== best.answer);
+  for (let i = 0; i < ${misses}; i++) answer(+wrong[i].dataset.value, wrong[i]);
+  for (let i = 0; i < ${next}; i++) if ($("continueBtn").textContent !== (currentLang === "ru" ? "Понятно" : "Got it")) $("continueBtn").click();
+})()`;
+const PIC_HINT = "#backToMapBtn, #problemText, .answer:not(:disabled), #retryNudge, #explain";
+const PIC_SHOW = "#backToMapBtn, #problemText, #explain, .explain-line, #continueBtn, #explainAgain";
+
 // `clear` = a card that may touch nothing of `need` (its own buttons aside).
 // `need` = what the child taps (or must read) on that screen.
 const SCREENS = {
@@ -68,6 +85,11 @@ const SCREENS = {
   hint:      { run: `${mission}; ${LONGEST}; $("hintBtn").click()`, need: "#backToMapBtn, #problemText, .answer, #hintText" },
   retry:     { run: `${mission}; ${LONGEST}; currentProblem.answer = 118; document.querySelectorAll(".answer")[1].dataset.value = 109; answer(109, document.querySelectorAll(".answer")[1])`, need: "#backToMapBtn, #retryNudge, .answer" },
   reveal:    { run: `${mission}; ${LONGEST}; currentProblem.answer = 118; currentProblem.attempts = 1; answer(109)`, need: "#backToMapBtn, #correctReveal, #continueBtn" },
+  pichint:   { run: `${mission}; ${PICTURE("carryBorrow", 1)}`, need: PIC_HINT },
+  picword:   { run: `${mission}; ${PICTURE("word", 1)}`, need: PIC_HINT },
+  picfirst:  { run: `${mission}; ${PICTURE("twoStep", 2)}`, need: PIC_SHOW },
+  piclast:   { run: `${mission}; ${PICTURE("word", 2, 9)}`, need: PIC_SHOW },
+  picstorm:  { run: `state.missions.w2 = 4; ${mission}; ${PICTURE("logic", 2, 9)}`, need: PIC_SHOW },
   leave:     { run: `${mission}; exitMission()`, need: "#exitMissionConfirmBtn, #exitMissionCancelBtn" },
   win:       { run: `switchView("adventure"); showReward(worlds[2] && animals[worlds[2].animal], buildings[3], false,
                  { earned: { fish: 12, coins: 8, stars: 3 }, news: ["Новое достижение", "Новый уровень"], newIsland: 3 })`,
@@ -119,6 +141,8 @@ function inspect([need, clear]) {
   const bad = [], seen = [];
   const card = clear && document.querySelector(clear), c = card?.getBoundingClientRect();
   if (clear && !c?.height) bad.push(`${clear} not shown`);
+  const say = document.querySelector(".explain-say");
+  if (say?.offsetHeight && say.scrollHeight > say.clientHeight + 1) bad.push("words under the picture cut off");
   for (const el of document.querySelectorAll(need)) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;

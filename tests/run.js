@@ -9,6 +9,7 @@ console.log("Running Arctic Math Rescue test suite...\n");
 
 require("./files.test");
 require("./generators.test");
+require("./explain.test");
 require("./i18n.test");
 require("./seal-rig.test");
 require("./seal-trip.test");
