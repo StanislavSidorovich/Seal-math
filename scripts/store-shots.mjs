@@ -36,9 +36,8 @@ const LANGS = ["en", "ru"];
 
 // A believable late-game save: seven islands done, the eighth under way, every
 // friend a child can bring home, the whole town built and decorated, the seal
-// dressed in all five
-// zones at once. Every topic has been played, so the parent screen has no 0%
-// and no empty row.
+// dressed in all five zones at once. Every topic has been played, so the parent
+// screen has no 0% and no empty row.
 const today = new Date().toISOString().slice(0, 10);   // the game's todayKey()
 
 function seededState() {
