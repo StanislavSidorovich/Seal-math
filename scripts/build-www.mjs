@@ -28,6 +28,8 @@ const FILES = [
   "game.js",
   "styles.css",
   "styles-mobile.css",
+  "js/fishbay.js",
+  "css/fishbay.css",
   "sw.js",
   "manifest.json",
   "icon-192.png",
@@ -45,6 +47,7 @@ async function main() {
   const missing = [];
   for (const f of FILES) {
     if (!(await exists(join(root, f)))) { missing.push(f); continue; }
+    await mkdir(dirname(join(out, f)), { recursive: true });
     await copyFile(join(root, f), join(out, f));
   }
   if (missing.length) {
