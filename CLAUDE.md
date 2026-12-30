@@ -339,10 +339,15 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Current state
 
-**v2.6** (`versionCode 19`, `CACHE_VERSION v17`, `manifest.json` 2.6) — version
-bumped 30 Dec 2026, **AAB not built or uploaded yet**. Content: the 13 playtest
-fixes plus follow-ups (HUB.md section 2). The fixes are on GitHub Pages; the
-bump itself is local until pushed. Current plan and queue: [HUB.md](HUB.md).
+**v2.7** (`versionCode 20`, `CACHE_VERSION v25`, `manifest.json` 2.7) —
+prepared 30 Dec 2026, **AAB not built or uploaded yet**. It ships to Play
+instead of 2.6, which was never uploaded. Since 2.5: the 13 playtest fixes,
+new art for friends, islands, map and town, the 12 seal items redrawn, a
+picture that explains a mistake, recorded sounds and calm music with a switch,
+landscape and laptop layouts without scrolling. The rewards rework is not in
+it. The Fish Bay prototype ships switched off and is not mentioned in the
+store. Store texts and the AAB walkthrough: `fixes/release-2.7/` in the main
+checkout (gitignored). Current plan and queue: [HUB.md](HUB.md).
 
 What is live on Google Play is still 2.5:
 
@@ -397,10 +402,13 @@ fix: `www/` is gitignored, so `npx cap sync android` without a preceding
 
 1. **About (ℹ️) shows the version.** It must match `GAME_VERSION`. If it is
    behind, nothing about the layout is worth debugging yet.
-2. Watch for a **known visual marker** of the release. For 2.6 a
-   finished island offers the next one in the win window. For 2.2+ the mission
-   eyebrow reads just the island ("СНЕЖНЫЙ ПЛЯЖ"); through 2.1 it repeated
-   the mission ("СНЕЖНЫЙ ПЛЯЖ - РАЗВЕДАТЬ БЕРЕГ").
+2. Watch for a **known visual marker** of the release. For 2.7 the town is
+   the new one (a night sky over mountains, snow, then sea with three friends
+   swimming) and the seal's clothes are redrawn (the goggles sit on the face,
+   the cape hangs on the back). For 2.6 a finished island offers the next one
+   in the win window. For 2.2+ the mission eyebrow reads just the island
+   ("СНЕЖНЫЙ ПЛЯЖ"); through 2.1 it repeated the mission ("СНЕЖНЫЙ ПЛЯЖ -
+   РАЗВЕДАТЬ БЕРЕГ").
 
 The fix is `git pull` → `npm run release` → `npx cap sync android` → rebuild.
 
@@ -425,10 +433,10 @@ work and tick items there. Below are only the near-term release chores.
 
 - **Store screenshots — `node scripts/store-shots.mjs`.** One command
   writes all 48 (EN+RU x phone 1080×1920 / tablet7 1920×1200 / tablet10
-  2560×1600 x 8 screens) to `screenshots/store-<yyyy-mm>/` from a seeded
-  mid-game save, no server needed. The 2.6 pack is `screenshots/store-2026-12/`.
-  If Playwright asks for a browser version that is not installed, set
-  `CHROME_PATH` to an installed `chrome-headless-shell.exe`.
+  2560×1600 x 8 screens) from a seeded late-game save, no server needed, to
+  `screenshots/store-<yyyy-mm>/` or to the folder given as an argument. The
+  2.7 pack is `screenshots/store-2027-01/` in the main checkout. It uses the
+  headless shell Playwright already has; `CHROME_PATH` overrides it.
   Everything below is the history of *why* the script works the way it does.
   The old `screenshots/` pack was 720×1600 = 2.22:1
   against Google Play's 2:1 limit and predates the current UI. A Play-legal
