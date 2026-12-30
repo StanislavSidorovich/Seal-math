@@ -69,7 +69,8 @@ function renderDashboard() {
   const weak = weakList.map(x => topicLabel(x.key)).join(", ")
     || (attempted.length ? t("noWeakTopics") : t("playToDiscover"));
   const minutes     = Math.round((state.timePlayed+(Date.now()-state.startedAt)/1000)/60);
-  const missionTotal= Object.values(state.missions).reduce((a,b)=>a+b,0);
+  // state.missions also holds the brief_* flags of the island briefings.
+  const missionTotal= worlds.reduce((n, w) => n + completedMissions(w.id), 0);
   const langDisplay = currentLang === "learn" ? "📖 Learning" : currentLang === "ru" ? "🇷🇺 Русский" : "🇺🇸 English";
 
   // S6: Accuracy ring
@@ -106,7 +107,8 @@ function renderDashboard() {
     .map(([key, v]) => ({ key, total: v.correct + v.wrong, acc: v.correct + v.wrong > 0 ? Math.round(v.correct/(v.correct+v.wrong)*100) : null }))
     .filter(x => x.total > 0)
     .sort((a,b) => b.total - a.total)
-    .slice(0, 8);
+    .slice(0, 8)                                  // the eight most practised,
+    .sort((a,b) => b.acc - a.acc || b.total - a.total);   // best first
   const topicBarsHtml = playedTopics.length > 0 ? `
     <div class="parent-chart-area">
       <p class="parent-chart-title">${t("topicPerformance")}</p>
@@ -129,7 +131,8 @@ function renderDashboard() {
     const done = completedMissions(w.id);
     const pct  = done / 5 * 100;
     const wName= t(`world${w.id}`) || w.name;
-    return `<div class="timeline-bar" style="height:${Math.max(4,pct*0.54)}px" data-label="${wName}: ${done}/5"></div>`;
+    const size = done ? `height:${Math.max(4,pct*0.54)}px` : "height:0;min-height:0";
+    return `<div class="timeline-bar" style="${size}" data-label="${wName}: ${done}/5"></div>`;
   }).join("");
   const worldLabels = worlds.map(w => `<span class="timeline-label">${w.id+1}</span>`).join("");
   const timelineHtml = `
@@ -140,6 +143,7 @@ function renderDashboard() {
     </div>`;
 
   // Stat overview cards
+  const buyable = shop.filter(s => !s.earnedOnly);   // the prize cape is not for sale
   const statCards = [
     [t("playerLabel") || "Player",         prof ? `${prof.emoji} ${escapeHtml(prof.name)}` : "—"],
     [t("languageLabel") || "Language",     langDisplay],
@@ -147,7 +151,7 @@ function renderDashboard() {
     [t("missionProgress"),                 `${missionTotal}/40`],
     [t("townProgress"),                    `${state.buildings.length}/8`],
     [t("friendRescue"),                    `${state.animals.length}/${animals.length}`],
-    [t("collection"),                      `${state.shop.length}/${shop.filter(s=>!s.earnedOnly).length}`],
+    [t("collection"),                      `${buyable.filter(s=>state.shop.includes(s.id)).length}/${buyable.length}`],
     [t("strongTopics"),                    strong],
     [t("weakTopics"),                      weak],
   ].map(s => `<article class="stat-card"><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join("");
