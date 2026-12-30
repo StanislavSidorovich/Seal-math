@@ -35,7 +35,8 @@ const DEVICES = {
 const LANGS = ["en", "ru"];
 
 // A believable late-game save: seven islands done, the eighth under way, every
-// friend home, the whole town built and decorated, the seal dressed in all five
+// friend a child can bring home, the whole town built and decorated, the seal
+// dressed in all five
 // zones at once. Every topic has been played, so the parent screen has no 0%
 // and no empty row.
 const today = new Date().toISOString().slice(0, 10);   // the game's todayKey()
@@ -59,7 +60,7 @@ function seededState() {
     solved: correct + wrong, correct, wrong, timePlayed: 19800,
     topics,
     buildings: [0, 1, 2, 3, 4, 5, 6, 7],          // ids, not names
-    animals: [1, 0, 5, 2, 9, 3, 6, 8, 4, 7],      // in the order they came home
+    animals: [1, 0, 5, 2, 9, 3, 6, 8],            // the islands' friends; no way yet to get 4 and 7
     animalFeeds: { 0: 6, 1: 4, 2: 2, 3: 3, 5: 5, 6: 1 },
     shop: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11],
     decorations: [0, 1, 2, 3, 4],
