@@ -1,0 +1,241 @@
+/* Laptops and sideways tablets, from 1024px wide: every main screen is exactly
+   one screen tall. Loaded after styles-mobile.css, whose landscape block already
+   makes the map and the missions fit. Phones, upright tablets and very low
+   windows never get past the media query below, except for the hidden parts. */
+
+/* Drawn on every screen, shown on a laptop only. */
+.tile-pick, .tile-state, .closet-detail, .daily-pips, .streak-path, .dash-empty { display: none; }
+
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 540px) {
+  #app:has(> main > :is(#seal, #album, #daily, #parent).active) {
+    box-sizing: border-box; display: flex; flex-direction: column;
+    height: 100vh; height: 100dvh;
+  }
+  #app:has(> main > :is(#seal, #album, #daily, #parent).active) > main {
+    flex: 1 1 0; min-height: 0; display: flex; flex-direction: column;
+  }
+  :is(#seal, #album, #daily, #parent).active {
+    --fs: clamp(.82rem, 2.1vh, 1.25rem);
+    flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+  }
+  /* The title is a line, not a poster. */
+  :is(#album, #parent) .section-head {
+    display: flex; align-items: baseline; gap: 16px; margin: 0; padding: 6px 18px; border-radius: 16px;
+  }
+  :is(#album, #parent) .section-head h2 { margin: 0; font-size: clamp(1.15rem, 3vh, 1.6rem); white-space: nowrap; }
+  :is(#album, #parent) .section-head p { font-size: var(--fs); }
+
+  /* ── Adventure: the words on the left, Sausage on the right ── */
+  .hero:not([hidden]) { grid-template-columns: minmax(0, 1.55fr) minmax(340px, .85fr); }
+  .quest-panel { --fs: clamp(.82rem, min(2.08vh, 1.28vw), 1.18rem); gap: 8px; }
+  .quest-scroll { gap: clamp(6px, 1.4vh, 14px); font-size: var(--fs); justify-content: space-between; }
+  .seal-card { grid-template-columns: minmax(0, 1fr) clamp(104px, 34%, 170px); gap: 8px; align-items: center; }
+  .seal-card .seal-svg-wrap { order: 2; }
+  .seal-card .seal-svg { width: 100%; }
+  .seal-card h2 { margin-bottom: 4px; font-size: clamp(1.1rem, 3vh, 1.7rem); line-height: 1.1; }
+  .seal-card p { font-size: var(--fs); line-height: 1.32; }
+  .seal-quick-bubble { position: static; max-width: none; margin-top: 8px; padding: 4px 8px; font-size: .85em; }
+  .seal-quick-bubble:before { display: none; }
+  .quest-panel .dialog { padding: 8px 12px; line-height: 1.3; }
+  .quest-panel .dialog:before { left: auto; right: 54px; }
+  /* Island and mission share one line and one meter: they count the same five steps. */
+  .progress-stack { grid-template-columns: 1fr auto; gap: 5px 10px; padding: 8px 12px; line-height: 1.3; }
+  .progress-stack > div:nth-child(-n+2) { display: contents; }
+  .progress-stack > div:nth-child(1) .meter { order: 1; grid-column: 1 / 3; margin: 0; }
+  .progress-stack > div:nth-child(2) .meter { display: none; }
+  .progress-stack > div:nth-child(3) { order: 2; grid-column: 1 / 3; }
+  .level-meter { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .level-meter .meter { flex: 1; height: 14px; margin: 0; }
+
+  /* ── My Seal: the seal and his words on the left, all the clothes beside him ── */
+  .seal-room {
+    flex: 1 1 0; min-height: 0; display: grid; gap: 10px;
+    grid-template-columns: minmax(300px, .62fr) minmax(0, 1.38fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  .closet-side { display: contents; }
+  .seal-room .seal-preview {
+    position: relative; top: 0; align-self: stretch; grid-area: 1 / 1 / 2 / 2;
+    min-height: 0; padding: 8px 12px 4px; grid-template-rows: minmax(0, 1fr) auto; align-content: stretch;
+    border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: none;
+  }
+  .seal-room .seal-preview .seal-svg { width: min(100%, 400px, calc((100dvh - 390px) * 1.25)); align-self: center; }
+  .seal-room .section-head {
+    display: block; grid-area: 2 / 1 / 4 / 2; margin: -10px 0 0; padding: 4px 18px 12px;
+    border-top: 0; border-radius: 0 0 24px 24px; box-shadow: none;
+  }
+  .seal-room .section-head h2 { margin: 0 0 2px; font-size: clamp(1.15rem, 3vh, 1.7rem); }
+  .seal-room .section-head p { font-size: clamp(.8rem, 2vh, 1.05rem); line-height: 1.3; }
+  .equipped-summary { gap: 4px; margin: 0; padding: 0; background: none; border: 0; justify-content: center; }
+  .equipped-summary-chip { padding: 2px 8px; font-size: clamp(.72rem, 1.75vh, .9rem); }
+  .closet-grid {
+    grid-area: 1 / 2 / 3 / 3; min-height: 0; gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr);
+  }
+  .closet-grid .item-card {
+    position: relative; min-height: 0; padding: 4px 6px 6px; gap: 0; text-align: center; box-shadow: none;
+    display: grid; grid-template-rows: minmax(0, 1fr) auto auto; border-radius: 16px;
+  }
+  .closet-grid .item-card > svg { width: 100%; height: 100%; min-height: 0; margin: 0; }
+  .closet-grid .item-card h3 { margin: 0; font-size: clamp(.84rem, 2.1vh, 1.12rem); line-height: 1.15; }
+  .closet-grid .item-card.locked h3::before { content: none; }
+  .closet-grid .item-card > p, .closet-grid .equip-btn { display: none; }
+  .tile-state { display: block; font-size: clamp(.75rem, 1.8vh, .95rem); font-weight: 800; color: #46596b; }
+  .closet-grid .locked .tile-state::before { content: "🔒 "; }
+  .closet-grid .item-card.worn { background: #fff4c9; }
+  .closet-grid .item-card.worn .tile-state { color: #16694f; }
+  .tile-pick { display: block; position: absolute; inset: -3px; border: 0; border-radius: 16px; background: none; cursor: pointer; }
+  .tile-pick:hover { box-shadow: inset 0 0 0 3px #a9ecff; }
+  .tile-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--aqua); }
+  .closet-detail {
+    grid-area: 3 / 2 / 4 / 3; display: flex; align-items: center; gap: 12px; min-height: 74px; box-sizing: border-box;
+    padding: 6px 14px; background: rgba(255,255,255,.94); border: 4px solid var(--aqua); border-radius: 18px;
+  }
+  .closet-detail > svg { width: 58px; height: 58px; flex: none; }
+  .closet-detail > div { flex: 1; min-width: 0; }
+  .closet-detail h3 { margin: 0; font-size: clamp(1rem, 2.6vh, 1.3rem); }
+  .closet-detail p { margin: 0; font-size: var(--fs); line-height: 1.25; color: #46596b; font-weight: 700; }
+  .closet-detail button { flex: none; min-width: 150px; min-height: 50px; font-size: 1.05rem; }
+
+  /* ── Album: ten friends, two rows of five ── */
+  .album-grid {
+    flex: 1 1 0; min-height: 0; gap: 10px;
+    grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr);
+  }
+  .album-grid .item-card {
+    position: relative; min-height: 0; padding: 6px 10px 8px; text-align: center;
+    display: grid; grid-template-rows: minmax(0, 1fr) auto auto auto;
+  }
+  .album-grid .item-card > svg { width: 100%; height: 100%; min-height: 0; margin: 0; }
+  .album-grid .item-card h3 { margin: 0; font-size: clamp(.98rem, 2.6vh, 1.35rem); }
+  .album-grid .item-card p { font-size: clamp(.8rem, 2.05vh, 1.08rem); line-height: 1.25; }
+  .album-grid .feed-row { margin-top: 6px; }
+  .album-grid .feed-btn { min-height: 44px; font-size: clamp(.85rem, 2.1vh, 1.05rem); }
+  .album-grid .feed-row { gap: 4px 8px; }
+  .album-grid .feed-count { order: -1; width: 100%; font-size: .78rem; line-height: 1.1; }
+  /* No button here: keep the hidden friends the size of the found ones. */
+  .album-grid .item-card.locked > svg { height: 78%; align-self: center; }
+
+  @media (max-height: 760px) {
+    /* Low screen: the name stands beside the friend, so his picture stays big. */
+    .album-grid .item-card { grid-template-columns: 46% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto auto; column-gap: 6px; }
+    .album-grid .item-card > svg, .album-grid .item-card.locked > svg { grid-area: 1 / 1 / 3 / 2; height: 100%; }
+    .album-grid .item-card h3 { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: left; line-height: 1.15; }
+    .album-grid .item-card:has(.feed-count) h3 { grid-row-end: 2; align-self: end; }
+    .album-grid .item-card p { grid-area: 3 / 1 / 4 / 3; }
+    .album-grid .feed-row { display: contents; }
+    .album-grid .feed-count { grid-area: 2 / 2; align-self: start; text-align: left; }
+    .album-grid .feed-btn { grid-area: 4 / 1 / 5 / 3; margin-top: 6px; }
+    .album-grid .item-card.locked p { grid-row-end: 5; }
+  }
+
+  /* ── Daily: the task on the left, the week as a path over the ice ── */
+  .daily-wrap {
+    flex: 1 1 0; min-height: 0; gap: 12px;
+    grid-template-columns: minmax(290px, .55fr) minmax(0, 1.45fr); grid-template-rows: minmax(0, 1fr);
+  }
+  .daily-wrap .streak-summary, .daily-wrap .streak { display: none; }
+  .daily-card { display: flex; flex-direction: column; gap: clamp(6px, 1.6vh, 16px); padding: 14px 18px; min-height: 0; overflow-y: auto; }
+  .daily-card h2 { margin: 0; font-size: clamp(1.2rem, 3.4vh, 1.9rem); }
+  .daily-card p, .daily-bonus { font-size: var(--fs); line-height: 1.35; }
+  .daily-bonus { margin: 0; padding: 8px 12px; }
+  .daily-pips { display: flex; gap: 6px; }
+  .daily-pips span {
+    flex: 1; max-width: 52px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+    background: #e3f1f7; font-size: clamp(1.1rem, 3vh, 1.5rem);
+  }
+  .daily-pips span:not(.on) { color: transparent; text-shadow: 0 0 0 #a9c4d2; }
+  .daily-pips .on { background: #c9ffd9; }
+  .daily-card .primary { flex: none; min-height: 52px; font-size: max(1rem, var(--fs)); }
+  #dailyCollected { margin-top: auto; }
+  .daily-collected-label { margin: 0 0 4px; }
+  .daily-collected-grid { gap: 4px; }
+  .daily-badge { padding: 3px 8px; font-size: clamp(.72rem, 1.75vh, .9rem); }
+  .daily-card .primary:disabled { background: #d6e4ea; color: #46596b; box-shadow: none; cursor: default; }
+  @media (max-height: 800px) {
+    /* The shelf shows the treasures themselves; their names are in the tooltip. */
+    .daily-badge { font-size: 1.15rem; padding: 4px 7px; }
+    .daily-badge > span { display: none; }
+  }
+
+  .streak-path {
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    border: 4px solid #fff; border-radius: 24px; box-shadow: var(--shadow); background: #fff;
+  }
+  .path-head { display: flex; justify-content: space-between; gap: 16px; padding: 8px 16px; background: #fff7cf; }
+  .path-head p, .path-foot { margin: 0; font-size: var(--fs); font-weight: 800; color: var(--deep); line-height: 1.3; }
+  .path-foot { padding: 8px 16px; }
+  .path-sea {
+    position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+  .path-sea ol { margin: 0; padding: 0; list-style: none; }
+  .path-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .path-sea .chip {
+    position: absolute; width: 16px; height: 8px; margin: -4px 0 0 -8px; border-radius: 50%; background: #fff; opacity: .4;
+  }
+  .path-sea .chip.past { opacity: 1; }
+  .floe { position: absolute; width: 15%; margin-left: -7.5%; display: grid; justify-items: center; font-size: clamp(.72rem, 1.9vh, 1.12rem); }
+  .floe-ice { width: 100%; margin-top: -8%; grid-row: 2; filter: drop-shadow(0 5px 0 rgba(8,60,95,.22)); }
+  .floe-top { grid-row: 1; z-index: 1; height: 0; display: flex; align-items: flex-end; justify-content: center; font-size: clamp(1.7rem, 5.4vh, 3rem); line-height: 1; }
+  .floe-label {
+    grid-row: 3; margin-top: 2px; padding: 3px 9px; border-radius: 12px; background: rgba(255,255,255,.94); color: var(--deep);
+    display: grid; justify-items: center; line-height: 1.25; white-space: nowrap; font-weight: 800;
+  }
+  .floe-label em { font-style: normal; color: #7a4b00; }
+  .floe.done .floe-label { background: #c9ffd9; }
+  .floe.today .floe-label { background: var(--sun); }
+  .floe.special .floe-label { box-shadow: 0 0 0 3px var(--sun); }
+  .floe.special .floe-treasure { font-size: 1.25em; }
+  .floe-check {
+    width: 1.1em; height: 1.1em; border-radius: 50%; display: grid; place-items: center; margin-bottom: .1em;
+    background: var(--mint); color: #07304a; font-size: .62em;
+  }
+  .floe-seal { width: clamp(70px, 7.4vw, 140px); margin: 0 -22px -4px 0; }
+
+  /* ── Parents: how it goes on the left, the overview and tools on the right ── */
+  #parent.active {
+    display: grid; gap: 10px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(44px, 1fr);
+  }
+  #parent .section-head { grid-column: 1 / 3; }
+  #parent .dashboard { display: contents; }
+  .dash-main {
+    grid-area: 2 / 1 / 5 / 2; min-height: 0; display: grid; gap: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  }
+  .dash-main .parent-chart-area { margin: 0; padding: 10px 14px; border-radius: 18px; min-height: 0; }
+  .dash-main .parent-chart-area:nth-child(2):not(:last-child) { grid-area: 2 / 1 / 3 / 3; display: flex; flex-direction: column; }
+  .dash-main .parent-chart-title { margin-bottom: 6px; font-size: .8rem; }
+  .accuracy-ring-wrap { gap: 14px; }
+  .accuracy-stats-list { gap: 2px; }
+  .accuracy-stat-item { gap: 8px; font-size: .82rem; }
+  .topic-bar-chart { flex: 1; max-width: none; gap: 0; align-content: space-evenly; }
+  .topic-bar-row { grid-template-columns: minmax(120px, 34%) 1fr 44px; }
+  .topic-bar-label, .topic-bar-pct { font-size: clamp(.78rem, 1.9vh, 1rem); }
+  .dash-main .dash-empty { display: block; }
+  .dash-empty p:last-child { margin: 0; font-weight: 800; }
+  .dash-side { grid-area: 2 / 2; min-width: 0; }
+  .dash-side .parent-section-title { display: none; }
+  .stat-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+  .stat-grid .stat-card { grid-column: span 3; min-height: 0; padding: 7px 10px; border-radius: 14px; box-shadow: none; }
+  .stat-grid .stat-card:nth-child(n+5) { grid-column: span 4; }
+  .stat-grid .stat-card:nth-child(n+8) { grid-column: span 6; }
+  .stat-grid .stat-card h3 { margin: 0 0 1px; font-size: .8rem; color: var(--muted); }
+  .stat-grid .stat-card p { font-size: clamp(.86rem, 2.1vh, 1.1rem); font-weight: 800; color: var(--deep); line-height: 1.2; }
+  .parent-tools { grid-area: 3 / 2; margin: 0; gap: 8px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .parent-tools .secondary { grid-column: span 2; }
+  .parent-tools .secondary:nth-child(n+4) { grid-column: span 3; }
+  .parent-tools .secondary { min-height: 44px; padding: 0 8px; font-size: .84rem; line-height: 1.1; border-radius: 14px; }
+  .save-box { grid-area: 4 / 2; box-sizing: border-box; height: 100%; min-height: 0; padding: 8px 12px; resize: none; font-size: .85rem; }
+}
+/* A very low window: the quest panel gives up a little more. */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 540px) and (max-height: 590px) {
+  .quest-panel { --fs: .78rem; }
+  .seal-card { grid-template-columns: minmax(0, 1fr) 100px; }
+}
+/* A big one has room to spare: larger words, larger Sausage. */
+@media (orientation: landscape) and (min-width: 1600px) and (min-height: 880px) {
+  .quest-panel { --fs: 1.32rem; }
+  .seal-card { grid-template-columns: minmax(0, 1fr) 210px; }
+  .album-grid .feed-count { font-size: .95rem; }
+}

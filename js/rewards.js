@@ -114,12 +114,16 @@ function renderDaily() {
     : `Today's treasure: ${specialIcon} ${specialName}. Streak bonus: +${streakBonus} fish and coins.`;
   $("dailyBtn").disabled      = state.daily.claimed;
 
+  $("dailyPips").innerHTML = Array.from({ length: 5 }, (_, i) =>
+    `<span class="${state.daily.claimed || i < state.daily.solved ? "on" : ""}">🐟</span>`).join("");
+  renderStreakPath();
+
   // P9: show collected daily specials if any
   const collectedEl = $("dailyCollected");
   if (collectedEl) {
     if (state.specialCosmetics.length > 0) {
       collectedEl.innerHTML = `<p class="daily-collected-label">${t("yourCollection")} (${state.specialCosmetics.length}):</p>
-        <div class="daily-collected-grid">${state.specialCosmetics.map(n=>`<span class="daily-badge">${DAILY_SPECIAL_ICONS[n]||"✨"} ${dailySpecialDisplay(n)}</span>`).join("")}</div>`;
+        <div class="daily-collected-grid">${state.specialCosmetics.map(n=>`<span class="daily-badge" title="${dailySpecialDisplay(n)}">${DAILY_SPECIAL_ICONS[n]||"✨"} <span>${dailySpecialDisplay(n)}</span></span>`).join("")}</div>`;
       collectedEl.hidden = false;
     } else {
       collectedEl.hidden = true;
@@ -147,6 +151,65 @@ function renderDaily() {
       : `<p>🔥 Streak: ${state.streak.count} day${state.streak.count===1?"":"s"}${nextMilestone?` · next badge at day ${nextMilestone}`:""}</p>
          <p>❄️ ${freezeTokens} streak freeze${freezeTokens===1?"":"s"} banked — auto-protects one missed day</p>`;
   }
+}
+
+// The week the child is in, as the payout sees it (completeMission pays with
+// the count BEFORE today is added, updateStreak decides if the streak lives).
+function streakWeek() {
+  const s = state.streak, today = todayKey();
+  const ago = d => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10);
+  const doneToday = s.last === today;
+  const alive = s.count > 0 && (doneToday || s.last === ago(1) || (s.last === ago(2) && s.freezeTokens > 0));
+  const now = doneToday ? s.count : alive ? s.count + 1 : 1;
+  const first = Math.floor((now - 1) / 7) * 7 + 1;
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = first + i, date = new Date();
+    date.setDate(date.getDate() + day - now);
+    const bonus = Math.min(20, (day === now && !doneToday ? s.count : day - 1) * 3);
+    const badge = { 3: 35, 7: 36, 14: 50, 30: 51 }[day];
+    return {
+      day, coins: 20 + bonus, fish: 15 + bonus,
+      when: day < now ? "past" : day > now ? "next" : "today",
+      done: day < now || (day === now && doneToday),
+      treasure: day === now ? state.dailySpecial : dailySpecialNames[date.getDate() % dailySpecialNames.length],
+      badge: badge !== undefined && !state.achievements.includes(badge) ? badge : null,
+      freeze: [14, 30, 60, 100].includes(day),
+    };
+  });
+}
+
+// Where the seven floes lie in the picture, in percent of it.
+const FLOES = [[9, 65], [22.5, 36], [35.5, 67], [50.5, 36], [64, 67], [77, 36], [89.5, 65]];
+
+function renderStreakPath() {
+  const week = streakWeek(), ru = currentLang === "ru";
+  const now = week.find(d => d.when === "today");
+  const streak = now.done ? now.day : now.day - 1;
+  const freeze = state.streak.freezeTokens || 0;
+  const goal = week.find(d => !d.done && d.badge !== null);
+  const wait = goal && goal.day - streak;
+  const head = streak ? `🔥 ${t("streakNow")}: ${ru ? ruN(streak, "day") : `${streak} day${streak === 1 ? "" : "s"}`}` : `🔥 ${t("streakStart")}`;
+  const goalText = goal ? t("streakGoal").replace("{n}", ru ? ruN(wait, "day") : `${wait} day${wait === 1 ? "" : "s"}`).replace("{badge}", achievementName(goal.badge)) : "";
+  const chips = FLOES.slice(1).map(([x, y], i) => [1, 2, 3].map(k => {
+    const [px, py] = FLOES[i], f = .25 * k;
+    return `<i class="chip ${week[i + 1].when === "next" ? "" : "past"}" style="left:${px + (x - px) * f}%;top:${py + (y - py) * f}%"></i>`;
+  }).join("")).join("");
+  const floes = week.map((d, i) => {
+    const prize = `+${d.coins} 🪙 +${d.fish} 🐟`;
+    const extra = [d.badge !== null ? `🏆 ${achievementName(d.badge)}` : "", d.freeze ? `❄️ ${t("streakFreezeOne")}` : ""].filter(Boolean).join(" ");
+    const name = d.when === "today" ? t("lastToday") : `${t("dayWord")} ${d.day}`;
+    const words = d.done ? t("streakDone") : `${dailySpecialDisplay(d.treasure)}, ${ru ? `${ruN(d.coins, "coin")}, ${ruN(d.fish, "fish")}` : `${d.coins} coins, ${d.fish} fish`}${extra ? ", " + extra : ""}`;
+    return `<li class="floe ${d.when} ${d.done ? "done" : ""} ${extra && !d.done ? "special" : ""}" style="left:${FLOES[i][0]}%;top:${FLOES[i][1]}%"
+        aria-label="${name}: ${words}" title="${words}" ${d.when === "today" ? 'aria-current="date"' : ""}>
+      <svg class="floe-ice" viewBox="-60 -20 120 44" aria-hidden="true"><path d="M-54 0L-38-12L4-16L42-11L56 2L48 14L8 20L-40 15Z" fill="#8cc9e4"/><path d="M-54 0L-38-12L4-16L42-11L56 2L10 9L-30 8Z" fill="#f4fbff"/></svg>
+      <span class="floe-top" aria-hidden="true">${d.when === "today" ? `<svg class="floe-seal" viewBox="0 0 260 220"><use href="#sausage-body"/>${$("travelSealOverlays")?.innerHTML || ""}</svg>` : ""}${
+        d.done ? `<b class="floe-check">✓</b>` : `<span class="floe-treasure">${DAILY_SPECIAL_ICONS[d.treasure] || "✨"}</span>`}</span>
+      <span class="floe-label" aria-hidden="true"><b>${name}</b>${d.done ? "" : `<span>${prize}</span>`}${extra && !d.done ? `<em>${extra}</em>` : ""}</span>
+    </li>`;
+  }).join("");
+  $("streakPath").innerHTML = `<div class="path-head"><p><b>${head}</b></p><p>${goalText}</p></div>
+    <div class="path-sea"><svg class="path-bg" viewBox="${MAP_ART.wide.box}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${freshIds(MAP_ART.wide.svg)}</svg>${chips}<ol>${floes}</ol></div>
+    <p class="path-foot">${t("streakEveryDay")} ❄️ ${freeze ? t("streakFreezeHave").replace("{n}", freeze) : t("streakFreezeNone")}</p>`;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

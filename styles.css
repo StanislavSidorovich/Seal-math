@@ -3285,6 +3285,8 @@ body.learning-mode .problem-box h2 {
   border-bottom: 3px solid rgba(39,199,222,.25);
 }
 
+.stat-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+
 /* Chart container */
 .parent-chart-area {
   background: rgba(255,255,255,.88);

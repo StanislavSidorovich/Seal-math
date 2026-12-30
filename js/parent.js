@@ -121,7 +121,8 @@ function renderDashboard() {
           </div>`;
         }).join("")}
       </div>
-    </div>` : "";
+    </div>` : `<div class="parent-chart-area dash-empty">
+      <p class="parent-chart-title">${t("topicPerformance")}</p><p>${t("playToDiscover")}</p></div>`;
 
   // S6: Island progress timeline
   const worldBars   = worlds.map(w => {
@@ -152,11 +153,15 @@ function renderDashboard() {
   ].map(s => `<article class="stat-card"><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join("");
 
   $("dashboard").innerHTML = `
+    <div class="dash-main">
     ${accuracyRingHtml}
     ${topicBarsHtml}
     ${timelineHtml}
+    </div>
+    <div class="dash-side">
     <p class="parent-section-title">${t("overview")}</p>
-    <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))">${statCards}</div>
+    <div class="stat-grid">${statCards}</div>
+    </div>
   `;
 }
 
