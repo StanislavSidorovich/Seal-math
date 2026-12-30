@@ -197,7 +197,7 @@ function deriveWord(text, lang) {
   if (/(dived into the ocean|в океан нырнуло)/.test(text)) return sub();
   if (/(gust of wind blew away|Ветер унёс)/.test(text)) return sub();
   if (/(candles.*burned out|из них погасло)/.test(text)) return sub();
-  if (/(sightings were just clouds|просто облаком оказались)/.test(text)) return sub();
+  if (/(sightings were just clouds|это было просто облако)/.test(text)) return sub();
   // ── multiplication (4)
   if (/(baskets with .* fish in each|корзин.?, и в каждой)/.test(text)) return mul();
   if (/(boats each carry|лод(ка|ки|ок), и в каждой по)/.test(text)) return mul();

@@ -40,6 +40,16 @@ const LAT = s => /[A-Za-z]/.test(s);
   check("STRINGS coverage: every en key exists in ru", missing.length === 0, `missing in ru: ${missing.join(", ")}`);
 }
 
+// ── 1b. Every key the code asks for by name exists in both languages ────────
+{
+  const fs = require("fs"), dir = require("path").join(__dirname, "..", "js");
+  const asked = [...new Set(fs.readdirSync(dir).flatMap(f => [...fs.readFileSync(require("path").join(dir, f), "utf8").matchAll(/\bt\("(\w+)"\)/g)].map(m => m[1])))];
+  for (const lang of ["en", "ru"]) {
+    const has = new Set(run(`Object.keys(STRINGS.${lang})`)), none = asked.filter(k => !has.has(k));
+    check(`STRINGS.${lang} has every key used by t("…")`, asked.length > 100 && none.length === 0, none.join(", "));
+  }
+}
+
 // ── 2. RU data-array coverage ───────────────────────────────────────────────
 {
   const pairs = [
