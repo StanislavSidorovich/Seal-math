@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; }
 .brand h1 { font-size: clamp(1.1rem, 3vw, 1.8rem); line-height: 1; }
 .brand p { color: var(--muted); font-weight: 700; }
 .resources { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-.resources span {
+.resources > span {
   background: #fff5c7;
   border: 2px solid #fff;
   border-radius: 999px;
@@ -110,6 +110,15 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .tab.active { background: var(--sun); }
+/* While the tab row has more to the right, its edge fades out. The scroll
+   timeline does nothing when everything fits, or in an older browser. */
+@media (min-width: 561px) {
+  .tabs { animation: tabsMore linear both; animation-timeline: scroll(self inline); }
+}
+@keyframes tabsMore {
+  0%, 90% { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+  100%    { -webkit-mask-image: none; mask-image: none; }
+}
 .secondary {
   border: 0;
   min-height: 52px;
@@ -749,7 +758,8 @@ button { font: inherit; color: inherit; }
 .lucky-catch-entry-btn { margin-top: 10px; margin-bottom: 14px; }
 .town-entry-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; margin-bottom: 14px; }
 .town-entry-row .lucky-catch-entry-btn { margin: 0; }
-.town-entry-row .secondary { flex: 1 1 140px; }
+.town-entry-row .secondary { flex: 1 1 140px; white-space: nowrap; }
+@media (max-width: 480px) { .town-entry-row { gap: 8px; } .town-entry-row .secondary { padding: 0 6px; font-size: .86rem; } }
 
 /* ── SEA SCHOOL — times table + rules reference ── */
 .school-overlay {
@@ -762,11 +772,14 @@ button { font: inherit; color: inherit; }
 .school-box {
   background: #fff; border-radius: 28px; padding: 22px 18px 20px;
   width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
-  box-shadow: 0 28px 70px rgba(0,0,0,.22);
-  border: 4px solid #9be8ff; position: relative;
+  /* A ring, not a border: a rounded, bordered, scrolling box let the yellow
+     button behind it show through its bottom corners. */
+  box-shadow: 0 0 0 4px #9be8ff, 0 28px 70px rgba(0,0,0,.22);
+  position: relative;
 }
 .school-box h2 { margin: 0 0 14px; font-size: 1.3rem; color: var(--deep); text-align: center; }
-.school-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+.school-tabs { display: grid; grid-template-columns: repeat(4, auto); gap: 8px; justify-content: center; margin-bottom: 16px; }
+@media (max-width: 340px) { .school-tabs { grid-template-columns: repeat(2, auto); } }
 .school-tab {
   padding: 8px 14px; border-radius: 999px; border: 2px solid #cdeaf5;
   background: #eef7fb; color: var(--deep); font-weight: 800; cursor: pointer; font-size: .9rem;
@@ -774,15 +787,17 @@ button { font: inherit; color: inherit; }
 .school-tab.active { background: #ffd45a; border-color: #f5b800; }
 .school-panel[hidden] { display: none !important; }
 
+/* All ten columns always fit: the cells share the width, and their height
+   follows the screen so the line under the grid stays in view. */
 .school-grid {
-  display: grid; grid-template-columns: 46px repeat(10, 46px); gap: 0;
-  overflow: auto; max-height: 58vh; -webkit-overflow-scrolling: touch;
+  display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 0;
+  overflow: hidden; overflow: clip;   /* clip keeps the sticky edges working */
   background: #fff; border: 2px solid #cdeaf5; border-radius: 14px;
 }
 .school-cell {
-  width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; font-weight: 700; color: var(--deep); background: #f2f8fb;
-  border-right: 1px solid #e3eff5; border-bottom: 1px solid #e3eff5;
+  min-width: 0; height: clamp(28px, 5.4vh, 46px); display: flex; align-items: center; justify-content: center;
+  font-size: clamp(.78rem, 3.6vw, 1rem); font-weight: 700; color: var(--deep); background: #f2f8fb;
+  border: 0; border-right: 1px solid #e3eff5; border-bottom: 1px solid #e3eff5;
   cursor: pointer; user-select: none; padding: 0;
 }
 .school-cell.head { background: #cdeaf5; font-weight: 900; cursor: default; }
@@ -840,6 +855,15 @@ button { font: inherit; color: inherit; }
   background: #ffd45a; color: #6a3a00; font-weight: 900; font-size: .72rem;
   padding: 2px 8px; border-radius: 999px; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0,0,0,.18); z-index: 3; pointer-events: none;
+}
+
+@media (min-width: 600px) { .school-box { max-width: 560px; } }
+@media (max-width: 480px) {
+  .school-overlay { padding: 8px; }
+  .school-box { padding: 16px 8px 14px; max-height: calc(100vh - 16px); }
+  .school-tabs { gap: 4px; }
+  .school-tab { padding: 8px 6px; font-size: .76rem; white-space: nowrap; }
+  .school-eq { margin-top: 8px; }
 }
 
 /* ── First-run coach-mark tour ── */
@@ -1007,8 +1031,8 @@ button { font: inherit; color: inherit; }
 /* Revealed fill-mode cells are plain <div>s (not interactive) vs. the
    <button> blanks — keep their cursor honest. */
 #schoolFillGrid div.school-cell { cursor: default; }
-.school-cell.blank { background: #fff3da; border-color: #f5d896; color: #c98a00; font-weight: 900; }
-.school-cell.filled { background: #d8f8e6; border-color: #7bdba0; color: #1c8a4e; cursor: default; }
+.school-cell.blank { background: #fff3da; border: 1px solid #f5d896; color: #c98a00; font-weight: 900; }
+.school-cell.filled { background: #d8f8e6; border: 1px solid #7bdba0; color: #1c8a4e; cursor: default; }
 .school-fill-choices { margin-top: 14px; }
 /* Prompt that appears under the grid when a blank is tapped. Amber palette
    matches the "?" blank cells so the child links the tapped cell to the
@@ -1132,8 +1156,9 @@ button { font: inherit; color: inherit; }
 @keyframes ghost-pulse { 0%, 100% { opacity: .2; } 50% { opacity: .42; } }
 .town-ghost-badge {
   position: absolute;
-  /* `left` and `bottom` come from the inline style in townGhostHtml(); the
-     badge is a direct child of .town-scene, not of the ghost wrapper. */
+  /* It sits in the sky, the one band of the scene nothing else stands in;
+     `left` comes from the inline style in townGhostHtml(). */
+  top: 8px;
   transform: translateX(-50%);
   /* Above the friends row (z-index 5) — this is a caption that has to stay
      readable, not scenery that should hide behind a passing walrus. */
@@ -1193,9 +1218,11 @@ button { font: inherit; color: inherit; }
 .town-friend.feed-disabled { cursor: default; opacity: .55; }
 .town-friend-badge {
   position: absolute;
-  right: -4px;
-  bottom: -2px;
-  font-size: .72rem;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -8px;
+  white-space: nowrap;
+  font-size: .66rem;
   font-weight: 800;
   line-height: 1.3;
   background: rgba(255,255,255,.92);
@@ -1254,6 +1281,7 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .equip-btn.active { background: var(--sun); }
+.equip-btn:disabled { background: #d6e4ea; color: #5c7285; cursor: default; }
 .item-card, .stat-card {
   background: rgba(255,255,255,.9);
   border: 3px solid #fff;
@@ -1496,7 +1524,7 @@ button { font: inherit; color: inherit; }
   }
   .tabs.open { max-height: 360px; padding-bottom: 4px; }
   .tab { min-width: 0; padding: 0 8px; }
-  .resources span { flex: 1; text-align: center; padding: 8px 6px; }
+  .resources > span { flex: 1; text-align: center; padding: 8px 6px; }
   .map-panel, .map { min-height: 720px; }
   .map { gap: 8px; padding: 12px; }
   /* P18: answers stay a 2x2 grid on phones. Stacked in one column they ran
@@ -3103,7 +3131,7 @@ body.learning-mode .problem-box h2 {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 44%;
+  height: 58%;
   background: linear-gradient(180deg, rgba(190,228,244,.5) 0%, rgba(214,240,250,.92) 40%, rgba(222,244,252,.96) 100%);
   border-radius: 46% 44% 0 0 / 52px 44px 0 0;
   z-index: 1;
@@ -3113,7 +3141,7 @@ body.learning-mode .problem-box h2 {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 28%;
+  height: 40%;
   background: linear-gradient(180deg, rgba(220,245,255,.6) 0%, rgba(255,255,255,.95) 100%);
   border-radius: 60% 60% 0 0 / 30px 30px 0 0;
   z-index: 1;

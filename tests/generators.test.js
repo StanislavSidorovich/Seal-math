@@ -142,7 +142,7 @@ function derive(topic, text, lang) {
     }
 
     case "fracCompare": {
-      m = text.match(/\(1\)\s*(\S+)\s+(?:или|or)\s+\(2\)\s*(\S+)/);
+      m = text.match(/:\s*(\S+)\s+(?:или|or)\s+([^\s?]+)\?/);
       if (!m) return null;
       const fa = parseFrac(m[1]), fb = parseFrac(m[2]);
       if (!fa || !fb) return null;

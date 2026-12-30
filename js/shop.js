@@ -7,7 +7,7 @@ function renderShop() {
     const statusText = owned ? (equipped ? t("equippedOnSausage") : t("ownedEquipInMySeal")) : t("visibleReward");
     return `<article class="item-card">${costumeSvg(s.id)}<h3>${shopName(s)}</h3>
       <p>${statusText}</p>
-      <div class="buy-row"><b>${s.cost} ${t("coins")}</b>
+      <div class="buy-row"><b>${coinsLabel(s.cost)}</b>
         <button data-shop="${s.id}" ${owned||state.coins<s.cost?"disabled":""} aria-label="${owned?t("owned"):(t("buy")+" "+shopName(s)+" — "+s.cost)}">${owned?t("owned"):t("buy")}</button>
       </div></article>`;
   }).join("");
@@ -69,7 +69,7 @@ function renderCloset() {
   $("closetGrid").innerHTML   = shop.map(item => {
     const owned  = state.shop.includes(item.id);
     const active = isEquipped(item);
-    const lockedText = item.earnedOnly ? t("earnedOnlyLocked") : t("buyInRewards").replace("{cost}", item.cost);
+    const lockedText = item.earnedOnly ? t("earnedOnlyLocked") : t("buyInRewards").replace("{cost}", coinsLabel(item.cost, "coinAcc"));
     const wornOn = itemZones(item).map(zoneLabel).join(" + ");
     return `<article class="item-card ${owned?"":"locked"}">${costumeSvg(item.id)}<h3>${shopName(item)}</h3>
       <p>${owned?`${t("wornOn")}: ${wornOn}`:lockedText}</p>
@@ -94,7 +94,7 @@ function renderCloset() {
         if (replaced.length) {
           const names = replaced.map(shopName).join(", ");
           toast(currentLang === "ru"
-            ? `«${shopName(item)}» и «${names}» занимают одно место — теперь на Тюлене «${shopName(item)}».`
+            ? `«${shopName(item)}» и «${names}» занимают одно место — теперь на Сосиске «${shopName(item)}».`
             : `${shopName(item)} and ${names} share the same spot — wearing ${shopName(item)} now.`);
         }
       }

@@ -16,6 +16,22 @@ const { sandbox, run, setLang, documentStub } = createGame();
 const CYR = s => /[А-Яа-яЁё]/.test(s);
 const LAT = s => /[A-Za-z]/.test(s);
 
+// ── No key is written twice in one language ──────────────────────────────────
+// An object literal silently keeps the last one, so the first text never shows.
+{
+  const source = require("fs").readFileSync(require("path").join(__dirname, "..", "js", "strings.js"), "utf8");
+  // Comments go, string contents go: what is left has only the keys and braces.
+  const bare = source.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g,
+    m => m[0] === "/" ? "" : '""');
+  const ruAt = bare.search(/\bru\s*:\s*\{/);
+  for (const [lang, part] of [["en", bare.slice(bare.search(/\ben\s*:\s*\{/), ruAt)], ["ru", bare.slice(ruAt)]]) {
+    const keys = [...part.matchAll(/(\w+)\s*:/g)].map(m => m[1]).slice(1);   // the first is "en" / "ru" itself
+    const twice = [...new Set(keys.filter((k, i) => keys.indexOf(k) !== i))];
+    check(`STRINGS.${lang}: no duplicate keys`, twice.length === 0, twice.join(", "));
+    check(`STRINGS.${lang}: the duplicate check sees every key`, new Set(keys).size === createGame().run(`Object.keys(STRINGS.${lang}).length`));
+  }
+}
+
 // ── 1. STRINGS key coverage: every en key exists in ru ──────────────────────
 {
   const enKeys = run("Object.keys(STRINGS.en)");

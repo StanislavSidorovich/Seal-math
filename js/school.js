@@ -72,8 +72,8 @@ function renderSchoolTable() {
         if ((xr === R && xc < C) || (xc === C && xr < R)) x.classList.add("hl");
       });
       cell.classList.add("sel");
-      // The grid scrolls on phones, and columns past ~6 sit off-screen — the
-      // tapped answer has to be brought into view or the highlight is moot.
+      // The window scrolls on a very short screen (a phone on its side), so the
+      // tapped answer is brought into view.
       cell.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
       const groups = isRu ? `(${R} по ${C})` : `(${R} groups of ${C})`;
       const eqEl = $("schoolEq");

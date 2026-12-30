@@ -29,11 +29,15 @@ const onboardingSteps = [
 const GRADE_STARTS = { "1-2": 0, "3": 1, "4": 2, "5+": 4 };
 
 let onboardStep = 0;
+let onboardGrade = null;   // the school year tapped on the welcome slides
+let onboardWorld = 0;      // the island that was open before any tap
 
 function showOnboarding() {
   const modal = $("onboardingModal");
   if (!modal) return;
   onboardStep = 0;
+  onboardGrade = null;
+  onboardWorld = state.unlockedWorld;
   renderOnboardStep();
   modal.hidden = false;
 }
@@ -52,15 +56,17 @@ function renderOnboardStep() {
       <div class="grade-grid">
         <button class="grade-btn" data-grade="1-2">${t("grade1_2")}<small>${t("grade1_2_age")}</small></button>
         <button class="grade-btn" data-grade="3">${t("grade3")}<small>${t("grade3_age")}</small></button>
-        <button class="grade-btn selected" data-grade="4">${t("grade4")}<small>${t("grade4_age")} ✓</small></button>
+        <button class="grade-btn" data-grade="4">${t("grade4")}<small>${t("grade4_age")}</small></button>
         <button class="grade-btn" data-grade="5+">${t("grade5plus")}<small>${t("grade5plus_age")}</small></button>
       </div>`;
     textEl.querySelectorAll(".grade-btn").forEach(btn => {
+      btn.classList.toggle("selected", btn.dataset.grade === onboardGrade);
       btn.addEventListener("click", () => {
         textEl.querySelectorAll(".grade-btn").forEach(b=>b.classList.remove("selected"));
         btn.classList.add("selected");
-        const startIsland = GRADE_STARTS[btn.dataset.grade] ?? 0;
-        state.unlockedWorld = Math.max(state.unlockedWorld, startIsland);
+        onboardGrade = btn.dataset.grade;
+        const startIsland = GRADE_STARTS[onboardGrade] ?? 0;
+        state.unlockedWorld = Math.max(onboardWorld, startIsland);
         selectedWorld = startIsland;
         save();
       });
@@ -110,7 +116,7 @@ function tourStepsDef() {
       text: ru ? "Здесь ты играешь и спасаешь друзей по островам! 🌊"
                : "Here you play and rescue friends across the islands! 🌊" },
     { view:"seal", openTabs:true, target:() => document.querySelector('.tab[data-view="seal"]'),
-      text: ru ? "Тут наряжаешь тюленя — костюмы, друзья и питомцы. 🎨"
+      text: ru ? "Тут наряжаешь Сосиску — костюмы, друзья и питомцы. 🎨"
                : "Dress up your seal — costumes, friends and pets. 🎨" },
     { view:"town", openTabs:false, scroll:true, target:() => document.querySelector('.town-school'),
       text: ru ? "🎓 Морская школа: таблица умножения и правила. Заглядывай, когда нужно вспомнить!"
