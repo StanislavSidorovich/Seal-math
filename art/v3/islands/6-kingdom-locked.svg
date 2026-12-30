@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Northern Kingdom, locked">
+<defs>
+<linearGradient id="v3kingdomL-t" x2="0" y2="1">
+<stop stop-color="#e0f2fc"/>
+<stop offset="1" stop-color="#d6e9f6"/>
+</linearGradient>
+<linearGradient id="v3kingdomL-s" x2="0" y2="1">
+<stop stop-color="#c1d9ea"/>
+<stop offset="1" stop-color="#93b3ce"/>
+</linearGradient>
+<linearGradient id="v3kingdomL-a" x2="0" y2="1">
+<stop stop-color="#e0f2fc"/>
+<stop offset="1" stop-color="#bfd7e8"/>
+</linearGradient>
+<linearGradient id="v3kingdomL-b" x2="0" y2="1">
+<stop stop-color="#aec9de"/>
+<stop offset="1" stop-color="#7da1c1"/>
+</linearGradient>
+<radialGradient id="v3kingdomL-c" cx=".38" cy=".25" r=".85">
+<stop stop-color="#d3e7f4"/>
+<stop offset="0.6" stop-color="#c3daeb"/>
+<stop offset="1" stop-color="#a7c3da"/>
+</radialGradient>
+<linearGradient id="v3kingdomL-k" x2="0" y2="1">
+<stop stop-color="#ffe28a"/>
+<stop offset="1" stop-color="#f0a92e"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#8cadca" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#e0f2fc" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3kingdomL-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3kingdomL-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#e0f2fc" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#e0f2fc" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M38 112V62H142V112C120 120 60 120 38 112Z" fill="url(#v3kingdomL-a)"/>
+<path d="M22 108V52H54V112C42 113 30 111 22 108ZM126 112V52H158V108C150 111 138 113 126 112Z" fill="url(#v3kingdomL-a)"/>
+<path d="M14 54L38 14L62 54ZM118 54L142 14L166 54Z" fill="url(#v3kingdomL-b)"/>
+<path d="M26 47L36 30M130 47L140 30" fill="none" stroke="#cbe1f0" stroke-width="3.500"/>
+<path d="M38 66V78M142 66V78" fill="none" stroke-width="9"/>
+<path d="M38 66V78M142 66V78" fill="none" stroke="#c3daeb" stroke-width="3"/>
+<path d="M74 117V102C74 84 106 84 106 102V117C96 118 84 118 74 117Z" fill="#759abc"/>
+<path d="M90 90V117" fill="none" stroke-width="2.500"/>
+<path d="M56 72L52 34L72 50L90 24L108 50L128 34L124 72C112 78 68 78 56 72Z" fill="url(#v3kingdomL-c)"/>
+<path d="M60 65C72 70 108 70 120 65" fill="none" stroke="#91b1cd" stroke-width="3"/>
+<circle cx="90" cy="23" r="6" fill="#96b5d0" stroke-width="3"/>
+<circle cx="52" cy="33" r="4.500" fill="#b0cbe0" stroke-width="3"/>
+<circle cx="128" cy="33" r="4.500" fill="#b0cbe0" stroke-width="3"/>
+<g transform="translate(66 34) scale(.86)">
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#17324f" stroke-width="15"/>
+<path d="M76 62V50C76 31 104 31 104 50V62" fill="none" stroke="#dcecf5" stroke-width="7"/>
+<rect x="63" y="58" width="54" height="42" rx="10" fill="url(#v3kingdomL-k)"/>
+<path d="M71 65H100" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<circle cx="90" cy="76" r="5.500" fill="#17324f" stroke="none"/>
+<path d="M90 78V88" fill="none" stroke-width="5"/>
+</g>
+</g>
+</svg>

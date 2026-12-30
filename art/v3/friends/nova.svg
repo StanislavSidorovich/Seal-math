@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" role="img" aria-label="Narwhal">
+<defs>
+<radialGradient id="v3nova-a" cx=".38" cy=".25" r=".85">
+<stop stop-color="#b9acf0"/>
+<stop offset="0.6" stop-color="#7868c8"/>
+<stop offset="1" stop-color="#463894"/>
+</radialGradient>
+<linearGradient id="v3nova-b" x2="0" y2="1">
+<stop stop-color="#f6f1ff"/>
+<stop offset="1" stop-color="#c6b9f0"/>
+</linearGradient>
+<linearGradient id="v3nova-c" x2="0" y2="1">
+<stop stop-color="#fff6da"/>
+<stop offset="1" stop-color="#e6cf94"/>
+</linearGradient>
+</defs>
+<ellipse cx="60" cy="100" rx="44" ry="6" fill="#0b4a70" opacity=".16"/>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M17 55L6 11C6 7 10 6 13 9L38 47Z" fill="url(#v3nova-c)"/>
+<path d="M10 22L18 17M13 33L25 27M16 44L32 37" fill="none" stroke="#a98d55" stroke-width="2.400"/>
+<path d="M9 70C9 53 26 43 48 43C69 43 82 54 95 58C97 51 102 45 112 44C116 52 113 59 107 63C113 67 116 73 113 80C105 82 99 78 95 74C87 89 69 98 47 98C24 98 9 87 9 70Z" fill="url(#v3nova-a)"/>
+<path d="M11 76C24 84 48 87 74 88C66 93 57 96 47 96.500C27 96.500 14 88 11 76Z" fill="url(#v3nova-b)" stroke="none"/>
+<g fill="#4f40a0" opacity=".7" stroke="none">
+<circle cx="58" cy="52" r="2.600"/>
+<circle cx="68" cy="55" r="2"/>
+<circle cx="66" cy="63" r="2.600"/>
+<circle cx="77" cy="62" r="2.200"/>
+<circle cx="76" cy="71" r="1.800"/>
+<circle cx="48" cy="50" r="1.800"/>
+</g>
+<path d="M12 76Q21 82 33 77" fill="none" stroke-width="2.500"/>
+<path d="M50 77C48 87 54 97 66 98C71 92 69 82 62 76Z" fill="url(#v3nova-a)"/>
+<ellipse cx="38" cy="75" rx="4.500" ry="2.800" fill="#ffa6cf" opacity=".75" stroke="none"/>
+<path d="M23 55Q28 51 33 53" fill="none" stroke="#463894" stroke-width="2.600"/>
+<g stroke="none">
+<ellipse cx="29.5" cy="65" rx="6" ry="6.8" fill="#14233a"/>
+<circle cx="31.4" cy="62.5" r="2.2" fill="#fff"/>
+<circle cx="27.4" cy="67.7" r="1.1" fill="#fff"/>
+</g>
+</g>
+</svg>

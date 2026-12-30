@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-label="Polar Academy">
+<defs>
+<linearGradient id="v3academy-t" x2="0" y2="1">
+<stop stop-color="#ffffff"/>
+<stop offset="1" stop-color="#dff3fc"/>
+</linearGradient>
+<linearGradient id="v3academy-s" x2="0" y2="1">
+<stop stop-color="#a5dcf0"/>
+<stop offset="1" stop-color="#4f9fca"/>
+</linearGradient>
+<radialGradient id="v3academy-g" cx=".38" cy=".25" r=".85">
+<stop stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#d9f0fc"/>
+<stop offset="1" stop-color="#7fbfe2"/>
+</radialGradient>
+<radialGradient id="v3academy-c" cx=".38" cy=".25" r=".85">
+<stop stop-color="#4d78ab"/>
+<stop offset="0.5" stop-color="#274b73"/>
+<stop offset="1" stop-color="#17304f"/>
+</radialGradient>
+<linearGradient id="v3academy-w" x2="0" y2="1">
+<stop stop-color="#ffe58a"/>
+<stop offset="1" stop-color="#ffb93c"/>
+</linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="90" cy="127" rx="85" ry="21" fill="#2b9fc0" opacity=".3" stroke="none"/>
+<path d="M12 128Q30 145 62 146M120 146Q152 143 168 128" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="url(#v3academy-s)"/>
+<path d="M12 108L34 121L76 126L130 124L169 110L156 94L122 87L72 86L30 92Z" fill="url(#v3academy-t)" stroke="none"/>
+<path d="M34 121L30 133M76 126L74 140M130 124L128 138" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<path d="M12 108L34 121L76 126L130 124L169 110" fill="none" stroke="#fff" stroke-width="2.500"/>
+<path d="M12 108L30 92L72 86L122 87L156 94L169 110L163 126L128 138L74 140L30 133L15 122Z" fill="none"/>
+<path d="M28 108C24 72 50 48 88 48C126 48 152 72 150 108C136 117 110 120 88 120C64 120 40 117 28 108Z" fill="url(#v3academy-g)"/>
+<path d="M31 88Q46 95 62 95M36 74Q58 82 88 82M120 80Q134 78 142 72M44 94V108M50 79V94M72 82V94M124 80V94M136 92V106" fill="none" stroke="#5fa6cf" stroke-width="3"/>
+<path d="M62 120V104C62 78 118 78 118 104V120C100 122 80 122 62 120Z" fill="url(#v3academy-g)"/>
+<path d="M73 121V106C73 90 107 90 107 106V121C96 122 84 122 73 121Z" fill="url(#v3academy-w)"/>
+<path d="M56 40V58C64 70 112 70 120 58V40Z" fill="url(#v3academy-c)"/>
+<path d="M88 8L156 34L88 60L20 34Z" fill="url(#v3academy-c)"/>
+<path d="M36 34L88 15L118 26" fill="none" stroke="#9cc3ea" stroke-width="3"/>
+<path d="M88 33Q124 34 140 42V62" fill="none" stroke-width="8"/>
+<path d="M88 33Q124 34 140 42V62" fill="none" stroke="#ffd45a" stroke-width="3.500"/>
+<circle cx="88" cy="33" r="5" fill="#ffd45a" stroke-width="3"/>
+<path d="M134 62H146L149 82H131Z" fill="#ffc53d" stroke-width="3"/>
+</g>
+</svg>
