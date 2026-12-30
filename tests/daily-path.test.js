@@ -37,3 +37,23 @@ for (const c of cases) {
   if (now.badge !== null) check(`daily path, ${c.name}: badge as promised`, got.badges.includes(now.badge));
   check(`daily path, ${c.name}: afterwards today is done`, run("streakWeek().find(d => d.when === 'today').done") === true);
 }
+
+// Started before midnight, finished after it: counted and paid, on the day it
+// was started, and the new day then begins empty.
+for (const closed of [false, true]) {
+  const name = closed ? "over midnight, app closed in between" : "over midnight";
+  const { run } = createGame();
+  run(`state.streak = { count: 2, last: "${day(2)}", days: [], freezeTokens: 0, longestStreak: 2 };
+       state.daily = { date: "${day(1)}", solved: 3, claimed: false }; state.dailySpecial = dailySpecialNames[0];
+       var daily = { active: true, world: 0, mission: 0, solved: 3, needed: 5, correct: 3, daily: true, mistakes: 1, stormIntensity: 100, combo: 0 };
+       showReward = () => {};`);
+  if (closed) run("state.activeTrip = { ...daily }; trip = { ...daily, active: false }; renderDaily(); trip = { ...daily };");
+  else run("trip = { ...daily }; renderDaily();");
+  run("updateDaily(true); updateDaily(true); trip.solved = 5;");
+  check(`${name}: the count goes on`, run("state.daily.solved") === 5, `got ${run("state.daily.solved")}`);
+  const fish = run("state.fish");
+  run("var _day; _day = state.dailySpecial; completeMission();");
+  check(`${name}: paid`, run("state.fish") - fish >= 21 && run("state.specialCosmetics.includes(_day)"));
+  check(`${name}: streak counted on the day it was started`, run("state.streak.count") === 3 && run("state.streak.last") === day(1));
+  check(`${name}: the new day starts empty`, run("state.daily.date") === day(0) && run("state.daily.solved") === 0 && !run("state.daily.claimed"));
+}
