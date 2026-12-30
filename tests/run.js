@@ -11,6 +11,7 @@ require("./files.test");
 require("./generators.test");
 require("./i18n.test");
 require("./seal-rig.test");
+require("./seal-trip.test");
 require("./release26.test");
 require("./saves.test");
 const later = require("./sw.test");   // the only asynchronous suite
