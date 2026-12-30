@@ -1,5 +1,5 @@
 // Zero-dependency test entry point: `npm test` → `node tests/run.js`.
-// Each *.test.js runs its assertions at require-time against the real game.js
+// Each *.test.js runs its assertions at require-time against the real scripts
 // loaded in a vm (see harness.js). We collect one shared pass/fail tally and
 // exit non-zero if anything failed, so the suite is CI-friendly.
 
@@ -7,13 +7,18 @@ const lib = require("./lib");
 
 console.log("Running Arctic Math Rescue test suite...\n");
 
+require("./files.test");
 require("./generators.test");
 require("./i18n.test");
 require("./seal-rig.test");
 require("./release26.test");
+require("./saves.test");
+const later = require("./sw.test");   // the only asynchronous suite
 require("./fishbay.test");
 
-const { pass, fail } = lib.counts;
-console.log(`\n─────────────────────────────────────`);
-console.log(`TOTAL: ${pass} passed, ${fail} failed`);
-process.exit(fail === 0 ? 0 : 1);
+later.catch(e => lib.check("sw.test.js runs to its end", false, e.stack)).then(() => {
+  const { pass, fail } = lib.counts;
+  console.log(`\n─────────────────────────────────────`);
+  console.log(`TOTAL: ${pass} passed, ${fail} failed`);
+  process.exit(fail === 0 ? 0 : 1);
+});

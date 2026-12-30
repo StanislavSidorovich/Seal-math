@@ -571,7 +571,7 @@
          indirection symbol (defined right after this one) whose single <use>
          points at either #sausage-body-v1 or #sausage-body-v2. Flipping that
          one href swaps the seal everywhere at once — including the two spots
-         game.js builds at runtime (rescue overlay, ice-slide mini-game),
+         the scripts build at runtime (rescue overlay, ice-slide mini-game),
          which a DOMContentLoaded querySelectorAll sweep would miss. -->
     <symbol id="sausage-body-v1" viewBox="0 0 260 220">
       <!-- shadow -->
@@ -662,7 +662,7 @@
       <ellipse cx="144" cy="44" rx="6" ry="5" fill="#C8DCE8" stroke="#3A2E28" stroke-width="2.5" transform="rotate(10 144 44)"/>
     </symbol>
 
-    <!-- Active seal art. setSealArt() in game.js retargets #sealArtRef. -->
+    <!-- Active seal art. setSealArt() in js/seal.js retargets #sealArtRef. -->
     <symbol id="sausage-body" viewBox="0 0 260 220">
       <use id="sealArtRef" href="#sausage-body-v1"/>
     </symbol>
@@ -922,15 +922,42 @@
   </svg>
 
   <!-- SEAL_V2 flag — set to false to go back to the original seal.
-       Read by setSealArt() in game.js, which points #sealArtRef at the chosen
+       Read by setSealArt() in js/seal.js, which points #sealArtRef at the chosen
        art and switches applySealLook() to that version's rig anchors, so
        costumes/accessories/pets follow the pose instead of being hidden.
-       Must load before game.js: game.js calls init() synchronously. -->
+       Must load before js/main.js, which calls init() synchronously. -->
   <script>
     window.USE_SEAL_V2 = true;
   </script>
 
-  <script src="game.js"></script>
+  <!-- The game. The order matters: a file may use at load time only what is
+       above it, and main.js starts the game, so it stays last. The tests load
+       this same list; sw.js and scripts/build-www.mjs must name the same files. -->
+  <script src="js/core.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/problems.js"></script>
+  <script src="js/saves.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/friends.js"></script>
+  <script src="js/seal.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/mission-scene.js"></script>
+  <script src="js/mission.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/town.js"></script>
+  <script src="js/album.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/school.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/parent.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
   <!-- Fish Bay prototype: does nothing until ?proto=bay -->
   <script src="js/fishbay.js"></script>
   <script>

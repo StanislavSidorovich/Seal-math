@@ -8,8 +8,8 @@
 //   2. trips  — how a prototype mission relates to the normal progress.
 //   3. scene  — drawing, dragging, the number plate.
 //
-// game.js talks to it only through window.FishBay: onLaunch(), prepareTrip(),
-// show(), afterWin(). Scoring, rewards, saving and leaving stay in game.js.
+// The game (js/main.js, js/mission.js) talks to it only through window.FishBay: onLaunch(), prepareTrip(),
+// show(), afterWin(). Scoring, rewards, saving and leaving stay in the game's files.
 
 (function () {
   "use strict";
@@ -248,7 +248,7 @@
     timers.forEach(clearTimeout); timers = [];
     if (V) clearTimeout(V.hintTimer);
   }
-  // Also called by game.js when a mission is left or won.
+  // Also called by js/mission.js when a mission is left or won.
   function hide() {
     stopTimers();
     V = null;

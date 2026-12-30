@@ -549,7 +549,7 @@ button { font: inherit; color: inherit; }
 .small-seal { width: 150px; display: block; }
 .mission-seal-rig {
   position: absolute;
-  left: -12%;                    /* was 75% — match SEAL_SWIM_START_LEFT_PCT in game.js */
+  left: -12%;                    /* was 75% — match SEAL_SWIM_START_LEFT_PCT in js/mission-scene.js */
   bottom: 24px;
   z-index: 1;
   transform: scaleX(-1); /* native #sausage-body art faces left; rig
@@ -1149,7 +1149,7 @@ button { font: inherit; color: inherit; }
      English one, so it ran off the scene AND the viewport at every phone
      width. Two changes fix it: the text now wraps inside a capped box, and
      ghosts near the scene edges anchor the badge to their inner side rather
-     than centring it — the Arctic Museum sits at left:94% (game.js), where
+     than centring it — the Arctic Museum sits at left:94% (js/town.js), where
      no centred width can fit. */
   white-space: normal;
   width: max-content;
@@ -1723,7 +1723,7 @@ button { font: inherit; color: inherit; }
 
 /* P5: mini-stage variants. Each game's base gradient sets the LIGHT/water
    split its gameplay assumes; the shapes on top come from .mini-scenery
-   (MINI_SCENERY in game.js), which is what actually makes the six games read
+   (MINI_SCENERY in js/minigames.js), which is what actually makes the six games read
    as six different places instead of one recoloured box. */
 .mini-stage.mini-treasure {
   background: linear-gradient(#a8ddf0 0 40%, #7cc4de 40% 52%, #e8d4a8 52% 100%);

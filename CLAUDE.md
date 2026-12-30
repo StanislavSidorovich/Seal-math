@@ -9,10 +9,10 @@ via Capacitor.
 | Path | What it is |
 | --- | --- |
 | `index.html` | Every screen's markup. All views/modals live here and are shown/hidden. |
-| `game.js` | The whole game: state, generators, rendering, island scene SVGs, i18n. ~8.7k lines. |
+| `js/*.js` | The game, as plain scripts sharing globals. `index.html` lists them in load order; see "Script files" below. |
 | `styles.css` | Main stylesheet. |
 | `styles-mobile.css` | Loaded *after* styles.css — phone overrides win on source order. |
-| `sw.js` | Service worker. Network-first for code/markup, HTTP cache for images. |
+| `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
 | `tests/` | Node test suite, no DOM. `npm test`. |
 | `scripts/build-www.mjs` | Assembles `www/` for Capacitor. |
 | `android/` | Capacitor Android project. |
@@ -20,6 +20,43 @@ via Capacitor.
 | `ROADMAP.md` | The v3 quality plan, in phases. |
 
 There is no bundler and no transpile step. What you edit is what ships.
+
+### Script files
+
+A `<script>` list, not modules: every file sees every other file's globals once
+the page has loaded. **At load time a file may use only what is listed above
+it** (functions are not hoisted across files), and `main.js` runs `init()`, so
+it stays last. Before v17 of the cache all of this was one `game.js`.
+
+| File in `js/` | What is in it |
+| --- | --- |
+| `core.js` | `GAME_VERSION`, `$`, `escapeHtml`, `toast`, `shuffle` |
+| `strings.js` | `STRINGS.en` / `STRINGS.ru` |
+| `i18n.js` | `t()`, applying a language, Russian case forms and counted nouns |
+| `data.js` | Islands, missions, friends, buildings, shop, decorations, achievements, daily specials |
+| `dialogue.js` | What the characters say; island briefings, smart hints |
+| `problems.js` | Topic choice, generators, wrong answers |
+| `saves.js` | Players in storage, `SAVE_VERSION`, `MIGRATIONS`, `state`, autosave, export / import |
+| `audio.js` | Sound effects, ambience, melodies |
+| `friends.js` | `ANIMAL_SVGS` |
+| `seal.js` | Seal poses and reactions, costume rig, equipment zones |
+| `scenes.js` | `ISLAND_SCENES`, the eight mission scenes |
+| `map.js` | World map, island icons, quest panel |
+| `mission-scene.js` | Placing the scene, swimming seal, trail, storm, fish |
+| `mission.js` | A mission from start to win |
+| `rewards.js` | Win window, achievements, daily challenge, streak |
+| `town.js`, `album.js`, `shop.js`, `school.js` | One screen each; `shop.js` also has the closet, `town.js` the decorations |
+| `minigames.js` | The mini-games and Lucky Catch |
+| `onboarding.js` | Welcome slides and the first tour |
+| `parent.js` | Parent gate, dashboard, reset buttons |
+| `profiles.js` | Player screens, welcome back |
+| `ui.js` | Tabs, button wiring, Back button, About |
+| `main.js` | Title screen, launch, `init()` |
+| `fishbay.js` | The Fish Bay prototype, loaded after the game |
+
+A new file goes into **three** lists: `index.html`, `ASSETS_TO_CACHE` in
+`sw.js`, `FILES` in `scripts/build-www.mjs`. `tests/files.test.js` fails if they
+differ, if a file is missing, or if the order breaks loading.
 
 ## Running it
 
@@ -41,14 +78,14 @@ AAB is uploaded.
 1. `npm test` — must pass.
 2. Bump all the versions together (they are checked against each other by eye,
    nothing enforces it):
-   - `GAME_VERSION` in `game.js`
+   - `GAME_VERSION` in `js/core.js`
    - `#aboutVersion` in `index.html` (shown in About — the only way a tester can
      tell which build they are on)
    - `versionCode` + `versionName` in `android/app/build.gradle`
    - `version` in `manifest.json`
-   - `CACHE_VERSION` in `sw.js` — **required whenever any cached asset changes**,
-     or players keep the old copies; the `activate` handler only evicts caches
-     whose name differs.
+   - `CACHE_VERSION` in `sw.js` — **required whenever any cached asset changes**.
+     The offline copy is written only when a new worker installs, so without a
+     bump online players get the new files and the offline copy stays old.
 3. `npm run release:android` — tests, rebuilds `www/`, then `cap sync android`
    in one step. Use this rather than the three commands separately: `www/` is
    gitignored, so a `cap sync` that skips the rebuild silently ships the
@@ -100,7 +137,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   percentage positions and the rows collide at other viewport widths — this has
   already happened once. Centring uses `margin-left`, not `transform`, because
   these elements animate `transform`.
-- **Island scene SVGs** live inline in `game.js`, keyed by world id in
+- **Island scene SVGs** live inline in `js/scenes.js`, keyed by world id in
   `ISLAND_SCENES`. Canvas is `0 0 800 500`, `preserveAspectRatio="xMidYMid slice"`.
   Put the animated class on an **inner** `<g>` with no `transform` attribute: a
   CSS `transform` animation overwrites the SVG `transform` presentation
@@ -136,8 +173,8 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   helmet `["head","face"]` because its visor rules out goggles. Get that array
   wrong and two pieces of art draw on top of each other. Read/write it through
   `isEquipped()` / `equipWithZoneCheck()` / `unequipItem()`, never by poking
-  `state.equipped[item.type]` — that shape is gone, and `normalizeEquipped()`
-  is what rewrites pre-v2.1 saves onto the zones.
+  `state.equipped[item.type]` — that shape is gone, and a step in
+  `MIGRATIONS` rewrites pre-v2.1 saves onto the zones.
 - **A retargeted hat is scaled about the crown of the skull, not its centre.**
   v2 shrank the head far harder than the body (`head` r 72 -> 33.6, x0.47,
   against `neck` x0.81 and `pet` x0.98), so an honest rescale leaves every hat
@@ -186,8 +223,13 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   `trip.earned`; `completeMission()` calls `showReward()` once, with the friend,
   building, news and next island all in it. A new payout must be added to
   `earned` too — `tests/release26.test.js` compares shown with credited.
-- **Every saved state passes `cleanState()`**, on load and on import alike
-  (through `loadProfileState()`). It drops fields of the wrong type and keeps
+- **Every saved state goes through `loadProfileState()`**, on load, player
+  switch and import alike: `migrateState` → `setUnknownAside` → `cleanState`.
+  Raise `SAVE_VERSION` and add a step to `MIGRATIONS` only when the meaning of
+  something already saved changes; a step must be safe to run twice. Items,
+  friends or islands this code does not know wait in `state.setAside` and come
+  back in a version that does, so never reorder or remove rows of the lists in
+  `js/data.js`. `cleanState()` is the final type check: it drops fields of the wrong type and keeps
   the rest. A new state field needs a default of the right type in
   `defaultState()`, or the check cannot protect it.
 - **The hero is «Сосиска» in Russian, never «Колбаска»**, and is a boy seal:
@@ -196,7 +238,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Current state
 
-**v2.6** (`versionCode 19`, `CACHE_VERSION v16`, `manifest.json` 2.6) — version
+**v2.6** (`versionCode 19`, `CACHE_VERSION v17`, `manifest.json` 2.6) — version
 bumped 30 Dec 2026, **AAB not built or uploaded yet**. Content: the 13 playtest
 fixes plus follow-ups (HUB.md section 2). The fixes are on GitHub Pages; the
 bump itself is local until pushed. Current plan and queue: [HUB.md](HUB.md).
@@ -263,7 +305,7 @@ The fix is `git pull` → `npm run release` → `npx cap sync android` → rebui
 
 ## Roadmap
 
-The long-term quality plan (v3: split `game.js`, learning feedback + voice,
+The long-term quality plan (v3: split `game.js` — done, learning feedback + voice,
 maths inside the action with the Seal Hospital toon seal, rewards/economy,
 map/scene/character visual pass, co-op as a parked future option) lives in
 **[ROADMAP.md](ROADMAP.md)**. Check its current phase before starting larger
@@ -312,7 +354,7 @@ work and tick items there. Below are only the near-term release chores.
     query). The inner viewport stays 360 CSS px, the mobile CSS matches, and
     text renders as vectors at 3x.
 
-  To seed a state, inject a small `shot.js` **before** `game.js` in a throwaway
+  To seed a state, inject a small `shot.js` **before** the game scripts in a throwaway
   copy of the tree: it writes `sausage-profiles-v1` + `sausage-active-profile`
   synchronously (so `init()` finds a profile), then on `load` hides
   `#titleScreen`, calls `initProfiles()` + `bootIntoProfileOrGame()`, and jumps
@@ -344,7 +386,7 @@ work and tick items there. Below are only the near-term release chores.
 ### Cleanup, no hurry
 
 - The four `*-scene.svg` files in the repo root are unused leftovers; the scenes
-  moved inline into `game.js`. `scripts/build-www.mjs` already excludes them.
+  moved inline into `js/scenes.js`. `scripts/build-www.mjs` already excludes them.
 
 ## Context worth keeping
 

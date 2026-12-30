@@ -13,7 +13,7 @@
 //   store resolution, and text stays vector-sharp. `transform: scale` would
 //   clip the iframe; `zoom` on the app's own root would not move the queries.
 // - The save is seeded with addInitScript (runs in the iframe before
-//   game.js), so init() finds a mid-game profile instead of an empty one.
+//   the game scripts), so init() finds a mid-game profile instead of an empty one.
 // - Screens are reached by calling the game's own functions, never by
 //   clicking: the title and profile cards animate, and Playwright's
 //   stability check never lets a real click land on them.

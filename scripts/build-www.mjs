@@ -4,7 +4,7 @@
 // a fresh clone it simply does not exist and `npx cap sync android` fails with
 // "Could not find the web assets directory". Before this script the folder was
 // assembled by hand, which is exactly how a release ends up shipping a stale
-// game.js while the store listing says it is new.
+// script while the store listing says it is new.
 //
 // Run it before every `npx cap sync android`:  npm run build:www
 //
@@ -22,12 +22,36 @@ const out = join(root, "www");
 // Everything the running app actually loads. Verified against index.html's
 // <link>/<script> tags, styles.css url() references and sw.js's cache list —
 // the four *-scene.svg files in the repo root are NOT here on purpose: the
-// island scenes moved inline into game.js and nothing references them.
+// island scenes moved inline into js/scenes.js and nothing references them.
 const FILES = [
   "index.html",
-  "game.js",
   "styles.css",
   "styles-mobile.css",
+  "js/core.js",
+  "js/strings.js",
+  "js/i18n.js",
+  "js/data.js",
+  "js/dialogue.js",
+  "js/problems.js",
+  "js/saves.js",
+  "js/audio.js",
+  "js/friends.js",
+  "js/seal.js",
+  "js/scenes.js",
+  "js/map.js",
+  "js/mission-scene.js",
+  "js/mission.js",
+  "js/rewards.js",
+  "js/town.js",
+  "js/album.js",
+  "js/shop.js",
+  "js/school.js",
+  "js/minigames.js",
+  "js/onboarding.js",
+  "js/parent.js",
+  "js/profiles.js",
+  "js/ui.js",
+  "js/main.js",
   "js/fishbay.js",
   "css/fishbay.css",
   "sw.js",
@@ -72,7 +96,7 @@ async function main() {
     process.exit(1);
   }
 
-  const version = (await readFile(join(root, "game.js"), "utf8"))
+  const version = (await readFile(join(root, "js/core.js"), "utf8"))
     .match(/GAME_VERSION\s*=\s*"([^"]+)"/)?.[1] ?? "?";
   const cacheVersion = sw.match(/CACHE_VERSION\s*=\s*"([^"]+)"/)?.[1] ?? "?";
   console.log(`build:www — ${FILES.length} files -> www/  (game v${version}, sw cache ${cacheVersion})`);

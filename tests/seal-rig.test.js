@@ -12,7 +12,7 @@
 //   - the v1 transform drifting off identity → regresses the shipped seal
 //   - two head items stacking → the zone check is what prevents that
 //
-// All of it is asserted against the real game.js loaded in the vm harness.
+// All of it is asserted against the real scripts loaded in the vm harness.
 
 const { createGame } = require("./harness");
 const { check } = require("./lib");
@@ -289,8 +289,8 @@ check("zones: unequipping a two-zone item leaves nothing behind",
   json("equippedOverlayParts()").length === 0);
 
 // ── P14 migration: pre-zone saves keep their outfit ─────────────────────────
-const legacy = json(`normalizeEquipped({ costume: ${JSON.stringify(byClass("pirate").id)}, ` +
-  `accessory: ${JSON.stringify(byClass("scarf").id)}, pet: ${JSON.stringify(byClass("pet").id)} })`);
+const legacy = json(`migrateState({ equipped: { costume: ${JSON.stringify(byClass("pirate").id)}, ` +
+  `accessory: ${JSON.stringify(byClass("scarf").id)}, pet: ${JSON.stringify(byClass("pet").id)} } }).equipped`);
 check("migration: legacy costume lands on the head zone",
   legacy.head === byClass("pirate").id, JSON.stringify(legacy));
 check("migration: legacy accessory lands on the neck zone",
@@ -311,4 +311,4 @@ check("migration: a zone-shaped save passes through unchanged",
 check("migration: junk equipped data yields empty zones",
   EQUIP_ZONES.every(z => json(`normalizeEquipped(null)`)[z] === null));
 check("migration: an id the shop no longer has is dropped",
-  json(`normalizeEquipped({ costume: 999 })`).head === null);
+  json(`migrateState({ equipped: { costume: 999 } }).equipped`).head === null);

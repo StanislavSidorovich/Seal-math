@@ -1,27 +1,32 @@
-// Loads the REAL game.js inside a Node vm with a stubbed browser environment,
-// so tests exercise the exact code that ships — not a re-implementation. This
-// is the core of the AUDIT.md fix: the generators are pure-ish functions with
-// no coverage, and a wrong answer is invisible until a child hits it. We load
-// them for real and assert against them.
+// Loads the REAL game scripts inside a Node vm with a stubbed browser, so the
+// tests exercise the exact code that ships — not a re-implementation. A wrong
+// answer from a generator is invisible until a child hits it.
 //
-// Why vm-load-the-real-file instead of `require`ing an extracted module:
-// game.js is a single vanilla-JS file loaded via a <script> tag with top-level
-// globals (no module system, no build step). A real ES-module split would
-// change how the app boots and risk breaking the shipping app. Loading the
-// real file in a vm gives the same testability with zero risk to production.
+// The files and their order come from index.html. A file missing from the page,
+// or listed too early, throws here just as it would in the browser, and nothing
+// is swallowed: the stub is complete enough for init() to run to its end.
 
 const vm = require("vm");
 const fs = require("fs");
 const path = require("path");
 
-const GAME_JS = path.join(__dirname, "..", "game.js");
+const ROOT = path.join(__dirname, "..");
+const PAGE = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const FISHBAY = "js/fishbay.js";
+// Every local script of the page in load order, the prototype aside.
+const SCRIPTS = [...PAGE.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m => m[1]).filter(f => f !== FISHBAY);
+const compiled = new Map();
+function script(file) {
+  if (!compiled.has(file)) compiled.set(file, new vm.Script(fs.readFileSync(path.join(ROOT, file), "utf8"), { filename: file }));
+  return compiled.get(file);
+}
 
 function makeElement() {
   const el = {
     style: {}, dataset: {}, children: [],
     classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
     addEventListener() {}, removeEventListener() {}, setAttribute() {}, getAttribute() { return null; },
-    removeAttribute() {}, appendChild(c) { return c; }, prepend() {}, insertAdjacentElement() {}, scrollIntoView() {}, removeChild() {}, remove() {}, focus() {}, blur() {}, click() {},
+    removeAttribute() {}, appendChild(c) { return c; }, prepend() {}, insertAdjacentElement() {}, setAttributeNS() {}, scrollIntoView() {}, removeChild() {}, remove() {}, focus() {}, blur() {}, click() {},
     querySelector() { return makeElement(); }, querySelectorAll() { return []; },
     getBoundingClientRect() { return { width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0 }; },
     cloneNode() { return makeElement(); },
@@ -32,11 +37,10 @@ function makeElement() {
   return el;
 }
 
-// opts.fishbay loads js/fishbay.js after game.js, as index.html does;
-// opts.search is the page's query string.
+// opts.fishbay also loads js/fishbay.js, last, as index.html does;
+// opts.search is the page's query string;
+// opts.scripts replaces the list of files (tests of the list itself).
 function createGame(opts = {}) {
-  const code = fs.readFileSync(GAME_JS, "utf8");
-
   const lsStore = {};
   const localStorage = {
     getItem: k => (Object.prototype.hasOwnProperty.call(lsStore, k) ? lsStore[k] : null),
@@ -51,7 +55,7 @@ function createGame(opts = {}) {
     getElementById: () => makeElement(),
     querySelector: () => makeElement(),
     querySelectorAll: () => [],
-    createElement: () => makeElement(),
+    createElement: () => makeElement(), createElementNS: () => makeElement(),
     addEventListener() {}, removeEventListener() {},
     body: makeElement(), documentElement: makeElement(),
     readyState: "complete", hidden: false, visibilityState: "visible",
@@ -91,19 +95,8 @@ function createGame(opts = {}) {
 
   vm.createContext(sandbox);
 
-  try {
-    vm.runInContext(code, sandbox, { filename: "game.js" });
-  } catch (e) {
-    // init() runs at the bottom of game.js and touches the DOM; the stub is
-    // deliberately shallow, so a throw here is expected and harmless — every
-    // top-level function/const we need is already defined by the time it runs.
-    if (process.env.HARNESS_DEBUG) console.log("[harness] top-level threw (expected):", e.message);
-  }
-
-  if (opts.fishbay) {
-    const file = path.join(__dirname, "..", "js", "fishbay.js");
-    vm.runInContext(fs.readFileSync(file, "utf8"), sandbox, { filename: "fishbay.js" });
-  }
+  for (const file of opts.scripts || SCRIPTS) script(file).runInContext(sandbox);
+  if (opts.fishbay) script(FISHBAY).runInContext(sandbox);
 
   const run = expr => vm.runInContext(expr, sandbox);
   const setLang = lang => run(`currentLang = ${JSON.stringify(lang)};`);
@@ -112,4 +105,4 @@ function createGame(opts = {}) {
   return { sandbox, run, setLang, setLevel, makeElement, documentStub };
 }
 
-module.exports = { createGame, makeElement };
+module.exports = { createGame, makeElement, SCRIPTS, FISHBAY, ROOT };
