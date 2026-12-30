@@ -76,6 +76,14 @@ module.exports = (async () => {
   check("sw offline: a page with a query opens", (await w.get("./?proto=bay", "navigate")).body === "old:index.html");
   check("sw offline: a missing script is an error, not HTML", (await w.get("js/brand-new.js")).type === "error");
 
+  w.net.online = true;
+  w.net.status["js/core.js"] = w.net.status["js/brand-new.js"] = 503;
+  check("sw server error: the stored copy is played", (await w.get("js/core.js")).body === "old:js/core.js");
+  check("sw server error: with no copy the answer is passed on", (await w.get("js/brand-new.js")).status === 503);
+  w.net.status["js/core.js"] = 404;
+  check("sw: a 404 is not replaced", (await w.get("js/core.js")).status === 404);
+  w.net.status = {};
+
   // Other pictures are kept as they are seen, but never an error page.
   w.net.online = true;
   w.net.status["b.png"] = 404;
