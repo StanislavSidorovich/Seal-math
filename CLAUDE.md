@@ -12,6 +12,7 @@ via Capacitor.
 | `js/*.js` | The game, as plain scripts sharing globals. `index.html` lists them in load order; see "Script files" below. |
 | `styles.css` | Main stylesheet. |
 | `css/town.css` | The town, loaded after both stylesheets. |
+| `css/minigames.css` | The mini-games' look and motion, loaded last. |
 | `styles-mobile.css` | Loaded *after* styles.css — phone overrides win on source order. |
 | `css/laptop.css` | Loaded after both — one-screen layouts from 1024px wide, landscape. |
 | `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
@@ -54,7 +55,8 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 | `mission.js` | A mission from start to win |
 | `rewards.js` | Win window, achievements, daily challenge, streak |
 | `town.js`, `album.js`, `shop.js`, `school.js` | One screen each; `shop.js` also has the closet, `town.js` the decorations |
-| `minigames.js` | The mini-games and Lucky Catch |
+| `minigames-art.js` | The mini-games' drawings, moving backgrounds and small Sausage (`miniSealHtml`, `miniSealReact`) |
+| `minigames.js` | The mini-games and Lucky Catch: the rules |
 | `onboarding.js` | Welcome slides and the first tour |
 | `parent.js` | Parent gate, dashboard, reset buttons |
 | `profiles.js` | Player screens, welcome back |
@@ -217,6 +219,18 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   through `ruGender()` in `js/i18n.js`.
 - **The map is laid out from the real island positions** (`islandArtBox`): the
   route, the seal beside the selected island. No fixed percentages.
+- **Mini-game drawings** live in `art/v3/minigames/`; edit there, then
+  `node scripts/minigames-art.mjs`. A background is separate layers
+  (`MINI_BACKDROPS`) moved by transform and opacity only.
+- **What is hit is what is drawn.** On the slide the hit is measured from the
+  empty `.slide-seal-box` and turned by his lean: `SLIDE_LEAN_PIVOT` must equal
+  the `transform-origin` in `css/minigames.css`. In Snowball Catch the box of
+  `.snow-bucket` (52×38, 16px off the floor) catches and the pail is drawn to its
+  edges; the seal beside it catches nothing. Check with
+  `node scripts/slide-hit-check.cjs`.
+- **Match Pairs**: `makePairs()` gives eight problems with eight different
+  answers from the three newest open islands. A topic whose text is longer than
+  13 characters is passed over. There is no timer.
 - **i18n**: `t(key)` + `STRINGS.en` / `STRINGS.ru`; static markup uses
   `data-i18n`. Every new user-facing string needs both languages.
 - **Back navigation**: one shared `handleBackRequest()` drives both the
