@@ -17,7 +17,7 @@ via Capacitor.
 | `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
 | `tests/` | Node test suite, no DOM. `npm test`. |
 | `scripts/build-www.mjs` | Assembles `www/` for Capacitor and the web. |
-| `seal-redirect/` | The page left at the old address seal.simexio.com. |
+| `seal-redirect/` | History: the page that stood at seal.simexio.com on 30 Dec 2026. Do not deploy. |
 | `android/` | Capacitor Android project. |
 | `AUDIT.md`, `FIXES.md` | Pre-publish audit and the fixes that answered it. |
 | `ROADMAP.md` | The v3 quality plan, in phases. |
@@ -87,12 +87,12 @@ https://math.simexio.com (Cloudflare Worker `math-game`, `wrangler.jsonc`,
 updated only by `npm run deploy:web`). Publish to both together. Progress is
 kept per address.
 
-The former address https://seal.simexio.com only forwards: `seal-redirect/`
-(Worker `seal-redirect`, `npm run deploy:seal`) sends the `sausage-…` keys to
-`math.simexio.com` in the URL fragment, where `js/move.js` merges them without
-losing a player, and its `sw.js` removes the old offline copy. Another game
-(keys `sh.*`) is to take that address later; children who still come by an old
-bookmark lose the hand-over then unless it keeps forwarding `sausage-…`.
+Since 31 Dec 2026 the former address https://seal.simexio.com belongs to the
+other game, Seal World (`../seal-island`, Worker `seal-island`). When a device
+still has `sausage-…` keys there, that game asks which one to play and sends them
+to `math.simexio.com` in the URL fragment, where `js/move.js` merges them without
+losing a player. Never deploy `seal-redirect/` again: it would take the address
+away from Seal World (its npm script is gone for that reason).
 
 The web build and the Android build are **not** the same thing. Pushing to
 `main` updates GitHub Pages only; Play testers stay on the old APK until a new
