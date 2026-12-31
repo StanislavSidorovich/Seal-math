@@ -228,9 +228,11 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   `.snow-bucket` (52×38, 16px off the floor) catches and the pail is drawn to its
   edges; the seal beside it catches nothing. Check with
   `node scripts/slide-hit-check.cjs`.
-- **Match Pairs**: `makePairs()` gives eight problems with eight different
-  answers from the three newest open islands. A topic whose text is longer than
-  13 characters is passed over. There is no timer.
+- **Match Pairs**: eight friends (`PAIR_ANIMALS`), two cards each, one back for
+  all. The puffin and the whale are left out: on a small card they look like the
+  penguin and the narwhal. Each animal has its own card colour (`data-animal` in
+  `css/minigames.css`). There is no timer. No sums here: the owner wants
+  mini-games to be a rest from problems (31 Dec 2026).
 - **i18n**: `t(key)` + `STRINGS.en` / `STRINGS.ru`; static markup uses
   `data-i18n`. Every new user-facing string needs both languages.
 - **Back navigation**: one shared `handleBackRequest()` drives both the
@@ -373,6 +375,11 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   go through `ruN()`.
 
 ## Current state
+
+**v2.7.3** (`versionCode 23`, `CACHE_VERSION v33`): the mini-games redrawn
+(Sausage in each, moving backgrounds, fair hits, animals in Match Pairs, three
+rounds in Find the Penguin). Meant for Production after open testing. Texts and
+steps: `fixes/release-2.7.3/` (gitignored).
 
 **v2.7.2** (`versionCode 22`, `CACHE_VERSION v30`) — live on the web, AAB sent
 to Google for review 31 Dec 2026 (open testing), with the Russian store name
