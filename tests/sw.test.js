@@ -10,7 +10,7 @@ const { check } = require("./lib");
 const ORIGIN = "https://game.test";
 const BASE = ORIGIN + "/app/";
 
-function worker() {
+function worker(edit = s => s) {
   const stores = new Map(), on = {}, asked = [];
   const net = { online: true, version: "old", broken: new Set(), hang: new Set(), status: {} };
   class Req {
@@ -37,7 +37,7 @@ function worker() {
     };
   };
   const self = { location: { href: BASE + "sw.js", origin: ORIGIN }, addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim() {} } };
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"), {
+  vm.runInNewContext(edit(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8")), {
     self, URL, Set, Promise, fetch, Request: Req, Response: { error: () => res("network error", 0, "error") },
     setTimeout: (fn, ms) => setTimeout(fn, Math.min(ms, 20)),
     caches: { open, keys: async () => [...stores.keys()], delete: async k => stores.delete(k) },
@@ -105,6 +105,13 @@ module.exports = (async () => {
   quiet.net.online = false;
   check("sw: a tune that missed the install is kept once it has played", (await quiet.get("audio/music/peaceful.mp3")).body === "old:audio/music/peaceful.mp3");
   check("sw install: with a good connection the music is stored", w.cached().filter(([k]) => k.endsWith(".mp3")).length === 2);
+
+  // The voice is extra in the same way.
+  const talking = worker(s => s.replace(/VOICE_TO_CACHE = \[[^\]]*\]/, 'VOICE_TO_CACHE = ["./audio/voice/ru/a.mp3", "./audio/voice/ru/b.mp3"]'));
+  talking.net.status["audio/voice/ru/a.mp3"] = 404;
+  await talking.fire("install");
+  const spoken = talking.cached().map(([k]) => k);
+  check("sw install: a missing phrase does not stop it, the others are kept", spoken.includes("js/main.js") && spoken.includes("audio/voice/ru/b.mp3") && !spoken.includes("audio/voice/ru/a.mp3"));
 
   const slow = worker();
   slow.net.hang.add("audio/music/peaceful.mp3");

@@ -38,6 +38,8 @@ const ASSETS_TO_CACHE = [
   "./js/saves.js",
   "./js/sound-engine.js",
   "./js/audio.js",
+  "./js/voice-phrases.js",
+  "./js/voice.js",
   "./audio/sfx/coin.wav",
   "./audio/sfx/correct-1.wav",
   "./audio/sfx/correct-2.wav",
@@ -82,10 +84,14 @@ const MUSIC_TO_CACHE = [
   "./audio/music/peaceful.mp3",
   "./audio/music/underwater.mp3"
 ];
+// The voice, on the same terms. scripts/voice.mjs writes this list.
+// voice:start
+const VOICE_TO_CACHE = [];
+// voice:end
 const MUSIC_WAIT_MS = 15000;
 
 function cacheMusic(cache) {
-  const all = Promise.all(MUSIC_TO_CACHE.map((url) =>
+  const all = Promise.all([...VOICE_TO_CACHE, ...MUSIC_TO_CACHE].map((url) =>
     cache.add(new Request(url, { cache: "reload" })).catch(() => {})));
   return Promise.race([all, new Promise((done) => setTimeout(done, MUSIC_WAIT_MS))]);
 }

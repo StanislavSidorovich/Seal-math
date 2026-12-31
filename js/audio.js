@@ -42,6 +42,7 @@ function musicGroup() {
 
 // Call after anything that changes the screen or the player's sound settings.
 function syncMusic() {
+  if (typeof syncVoice !== "undefined") syncVoice();   // js/voice.js, loaded later
   const music = window.SealAudio?.music;
   if (!music) return;
   const group = MUSIC_GROUPS[musicGroup()];

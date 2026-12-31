@@ -239,6 +239,38 @@ module.exports = (async function () {
     ok(local.log.fetched.length === 0 && !local.audio.music.isPlaying(), "file://: silent, no fetch");
   }
 
+  // ── voice: one reading at a time, after the first tap, a missing file is silence ──
+  {
+    const settle = async () => { for (let i = 0; i < 4; i++) await new Promise((r) => setImmediate(r)); };
+    const clips = (t) => t.log.sources.filter((s) => s.buffer && !s.loop);
+    const t = load();
+    let ended = 0;
+    ok(t.audio.voice.play(["a.mp3", "b.mp3"], () => ended++) === true && t.log.fetched.length === 0, "the voice waits for a tap");
+    t.gesture(); await settle();
+    ok(clips(t).length === 2 && t.audio.voice.isReading(), "then reads its files in a row");
+    clips(t)[1].onended();
+    ok(ended === 1 && !t.audio.voice.isReading(), "says when it has finished");
+    t.audio.voice.play(["a.mp3"], () => ended++); await settle();
+    t.audio.voice.play(["b.mp3"]); await settle();
+    ok(clips(t)[2].stopped && ended === 2 && !clips(t)[3].stopped, "a new phrase stops the one before");
+    ok(t.log.fetched.filter((u) => u === "a.mp3").length === 1, "a phrase is downloaded once");
+    t.audio.setMuted(true);
+    ok(clips(t)[3].stopped && t.audio.voice.play(["a.mp3"]) === false, "mute stops it and keeps it silent");
+    t.audio.setMuted(false);
+    t.audio.voice.play(["a.mp3"]); t.audio.voice.stop(); await settle();
+    ok(clips(t).length === 4, "stopped while it loads: nothing sounds");
+    t.audio.voice.play(["a.mp3"]); await settle();
+    t.document.visibilityState = "hidden"; t.listeners.visibilitychange.forEach((fn) => fn());
+    ok(!t.audio.voice.isReading(), "a hidden page is silent");
+
+    const gone = load({ fetchFails: true });
+    gone.gesture();
+    let done = 0;
+    gone.audio.voice.play(["a.mp3"], () => done++); await settle();
+    ok(done === 1 && gone.audio.voice.broken("a.mp3") && !gone.audio.voice.isReading(), "a missing phrase: silence, and the game is told");
+    ok(load({ protocol: "file:" }).audio.voice.play(["a.mp3"]) === false && load({ noAudio: true }).audio.voice.play(["a.mp3"]) === false, "no voice where it cannot play");
+  }
+
   // ── which screen plays what, and the player's switch ──
   {
     const classes = new Set(), lucky = { hidden: true }, calls = {};

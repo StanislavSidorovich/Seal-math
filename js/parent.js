@@ -188,7 +188,7 @@ function closeRunningGame() {
 function newAdventure() {
   if (!confirm(t("confirmNewAdventure"))) return;
   closeRunningGame();
-  const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted, music:state.music, volume:state.volume };
+  const keep = { shop:state.shop, equipped:state.equipped, achievements:state.achievements, specialCosmetics:state.specialCosmetics, muted:state.muted, music:state.music, voice:state.voice, volume:state.volume };
   // The same three lists have a part this version does not know (setAside in
   // saves.js): it belongs to the wardrobe and stays with it.
   const keptKeys = Object.keys(keep), was = state.setAside || {}, aside = {};

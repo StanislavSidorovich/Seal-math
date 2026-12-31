@@ -1,4 +1,4 @@
-/* Sausage the Seal — sound effects and background music.
+/* Sausage the Seal — sound effects, background music and the voice.
  * Plain script, no modules, no build step. One global: window.SealAudio.
  * Offline only: short WAV files from audio/sfx/ plus effects synthesised here.
  *
@@ -11,6 +11,10 @@
  *                                        crossfades. opts: level 0..1, loopStart
  *                                        and loopLength in seconds (else: whole file)
  *   SealAudio.music.start() / stop()     own switch: music.setEnabled(bool)
+ *   SealAudio.voice.play([urls], done)   reads files one after another; stops what
+ *                                        was being read, the music steps back.
+ *                                        Before the first tap it waits for it.
+ *   SealAudio.voice.stop()
  *   SealAudio.unlock()                   call from a tap (also happens by itself)
  *
  * Nothing here throws: without Web Audio, without files, before the first tap or
@@ -79,10 +83,11 @@
       var master = ctx.createGain();
       master.connect(ctx.destination);
       nodes = { master: master };
-      ["sfx", "music"].forEach(function (name) {
-        nodes[name] = ctx.createGain();
-        nodes[name].connect(master);
-      });
+      ["sfx", "music", "hush", "voice"].forEach(function (name) { nodes[name] = ctx.createGain(); });
+      nodes.sfx.connect(master);
+      nodes.music.connect(nodes.hush);   // quieter while the voice reads
+      nodes.hush.connect(master);
+      nodes.voice.connect(master);
       applyGains();
     } catch (e) {
       ctx = null; nodes = null;
@@ -113,9 +118,10 @@
   function unlock() {
     if (!createContext()) { load(); return false; }
     var p = resume();
-    if (p && p.then) p.then(runMusic, function () {});
+    if (p && p.then) p.then(function () { runMusic(); runVoice(); }, function () {});
     load();
     runMusic();
+    runVoice();
     return true;
   }
 
@@ -130,6 +136,7 @@
     doc.addEventListener("visibilitychange", function () {
       if (!ctx) return;
       if (hidden()) {
+        stopVoice();
         stopAll();   // or the rest of a fanfare would sound on the way back
         try { var p = ctx.suspend(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
       } else {
@@ -551,6 +558,91 @@
     setVolume: function (v) { channels.music.volume = clamp01(v); applyGains(); }
   };
 
+  // ─── Voice ──────────────────────────────────────────────────────────────────
+  // One reading at a time: { files, done, begun, sources }. It asks for its files
+  // when it is played and keeps their bytes; a missing one is left out.
+  var GAP = 0.4;           // seconds between two files
+  var HUSH = 0.25;         // the music's share while the voice reads
+  var reading = null;
+
+  function hush(level, seconds) {
+    try { ramp(nodes.hush.gain, nodes.hush.gain.value, level, seconds); } catch (e) {}
+  }
+
+  function endReading() {
+    var was = reading;
+    reading = null;
+    if (was.sources) hush(1, 0.6);
+    if (was.done) was.done();
+  }
+
+  function stopVoice() {
+    if (!reading) return;
+    (reading.sources || []).forEach(function (s) {
+      s.onended = null;
+      try { s.stop(); } catch (e) {}
+      try { s.disconnect(); } catch (e) {}
+    });
+    endReading();
+  }
+
+  function voiceBroken(file) {
+    return failedAt[file] !== undefined && now() - failedAt[file] < RETRY;
+  }
+
+  function voiceSupported() {
+    return !!((root.AudioContext || root.webkitAudioContext) && root.fetch) && !isFileProtocol();
+  }
+
+  function loadVoice(file) {
+    if (voiceBroken(file)) return Promise.resolve(null);
+    var got = bytes[file] ? Promise.resolve(bytes[file]) : root.fetch(file).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    });
+    return got.then(function (data) {
+      bytes[file] = data;
+      return decode(data.slice(0));
+    }).catch(function () {
+      delete bytes[file];
+      failedAt[file] = now();
+      return null;
+    });
+  }
+
+  function runVoice() {
+    if (!reading || reading.begun || !ctx || ctx.state !== "running") return;
+    var mine = reading;
+    mine.begun = true;
+    Promise.all(mine.files.map(loadVoice)).then(function (clips) {
+      if (reading !== mine) return;      // stopped, or another phrase by now
+      clips = clips.filter(Boolean);
+      if (!clips.length) return endReading();
+      hush(HUSH, 0.15);
+      var at = ctx.currentTime + 0.1;
+      mine.sources = clips.map(function (clip) {
+        var source = ctx.createBufferSource();
+        source.buffer = clip;
+        source.connect(nodes.voice);
+        source.start(at);
+        at += (clip.duration || 0) + GAP;
+        return source;
+      });
+      mine.sources[clips.length - 1].onended = function () { if (reading === mine) endReading(); };
+    }).catch(function () { if (reading === mine) stopVoice(); });
+  }
+
+  // True when it will be read: now, or after the first tap.
+  function playVoice(files, done) {
+    stopVoice();
+    if (muted || hidden() || !voiceSupported() || !files || !files.length) return false;
+    reading = { files: files, done: done, begun: false, sources: null };
+    var p = resume();
+    if (p && p.then) p.then(runVoice, function () {});
+    runVoice();
+    return true;
+  }
+
   var api = {
     play: play,
     stop: stopAll,
@@ -568,6 +660,7 @@
       muted = !!on;
       applyGains();
       if (muted) {
+        stopVoice();
         Object.keys(elements).forEach(function (f) {
           elements[f].forEach(function (a) { a.pause(); });
         });
@@ -580,6 +673,13 @@
       setVolume: function (v) { channels.sfx.volume = clamp01(v); applyGains(); }
     },
     music: music,
+    voice: {
+      play: playVoice,
+      stop: stopVoice,
+      supported: voiceSupported,
+      broken: voiceBroken,             // would not load a moment ago
+      isReading: function () { return !!reading; }
+    },
     // read-only, for tests and the preview page
     manifest: SOUNDS
   };

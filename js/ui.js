@@ -32,6 +32,20 @@ function showAboutModal() {
       });
     }
   }
+  // No recorded phrases yet: no switch for them.
+  const voiceToggle = $("voiceToggle");
+  if (voiceToggle) {
+    $("voiceRow").hidden = !Object.values(VOICE_READY).some(files => Object.keys(files).length);
+    voiceToggle.checked = state.voice !== false;
+    if (!voiceToggle.dataset.bound) {
+      voiceToggle.dataset.bound = "1";
+      voiceToggle.addEventListener("change", () => {
+        state.voice = voiceToggle.checked;
+        syncSound();
+        save();
+      });
+    }
+  }
   modal.hidden = false;
 }
 
@@ -55,6 +69,7 @@ function attachEvents() {
     const next = nextIslandOffer();
     if (next === null) startMission(false); else chooseIsland(next);
   });
+  $("listenBtn").addEventListener("click", readTask);
   $("toMapBtn").addEventListener("click", () => scrollPage(document.querySelector(".map-panel")));
   $("mapBackBtn").addEventListener("click", () => scrollPage());
   $("dailyBtn").addEventListener("click",          () => startMission(true));
@@ -183,12 +198,9 @@ function attachEvents() {
 // behavior can't drift apart.
 let _lastBackPressAt = 0;
 
-// One shared answer to "what should Back do right now?", used by BOTH the
-// Android hardware button and the browser's history back. Returns "consumed"
-// when it handled the press, or "home" when there is genuinely nothing left
-// to back out of.
-function handleBackRequest() {
-  const modalCloses = [
+// The window on top of everything, as [id, how to close it], or undefined.
+function openWindow() {
+  return [
     ["exitMissionModal",   closeExitMissionModal],
     ["parentGateModal",    closeParentGate],
     ["profileEditModal",   closeProfileEdit],
@@ -201,11 +213,16 @@ function handleBackRequest() {
     ["aboutModal",         () => { $("aboutModal").hidden = true; }],
     ["rewardModal",        () => { $("rewardModal").hidden = true; }],
     ["welcomeBackOverlay", () => { $("welcomeBackOverlay").hidden = true; }],
-  ];
-  for (const [id, close] of modalCloses) {
-    const el = $(id);
-    if (el && !el.hidden) { close(); return "consumed"; }
-  }
+  ].find(([id]) => { const el = $(id); return el && !el.hidden; });
+}
+
+// One shared answer to "what should Back do right now?", used by BOTH the
+// Android hardware button and the browser's history back. Returns "consumed"
+// when it handled the press, or "home" when there is genuinely nothing left
+// to back out of.
+function handleBackRequest() {
+  const top = openWindow();
+  if (top) { top[1](); syncVoice(); return "consumed"; }
 
   // Mobile nav drawer (hamburger menu) open.
   const tabsEl = $("tabs");
