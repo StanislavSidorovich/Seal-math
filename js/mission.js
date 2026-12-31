@@ -219,7 +219,6 @@ function makeProblem() {
   // Keyboard users start on the first answer. Never on a touch screen: there
   // the focus frame looked like the game had already picked it for the child.
   if (hasKeyboardPointer()) $("answers").querySelector(".answer")?.focus();
-  $("missionMeter").style.width = `${Math.round((trip.solved/trip.needed)*100)}%`;
 }
 
 // ─── P2: Answer handling — show correct answer on wrong ──────────────────────
@@ -286,7 +285,6 @@ function answer(value, btn) {
       missionStep(() => trip.stormIntensity <= 0 ? clearStorm() : makeProblem(), 1000);
     } else {
       $("questionsLeft").textContent = questionsLeftLabel(Math.max(0, trip.needed-trip.solved));
-      $("missionMeter").style.width  = `${Math.round((trip.solved/trip.needed)*100)}%`;
       $("missionTrailMarker").style.left = `${missionTrailPos(trip.solved, trip.needed)}%`;
       syncMissionSeal();
       missionStep(() => trip.solved >= trip.needed ? completeMission() : makeProblem(), trip.proto ? 600 : 1000);

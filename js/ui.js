@@ -55,6 +55,8 @@ function attachEvents() {
     const next = nextIslandOffer();
     if (next === null) startMission(false); else chooseIsland(next);
   });
+  $("toMapBtn").addEventListener("click", () => scrollPage(document.querySelector(".map-panel")));
+  $("mapBackBtn").addEventListener("click", () => scrollPage());
   $("dailyBtn").addEventListener("click",          () => startMission(true));
   $("miniGameBtn").addEventListener("click",       startMiniGame);
   $("closeMiniBtn").addEventListener("click",      closeMiniGame);

@@ -16,19 +16,19 @@ const worlds = [
 const miniGames      = ["Catch Fish","Treasure Hunt","Find Hidden Penguins","Ice Slide","Feed Baby Seals"];
 const recommendedLevels = [1,3,6,8,10,12,15,18];
 const missionDetails = [
-  { title:"Scout the Shore",   objective:"Find storm clues",            reward:"12 fish, 6 coins, 3 stars",    story:"Sausage checks the snow for friendly footprints." },
-  { title:"Rescue a Friend",   objective:"Reach the stranded friend",   reward:"new friend, fish, stars",      story:"A tiny voice calls from a drifting ice floe." },
-  { title:"Build a Helper",    objective:"Gather town supplies",        reward:"building progress",             story:"The town needs lights, warm homes, and busy docks." },
-  { title:"Open the Treasure", objective:"Unlock a frozen chest",       reward:"rare treasure chance",         story:"Something shiny is trapped under blue ice." },
-  { title:"Calm the Storm",    objective:"Finish the island rescue",    reward:"next island path",              story:"The last gust fades when friends work together." }
+  { title:"Scout the Shore",   objective:"Find storm clues",            reward:"12 fish, 6 coins, 3 stars",    icons:"🐟 12 🪙 6 ⭐ 3", story:"Let's find the friends' tracks." },
+  { title:"Rescue a Friend",   objective:"Reach the stranded friend",   reward:"new friend, fish, stars",      icons:"🤝 🐟 ⭐", story:"Let's reach our friend on the ice." },
+  { title:"Build a Helper",    objective:"Gather town supplies",        reward:"building progress",             icons:"🏠", story:"Let's gather supplies for the town." },
+  { title:"Open the Treasure", objective:"Unlock a frozen chest",       reward:"rare treasure chance",         icons:"💎", story:"Let's open the frozen chest." },
+  { title:"Calm the Storm",    objective:"Finish the island rescue",    reward:"next island path",              icons:"🏝️", story:"Let's calm the storm together." }
 ];
 // S8: RU mirror of missionDetails — same shape/order, picked via md(i).
 const missionDetailsRu = [
-  { title:"Разведать берег",      objective:"Найти следы бури",            reward:"12 рыбок, 6 монет, 3 звезды", story:"Сосиска ищет на снегу следы друзей." },
-  { title:"Спасти друга",         objective:"Добраться до друга на льдине",reward:"новый друг, рыбки, звёзды",   story:"Тихий голосок зовёт с дрейфующей льдины." },
-  { title:"Построить помощника",  objective:"Собрать припасы для города",  reward:"прогресс города",             story:"Городу нужен свет, тёплые дома и оживлённые пристани." },
-  { title:"Открыть сокровище",    objective:"Открыть замёрзший сундук",    reward:"шанс редкого сокровища",      story:"Что-то блестящее вмёрзло в синий лёд." },
-  { title:"Успокоить бурю",       objective:"Завершить спасение острова",  reward:"путь к следующему острову",   story:"Последний порыв ветра стихает, когда друзья работают вместе." }
+  { title:"Разведать берег",      objective:"Найти следы бури",            reward:"12 рыбок, 6 монет, 3 звезды", icons:"🐟 12 🪙 6 ⭐ 3", story:"Ищем следы друзей на снегу." },
+  { title:"Спасти друга",         objective:"Добраться до друга на льдине",reward:"новый друг, рыбки, звёзды",   icons:"🤝 🐟 ⭐", story:"Плывём к другу на льдине." },
+  { title:"Построить помощника",  objective:"Собрать припасы для города",  reward:"прогресс города",             icons:"🏠", story:"Собираем припасы для города." },
+  { title:"Открыть сокровище",    objective:"Открыть замёрзший сундук",    reward:"шанс редкого сокровища",      icons:"💎", story:"Открываем замёрзший сундук." },
+  { title:"Успокоить бурю",       objective:"Завершить спасение острова",  reward:"путь к следующему острову",   icons:"🏝️", story:"Вместе успокоим бурю." }
 ];
 function md(i) { return (currentLang === "ru" ? missionDetailsRu : missionDetails)[i] || missionDetails[i]; }
 

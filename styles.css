@@ -321,16 +321,35 @@ button { font: inherit; color: inherit; }
   border-left: 10px solid transparent;
   border-right: 10px solid transparent;
 }
-.progress-stack {
+.quest-progress {
   display: grid;
-  gap: 10px;
-  padding: 12px;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 12px;
   border-radius: 18px;
   background: #f5fdff;
   border: 2px solid #fff;
   font-weight: 900;
+  text-align: center;
 }
-.meter.small { height: 12px; margin-top: 5px; }
+.quest-progress p { margin: 0; }
+.paws { display: flex; gap: 8px; }
+.paws span {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+  background: #e3f1f7; filter: grayscale(1); opacity: .5;
+}
+.paws .done { background: #c9ffd9; filter: none; opacity: 1; }
+.paws .now { background: var(--sun); box-shadow: 0 0 0 3px #f0a818; filter: none; opacity: 1; }
+.quest-phrase { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+.listen-slot { flex: none; width: 48px; height: 48px; }
+.seal-card { position: relative; }
+/* Only where the map is not beside the card (styles-mobile.css). */
+.to-map-btn, .map-back-btn {
+  display: none; position: absolute; top: 0; right: 0; z-index: 6;
+  min-height: 48px; min-width: 48px; padding: 0 14px; align-items: center; gap: 6px;
+  border: 3px solid #d8f5ff; border-radius: 16px; background: #fff; color: var(--deep);
+  font: inherit; font-weight: 900; cursor: pointer; box-shadow: 0 4px 10px rgba(24,84,125,.14);
+}
 .seal-card h2, .section-head h2, .daily-card h2 { margin: 0 0 6px; font-size: clamp(1.45rem, 4vw, 2.2rem); }
 .problem-box h2 { font-size: clamp(1.3rem, 5vw, 2rem); }
 .seal-card p, .section-head p, .daily-card p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.4; }

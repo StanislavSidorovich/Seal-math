@@ -211,7 +211,8 @@ const STRINGS = {
     objective:"Objective", rewardLabel:"Reward",
     recommendedLevel:"Recommended level",
     aheadConfirm:"You haven't reached {name} yet — Sausage usually visits islands in order. It's tuned for level {rec}, and you're level {level}.\n\nExplore it early anyway?",
-    underleveledHint:"{character}: This place is level {rec}, but brave explorers may still visit unlocked islands.",
+    underleveledHint:"{character}: You can do it!",
+    mapButton:"Map", mapBack:"Back", questIslandDone:"Island complete!",
     exitMissionConfirm:"Exit this mission? Your progress on this question will be lost.",
     exitMissionTitle:"Leave this mission?", exitMissionYes:"Yes, go to map", keepPlaying:"Keep playing",
     stormCovers:"Storm clouds still cover that island.",
@@ -291,7 +292,7 @@ const STRINGS = {
     // The second friend of an island: the locked album card and the quest panel.
     findOnWorld5:"Finish all missions of Polar Academy to find this friend.",
     findOnWorld6:"Finish all missions of Northern Kingdom to find this friend.",
-    secondFriend:"All 5 missions here: one more friend!",
+    secondFriend:"🤝 one more friend",
   },
   ru: {
     // Fish Bay prototype (js/fishbay.js)
@@ -498,7 +499,8 @@ const STRINGS = {
     objective:"Задание", rewardLabel:"Награда",
     recommendedLevel:"Рекомендуемый уровень",
     aheadConfirm:"До острова «{name}» ещё далеко: Сосиска плывёт по порядку. Там задачи для уровня {rec}, а у тебя уровень {level}.\n\nВсё равно поплыть туда?",
-    underleveledHint:"{character}: Это место для уровня {rec}, но смелые путешественники могут заглянуть и раньше.",
+    underleveledHint:"{character}: Ты сможешь!",
+    mapButton:"Карта", mapBack:"Назад", questIslandDone:"Остров пройден!",
     exitMissionConfirm:"Выйти из миссии? Прогресс по этому вопросу будет потерян.",
     exitMissionTitle:"Покинуть миссию?", exitMissionYes:"Да, на карту", keepPlaying:"Остаться",
     stormCovers:"Этот остров ещё закрыт бурей.",
@@ -589,6 +591,6 @@ const STRINGS = {
     sealNudgeM4:"Успокоим бурю! 🌊",
     findOnWorld5:"Пройди все миссии Полярной академии — и найдёшь этого друга.",
     findOnWorld6:"Пройди все миссии Северного королевства — и найдёшь этого друга.",
-    secondFriend:"За все 5 миссий здесь — ещё один друг!",
+    secondFriend:"🤝 ещё один друг",
   }
 };

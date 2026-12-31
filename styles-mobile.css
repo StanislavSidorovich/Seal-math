@@ -532,6 +532,17 @@
   .daily-badge > span { display: none; }
 }
 
+/* One column: the map is below the card, so there is a way down and back,
+   and Sausage moves left to make room for the button. */
+@media (max-width: 768px), (max-width: 900px) and (orientation: portrait) {
+  .to-map-btn, .map-back-btn { display: flex; }
+  .map-back-btn { top: 8px; right: 8px; }
+  .map-panel .map { padding-top: 62px; }
+  .quest-panel .seal-card { --seal-w: min(170px, 50%); }
+  .quest-panel .seal-card .seal-svg { width: var(--seal-w); margin: 0; }
+  .quest-panel .seal-quick-bubble { top: 48%; left: calc(var(--seal-w) - 4px); max-width: calc(100% - var(--seal-w)); }
+}
+
 /* ── Windows and screens a child acts in ── */
 @media (orientation: landscape) and (max-height: 500px) {
   .briefing-modal, .welcome-back-overlay, .profile-modal-overlay, .lucky-catch-overlay { padding: 6px; }
