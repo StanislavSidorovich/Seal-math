@@ -117,6 +117,10 @@ thinnest part today: the child gets "Ответ: 4" plus one generic hint line.
       (`@capacitor-community/text-to-speech`; WebView `speechSynthesis` is
       unreliable), RU + EN, with a mute toggle. Already on the old roadmap as
       item 5.
+      **31 Dec 2026:** starts with about 40 short recorded phrases of the main card
+      (mp3 in the game, RU + EN, played once and on a 🔊 button). Voice: Google Cloud
+      WaveNet or the owner; not Gemini or Edge TTS, their terms do not fit a
+      children's app. Details: HUB.md section 14.
 - [ ] **Re-ask what was missed**: a missed fact comes back 2 and 5 questions
       later (a small spaced-repetition queue per profile), rather than relying
       only on topic-level `weakness()`.
