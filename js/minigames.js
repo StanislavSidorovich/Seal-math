@@ -237,6 +237,7 @@ function startCatchFish() {
   let caught   = 0;
   let resolved = 0;   // caught + escaped off-screen
   let finished = false;
+  let paid = 0;       // most fish caught in this game: a restart pays none of them twice
   const fishEls = [];
 
   function finish() {
@@ -262,8 +263,11 @@ function startCatchFish() {
       fish.innerHTML = FISH_SVG;
       fish.style.left = `${-90 - i * 80}px`;
       fish.style.top  = `${topMin + Math.random() * safeH}px`;
-      fish.style.setProperty("--swim-dist", `${stageW + 140}px`);
-      fish.style.setProperty("--swim-dur",  `${speed + i * 200}ms`);
+      // A fish that starts further left swims that much further and longer, at
+      // the same pace, so every one crosses the whole stage.
+      const dist = stageW + 140 + i * 80;
+      fish.style.setProperty("--swim-dist", `${dist}px`);
+      fish.style.setProperty("--swim-dur",  `${Math.round((speed + i * 200) * dist / (stageW + 140))}ms`);
       fish.style.animationDelay = `${i * 0.3}s`;
       fish.setAttribute("aria-label", currentLang === "ru" ? "Поймай эту рыбку" : "Catch this fish");
       // A fish that reaches the far edge without being caught "escapes"
@@ -279,10 +283,15 @@ function startCatchFish() {
         caught++; resolved++;
         fish.style.opacity = "0";
         fish.style.pointerEvents = "none";
-        state.fish += 2;
         playSound("fish");
-        toast(currentLang === "ru" ? `+2 рыбки! (${caught}/5)` : `+2 fish! (${caught}/5)`);
-        renderHeader();
+        if (caught > paid) {
+          paid = caught;
+          state.fish += 2;
+          toast(currentLang === "ru" ? `+2 рыбки! (${caught}/5)` : `+2 fish! (${caught}/5)`);
+          renderHeader();
+        } else {
+          toast(`🐟 ${caught}/5`);
+        }
         if (caught >= 5 || resolved >= TOTAL) finish();
       });
       stage.appendChild(fish);
@@ -504,12 +513,16 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
       miniGameTimer = setTimeout(() => { if (gen === miniGen) nextRound(); }, berg ? 1200 : 400);
     };
 
+    // Five in one row need about 500px; a narrower stage gets rows of 3 and 2.
+    const narrow = (stage.clientWidth || 360) < 500;
+    let answerBerg = null;    // shown when the time runs out
     values.forEach((val, i) => {
       const berg = document.createElement("button");
       berg.className = "iceberg-btn";
       berg.setAttribute("aria-label", currentLang === "ru" ? `Айсберг с числом ${val}` : `Iceberg showing ${val}`);
-      berg.style.left   = `${8+(i*18)}%`;
-      berg.style.bottom = `${25+Math.random()*15}%`;
+      berg.style.left   = narrow ? `calc(${[18,50,82,34,66][i]}% - 45px)` : `${8+(i*18)}%`;
+      // The rows are 60px apart: room for the penguin over a lower iceberg.
+      berg.style.bottom = narrow ? `calc(${6+Math.random()*3}% + ${i < 3 ? 140 : 0}px)` : `${25+Math.random()*15}%`;
       berg.innerHTML = `<svg viewBox="0 0 90 80" aria-hidden="true">
         <ellipse cx="45" cy="68" rx="40" ry="14" fill="${colors[i]}"/>
         <path d="M12 65 Q25 20 45 15 Q65 20 78 65z" fill="white"/>
@@ -528,6 +541,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
         }
       });
       stage.appendChild(berg);
+      if (i === secretIdx) answerBerg = berg;
     });
 
     if (miniGameTimer) clearTimeout(miniGameTimer);
@@ -540,12 +554,12 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
         secondsLeft--;
         timerEl.textContent = `⏱ ${secondsLeft}`;
         timerEl.classList.toggle("urgent", secondsLeft <= 5);
-        if (secondsLeft <= 0) endRound(false, null);
+        if (secondsLeft <= 0) endRound(false, answerBerg);
       }, 1000);
       _miniCleanup = clearCountdown;
       // Safety net in case the tab is backgrounded and setInterval stalls —
       // same guard pattern as the always-on 30s fallback below.
-      miniGameTimer = setTimeout(() => endRound(false, null), (PENGUIN_TIMER_SECONDS + 3) * 1000);
+      miniGameTimer = setTimeout(() => endRound(false, answerBerg), (PENGUIN_TIMER_SECONDS + 3) * 1000);
     } else {
       timerEl.textContent = "⏱";     // no countdown shown, so none runs
     }
@@ -754,6 +768,34 @@ function finishMiniGame(caught, type) {
 }
 
 // ─── S2: Mini-game 4 — Ice Slide: tap LEFT/RIGHT to dodge rocks ──────────────
+// The seal as drawn: ovals just inside its outline, [x, y, rx, ry] in the
+// 260×220 units of #sausage-body. The empty corners of the picture and the
+// whiskers are not the seal. Redraw these if the seal art changes.
+const SLIDE_SEAL_BODY = [
+  [ 79,  65, 38, 42],   // head
+  [ 96, 130, 46, 48],   // chest
+  [146, 143, 46, 33],   // back
+  [216, 150, 19,  8],   // tail
+  [ 87, 183, 20, 11],   // near flipper
+  [ 36, 172, 17,  8],   // far flipper
+];
+// The rock counts a little smaller than drawn: a graze goes to the child.
+const SLIDE_ROCK_SOFT = 0.8;
+
+// Does the drawn rock touch the drawn seal? Both arguments are on-screen boxes:
+// the rock's and the seal <svg>'s.
+function slideRockHits(rock, seal) {
+  if (!rock.width || !seal.width) return false;   // not laid out
+  const sx = seal.width / 260, sy = seal.height / 220;
+  const a = rock.width / 2 * SLIDE_ROCK_SOFT, b = rock.height / 2 * SLIDE_ROCK_SOFT;
+  const cx = rock.left + rock.width / 2, cy = rock.top + rock.height / 2;
+  return SLIDE_SEAL_BODY.some(([x, y, rx, ry]) => {
+    const dx = (cx - seal.left - x * sx) / (rx * sx + a);
+    const dy = (cy - seal.top  - y * sy) / (ry * sy + b);
+    return dx * dx + dy * dy < 1;
+  });
+}
+
 function startIceSlide() {
   $("miniTitle").textContent = t("minigame_slide_title");
   $("miniText").textContent  = t("minigame_slide_text");
@@ -778,6 +820,7 @@ function startIceSlide() {
   sealEl.style.left = pos + "%";
   sealEl.innerHTML = `<svg viewBox="0 0 260 220" style="width:92px"><use href="#sausage-body"/></svg>`;
   stage.appendChild(sealEl);
+  const sealArt = sealEl.querySelector("svg");
 
   // Score display
   const scoreEl = document.createElement("div");
@@ -803,13 +846,17 @@ function startIceSlide() {
   btnWrap.innerHTML = `<button class="slide-btn" id="slideLeft">← ${t("left")}</button><button class="slide-btn" id="slideRight">${t("right")} →</button>`;
   stage.appendChild(btnWrap);
 
-  // Step widened 18%->22% to stay ahead of the bigger sprites: the hit test
-  // below is the sum of the seal's and the rock's half-widths, so growing both
-  // widened the danger zone — a single tap has to still be enough to clear it.
+  // Step widened 18%->22% to stay ahead of the bigger sprites: a single tap has
+  // to still be enough to get out from under a rock.
   const moveLeft  = () => { if (!active) return; pos = Math.max(10, pos-22); sealEl.style.left = pos+"%"; };
   const moveRight = () => { if (!active) return; pos = Math.min(90, pos+22); sealEl.style.left = pos+"%"; };
-  btnWrap.querySelector("#slideLeft").addEventListener("click",  moveLeft);
-  btnWrap.querySelector("#slideRight").addEventListener("click", moveRight);
+  // The seal moves as the finger lands. A click with no pointer behind it
+  // (Enter or Space on the button) has detail 0 and still moves it.
+  [["#slideLeft", moveLeft], ["#slideRight", moveRight]].forEach(([id, move]) => {
+    const btn = btnWrap.querySelector(id);
+    btn.addEventListener("pointerdown", e => { if (!e.button) move(); });
+    btn.addEventListener("click", e => { if (!e?.detail) move(); });
+  });
   // keyboard
   const keyHandler = e => {
     if (e.key==="ArrowLeft")  moveLeft();
@@ -836,39 +883,45 @@ function startIceSlide() {
       [{ top:"-40px" }, { top: stage.offsetHeight+"px" }],
       { duration: 1600 - Math.min(score*40,800), easing:"linear" }
     );
-    fall.onfinish = () => {
-      if (!active || gen !== miniGen) return;
-      // Both `rockX` and `pos` are sprite CENTRES — .slide-rock and .slide-seal
-      // each carry translateX(-50%). Before that, the rock's `left` was its
-      // edge while the seal's was its centre, so the whole hit window sat half
-      // a rock too far left and a rock that visibly cleared the seal on the
-      // right still scored as a hit.
-      const stageW       = stage.offsetWidth || 360;
-      const sealHalfPct  = (sealEl.offsetWidth/2  / stageW) * 100;
-      const rockHalfPct  = (rock.offsetWidth/2    / stageW) * 100;
-      // .82 forgiveness factor: both sprites grew, and a hitbox that matches
-      // their full drawn width punishes near-misses that visually look clear
-      // (the seal art has transparent margins inside its 260x220 viewBox).
-      if (Math.abs(rockX - pos) < (sealHalfPct + rockHalfPct) * .82) {
+    // A rock is judged once: a hit the moment the two pictures touch, or a dodge
+    // when it reaches the bottom untouched.
+    let judged = false;
+    const judge = hit => {
+      if (judged || !active || gen !== miniGen) return;
+      judged = true;
+      if (hit) {
         missed++;
         renderLives();
+        // Stopped where it struck, and on top of the seal, so the child sees why.
+        fall.pause();
+        rock.style.zIndex = "4";
         rock.classList.add("rock-hit");
         playSound("wrong");
         sealEl.classList.add("slide-ouch");
         setTimeout(() => sealEl.classList.remove("slide-ouch"), 400);
+        setTimeout(() => rock.remove(), 300);
       } else {
         score++;
         scoreEl.textContent = `${t("miniDodged")}: ${score}`;
         state.fish++;
         renderHeader();
+        rock.remove();
       }
-      rock.remove();
       if (missed >= LIVES || rocksDone >= ROCKS) {
         endSlide(missed >= LIVES);
       } else {
         setTimeout(spawnRock, 500+Math.random()*600);
       }
     };
+    // Read every frame from what is on screen, so the fall, the seal's glide
+    // (`transition: left`) and any stage size are all accounted for.
+    const watch = () => {
+      if (judged || !active || gen !== miniGen) return;
+      if (slideRockHits(rock.getBoundingClientRect(), sealArt.getBoundingClientRect())) judge(true);
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+    fall.onfinish = () => judge(false);
   }
 
   function endSlide(outOfLives) {
@@ -895,7 +948,7 @@ function startIceSlide() {
 // initialSpeed carries the child's speed choice across the restart that a
 // speed change triggers — without it, picking "Fast" would immediately snap
 // the selector back to the default.
-function startSnowballCatch(initialSpeed) {
+function startSnowballCatch(initialSpeed, alreadyPaid) {
   $("miniTitle").textContent = t("minigame_snow_title");
   $("miniText").textContent  = t("minigame_snow_text");
   const stage = $("miniStage");
@@ -910,6 +963,7 @@ function startSnowballCatch(initialSpeed) {
   let active = true;
   const TOTAL = 14;
   let spawned = 0;
+  let paid = alreadyPaid || 0;   // fish already given in this game, across restarts
   // Fall time for the first snowball. Was a fixed 1200ms accelerating to
   // 600ms, which is genuinely hard for a 6-year-old — same problem Catch Fish
   // already solved with a speed selector, so this reuses that exact control
@@ -966,16 +1020,22 @@ function startSnowballCatch(initialSpeed) {
     // faster base that made the back half of a round much harder than the
     // front, which reads as the game "breaking" rather than getting harder.
     const dur = Math.max(700, ballSpeed - Math.min(caught*35, 420));
-    const landTop = stage.offsetHeight-30;
+    // The catch is judged with the ball's middle on the bucket's rim (the bucket
+    // is 38px tall, 16px off the floor); a missed ball falls on to the floor.
+    const floorTop = stage.clientHeight-26;
+    const landTop  = stage.clientHeight - 16 - 38 - 13;
+    const pace = (floorTop + 20) / dur;   // px per ms, as before
     const anim = ball.animate(
       [{ top:"-20px" }, { top: landTop+"px" }],
-      { duration: dur, easing:"linear", fill: "forwards" }
+      { duration: (landTop + 20) / pace || dur, easing:"linear", fill: "forwards" }
     );
     anim.onfinish = () => {
       if (!active || gen !== miniGen) return;
-      if (Math.abs(ballX - bucketX) < 14) {
+      // Caught when the drawn ball is at least touching the drawn bucket.
+      const b = ball.getBoundingClientRect(), c = bucket.getBoundingClientRect();
+      if (Math.abs((b.left + b.width/2) - (c.left + c.width/2)) <= (b.width + c.width) / 2) {
         caught++;
-        state.fish++;
+        if (caught > paid) { paid = caught; state.fish++; }
         playSound("coin");
         scoreEl.textContent = `${t("miniCaught")}: ${caught}/${goal}`;
         renderHeader();
@@ -995,6 +1055,8 @@ function startSnowballCatch(initialSpeed) {
       } else {
         missed++;
         ball.classList.add("ball-missed");
+        ball.animate([{ top: landTop+"px" }, { top: floorTop+"px" }],
+          { duration: (floorTop - landTop) / pace || 0, easing: "linear", fill: "forwards" });
         setTimeout(() => ball.remove(), 200);
       }
       const remaining = TOTAL - caught - missed;   // not landed yet, in the air or to come
@@ -1025,7 +1087,7 @@ function startSnowballCatch(initialSpeed) {
       speedBar.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       stopMiniGame();
-      startSnowballCatch(Number(btn.dataset.speed));
+      startSnowballCatch(Number(btn.dataset.speed), paid);
     });
   });
 
