@@ -98,13 +98,13 @@ module.exports = (async () => {
   quiet.net.status["audio/music/underwater.mp3"] = 500;
   await quiet.fire("install");
   const kept = quiet.cached().map(([k]) => k);
-  check("sw install: missing music does not stop it", kept.includes("js/main.js") && !kept.some(k => k.endsWith(".mp3")));
+  check("sw install: missing music does not stop it", kept.includes("js/main.js") && !kept.some(k => k.startsWith("audio/music/")));
   await quiet.get("audio/music/peaceful.mp3").catch(() => {});
   quiet.net.broken.clear();
   await quiet.get("audio/music/peaceful.mp3");
   quiet.net.online = false;
   check("sw: a tune that missed the install is kept once it has played", (await quiet.get("audio/music/peaceful.mp3")).body === "old:audio/music/peaceful.mp3");
-  check("sw install: with a good connection the music is stored", w.cached().filter(([k]) => k.endsWith(".mp3")).length === 2);
+  check("sw install: with a good connection the music is stored", w.cached().filter(([k]) => k.startsWith("audio/music/")).length === 2);
 
   // The voice is extra in the same way.
   const talking = worker(s => s.replace(/VOICE_TO_CACHE = \[[^\]]*\]/, 'VOICE_TO_CACHE = ["./audio/voice/ru/a.mp3", "./audio/voice/ru/b.mp3"]'));

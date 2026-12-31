@@ -88,6 +88,7 @@ for (const p of phrases) {
 {
   const g = game();
   g.setLang("ru");
+  g.run("for (const l of ['en','ru']) VOICE_READY[l] = {}");
   g.run("state = defaultState(); selectedWorld = 0; renderQuest()");
   g.settle();
   ok(g.els.listenBtn.hidden === true && g.played.length === 0, "no file: no button, nothing is asked for");
