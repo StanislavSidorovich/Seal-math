@@ -106,7 +106,35 @@ const VOICE_PHRASES = [
 // Written by scripts/voice.mjs, never by hand. No file, no button.
 // voice:start
 const VOICE_READY = {
-  en: {},
-  ru: {}
+  en: {
+    "task-0": "3021c4b7",
+    "task-1": "2cef5a03",
+    "task-2": "0383074b",
+    "task-3": "d3053a78",
+    "task-4": "a7e396e8",
+    "island-done": "77358943",
+    "next-1": "34169da5",
+    "next-2": "bec98717",
+    "next-3": "4ec6fce9",
+    "next-4": "ae4dbea7",
+    "next-5": "b4ae1a3c",
+    "next-6": "4f5600f8",
+    "next-7": "af039a85"
+  },
+  ru: {
+    "task-0": "4a83065c",
+    "task-1": "e0807d9c",
+    "task-2": "8b44f086",
+    "task-3": "73dc64fb",
+    "task-4": "a181b3ec",
+    "island-done": "ec389283",
+    "next-1": "8727f2da",
+    "next-2": "d0546e95",
+    "next-3": "ea233ea0",
+    "next-4": "5c2916f3",
+    "next-5": "24164722",
+    "next-6": "358f4fbe",
+    "next-7": "a7ce6ede"
+  }
 };
 // voice:end

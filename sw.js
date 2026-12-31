@@ -86,7 +86,34 @@ const MUSIC_TO_CACHE = [
 ];
 // The voice, on the same terms. scripts/voice.mjs writes this list.
 // voice:start
-const VOICE_TO_CACHE = [];
+const VOICE_TO_CACHE = [
+  "./audio/voice/en/task-0.mp3",
+  "./audio/voice/en/task-1.mp3",
+  "./audio/voice/en/task-2.mp3",
+  "./audio/voice/en/task-3.mp3",
+  "./audio/voice/en/task-4.mp3",
+  "./audio/voice/en/island-done.mp3",
+  "./audio/voice/en/next-1.mp3",
+  "./audio/voice/en/next-2.mp3",
+  "./audio/voice/en/next-3.mp3",
+  "./audio/voice/en/next-4.mp3",
+  "./audio/voice/en/next-5.mp3",
+  "./audio/voice/en/next-6.mp3",
+  "./audio/voice/en/next-7.mp3",
+  "./audio/voice/ru/task-0.mp3",
+  "./audio/voice/ru/task-1.mp3",
+  "./audio/voice/ru/task-2.mp3",
+  "./audio/voice/ru/task-3.mp3",
+  "./audio/voice/ru/task-4.mp3",
+  "./audio/voice/ru/island-done.mp3",
+  "./audio/voice/ru/next-1.mp3",
+  "./audio/voice/ru/next-2.mp3",
+  "./audio/voice/ru/next-3.mp3",
+  "./audio/voice/ru/next-4.mp3",
+  "./audio/voice/ru/next-5.mp3",
+  "./audio/voice/ru/next-6.mp3",
+  "./audio/voice/ru/next-7.mp3"
+];
 // voice:end
 const MUSIC_WAIT_MS = 15000;
 
