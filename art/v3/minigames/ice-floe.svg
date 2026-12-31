@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+<defs>
+<linearGradient id="v3m-floe" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2f8"/></linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M6 12L24 4L52 6L78 3L95 11L88 24L64 28L30 26L11 23Z" fill="#7fa9dc" stroke-width="2.200"/><path d="M6 12L24 4L52 6L78 3L95 11L78 17L50 19L24 17Z" fill="url(#v3m-floe)" stroke-width="2.200"/>
+</g>
+</svg>

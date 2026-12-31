@@ -1,0 +1,200 @@
+/* The mini-games' look: moving backgrounds, Sausage, the things that fall and
+   swim. Loaded after every other stylesheet; drawings come from
+   js/minigames-art.js. Motion here is transform and opacity only. */
+
+/* ── Backgrounds ── */
+.mini-scenery { container-type: size; }
+.ms { position: absolute; pointer-events: none; }
+.ms > svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* A strip along the bottom: never narrower than 480px, or its hills turn tiny. */
+.ms-wide { width: max(100%, 480px); left: 50%; bottom: -1px; margin-left: calc(max(100%, 480px) / -2); }
+
+.mini-stage.mini-catchfish {
+  background: linear-gradient(#8fe6f5 0, #3fb7d8 34%, #1b86b0 72%, #136a94 100%);
+}
+.ms-rays {
+  inset: -10% -20% 20%;
+  background: linear-gradient(100deg, transparent 18%, rgba(255,255,255,.26) 24% 30%, transparent 37% 48%, rgba(255,255,255,.18) 54% 58%, transparent 66% 74%, rgba(255,255,255,.2) 79% 83%, transparent 90%);
+  -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent);
+  animation: msRays 9s ease-in-out infinite alternate;
+}
+@keyframes msRays { from { transform: translateX(-3%); opacity: .55; } to { transform: translateX(4%); opacity: 1; } }
+.ms-weed { bottom: 6px; transform-origin: 50% 100%; animation: msSway 4.6s ease-in-out infinite alternate; }
+@keyframes msSway { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+.ms-bubble {
+  bottom: -14px; border-radius: 50%; opacity: 0;
+  border: 1.5px solid rgba(255,255,255,.8);
+  background: radial-gradient(circle at 32% 30%, #fff 0 14%, rgba(255,255,255,.22) 18%);
+  animation: msBubble 8s linear infinite;
+}
+@keyframes msBubble {
+  0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .7; }
+  35% { transform: translate(5px, -36cqh); } 65% { transform: translate(-4px, -68cqh); } 80% { opacity: .55; }
+  100% { transform: translate(3px, -104cqh); opacity: 0; }
+}
+
+.mini-stage.mini-slide { background: linear-gradient(#cfe9fb, #b4daf5); }
+.ms-run { --bank: clamp(34px, 10.5cqw, 84px); left: 0; right: 0; top: 0; animation: msRun 2.4s linear infinite; }
+.ms-row { position: relative; height: calc(var(--bank) * 4); }
+.ms-track { inset: 0 6%; }
+.ms-track > svg { height: 100%; }
+.ms-bank { left: 0; top: 0; width: var(--bank); }
+.ms-bank-right { left: auto; right: 0; transform: scaleX(-1); }
+@keyframes msRun { from { transform: translateY(-14.2857%); } to { transform: translateY(0); } }
+
+.mini-stage.mini-snowball { background: linear-gradient(#5b9fdc 0, #94c9f0 45%, #cfe8fa 78%); }
+.ms-cloud { left: -130px; opacity: .85; animation: msCloud 70s linear infinite; }
+@keyframes msCloud { to { transform: translateX(calc(100cqw + 150px)); } }
+.ms-flakes {
+  inset: -120px 0 0; opacity: .6;
+  background: radial-gradient(circle, #fff 0 1.4px, transparent 1.9px) 0 0 / 60px 120px,
+              radial-gradient(circle, #fff 0 1px, transparent 1.5px) 31px 53px / 60px 120px;
+  animation: msFlakes 9s linear infinite;
+}
+.ms-flakes-near {
+  opacity: .5; animation-duration: 6s;
+  background: radial-gradient(circle, #fff 0 2px, transparent 2.6px) 17px 20px / 120px 120px;
+}
+@keyframes msFlakes { to { transform: translateY(120px); } }
+
+.mini-stage.mini-penguin { background: linear-gradient(#7fa6ec 0, #c9c8f3 28%, #ffdfe6 42%, #6fa9e6 42%, #3f86cf 66%, #2f6db8 100%); }
+.ms-horizon { bottom: 58%; }
+.ms-waves { left: -6%; width: 112%; opacity: .75; animation: msWaves 5s ease-in-out infinite alternate; }
+.ms-waves-near { animation-duration: 6.5s; animation-direction: alternate-reverse; }
+@keyframes msWaves { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+.ms-floe { animation: msFloe 14s ease-in-out infinite alternate; }
+@keyframes msFloe { from { transform: translate(-12px, 0); } 50% { transform: translate(2px, 3px); } to { transform: translate(14px, 0); } }
+
+.mini-stage.mini-pairs { background: linear-gradient(#1b2f6e, #2f5aa0 60%, #4f86c4); }
+.ms-stars {
+  inset: 0; opacity: .7;
+  background: radial-gradient(circle, #fff 0 1.3px, transparent 1.8px) 12px 9px / 83px 71px,
+              radial-gradient(circle, #dff0ff 0 1px, transparent 1.5px) 49px 40px / 83px 71px;
+}
+.ms-aurora { left: -15%; width: 130%; top: 0; height: 62%; animation: msAurora 11s ease-in-out infinite alternate; }
+.ms-aurora > svg { height: 100%; }
+.ms-aurora-far { top: 34%; animation-duration: 15s; animation-direction: alternate-reverse; }
+@keyframes msAurora { from { transform: translateX(-7%) scaleY(.85); opacity: .5; } to { transform: translateX(7%) scaleY(1.12); opacity: 1; } }
+
+/* ── Sausage ── */
+.mini-seal { position: relative; aspect-ratio: 260 / 220; pointer-events: none; }
+.mini-seal-act { position: absolute; inset: 0; transform-origin: 46% 90%; }
+.mini-seal .seal-live { transform-origin: 46% 90%; animation: sealBreathe 3.4s ease-in-out infinite; }
+.mini-face-happy, .mini-face-oops { display: none; }
+.mini-seal.happy .mini-face-happy, .mini-seal.oops .mini-face-oops { display: inline; }
+.mini-seal.happy .seal-lids, .mini-seal.oops .seal-lids { display: none; }
+.mini-seal.happy .mini-seal-act { animation: miniJoy .62s ease-out; }
+.mini-seal.oops .mini-seal-act { animation: miniOops .5s ease-in-out; }
+@keyframes miniJoy { 30% { transform: translateY(-13%) rotate(-3deg) scale(.98, 1.04); } 62% { transform: translateY(0) scale(1.04, .95); } 80% { transform: translateY(-4%); } }
+@keyframes miniOops { 20% { transform: translateX(-4%) rotate(-4deg); } 50% { transform: translateX(4%) rotate(4deg) scaleY(.95); } 78% { transform: translateX(-2%) rotate(-2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms, .mini-seal .seal-live, .mini-seal .mini-seal-act { animation: none !important; }
+  /* Stopped, the bubbles would be nowhere. */
+  .ms-bubble { bottom: 34%; opacity: .5; }
+  .ms-bubble:nth-child(even) { bottom: 58%; }
+  .ms-cloud:nth-child(1) { transform: translateX(150px); }
+  .ms-cloud:nth-child(2) { transform: translateX(260px); }
+}
+
+/* Where he sits: a place the child never has to tap, behind whatever swims by. */
+.mini-seal-spot { position: absolute; z-index: 1; pointer-events: none; }
+.mini-seal-floor svg { display: block; width: 100%; height: auto; }
+.on-seabed { right: 5%; bottom: 0; width: clamp(76px, 24%, 116px); }
+.on-floe { left: 6px; bottom: 6px; width: clamp(62px, 19%, 120px); }
+.on-floe .mini-seal-floor { position: absolute; left: -2%; right: -6%; bottom: 0; }
+.on-floe .mini-seal { margin-bottom: 9%; }
+
+/* ── Catch Fish ── */
+.mini-target { z-index: 2; }
+.mini-target.caught { pointer-events: none; }
+.mini-target.caught svg { animation: miniPop .35s ease-out forwards; }
+@keyframes miniPop { 40% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(.2); opacity: 0; } }
+
+/* ── Find the Penguin ── */
+.iceberg-btn { z-index: 2; }
+.iceberg-btn > svg { animation: msBob 3.6s ease-in-out infinite alternate; }
+.iceberg-btn:nth-child(even) > svg { animation-duration: 4.4s; animation-direction: alternate-reverse; }
+@keyframes msBob { from { transform: translateY(-1.5px); } to { transform: translateY(2.5px); } }
+.iceberg-number { top: 56%; font-size: 1.45rem; }
+
+/* ── Ice Slide ── */
+.slide-seal { width: 92px; }
+.slide-seal-box { display: block; width: 100%; visibility: hidden; }
+.slide-seal .mini-seal { position: absolute; inset: 0; transform-origin: 46% 90%; transition: transform .12s ease; }
+.slide-seal.lean-left .mini-seal  { transform: rotate(-13deg); }
+.slide-seal.lean-right .mini-seal { transform: rotate(13deg); }
+.slide-rock { background: none; box-shadow: none; border-radius: 0; }
+.slide-rock > svg { display: block; width: 100%; height: 100%; }
+.slide-rock.rock-hit { background: none; filter: drop-shadow(0 0 7px #ff3d4d); }
+.slide-btn { white-space: nowrap; }
+
+/* ── Snowball Catch ── The box of .snow-bucket is what catches (52×38, 16px off
+   the floor, see spawnBall in js/minigames.js); the pail is drawn to its edges. */
+.snow-bucket { background: none; border: 0; border-radius: 0; }
+.snow-bucket:before { display: none; }
+.snow-bucket.bucket-catch { animation: none; }
+.snow-pail { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.snow-pail > svg, .snow-ball > svg { display: block; width: 100%; height: 100%; }
+.snow-bucket.bucket-catch .snow-pail { animation: pailCatch .22s ease; }
+@keyframes pailCatch { 40% { transform: scale(1.12, .86); } }
+.snow-holder { position: absolute; inset: 0; transition: transform .16s ease-out; }
+.snow-bucket.held-left .snow-holder { transform: scaleX(-1); }
+.snow-holder .mini-seal { position: absolute; left: 36px; bottom: -8px; width: 98px; }
+.snow-paw > svg { position: absolute; left: 30px; top: 11px; width: 34px; }
+.snow-ball { background: none; border: 0; box-shadow: none; }
+.snow-ball.ball-caught { background: none; }
+
+/* ── Match Pairs ── */
+.pairs-info { display: flex; align-items: flex-end; justify-content: center; gap: 12px; color: var(--deep); font-size: 1.1rem; line-height: 1.7; }
+.pairs-info .mini-seal { width: 58px; margin-bottom: -9px; z-index: 1; }
+.pairs-moves { font-size: .9rem; color: var(--muted); }
+.pairs-card { container-type: inline-size; padding: 0; background: #fff; border-color: #17324f; box-shadow: 0 4px 0 rgba(10,24,64,.35); color: #17324f; }
+.pairs-card:before { display: none; }
+.pairs-back { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(145deg, #59b7ee, #2b6fc4); transition: opacity .2s; }
+.is-answer .pairs-back { background: linear-gradient(145deg, #3fcfb6, #14838c); }
+.pairs-back svg { width: 62%; }
+.pairs-card.flipped .pairs-back, .pairs-card.matched .pairs-back { opacity: 0; }
+/* A problem is a sheet with lines on it, an answer is a round token. */
+.pairs-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-weight: 900; line-height: 1.15; white-space: nowrap; font-size: 1.3rem; font-size: 30cqw; }
+.pairs-face.small { font-size: 1.05rem; font-size: 25cqw; }
+.pairs-face.tiny { font-size: .95rem; font-size: 19cqw; }
+.is-problem { background: linear-gradient(#5aa9ea 0 9%, #fff 9% 91%, #5aa9ea 91%); }
+.is-answer .pairs-face b { display: grid; place-items: center; width: 78cqw; height: 78cqw; border-radius: 50%; border: 3px solid #17324f; background: radial-gradient(circle at 36% 26%, #fff3b8, #ffd045 60%, #f0a41f); font-size: 40cqw; }
+.is-answer .pairs-face b.small { font-size: 31cqw; }
+.pairs-card.is-problem.flipped, .pairs-card.is-problem.matched { background: linear-gradient(#5aa9ea 0 9%, #fff 9% 91%, #5aa9ea 91%); }
+.pairs-card.is-answer.flipped, .pairs-card.is-answer.matched { background: #fff; }
+.pairs-card.matched { border-color: #37d6a4; box-shadow: 0 0 0 2px #37d6a4; }
+.pairs-card.is-problem.matched, .pairs-card.is-answer.matched { background-color: #e2fff3; }
+.pairs-card.is-answer.matched { background: #d3fbe9; }
+.pairs-card.wrong { border-color: #ff5a63; }
+
+/* ── Lucky Catch: he fishes from an ice ledge over the water ── */
+.lucky-catch-stage { --ledge: 82px; height: 296px; background: linear-gradient(#d6efff, #a5daf6 var(--ledge), #5fcbe4 var(--ledge), #1b86b0 78%, #136a94); }
+.ms-lucky { top: var(--ledge); border-radius: 0; }
+.lucky-fish { top: calc(var(--ledge) + (100% - var(--ledge)) * (.05 + var(--row, 0) * .235)); z-index: 2; }
+.lucky-fish.word { width: 96px; height: 50px; }
+.on-ledge { right: -4px; top: 6px; width: 128px; height: var(--ledge); }
+.on-ledge .mini-seal { position: absolute; right: 8px; bottom: 4px; width: 68px; z-index: 1; }
+.on-ledge .mini-seal-floor { position: absolute; left: 0; right: 0; bottom: -30px; }
+.lucky-rod { position: absolute; right: 62px; top: 16px; width: 62px; transform-origin: 100% 34%; animation: msRod 3.2s ease-in-out infinite alternate; }
+@keyframes msRod { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg); } }
+
+/* ── The result card ── */
+.mini-result-icon { width: 124px; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .mini-result-icon { width: 68px; }
+  .pairs-info .mini-seal { width: 44px; }
+  .on-floe { width: 58px; }
+  /* Two rows of eight across the whole screen, or the sums are too small to read. */
+  body.in-mini .mini-stage.mini-pairs { container-type: size; max-width: 800px; gap: 6px; padding: 6px 8px; }
+  body.in-mini .mini-pairs .pairs-card { aspect-ratio: auto; height: min((100cqh - 6px) / 2, 96px); }
+  .lucky-catch-stage { --ledge: 56px; height: min(240px, calc(100dvh - 140px)); }
+  .on-ledge .mini-seal { width: 46px; }
+  .lucky-rod { right: 42px; top: 10px; width: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iceberg-btn > svg, .lucky-rod { animation: none !important; }
+}

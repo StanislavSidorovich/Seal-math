@@ -72,147 +72,20 @@ function skipMiniGame() {
   startMiniGame();
 }
 
-// Decorative scenery layer for a mini-game stage. Purely visual: absolutely
-// positioned (so it is never a grid item in Match Pairs' grid stage), z-index
-// 0 behind every gameplay element, and pointer-events:none so it can't eat
-// the taps/drags that Snowball Catch and friends read off the stage itself.
-// Each game gets art matching what it actually asks the player to DO —
-// previously every stage was the same two-band blue gradient, so the fishing
-// game, the sledding game and the snowball game all read as the same place.
-// Each scene keeps its own gameplay corridor clear (see the per-game notes).
-const MINI_SCENERY = {
-  // Fish swim horizontally across the middle band; speed bar occupies the top
-  // ~56px. Art is kept to the seabed and the far edges.
-  catchfish: `
-    <path d="M40 0 L120 300 L70 300 L10 0Z" fill="#eafdff" opacity=".14"/>
-    <path d="M250 0 L320 300 L280 300 L215 0Z" fill="#eafdff" opacity=".1"/>
-    <path d="M0 258 Q60 232 130 254 Q210 274 290 250 Q350 234 400 252 L400 300 L0 300Z" fill="#0e7c9b"/>
-    <path d="M0 272 Q80 254 160 270 Q250 288 330 268 Q370 258 400 266 L400 300 L0 300Z" fill="#0a6480"/>
-    <g fill="#2f9c8a" stroke="#0a4f63" stroke-width="2">
-      <path d="M28 300 Q14 250 34 208 Q50 252 42 300Z"/>
-      <path d="M52 300 Q44 244 66 202 Q76 250 68 300Z"/>
-      <path d="M356 300 Q346 254 366 214 Q378 256 370 300Z"/>
-    </g>
-    <g fill="#ff9d6e" stroke="#0a4f63" stroke-width="2">
-      <path d="M300 300 Q296 268 312 256 Q328 268 324 300Z"/>
-      <circle cx="312" cy="262" r="5" fill="#ffd45a" stroke="none"/>
-    </g>
-    <g fill="#cdf3ff" opacity=".55">
-      <circle cx="96" cy="196" r="5"/><circle cx="108" cy="162" r="3.5"/>
-      <circle cx="344" cy="184" r="4.5"/><circle cx="332" cy="150" r="3"/>
-      <circle cx="196" cy="212" r="4"/>
-    </g>`,
-  // Icebergs with the answer numbers sit low and centre; the problem chip is
-  // pinned at the top. Scenery stays on the horizon and the far edges.
-  penguin: `
-    <circle cx="330" cy="52" r="30" fill="#fff6c8" opacity=".75"/>
-    <circle cx="330" cy="52" r="19" fill="#fffdf0" opacity=".9"/>
-    <g fill="#dff2ff">
-      <path d="M0 150 L54 96 L104 150Z"/>
-      <path d="M84 150 L134 104 L182 150Z"/>
-      <path d="M250 150 L300 100 L352 150Z"/>
-    </g>
-    <g fill="#c3e6f8" opacity=".8">
-      <path d="M22 150 L60 116 L100 150Z"/>
-      <path d="M268 150 L302 120 L340 150Z"/>
-    </g>
-    <g fill="#ffffff" opacity=".85">
-      <ellipse cx="60" cy="168" rx="34" ry="8"/>
-      <ellipse cx="340" cy="176" rx="28" ry="7"/>
-      <ellipse cx="196" cy="162" rx="22" ry="6"/>
-    </g>`,
-  // Rocks fall down the whole centre corridor (10%-90% of the width), the seal
-  // sits low and the Left/Right buttons own the bottom strip — so the art is
-  // pushed to the extreme edges and the top ridge line only.
-  slide: `
-    <g fill="#e3f4ff">
-      <path d="M0 88 L70 20 L140 88Z"/>
-      <path d="M120 88 L200 12 L280 88Z"/>
-      <path d="M250 88 L322 24 L396 88Z"/>
-    </g>
-    <g fill="#cfe9fa" opacity=".85">
-      <path d="M22 88 L72 44 L124 88Z"/>
-      <path d="M262 88 L324 40 L388 88Z"/>
-    </g>
-    <path d="M0 84 Q100 74 200 84 Q300 94 400 82 L400 96 L0 96Z" fill="#ffffff"/>
-    <path d="M0 96 Q40 130 26 190 Q14 244 34 300 L0 300Z" fill="#f2fbff"/>
-    <path d="M400 96 Q362 132 376 192 Q388 246 368 300 L400 300Z" fill="#f2fbff"/>
-    <g fill="#4a9a72" stroke="#2f6b50" stroke-width="2">
-      <path d="M22 168 L34 140 L46 168Z"/><path d="M20 186 L34 154 L48 186Z"/>
-      <rect x="31" y="184" width="6" height="12" fill="#7a5230" stroke="none"/>
-      <path d="M356 196 L370 164 L384 196Z"/><path d="M354 214 L370 180 L386 214Z"/>
-      <rect x="367" y="212" width="6" height="12" fill="#7a5230" stroke="none"/>
-    </g>
-    <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".35">
-      <line x1="60" y1="132" x2="52" y2="168"/>
-      <line x1="344" y1="140" x2="352" y2="176"/>
-    </g>`,
-  // Snowballs fall the full width; the bucket owns the bottom ~54px. Hills and
-  // trees sit below the bucket line so nothing hides a falling ball.
-  snowball: `
-    <g fill="#ffffff" opacity=".75">
-      <ellipse cx="70" cy="44" rx="34" ry="16"/><ellipse cx="98" cy="38" rx="26" ry="13"/>
-      <ellipse cx="310" cy="60" rx="30" ry="14"/><ellipse cx="336" cy="54" rx="22" ry="11"/>
-    </g>
-    <g fill="#e8f4fd">
-      <path d="M0 176 L58 122 L118 176Z"/>
-      <path d="M288 176 L344 128 L400 176Z"/>
-    </g>
-    <path d="M0 244 Q70 218 148 240 Q230 264 306 238 Q356 222 400 236 L400 300 L0 300Z" fill="#ffffff"/>
-    <path d="M0 268 Q80 250 168 266 Q252 282 330 264 Q368 256 400 262 L400 300 L0 300Z" fill="#eef8ff"/>
-    <g fill="#4a9a72" stroke="#2f6b50" stroke-width="2">
-      <path d="M28 250 L40 220 L52 250Z"/><rect x="37" y="248" width="6" height="12" fill="#7a5230" stroke="none"/>
-      <path d="M348 246 L362 214 L376 246Z"/><rect x="359" y="244" width="6" height="13" fill="#7a5230" stroke="none"/>
-    </g>
-    <g fill="#dceefb"><circle cx="150" cy="252" r="9"/><circle cx="166" cy="256" r="6"/></g>`,
-  // The card grid covers most of the stage — only the gaps show, so this is
-  // deliberately a soft wash rather than distinct shapes.
-  pairs: `
-    <path d="M0 0 Q120 60 400 24 L400 0Z" fill="#a8e8ff" opacity=".45"/>
-    <path d="M0 40 Q140 96 400 58 L400 24 Q120 60 0 0Z" fill="#8fd8f8" opacity=".3"/>
-    <g fill="#ffffff" opacity=".7">
-      <circle cx="52" cy="86" r="2.5"/><circle cx="148" cy="52" r="2"/><circle cx="256" cy="94" r="2.5"/>
-      <circle cx="348" cy="60" r="2"/><circle cx="196" cy="140" r="2"/><circle cx="88" cy="188" r="2.5"/>
-      <circle cx="320" cy="196" r="2"/><circle cx="244" cy="250" r="2.5"/><circle cx="120" cy="262" r="2"/>
-    </g>`,
-  // Shells are laid out at 25% and 58% from the top, so the sand detail sits
-  // below them and along the edges.
-  treasure: `
-    <path d="M0 150 Q60 138 130 150 Q210 164 290 148 Q350 138 400 148 L400 300 L0 300Z" fill="#d9c187"/>
-    <g stroke="#c4a96a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7">
-      <path d="M20 200 Q70 192 120 200"/><path d="M180 226 Q240 218 300 226"/>
-      <path d="M60 262 Q120 254 180 262"/><path d="M250 272 Q310 264 370 272"/>
-    </g>
-    <g fill="#2f9c8a" stroke="#7a6434" stroke-width="2">
-      <path d="M24 300 Q12 258 30 222 Q44 260 38 300Z"/>
-      <path d="M372 300 Q384 256 366 220 Q352 258 358 300Z"/>
-    </g>
-    <g fill="#ff9d6e" stroke="#b06a44" stroke-width="2">
-      <path d="M320 268 l8 -18 l8 18 l18 4 l-14 12 l4 18 l-16 -10 l-16 10 l4 -18 l-14 -12Z"/>
-    </g>
-    <g fill="#f4e0bb" opacity=".8"><circle cx="150" cy="284" r="5"/><circle cx="212" cy="292" r="4"/></g>`
-};
+// Backgrounds, drawings and Sausage himself are in js/minigames-art.js:
+// addMiniScenery(), miniArt(), miniSealHtml(), miniSealReact().
 
-function addMiniScenery(stage, kind) {
-  const art = MINI_SCENERY[kind];
-  if (!art) return;
-  const layer = document.createElement("div");
-  layer.className = "mini-scenery";
-  layer.setAttribute("aria-hidden", "true");
-  layer.innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
-  stage.appendChild(layer);
+// Puts Sausage on a stage, to watch and to cheer. He never takes a tap.
+function addMiniSeal(stage, cls, floor) {
+  const spot = document.createElement("div");
+  spot.className = `mini-seal-spot ${cls}`;
+  spot.innerHTML = (floor ? `<div class="mini-seal-floor">${miniArt(floor)}</div>` : "") + miniSealHtml();
+  stage.appendChild(spot);
+  return spot;
 }
 
-// Simple fish icon used by the Catch Fish mini-game — body, tail fork, dorsal fin, eye
-const FISH_SVG = `<svg viewBox="0 0 64 34" aria-hidden="true">
-  <path d="M6 17 Q1 9 11 5 Q5 12 9 17 Q5 22 11 29 Q1 25 6 17Z" fill="#ff9d2e"/>
-  <ellipse cx="36" cy="17" rx="22" ry="12.5" fill="#ffc23c"/>
-  <path d="M30 5 Q37 -2 45 4 Q38 8 31 9Z" fill="#ff9d2e"/>
-  <path d="M22 25 Q28 31 34 26" fill="none" stroke="#e88018" stroke-width="2" stroke-linecap="round"/>
-  <path d="M30 17 h16" stroke="rgba(120,60,0,.18)" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="50" cy="14" r="3.4" fill="#1c1c2e"/>
-  <circle cx="51" cy="13" r="1.1" fill="#fff"/>
-</svg>`;
+// Only for looks: every fish is worth the same.
+const MINI_FISH_COLORS = [["#ffb52e", "#ef7d1a"], ["#ff8f9c", "#d94a68"], ["#ffe15a", "#e3a41c"]];
 
 // Mini-game 1: Catch Fish — fish swim across; catch 5 before they all escape to win
 function startCatchFish() {
@@ -223,6 +96,7 @@ function startCatchFish() {
   stage.innerHTML = "";
   stage.className = "mini-stage mini-catchfish";
   addMiniScenery(stage, "catchfish");
+  const seal = addMiniSeal(stage, "on-seabed");
 
   let fishSpeed = 9000; // ms to cross screen (slow)
   const speedBar = document.createElement("div");
@@ -237,6 +111,7 @@ function startCatchFish() {
   let caught   = 0;
   let resolved = 0;   // caught + escaped off-screen
   let finished = false;
+  let paid = 0;       // most fish caught in this game: a restart pays none of them twice
   const fishEls = [];
 
   function finish() {
@@ -259,11 +134,17 @@ function startCatchFish() {
     for (let i = 0; i < TOTAL; i++) {
       const fish = document.createElement("button");
       fish.className = "mini-target";
-      fish.innerHTML = FISH_SVG;
+      fish.innerHTML = miniArt("fish");
+      const [body, deep] = MINI_FISH_COLORS[i % MINI_FISH_COLORS.length];
+      fish.style.setProperty("--fish", body);
+      fish.style.setProperty("--fish-deep", deep);
       fish.style.left = `${-90 - i * 80}px`;
       fish.style.top  = `${topMin + Math.random() * safeH}px`;
-      fish.style.setProperty("--swim-dist", `${stageW + 140}px`);
-      fish.style.setProperty("--swim-dur",  `${speed + i * 200}ms`);
+      // A fish that starts further left swims that much further and longer, at
+      // the same pace, so every one crosses the whole stage.
+      const dist = stageW + 140 + i * 80;
+      fish.style.setProperty("--swim-dist", `${dist}px`);
+      fish.style.setProperty("--swim-dur",  `${Math.round((speed + i * 200) * dist / (stageW + 140))}ms`);
       fish.style.animationDelay = `${i * 0.3}s`;
       fish.setAttribute("aria-label", currentLang === "ru" ? "Поймай эту рыбку" : "Catch this fish");
       // A fish that reaches the far edge without being caught "escapes"
@@ -271,18 +152,24 @@ function startCatchFish() {
         if (fish.dataset.resolved) return;
         fish.dataset.resolved = "1";
         resolved++;
+        miniSealReact(seal, "oops");
         if (resolved >= TOTAL) finish();
       });
       fish.addEventListener("click", () => {
         if (fish.dataset.resolved) return;
         fish.dataset.resolved = "1";
         caught++; resolved++;
-        fish.style.opacity = "0";
-        fish.style.pointerEvents = "none";
-        state.fish += 2;
+        fish.classList.add("caught");
+        miniSealReact(seal, "happy");
         playSound("fish");
-        toast(currentLang === "ru" ? `+2 рыбки! (${caught}/5)` : `+2 fish! (${caught}/5)`);
-        renderHeader();
+        if (caught > paid) {
+          paid = caught;
+          state.fish += 2;
+          toast(currentLang === "ru" ? `+2 рыбки! (${caught}/5)` : `+2 fish! (${caught}/5)`);
+          renderHeader();
+        } else {
+          toast(`🐟 ${caught}/5`);
+        }
         if (caught >= 5 || resolved >= TOTAL) finish();
       });
       stage.appendChild(fish);
@@ -392,6 +279,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
   stage.innerHTML = "";
   stage.className = "mini-stage mini-penguin";
   addMiniScenery(stage, "penguin");
+  const seal = addMiniSeal(stage, "on-floe", "seal-floe");
 
   const difficulty = PENGUIN_DIFFICULTY_TOPICS[initialDifficulty] ? initialDifficulty : "normal";
   const timerOn = !!initialTimerOn;
@@ -447,7 +335,6 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
   scoreEl.className = "slide-score";
   hudRow2.appendChild(scoreEl);
 
-  const colors = ["#e0f7ff","#c8f0ff","#b0e8ff","#d8f4ff","#f0fbff"];
   let roundIdx     = 0; // rounds completed so far
   let correctTotal = 0;
 
@@ -499,22 +386,23 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
       } else {
         playSound("wrong");
       }
+      miniSealReact(seal, correct ? "happy" : "oops");
       renderHeader();
       roundIdx++;
       miniGameTimer = setTimeout(() => { if (gen === miniGen) nextRound(); }, berg ? 1200 : 400);
     };
 
+    // Five in one row need about 500px; a narrower stage gets rows of 3 and 2.
+    const narrow = (stage.clientWidth || 360) < 500;
+    let answerBerg = null;    // shown when the time runs out
     values.forEach((val, i) => {
       const berg = document.createElement("button");
       berg.className = "iceberg-btn";
       berg.setAttribute("aria-label", currentLang === "ru" ? `Айсберг с числом ${val}` : `Iceberg showing ${val}`);
-      berg.style.left   = `${8+(i*18)}%`;
-      berg.style.bottom = `${25+Math.random()*15}%`;
-      berg.innerHTML = `<svg viewBox="0 0 90 80" aria-hidden="true">
-        <ellipse cx="45" cy="68" rx="40" ry="14" fill="${colors[i]}"/>
-        <path d="M12 65 Q25 20 45 15 Q65 20 78 65z" fill="white"/>
-        <path d="M20 65 Q32 35 45 28 Q58 35 70 65z" fill="${colors[i]}"/>
-      </svg><span class="iceberg-number">${val}</span>`;
+      berg.style.left   = narrow ? `calc(${[18,50,82,34,66][i]}% - 45px)` : `${8+(i*18)}%`;
+      // The rows are 60px apart: room for the penguin over a lower iceberg.
+      berg.style.bottom = narrow ? `calc(${6+Math.random()*3}% + ${i < 3 ? 140 : 0}px)` : `${25+Math.random()*15}%`;
+      berg.innerHTML = `${miniArt("iceberg")}<span class="iceberg-number">${val}</span>`;
       berg.addEventListener("click", () => {
         if (done || gen !== miniGen) return;
         if (i === secretIdx) {
@@ -522,12 +410,14 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
         } else {
           berg.style.opacity = ".45";
           berg.disabled = true;
+          miniSealReact(seal, "oops");
           playSound("wrong");
           const remaining = stage.querySelectorAll(".iceberg-btn:not(:disabled)");
           if (remaining.length <= 1) endRound(false, remaining[0] || null);
         }
       });
       stage.appendChild(berg);
+      if (i === secretIdx) answerBerg = berg;
     });
 
     if (miniGameTimer) clearTimeout(miniGameTimer);
@@ -540,12 +430,12 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
         secondsLeft--;
         timerEl.textContent = `⏱ ${secondsLeft}`;
         timerEl.classList.toggle("urgent", secondsLeft <= 5);
-        if (secondsLeft <= 0) endRound(false, null);
+        if (secondsLeft <= 0) endRound(false, answerBerg);
       }, 1000);
       _miniCleanup = clearCountdown;
       // Safety net in case the tab is backgrounded and setInterval stalls —
       // same guard pattern as the always-on 30s fallback below.
-      miniGameTimer = setTimeout(() => endRound(false, null), (PENGUIN_TIMER_SECONDS + 3) * 1000);
+      miniGameTimer = setTimeout(() => endRound(false, answerBerg), (PENGUIN_TIMER_SECONDS + 3) * 1000);
     } else {
       timerEl.textContent = "⏱";     // no countdown shown, so none runs
     }
@@ -611,6 +501,8 @@ function startLuckyCatch() {
 
   const stage = $("luckyCatchStage");
   stage.innerHTML = "";
+  addMiniScenery(stage, "lucky");
+  addMiniSeal(stage, "on-ledge", "ledge").innerHTML += `<div class="lucky-rod">${miniArt("rod")}</div>`;
   const stageW  = stage.offsetWidth || 320;
   const choices = shuffle([problem.answer, ...wrongAnswers(problem)]);
 
@@ -619,8 +511,8 @@ function startLuckyCatch() {
     const label = labels ? labels[val] : val;
     const fish = document.createElement("button");
     fish.className = String(label).length > 3 ? "lucky-fish word" : "lucky-fish";
-    fish.innerHTML = FISH_SVG + `<span class="lucky-fish-num">${label}</span>`;
-    fish.style.top = `${14 + i * 22}%`;
+    fish.innerHTML = miniArt("fish") + `<span class="lucky-fish-num">${label}</span>`;
+    fish.style.setProperty("--row", i);
     fish.style.setProperty("--swim-dist", `${stageW + 140}px`);
     fish.style.setProperty("--swim-dur", `${4200 + i * 500}ms`);
     fish.style.animationDelay = `${i * 0.35}s`;
@@ -663,11 +555,12 @@ function handleLuckyCatchTap(fishEl) {
 function checkLuckyCatchAllGone() {
   if (_luckyCatchResolved) return;
   const stage = $("luckyCatchStage");
-  if (stage && stage.children.length === 0) finishLuckyCatch(false);
+  if (stage && !stage.querySelector(".lucky-fish")) finishLuckyCatch(false);
 }
 
 function finishLuckyCatch(success) {
   _luckyCatchResolved = true;
+  miniSealReact($("luckyCatchStage"), success ? "happy" : "oops");
   const resultEl = $("luckyCatchResult");
   if (success) {
     playSound("perfect");
@@ -727,7 +620,7 @@ function finishMiniGame(caught, type) {
     : `+${Math.min(caught,5)} coins${caught >= 5 ? " and +2 stars earned!" : ""}`;
   stage.innerHTML = `
     <div class="mini-result">
-      <div class="mini-result-icon">${caught >= 5 ? "🎉" : "💪"}</div>
+      <div class="mini-result-icon">${miniSealHtml()}</div>
       <div class="mini-result-msg">${resultMsg}</div>
       <div class="mini-result-sub">${coinsBit}</div>
       <div class="mini-result-btns">
@@ -736,6 +629,7 @@ function finishMiniGame(caught, type) {
         <button class="secondary mini-map-btn">${t("miniReturnMap")} 🗺️</button>
       </div>
     </div>`;
+  if (caught >= 5) miniSealReact(stage.querySelector(".mini-result-icon"), "happy");
   stage.querySelector(".mini-retry-btn").addEventListener("click", () => {
     const starters = {
       catchfish: startCatchFish, treasure: startTreasureHunt, penguin: startFindPenguin,
@@ -754,6 +648,44 @@ function finishMiniGame(caught, type) {
 }
 
 // ─── S2: Mini-game 4 — Ice Slide: tap LEFT/RIGHT to dodge rocks ──────────────
+// The seal as drawn: ovals just inside its outline, [x, y, rx, ry] in the
+// 260×220 units of #sausage-body. The empty corners of the picture and the
+// whiskers are not the seal. Redraw these if the seal art changes.
+const SLIDE_SEAL_BODY = [
+  [ 79,  65, 38, 42],   // head
+  [ 96, 130, 46, 48],   // chest
+  [146, 143, 46, 33],   // back
+  [216, 150, 19,  8],   // tail
+  [ 87, 183, 20, 11],   // near flipper
+  [ 36, 172, 17,  8],   // far flipper
+];
+// The rock counts a little smaller than drawn: a graze goes to the child.
+const SLIDE_ROCK_SOFT = 0.8;
+// What he leans about, in parts of his picture: transform-origin of
+// .slide-seal .mini-seal in css/minigames.css.
+const SLIDE_LEAN_PIVOT = [0.46, 0.9];
+
+// Does the drawn rock touch the drawn seal? Both arguments are on-screen boxes:
+// the rock's and the seal <svg>'s.
+// `tilt` is how far he leans at that moment, in radians.
+function slideRockHits(rock, seal, tilt = 0) {
+  if (!rock.width || !seal.width) return false;   // not laid out
+  const sx = seal.width / 260, sy = seal.height / 220;
+  const a = rock.width / 2 * SLIDE_ROCK_SOFT, b = rock.height / 2 * SLIDE_ROCK_SOFT;
+  let cx = rock.left + rock.width / 2, cy = rock.top + rock.height / 2;
+  if (tilt) {
+    // He leans about SLIDE_LEAN_PIVOT: turn the rock back by as much instead.
+    const px = seal.left + seal.width * SLIDE_LEAN_PIVOT[0], py = seal.top + seal.height * SLIDE_LEAN_PIVOT[1];
+    const x = cx - px, y = cy - py, c = Math.cos(tilt), s = Math.sin(tilt);
+    cx = px + x * c + y * s; cy = py - x * s + y * c;
+  }
+  return SLIDE_SEAL_BODY.some(([x, y, rx, ry]) => {
+    const dx = (cx - seal.left - x * sx) / (rx * sx + a);
+    const dy = (cy - seal.top  - y * sy) / (ry * sy + b);
+    return dx * dx + dy * dy < 1;
+  });
+}
+
 function startIceSlide() {
   $("miniTitle").textContent = t("minigame_slide_title");
   $("miniText").textContent  = t("minigame_slide_text");
@@ -776,8 +708,22 @@ function startIceSlide() {
   const sealEl = document.createElement("div");
   sealEl.className = "slide-seal";
   sealEl.style.left = pos + "%";
-  sealEl.innerHTML = `<svg viewBox="0 0 260 220" style="width:92px"><use href="#sausage-body"/></svg>`;
+  // The empty svg is his box, upright and still: hits are measured from it, and
+  // the drawing inside may lean and hop.
+  sealEl.innerHTML = `<svg class="slide-seal-box" viewBox="0 0 260 220"></svg>${miniSealHtml()}`;
   stage.appendChild(sealEl);
+  const sealArt = sealEl.querySelector("svg"), sealRig = sealEl.querySelector(".mini-seal");
+  const sealTilt = () => {
+    const m = /^matrix\(([^,]+),([^,]+)/.exec(window.getComputedStyle?.(sealRig)?.transform || "");
+    return m ? Math.atan2(+m[2], +m[1]) : 0;
+  };
+  let leanTimer = 0;
+  const lean = side => {
+    clearTimeout(leanTimer);
+    sealEl.classList.remove("lean-left", "lean-right");
+    sealEl.classList.add(side);
+    leanTimer = setTimeout(() => sealEl.classList.remove(side), 240);
+  };
 
   // Score display
   const scoreEl = document.createElement("div");
@@ -803,13 +749,17 @@ function startIceSlide() {
   btnWrap.innerHTML = `<button class="slide-btn" id="slideLeft">← ${t("left")}</button><button class="slide-btn" id="slideRight">${t("right")} →</button>`;
   stage.appendChild(btnWrap);
 
-  // Step widened 18%->22% to stay ahead of the bigger sprites: the hit test
-  // below is the sum of the seal's and the rock's half-widths, so growing both
-  // widened the danger zone — a single tap has to still be enough to clear it.
-  const moveLeft  = () => { if (!active) return; pos = Math.max(10, pos-22); sealEl.style.left = pos+"%"; };
-  const moveRight = () => { if (!active) return; pos = Math.min(90, pos+22); sealEl.style.left = pos+"%"; };
-  btnWrap.querySelector("#slideLeft").addEventListener("click",  moveLeft);
-  btnWrap.querySelector("#slideRight").addEventListener("click", moveRight);
+  // Step widened 18%->22% to stay ahead of the bigger sprites: a single tap has
+  // to still be enough to get out from under a rock.
+  const moveLeft  = () => { if (!active) return; pos = Math.max(10, pos-22); sealEl.style.left = pos+"%"; lean("lean-left"); };
+  const moveRight = () => { if (!active) return; pos = Math.min(90, pos+22); sealEl.style.left = pos+"%"; lean("lean-right"); };
+  // The seal moves as the finger lands. A click with no pointer behind it
+  // (Enter or Space on the button) has detail 0 and still moves it.
+  [["#slideLeft", moveLeft], ["#slideRight", moveRight]].forEach(([id, move]) => {
+    const btn = btnWrap.querySelector(id);
+    btn.addEventListener("pointerdown", e => { if (!e.button) move(); });
+    btn.addEventListener("click", e => { if (!e?.detail) move(); });
+  });
   // keyboard
   const keyHandler = e => {
     if (e.key==="ArrowLeft")  moveLeft();
@@ -829,6 +779,7 @@ function startIceSlide() {
     rock.style.height = Math.round(54*scale) + "px";
     rock.style.left = rockX+"%";
     rock.style.top  = "-40px";
+    rock.innerHTML = miniArt("rock");
     stage.appendChild(rock);
     rocksDone++;
 
@@ -836,39 +787,45 @@ function startIceSlide() {
       [{ top:"-40px" }, { top: stage.offsetHeight+"px" }],
       { duration: 1600 - Math.min(score*40,800), easing:"linear" }
     );
-    fall.onfinish = () => {
-      if (!active || gen !== miniGen) return;
-      // Both `rockX` and `pos` are sprite CENTRES — .slide-rock and .slide-seal
-      // each carry translateX(-50%). Before that, the rock's `left` was its
-      // edge while the seal's was its centre, so the whole hit window sat half
-      // a rock too far left and a rock that visibly cleared the seal on the
-      // right still scored as a hit.
-      const stageW       = stage.offsetWidth || 360;
-      const sealHalfPct  = (sealEl.offsetWidth/2  / stageW) * 100;
-      const rockHalfPct  = (rock.offsetWidth/2    / stageW) * 100;
-      // .82 forgiveness factor: both sprites grew, and a hitbox that matches
-      // their full drawn width punishes near-misses that visually look clear
-      // (the seal art has transparent margins inside its 260x220 viewBox).
-      if (Math.abs(rockX - pos) < (sealHalfPct + rockHalfPct) * .82) {
+    // A rock is judged once: a hit the moment the two pictures touch, or a dodge
+    // when it reaches the bottom untouched.
+    let judged = false;
+    const judge = hit => {
+      if (judged || !active || gen !== miniGen) return;
+      judged = true;
+      if (hit) {
         missed++;
         renderLives();
+        // Stopped where it struck, and on top of the seal, so the child sees why.
+        fall.pause();
+        rock.style.zIndex = "4";
         rock.classList.add("rock-hit");
         playSound("wrong");
-        sealEl.classList.add("slide-ouch");
-        setTimeout(() => sealEl.classList.remove("slide-ouch"), 400);
+        miniSealReact(sealEl, "oops");
+        setTimeout(() => rock.remove(), 300);
       } else {
         score++;
         scoreEl.textContent = `${t("miniDodged")}: ${score}`;
         state.fish++;
         renderHeader();
+        miniSealReact(sealEl, "happy");
+        rock.remove();
       }
-      rock.remove();
       if (missed >= LIVES || rocksDone >= ROCKS) {
         endSlide(missed >= LIVES);
       } else {
         setTimeout(spawnRock, 500+Math.random()*600);
       }
     };
+    // Read every frame from what is on screen, so the fall, the seal's glide
+    // (`transition: left`) and any stage size are all accounted for.
+    const watch = () => {
+      if (judged || !active || gen !== miniGen) return;
+      if (slideRockHits(rock.getBoundingClientRect(), sealArt.getBoundingClientRect(), sealTilt())) judge(true);
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+    fall.onfinish = () => judge(false);
   }
 
   function endSlide(outOfLives) {
@@ -895,7 +852,7 @@ function startIceSlide() {
 // initialSpeed carries the child's speed choice across the restart that a
 // speed change triggers — without it, picking "Fast" would immediately snap
 // the selector back to the default.
-function startSnowballCatch(initialSpeed) {
+function startSnowballCatch(initialSpeed, alreadyPaid) {
   $("miniTitle").textContent = t("minigame_snow_title");
   $("miniText").textContent  = t("minigame_snow_text");
   const stage = $("miniStage");
@@ -910,6 +867,7 @@ function startSnowballCatch(initialSpeed) {
   let active = true;
   const TOTAL = 14;
   let spawned = 0;
+  let paid = alreadyPaid || 0;   // fish already given in this game, across restarts
   // Fall time for the first snowball. Was a fixed 1200ms accelerating to
   // 600ms, which is genuinely hard for a 6-year-old — same problem Catch Fish
   // already solved with a speed selector, so this reuses that exact control
@@ -927,6 +885,10 @@ function startSnowballCatch(initialSpeed) {
   const bucket = document.createElement("div");
   bucket.className = "snow-bucket";
   bucket.style.left = bucketX+"%";
+  // Sausage holds it and stands on the side with more room, clear of the rim.
+  // The catch is measured from .snow-bucket itself: the pail is drawn to its edges.
+  bucket.innerHTML = `<div class="snow-holder">${miniSealHtml()}</div>
+    <div class="snow-pail">${miniArt("bucket")}</div><div class="snow-holder snow-paw">${miniArt("paw")}</div>`;
   stage.appendChild(bucket);
 
   // Score
@@ -942,6 +904,8 @@ function startSnowballCatch(initialSpeed) {
     const rect = stage.getBoundingClientRect();
     bucketX = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width)*100));
     bucket.style.left = bucketX+"%";
+    if (bucketX > 58) bucket.classList.add("held-left");
+    if (bucketX < 42) bucket.classList.remove("held-left");
   };
   stage.addEventListener("pointermove", moveBucket);
   stage.addEventListener("click", moveBucket);
@@ -960,22 +924,29 @@ function startSnowballCatch(initialSpeed) {
     const ballX = 8 + Math.random()*84;
     ball.style.left = ballX+"%";
     ball.style.top  = "-20px";
+    ball.innerHTML = miniArt("snowball");
     stage.appendChild(ball);
 
     // Ramp softened too (was -50ms per catch capped at -600): on top of a
     // faster base that made the back half of a round much harder than the
     // front, which reads as the game "breaking" rather than getting harder.
     const dur = Math.max(700, ballSpeed - Math.min(caught*35, 420));
-    const landTop = stage.offsetHeight-30;
+    // The catch is judged with the ball's middle on the bucket's rim (the bucket
+    // is 38px tall, 16px off the floor); a missed ball falls on to the floor.
+    const floorTop = stage.clientHeight-26;
+    const landTop  = stage.clientHeight - 16 - 38 - 13;
+    const pace = (floorTop + 20) / dur;   // px per ms, as before
     const anim = ball.animate(
       [{ top:"-20px" }, { top: landTop+"px" }],
-      { duration: dur, easing:"linear", fill: "forwards" }
+      { duration: (landTop + 20) / pace || dur, easing:"linear", fill: "forwards" }
     );
     anim.onfinish = () => {
       if (!active || gen !== miniGen) return;
-      if (Math.abs(ballX - bucketX) < 14) {
+      // Caught when the drawn ball is at least touching the drawn bucket.
+      const b = ball.getBoundingClientRect(), c = bucket.getBoundingClientRect();
+      if (Math.abs((b.left + b.width/2) - (c.left + c.width/2)) <= (b.width + c.width) / 2) {
         caught++;
-        state.fish++;
+        if (caught > paid) { paid = caught; state.fish++; }
         playSound("coin");
         scoreEl.textContent = `${t("miniCaught")}: ${caught}/${goal}`;
         renderHeader();
@@ -990,11 +961,15 @@ function startSnowballCatch(initialSpeed) {
         );
         ball.classList.add("ball-caught");
         bucket.classList.add("bucket-catch");
+        miniSealReact(bucket, "happy");
         setTimeout(() => bucket.classList.remove("bucket-catch"), 220);
         setTimeout(() => ball.remove(), 170);
       } else {
         missed++;
+        miniSealReact(bucket, "oops");
         ball.classList.add("ball-missed");
+        ball.animate([{ top: landTop+"px" }, { top: floorTop+"px" }],
+          { duration: (floorTop - landTop) / pace || 0, easing: "linear", fill: "forwards" });
         setTimeout(() => ball.remove(), 200);
       }
       const remaining = TOTAL - caught - missed;   // not landed yet, in the air or to come
@@ -1025,7 +1000,7 @@ function startSnowballCatch(initialSpeed) {
       speedBar.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       stopMiniGame();
-      startSnowballCatch(Number(btn.dataset.speed));
+      startSnowballCatch(Number(btn.dataset.speed), paid);
     });
   });
 
@@ -1033,23 +1008,58 @@ function startSnowballCatch(initialSpeed) {
   miniGameTimer = setTimeout(() => { if (active) endSnow(); }, 24000);
 }
 
-// ─── S6: Mini-game 6 — Match Pairs: flip cards to find emoji pairs ────────────
+// ─── S6: Mini-game 6 — Match Pairs: a problem and its answer ─────────────────
+const PAIRS_COUNT = 8;
+
+// A problem short enough for a card, or null: "7 × 8", "13 + ☐ = 20". Word
+// problems, patterns and fraction comparing do not fit and are passed over.
+function pairText(problem) {
+  const text = problem.text.replace(/\s*=\s*\?$/, "").trim();
+  return problem.optionLabels || text.length > 13 ? null : text;
+}
+
+// Eight problems from the child's own generators, on the topics of the newest
+// islands open to them (the school year picked at the start opens the first
+// ones). No two share an answer, so every problem has exactly one pair.
+function makePairs() {
+  const open = worlds.slice(Math.max(0, state.unlockedWorld - 2), state.unlockedWorld + 1)
+    .flatMap(w => w.topics).filter(tp => tp !== "adaptive");
+  const topics = open.length ? [...new Set(open)] : ["add20"];
+  const byAnswer = new Map();
+  for (let i = 0; i < 400 && byAnswer.size < PAIRS_COUNT; i++) {
+    const problem = generateProblem(chooseTopic(topics)), text = pairText(problem);
+    if (text && !byAnswer.has(problem.answer)) byAnswer.set(problem.answer, text);
+  }
+  // The dice may run dry on a narrow topic; the board is full all the same.
+  for (let n = 2; byAnswer.size < PAIRS_COUNT; n++) if (!byAnswer.has(n)) byAnswer.set(n, `${n - 1} + 1`);
+  return [...byAnswer].map(([answer, text]) => ({ text, answer }));
+}
+
+// What is on a card. A long problem takes two lines, broken before "=" or its
+// last sign, never inside a number.
+function pairFace(kind, value) {
+  const text = String(value);
+  if (kind === "answer") return `<span class="pairs-face"><b class="${text.length > 2 ? "small" : ""}">${text}</b></span>`;
+  const cut = text.length > 8 ? (text.includes(" = ") ? text.lastIndexOf(" = ") : text.search(/ [+\-×÷] [^+\-×÷]*$/)) : -1;
+  const lines = cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text];
+  const longest = Math.max(...lines.map(l => l.length));
+  return `<span class="pairs-face ${longest > 7 ? "tiny" : longest > 5 ? "small" : ""}">${lines.map(l => `<span>${l}</span>`).join("")}</span>`;
+}
+
 function startMatchPairs() {
-  $("miniTitle").textContent = t("matchPairs_title") || "Match Pairs!";
-  $("miniText").textContent  = t("matchPairs_text")  || "Flip cards and find matching pairs!";
+  $("miniTitle").textContent = t("matchPairs_title");
+  $("miniText").textContent  = t("matchPairs_text");
   const stage = $("miniStage");
-  ++miniGen;
+  const gen = ++miniGen;
   stage.innerHTML = "";
   stage.className = "mini-stage mini-pairs";
   addMiniScenery(stage, "pairs");
-  // The moves counter lives OUTSIDE the stage (stage is the card grid), so
-  // clearing stage.innerHTML doesn't remove it — every replay used to leave
-  // another dead "moves: N" line stacked above the board.
+  // The counter lives OUTSIDE the stage (stage is the card grid), so clearing
+  // stage.innerHTML doesn't remove it.
   document.querySelectorAll(".pairs-info").forEach(el => el.remove());
 
-  const EMOJIS = ["🐧","🐟","🐻","🦊","🐳","🦭","🌟","❄"];
-  const GRID_SIZE = EMOJIS.length;  // 8 pairs = 16 cards
-  const deck = [...EMOJIS, ...EMOJIS].sort(() => Math.random()-.5);
+  const deck = shuffle(makePairs().flatMap((p, pair) => [
+    { pair, kind: "problem", value: p.text }, { pair, kind: "answer", value: p.answer }]));
 
   let flipped   = [];   // indices of currently face-up (unmatched) cards
   let matched   = 0;
@@ -1057,69 +1067,67 @@ function startMatchPairs() {
   let locked    = false;
   const cards   = [];
 
-  const infoEl = document.createElement("p");
+  const infoEl = document.createElement("div");
   infoEl.className = "pairs-info";
-  infoEl.textContent = `${t("matchPairs_moves") || "moves"}: 0`;
+  infoEl.innerHTML = `${miniSealHtml()}<span class="pairs-found"></span><span class="pairs-moves"></span>`;
+  const foundEl = infoEl.querySelector(".pairs-found"), movesEl = infoEl.querySelector(".pairs-moves");
+  const renderInfo = () => {
+    foundEl.textContent = `${t("matchPairs_found")}: ${matched}/${PAIRS_COUNT}`;
+    movesEl.textContent = `${t("matchPairs_moves")}: ${moves}`;
+  };
+  renderInfo();
   stage.before(infoEl);    // insert before the stage grid
 
-  deck.forEach((emoji, idx) => {
+  deck.forEach(({ pair, kind, value }, idx) => {
     const card = document.createElement("button");
-    card.className = "pairs-card";
-    card.dataset.emoji = emoji;
-    card.dataset.idx   = idx;
-    card.setAttribute("aria-label", `${t("cardLabel")} ${idx+1}`);
-    card.textContent   = emoji;
+    card.className = `pairs-card is-${kind}`;
+    card.dataset.pair = pair;
+    card.dataset.kind = kind;
+    const name = `${t("cardLabel")} ${idx+1}, ${t(kind === "problem" ? "cardProblem" : "cardAnswer")}`;
+    card.setAttribute("aria-label", name);
+    card.innerHTML = `${pairFace(kind, value)}<span class="pairs-back">${miniArt(kind === "problem" ? "card-back" : "card-back-fish")}</span>`;
 
     card.addEventListener("click", () => {
-      if (locked || card.classList.contains("matched") || card.classList.contains("flipped")) return;
+      if (locked || gen !== miniGen || card.classList.contains("matched") || card.classList.contains("flipped")) return;
 
       card.classList.add("flipped");
+      card.setAttribute("aria-label", `${name}: ${value}`);
       flipped.push(idx);
+      if (flipped.length < 2) return;
 
-      if (flipped.length === 2) {
-        moves++;
-        infoEl.textContent = `${t("matchPairs_moves") || "moves"}: ${moves}`;
-        locked = true;
-
-        const [a, b] = flipped;
-        if (cards[a].dataset.emoji === cards[b].dataset.emoji) {
-          // Match!
-          cards[a].classList.add("matched");
-          cards[b].classList.add("matched");
-          matched++;
-          flipped = [];
-          locked  = false;
-          playSound("coin");
-          state.fish += 2;
-          renderHeader();
-          if (matched >= GRID_SIZE) {
-            // All matched — win!
-            confetti();
-            toast(t("matchPairs_win"));
-            if (miniGameTimer) clearTimeout(miniGameTimer);
-            miniGameTimer = setTimeout(() => finishMiniGame(5, "pairs"), 900);
-          }
-        } else {
-          // No match — flip back after 900ms
-          setTimeout(() => {
-            cards[a].classList.remove("flipped");
-            cards[b].classList.remove("flipped");
-            cards[a].classList.add("wrong");
-            cards[b].classList.add("wrong");
-            setTimeout(() => {
-              cards[a].classList.remove("wrong");
-              cards[b].classList.remove("wrong");
-            }, 400);
-            flipped = [];
-            locked  = false;
-          }, 900);
+      moves++;
+      const pairCards = flipped.map(i => cards[i]);
+      flipped = [];
+      if (pairCards[0].dataset.pair === pairCards[1].dataset.pair) {
+        pairCards.forEach(c => c.classList.add("matched"));
+        matched++;
+        playSound("coin");
+        miniSealReact(infoEl, "happy");
+        state.fish += 2;
+        renderHeader();
+        if (matched >= PAIRS_COUNT) {
+          confetti();
+          toast(t("matchPairs_win"));
+          miniGameTimer = setTimeout(() => finishMiniGame(5, "pairs"), 900);
         }
+      } else {
+        // Both stay open long enough to work the problem out and see why not.
+        locked = true;
+        miniSealReact(infoEl, "oops");
+        pairCards.forEach(c => c.classList.add("wrong"));
+        setTimeout(() => {
+          if (gen !== miniGen) return;
+          pairCards.forEach(c => c.classList.remove("wrong", "flipped"));
+          pairCards.forEach(c => c.setAttribute("aria-label", c.dataset.name));
+          locked = false;
+        }, 1500);
       }
+      renderInfo();
     });
 
+    card.dataset.name = name;
     cards[idx] = card;
     stage.appendChild(card);
   });
-
-  miniGameTimer = setTimeout(() => finishMiniGame(matched >= 4 ? 3 : 0, "pairs"), 60000);
+  // No timer: a child thinks as long as they like, and may leave at any moment.
 }

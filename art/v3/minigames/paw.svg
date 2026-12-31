@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20">
+<defs>
+<linearGradient id="v3m-paw" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d3e2ee"/></linearGradient>
+</defs>
+<path d="M39 1C28-1 14 2 5 7C0 10 1 15 6 15.500C16 17 30 15 39 13Z" fill="url(#v3m-paw)"/>
+<path d="M39 1C28-1 14 2 5 7C0 10 1 15 6 15.500C16 17 30 15 39 13M4 11.500H10M7 14Q10 14 12 13" fill="none" stroke="#3a2e28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

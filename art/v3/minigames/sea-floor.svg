@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 120">
+<defs>
+<linearGradient id="v3m-sandb" x2="0" y2="1"><stop stop-color="#7fc3cf"/><stop offset="1" stop-color="#3d8ea6"/></linearGradient>
+<linearGradient id="v3m-sand" x2="0" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#dcae6d"/></linearGradient>
+<linearGradient id="v3m-coral" x2="0" y2="1"><stop stop-color="#ff9d92"/><stop offset="1" stop-color="#d9505f"/></linearGradient>
+<linearGradient id="v3m-stone" x2="0" y2="1"><stop stop-color="#a9bccd"/><stop offset="1" stop-color="#5f7a93"/></linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-10 122V62C60 30 130 40 210 60C300 82 360 40 450 44C540 48 600 84 690 60C740 46 780 44 810 54V122Z" fill="url(#v3m-sandb)" stroke="none" opacity=".8"/>
+<path d="M-10 126V92C70 70 150 74 240 88C330 102 420 78 520 80C620 82 700 100 810 78V126Z" fill="url(#v3m-sand)"/>
+<path d="M60 98Q84 92 108 98M300 108Q330 101 360 108M470 98Q492 92 514 98M640 106Q668 99 696 105" fill="none" stroke="#c4935a" stroke-width="2.500"/>
+<path d="M252 92C252 72 268 62 284 64C300 66 312 78 312 96Z" fill="url(#v3m-stone)"/>
+<path d="M262 78Q270 70 280 71" fill="none" stroke="#fff" opacity=".6"/>
+<path d="M300 98C300 86 310 80 320 82C330 84 336 90 336 100Z" fill="url(#v3m-stone)"/>
+<path d="M546 86V64M546 72C534 70 530 62 531 50M546 66C558 64 562 54 560 42M546 64V46M531 58L522 52M560 52L570 47" fill="none" stroke-width="13"/>
+<path d="M546 86V64M546 72C534 70 530 62 531 50M546 66C558 64 562 54 560 42M546 64V46M531 58L522 52M560 52L570 47" fill="none" stroke="url(#v3m-coral)" stroke-width="7.500"/>
+<path d="M546 85V47M531 57V50M560 51V42" fill="none" stroke="#e8616b" stroke-width="7"/>
+<path d="M410 90L415 99L425 100L418 107L420 117L410 112L400 117L402 107L395 100L405 99Z" fill="#ffc24a" stroke-width="2.600"/>
+<path d="M150 104C150 94 158 90 165 90C172 90 180 94 180 104Q165 110 150 104Z" fill="#ffd9e2" stroke-width="2.600"/><path d="M165 91V105M157 94L160 105M173 94L170 105" fill="none" stroke-width="1.800"/>
+</g>
+</svg>

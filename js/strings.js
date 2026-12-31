@@ -56,7 +56,7 @@ const STRINGS = {
     editLabel:"Edit",
     accShort:"acc",
     catchFishWith:"Catch the fish showing",
-    cardLabel:"Card",
+    cardLabel:"Card", cardProblem:"problem", cardAnswer:"answer",
     confirmResetStats:"Reset learning statistics but keep adventure rewards and progress?",
     confirmNewAdventure:"Start a new adventure while keeping purchased rewards and achievements?",
     confirmResetAll:"Reset everything for this player? This cannot be undone.",
@@ -265,8 +265,8 @@ const STRINGS = {
     // Parent dashboard labels
     playerLabel:"Player", languageLabel:"Language",
     // Match Pairs mini-game
-    matchPairs_title:"Match Pairs!", matchPairs_text:"Flip cards and find matching pairs!",
-    matchPairs_win:"All pairs matched! Great job!", matchPairs_moves:"moves",
+    matchPairs_title:"Match Pairs!", matchPairs_text:"Snowflake cards hide problems, fish cards hide answers. Match them!",
+    matchPairs_win:"All pairs matched! Great job!", matchPairs_moves:"Moves", matchPairs_found:"Found",
     // Onboarding
     onboard1_title:"Welcome to Arctic Adventure! 🦭",
     onboard1_text:"Meet Sausage the Seal! A big storm has scattered all friends across the icy ocean. Can you bring them home?",
@@ -348,7 +348,7 @@ const STRINGS = {
     editLabel:"Изменить",
     accShort:"верно",
     catchFishWith:"Поймай рыбку с числом",
-    cardLabel:"Карточка",
+    cardLabel:"Карточка", cardProblem:"пример", cardAnswer:"ответ",
     confirmResetStats:"Сбросить статистику учёбы? Награды и прогресс останутся.",
     confirmNewAdventure:"Начать приключение заново? Покупки и достижения останутся.",
     confirmResetAll:"Сбросить всё для этого игрока? Вернуть будет нельзя.",
@@ -567,8 +567,8 @@ const STRINGS = {
     // Parent dashboard labels
     playerLabel:"Игрок", languageLabel:"Язык",
     // Match Pairs mini-game
-    matchPairs_title:"Найди пару!", matchPairs_text:"Открывай карточки и находи совпадающие пары!",
-    matchPairs_win:"Все пары найдены! Молодец!", matchPairs_moves:"ходов",
+    matchPairs_title:"Найди пару!", matchPairs_text:"Под снежинкой - пример, под рыбкой - ответ. Найди пары!",
+    matchPairs_win:"Все пары найдены! Молодец!", matchPairs_moves:"Ходов", matchPairs_found:"Найдено",
     // Onboarding
     onboard1_title:"Добро пожаловать в Арктику! 🦭",
     onboard1_text:"Познакомься с тюленем Сосиской! Сильная буря разбросала всех друзей по ледяному океану. Сможешь вернуть их домой?",
