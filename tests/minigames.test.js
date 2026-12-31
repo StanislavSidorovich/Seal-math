@@ -95,3 +95,67 @@ for (const [starter, type] of GAMES) {
   // The round waits for the balls still in the air (a fish is a ball caught).
   if (type === "snowball") check("snowball: all 14 balls land before the end", g.run("state.fish") - before.fish === 14, g.run("state.fish") - before.fish);
 }
+
+// Ice Slide: a heart is lost only when the drawn rock touches the drawn seal.
+{
+  // The seal is 92px wide on a 400px stage, its box 300..378 from the top.
+  function slide() {
+    const g = stageGame();
+    const createElement = g.documentStub.createElement;
+    let x = 50, y = -40;                  // the rock: centre in %, top in px
+    g.documentStub.createElement = () => {
+      const el = createElement();
+      const art = createElement();
+      art.getBoundingClientRect = () => ({ left: parseFloat(el.style.left) * 4 - 46, top: 300, width: 92, height: 92 * 220 / 260 });
+      el.querySelector = sel => sel === "svg" ? art : createElement();
+      el.getBoundingClientRect = () => ({ left: x * 4 - 30, top: y, width: 60, height: 52 });
+      el.animate = () => { const a = { pause() {} }; g.anims.push(a); return a; };
+      return el;
+    };
+    g.run("startIceSlide()");
+    while (!g.anims.length) g.tick();     // the first rock is in the air
+    const lives = () => g.added.find(el => el.className === "slide-lives").textContent;
+    const score = () => g.added.find(el => el.className === "slide-score").textContent;
+    const seal = g.added.find(el => el.className === "slide-seal");
+    // Let the frame look at the rock where it is now.
+    const frame = (rx, ry) => { x = rx; y = ry; g.tick(); };
+    return { g, lives, score, seal, frame, land: () => g.anims[0].onfinish() };
+  }
+  const full = "❤️❤️", one = "❤️🤍";
+
+  // Beside the seal all the way down: 80px from its middle, past every part of it.
+  let s = slide();
+  for (let top = 200; top <= 420; top += 10) s.frame(75, top);
+  s.land(); s.land();
+  check("slide: a rock that passes beside does not hit", s.lives() === full, s.lives());
+  check("slide: and is counted as dodged once", s.score().endsWith(": 1"), s.score());
+
+  // Onto the seal: nothing while it is above, a hit on touching, before it lands.
+  s = slide();
+  s.frame(50, 200);
+  check("slide: a rock still above the seal does not hit", s.lives() === full, s.lives());
+  s.frame(50, 300);
+  check("slide: a rock in the body hits at once", s.lives() === one, s.lives());
+  s.land();
+  check("slide: a rock that hit is not also dodged", s.lives() === one && s.score().endsWith(": 0"), s.score());
+
+  // The empty corner of the seal's picture is not the seal.
+  s = slide();
+  s.frame(63, 280);                       // over the top right corner of the box
+  check("slide: the empty corner of the picture does not hit", s.lives() === full, s.lives());
+
+  // Moving under a rock that has already gone by.
+  s = slide();
+  s.frame(75, 390);
+  s.seal.style.left = "72%";
+  s.frame(75, 400);
+  s.land();
+  check("slide: moving under a passed rock does not hit", s.lives() === full, s.lives());
+
+  // A game that was left: the rock still in the air takes nothing.
+  s = slide();
+  s.g.run("stopMiniGame()");
+  s.frame(50, 300);
+  check("slide: a stopped game takes no heart", s.lives() === full, s.lives());
+}
+

@@ -754,6 +754,34 @@ function finishMiniGame(caught, type) {
 }
 
 // ─── S2: Mini-game 4 — Ice Slide: tap LEFT/RIGHT to dodge rocks ──────────────
+// The seal as drawn: ovals just inside its outline, [x, y, rx, ry] in the
+// 260×220 units of #sausage-body. The empty corners of the picture and the
+// whiskers are not the seal. Redraw these if the seal art changes.
+const SLIDE_SEAL_BODY = [
+  [ 79,  65, 38, 42],   // head
+  [ 96, 130, 46, 48],   // chest
+  [146, 143, 46, 33],   // back
+  [216, 150, 19,  8],   // tail
+  [ 87, 183, 20, 11],   // near flipper
+  [ 36, 172, 17,  8],   // far flipper
+];
+// The rock counts a little smaller than drawn: a graze goes to the child.
+const SLIDE_ROCK_SOFT = 0.8;
+
+// Does the drawn rock touch the drawn seal? Both arguments are on-screen boxes:
+// the rock's and the seal <svg>'s.
+function slideRockHits(rock, seal) {
+  if (!rock.width || !seal.width) return false;   // not laid out
+  const sx = seal.width / 260, sy = seal.height / 220;
+  const a = rock.width / 2 * SLIDE_ROCK_SOFT, b = rock.height / 2 * SLIDE_ROCK_SOFT;
+  const cx = rock.left + rock.width / 2, cy = rock.top + rock.height / 2;
+  return SLIDE_SEAL_BODY.some(([x, y, rx, ry]) => {
+    const dx = (cx - seal.left - x * sx) / (rx * sx + a);
+    const dy = (cy - seal.top  - y * sy) / (ry * sy + b);
+    return dx * dx + dy * dy < 1;
+  });
+}
+
 function startIceSlide() {
   $("miniTitle").textContent = t("minigame_slide_title");
   $("miniText").textContent  = t("minigame_slide_text");
@@ -778,6 +806,7 @@ function startIceSlide() {
   sealEl.style.left = pos + "%";
   sealEl.innerHTML = `<svg viewBox="0 0 260 220" style="width:92px"><use href="#sausage-body"/></svg>`;
   stage.appendChild(sealEl);
+  const sealArt = sealEl.querySelector("svg");
 
   // Score display
   const scoreEl = document.createElement("div");
@@ -803,9 +832,8 @@ function startIceSlide() {
   btnWrap.innerHTML = `<button class="slide-btn" id="slideLeft">← ${t("left")}</button><button class="slide-btn" id="slideRight">${t("right")} →</button>`;
   stage.appendChild(btnWrap);
 
-  // Step widened 18%->22% to stay ahead of the bigger sprites: the hit test
-  // below is the sum of the seal's and the rock's half-widths, so growing both
-  // widened the danger zone — a single tap has to still be enough to clear it.
+  // Step widened 18%->22% to stay ahead of the bigger sprites: a single tap has
+  // to still be enough to get out from under a rock.
   const moveLeft  = () => { if (!active) return; pos = Math.max(10, pos-22); sealEl.style.left = pos+"%"; };
   const moveRight = () => { if (!active) return; pos = Math.min(90, pos+22); sealEl.style.left = pos+"%"; };
   btnWrap.querySelector("#slideLeft").addEventListener("click",  moveLeft);
@@ -836,39 +864,45 @@ function startIceSlide() {
       [{ top:"-40px" }, { top: stage.offsetHeight+"px" }],
       { duration: 1600 - Math.min(score*40,800), easing:"linear" }
     );
-    fall.onfinish = () => {
-      if (!active || gen !== miniGen) return;
-      // Both `rockX` and `pos` are sprite CENTRES — .slide-rock and .slide-seal
-      // each carry translateX(-50%). Before that, the rock's `left` was its
-      // edge while the seal's was its centre, so the whole hit window sat half
-      // a rock too far left and a rock that visibly cleared the seal on the
-      // right still scored as a hit.
-      const stageW       = stage.offsetWidth || 360;
-      const sealHalfPct  = (sealEl.offsetWidth/2  / stageW) * 100;
-      const rockHalfPct  = (rock.offsetWidth/2    / stageW) * 100;
-      // .82 forgiveness factor: both sprites grew, and a hitbox that matches
-      // their full drawn width punishes near-misses that visually look clear
-      // (the seal art has transparent margins inside its 260x220 viewBox).
-      if (Math.abs(rockX - pos) < (sealHalfPct + rockHalfPct) * .82) {
+    // A rock is judged once: a hit the moment the two pictures touch, or a dodge
+    // when it reaches the bottom untouched.
+    let judged = false;
+    const judge = hit => {
+      if (judged || !active || gen !== miniGen) return;
+      judged = true;
+      if (hit) {
         missed++;
         renderLives();
+        // Stopped where it struck, and on top of the seal, so the child sees why.
+        fall.pause();
+        rock.style.zIndex = "4";
         rock.classList.add("rock-hit");
         playSound("wrong");
         sealEl.classList.add("slide-ouch");
         setTimeout(() => sealEl.classList.remove("slide-ouch"), 400);
+        setTimeout(() => rock.remove(), 300);
       } else {
         score++;
         scoreEl.textContent = `${t("miniDodged")}: ${score}`;
         state.fish++;
         renderHeader();
+        rock.remove();
       }
-      rock.remove();
       if (missed >= LIVES || rocksDone >= ROCKS) {
         endSlide(missed >= LIVES);
       } else {
         setTimeout(spawnRock, 500+Math.random()*600);
       }
     };
+    // Read every frame from what is on screen, so the fall, the seal's glide
+    // (`transition: left`) and any stage size are all accounted for.
+    const watch = () => {
+      if (judged || !active || gen !== miniGen) return;
+      if (slideRockHits(rock.getBoundingClientRect(), sealArt.getBoundingClientRect())) judge(true);
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+    fall.onfinish = () => judge(false);
   }
 
   function endSlide(outOfLives) {
