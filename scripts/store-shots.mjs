@@ -119,7 +119,9 @@ const SHOTS = [
   { name: "4-seal",    phone: { w: 450, h: 800, zoom: 2.4 },
     run: `switchView("seal"); if (innerWidth < 768) { document.getElementById("seal").scrollIntoView({ block: "start" }); scrollBy(0, -12); }` },
   { name: "5-map",     run: `selectedWorld = 2; switchView("adventure"); renderMap(); renderQuest();
-                            document.getElementById("worldMap").scrollIntoView({ block: "start" })`, settle: 1500 },
+                            document.getElementById("worldMap").scrollIntoView({ block: "start" });
+                            // A phone: past the room for the Back button, so the last labels clear the bar.
+                            if (innerWidth < 768) scrollBy(0, 56)`, settle: 1500 },
   { name: "6-album",   run: `switchView("album"); if (innerWidth < 768) document.getElementById("albumGrid").scrollIntoView({ block: "start" })` },
   // The seven-day path is drawn on wide screens only; a phone shows the win
   // window of a mission that brought a friend home instead.
