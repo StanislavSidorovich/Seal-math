@@ -485,6 +485,19 @@
   .mini-penguin .iceberg-btn { translate: 0 32px; }
 }
 
+/* Match Pairs on a phone held upright: the board stands in the middle of the
+   free water, and the cards grow taller than wide while there is room for it
+   (four rows, three gaps and the padding come off the stage's height). */
+@media (orientation: portrait) and (max-width: 600px) {
+  body.in-mini .mini-stage.mini-pairs { container-type: size; align-content: center; gap: 8px; padding: 8px; }
+  body.in-mini .mini-pairs .pairs-card {
+    aspect-ratio: auto;
+    height: min((100cqh - 40px) / 4, (100cqw - 24px) / 4 * 1.35);
+    font-size: 11.5cqw;
+  }
+  body.in-mini .mini-pairs .pairs-card:before { font-size: 10cqw; }
+}
+
 /* ── Windows and screens a child acts in ── */
 @media (orientation: landscape) and (max-height: 500px) {
   .briefing-modal, .welcome-back-overlay, .profile-modal-overlay, .lucky-catch-overlay { padding: 6px; }
