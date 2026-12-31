@@ -36,8 +36,10 @@ some topic-aware distractors, friends shown in the town).
    and live 30 Dec**, calm music, picture explanations of mistakes, laptop
    screens, the new town and new costumes too (cache v24), also at
    seal.simexio.com. **2.7 (20)**: live on
-   the web (cache v26), sent to Google Play for review 30 Dec 2026. The rewards
-   rework is next, as **2.8**.
+   the web (cache v26), in open testing since 30 Dec 2026. **2.7.2 (22)**: new phone
+   screens and a recorded voice for the main screen (RU and EN), live on the
+   web (cache v30), sent for review to open testing 31 Dec 2026; production
+   after Dad's phone check. The rewards rework is next, as **2.8**.
 5. **3.0** is what waits for Sabrina: hands-on Fish Bay missions 3-5 and Whale
    Coast, plus narration.
 6. Idea, not approved: one entrance for this game and Seal Island (HUB.md 12).
@@ -77,6 +79,7 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 
 - [x] Release to open testing: shipped as **2.5 (18)**, uploaded 26 Sep 2026.
 - [x] **2.7 (20)** approved and published to open testing, 30 Dec 2026. Production track is still empty.
+- [ ] **2.7.2 (22)** sent for review to open testing, 31 Dec 2026, with the Russian store name «Тюленья математика для детей». Then production.
 - [x] Web game moved to math.simexio.com, seal.simexio.com forwards saves, 30 Dec 2026.
 - [x] New store screenshots: `scripts/store-shots.mjs`, 2026-09 pack uploaded.
 - [x] Families / target audience / Data Safety: all green, 26 Sep 2026.

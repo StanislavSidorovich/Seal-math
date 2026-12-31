@@ -360,9 +360,15 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Current state
 
+**v2.7.2** (`versionCode 22`, `CACHE_VERSION v30`) — live on the web, AAB sent
+to Google for review 31 Dec 2026 (open testing), with the Russian store name
+«Тюленья математика для детей». New since 2.7: phone screens without scrolling
+and a recorded voice on the main screen. 2.7.1 was never uploaded. Production
+is empty and waits for the owner's check on a phone. Release notes and steps:
+`fixes/release-2.7.2/` (gitignored). The upload key alias is `key0`.
+
 **v2.7** (`versionCode 20`, `CACHE_VERSION v26`, `manifest.json` 2.7) —
-AAB uploaded and **sent to Google for review 30 Dec 2026** (open testing, with
-the new listing; it publishes itself once approved). It ships instead of 2.6,
+in **open testing since 30 Dec 2026**, with the new listing. It shipped instead of 2.6,
 which was never uploaded. Since 2.5: the 13 playtest fixes,
 new art for friends, islands, map and town, the 12 seal items redrawn, a
 picture that explains a mistake, recorded sounds and calm music with a switch,
@@ -371,7 +377,7 @@ it. The Fish Bay prototype ships switched off and is not mentioned in the
 store. Store texts and the AAB walkthrough: `fixes/release-2.7/` in the main
 checkout (gitignored). Current plan and queue: [HUB.md](HUB.md).
 
-Until Google approves it, Google Play still shows 2.5:
+Before it:
 
 **v2.5** (`versionCode 18`, `CACHE_VERSION v15`, `manifest.json` 2.5). In
 **open testing** on Google Play. **2.5 (18)** AAB + the 2026-09 screenshot
