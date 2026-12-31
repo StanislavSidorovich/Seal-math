@@ -340,8 +340,9 @@ button { font: inherit; color: inherit; }
 }
 .paws .done { background: #c9ffd9; filter: none; opacity: 1; }
 .paws .now { background: var(--sun); box-shadow: 0 0 0 3px #f0a818; filter: none; opacity: 1; }
-.quest-phrase { display: flex; align-items: center; gap: 8px; min-height: 48px; }
-.listen-slot { flex: none; width: 48px; height: 48px; }
+/* The button brings its own room: without it the phrase stands as plain text. */
+.quest-phrase { display: flex; align-items: center; gap: 8px; }
+.listen-btn { flex: none; width: 48px; height: 48px; border-radius: 50%; }
 .seal-card { position: relative; }
 /* Only where the map is not beside the card (styles-mobile.css). */
 .to-map-btn, .map-back-btn {

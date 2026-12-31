@@ -40,8 +40,7 @@
   .quest-panel .dialog:before { left: auto; right: 54px; }
   .quest-progress { gap: 4px; padding: 6px 12px; line-height: 1.3; }
   .paws span { width: clamp(24px, 4.4vh, 36px); height: clamp(24px, 4.4vh, 36px); font-size: .9em; }
-  .quest-phrase { min-height: 0; }
-  .listen-slot { width: clamp(32px, 6vh, 48px); height: clamp(32px, 6vh, 48px); }
+  .listen-btn { width: clamp(32px, 6vh, 48px); height: clamp(32px, 6vh, 48px); }
   .level-meter { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
   .level-meter .meter { flex: 1; height: 14px; margin: 0; }
 
