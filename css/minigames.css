@@ -117,6 +117,33 @@
 .iceberg-btn:nth-child(even) > svg { animation-duration: 4.4s; animation-direction: alternate-reverse; }
 @keyframes msBob { from { transform: translateY(-1.5px); } to { transform: translateY(2.5px); } }
 .iceberg-number { top: 56%; font-size: 1.45rem; }
+/* The round ends with the penguin: out from behind the ice, over in a somersault,
+   a landing that squashes, and two hops. The drops fly as he bursts out. */
+.iceberg-btn.found { z-index: 5; opacity: 1 !important; }
+.penguin-found { position: absolute; left: 50%; bottom: 52%; width: 88px; margin-left: -44px; pointer-events: none; }
+.penguin-leap { transform-origin: 50% 92%; animation: penguinLeap 1.7s linear both; }
+.penguin-leap svg { display: block; width: 100%; height: auto; animation: penguinFlip 1.7s linear both; transform-origin: 50% 55%; }
+.penguin-leap ellipse[opacity=".16"] { display: none; } /* his shadow would turn over with him */
+.penguin-found i { position: absolute; left: 50%; bottom: 14%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; border: 2px solid #17324f; background: #e9fbff; animation: penguinDrop .8s .1s ease-out both; }
+.penguin-found i:nth-child(1) { --x: -64px; --y: -34px; }
+.penguin-found i:nth-child(2) { --x: -44px; --y: -72px; }
+.penguin-found i:nth-child(3) { --x: -18px; --y: -92px; }
+.penguin-found i:nth-child(4) { --x: 20px; --y: -88px; }
+.penguin-found i:nth-child(5) { --x: 46px; --y: -68px; }
+.penguin-found i:nth-child(6) { --x: 64px; --y: -30px; }
+@keyframes penguinLeap {
+  0% { transform: translateY(45%) scale(.3); opacity: 0; animation-timing-function: ease-out; }
+  6% { opacity: 1; }
+  26% { transform: translateY(-78%) scale(1.25); animation-timing-function: ease-in; }
+  46% { transform: none; animation-timing-function: ease-out; }
+  52% { transform: scale(1.22, .72); animation-timing-function: ease-out; }
+  64% { transform: translateY(-32%) scale(.96, 1.06); animation-timing-function: ease-in; }
+  76% { transform: scale(1.12, .86); animation-timing-function: ease-out; }
+  86% { transform: translateY(-15%); animation-timing-function: ease-in; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes penguinFlip { 0%, 10% { transform: none; } 44%, 58% { transform: rotate(360deg); } 64% { transform: rotate(350deg); } 86% { transform: rotate(370deg); } 100% { transform: rotate(360deg); } }
+@keyframes penguinDrop { 0% { transform: scale(.4); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(.8); opacity: 0; } }
 
 /* ── Ice Slide ── */
 .slide-seal { width: 92px; }
@@ -149,25 +176,26 @@
 .pairs-info { display: flex; align-items: flex-end; justify-content: center; gap: 12px; color: var(--deep); font-size: 1.1rem; line-height: 1.7; }
 .pairs-info .mini-seal { width: 58px; margin-bottom: -9px; z-index: 1; }
 .pairs-moves { font-size: .9rem; color: var(--muted); }
-.pairs-card { container-type: inline-size; padding: 0; background: #fff; border-color: #17324f; box-shadow: 0 4px 0 rgba(10,24,64,.35); color: #17324f; }
+.pairs-card { padding: 0; border-color: #17324f; box-shadow: 0 4px 0 rgba(10,24,64,.35); color: #17324f; }
 .pairs-card:before { display: none; }
 .pairs-back { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(145deg, #59b7ee, #2b6fc4); transition: opacity .2s; }
-.is-answer .pairs-back { background: linear-gradient(145deg, #3fcfb6, #14838c); }
 .pairs-back svg { width: 62%; }
 .pairs-card.flipped .pairs-back, .pairs-card.matched .pairs-back { opacity: 0; }
-/* A problem is a sheet with lines on it, an answer is a round token. */
-.pairs-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-weight: 900; line-height: 1.15; white-space: nowrap; font-size: 1.3rem; font-size: 30cqw; }
-.pairs-face.small { font-size: 1.05rem; font-size: 25cqw; }
-.pairs-face.tiny { font-size: .95rem; font-size: 19cqw; }
-.is-problem { background: linear-gradient(#5aa9ea 0 9%, #fff 9% 91%, #5aa9ea 91%); }
-.is-answer .pairs-face b { display: grid; place-items: center; width: 78cqw; height: 78cqw; border-radius: 50%; border: 3px solid #17324f; background: radial-gradient(circle at 36% 26%, #fff3b8, #ffd045 60%, #f0a41f); font-size: 40cqw; }
-.is-answer .pairs-face b.small { font-size: 31cqw; }
-.pairs-card.is-problem.flipped, .pairs-card.is-problem.matched { background: linear-gradient(#5aa9ea 0 9%, #fff 9% 91%, #5aa9ea 91%); }
-.pairs-card.is-answer.flipped, .pairs-card.is-answer.matched { background: #fff; }
-.pairs-card.matched { border-color: #37d6a4; box-shadow: 0 0 0 2px #37d6a4; }
-.pairs-card.is-problem.matched, .pairs-card.is-answer.matched { background-color: #e2fff3; }
-.pairs-card.is-answer.matched { background: #d3fbe9; }
+/* Every animal has a colour of its own, so a pair is told by colour too. */
+.pairs-card[data-animal="0"] { --card: #7cc0fa; }
+.pairs-card[data-animal="1"] { --card: #ffdf6b; }
+.pairs-card[data-animal="3"] { --card: #6fce86; }
+.pairs-card[data-animal="4"] { --card: #fff3da; }
+.pairs-card[data-animal="6"] { --card: #ffb765; }
+.pairs-card[data-animal="7"] { --card: #a68cf2; }
+.pairs-card[data-animal="8"] { --card: #b4efe6; }
+.pairs-card[data-animal="9"] { --card: #ff9fc4; }
+.pairs-card, .pairs-card.flipped, .pairs-card.matched { background: radial-gradient(circle at 50% 42%, #ffffffb0, #fff0 62%) var(--card); }
+.pairs-face { position: absolute; inset: 0; display: grid; place-items: center; }
+.pairs-face svg { width: 101%; height: 100%; }
+.pairs-card.matched { border-color: #fff; box-shadow: 0 0 0 3px #37d6a4; }
+.pairs-card.matched .pairs-face { animation: pairJoy .75s ease-out; }
+@keyframes pairJoy { 0% { transform: none; } 25% { transform: translateY(-14%) rotate(-10deg) scale(1.1); } 50% { transform: scale(1.06, .92); } 70% { transform: translateY(-9%) rotate(9deg) scale(1.06); } 100% { transform: none; } }
 .pairs-card.wrong { border-color: #ff5a63; }
 
 /* ── Lucky Catch: he fishes from an ice ledge over the water ── */
@@ -188,7 +216,7 @@
   .mini-result-icon { width: 68px; }
   .pairs-info .mini-seal { width: 44px; }
   .on-floe { width: 58px; }
-  /* Two rows of eight across the whole screen, or the sums are too small to read. */
+  /* Two rows of eight across the whole screen, or the animals are too small to tell apart. */
   body.in-mini .mini-stage.mini-pairs { container-type: size; max-width: 800px; gap: 6px; padding: 6px 8px; }
   body.in-mini .mini-pairs .pairs-card { aspect-ratio: auto; height: min((100cqh - 6px) / 2, 96px); }
   .lucky-catch-stage { --ledge: 56px; height: min(240px, calc(100dvh - 140px)); }
@@ -196,5 +224,6 @@
   .lucky-rod { right: 42px; top: 10px; width: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iceberg-btn > svg, .lucky-rod { animation: none !important; }
+  .iceberg-btn > svg, .lucky-rod, .penguin-leap, .penguin-leap svg, .pairs-card.matched .pairs-face { animation: none !important; }
+  .penguin-found i { display: none; }
 }

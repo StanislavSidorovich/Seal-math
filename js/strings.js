@@ -56,7 +56,7 @@ const STRINGS = {
     editLabel:"Edit",
     accShort:"acc",
     catchFishWith:"Catch the fish showing",
-    cardLabel:"Card", cardProblem:"problem", cardAnswer:"answer",
+    cardLabel:"Card",
     confirmResetStats:"Reset learning statistics but keep adventure rewards and progress?",
     confirmNewAdventure:"Start a new adventure while keeping purchased rewards and achievements?",
     confirmResetAll:"Reset everything for this player? This cannot be undone.",
@@ -265,7 +265,7 @@ const STRINGS = {
     // Parent dashboard labels
     playerLabel:"Player", languageLabel:"Language",
     // Match Pairs mini-game
-    matchPairs_title:"Match Pairs!", matchPairs_text:"Snowflake cards hide problems, fish cards hide answers. Match them!",
+    matchPairs_title:"Match Pairs!", matchPairs_text:"Turn over two cards at a time and find the animals that match!",
     matchPairs_win:"All pairs matched! Great job!", matchPairs_moves:"Moves", matchPairs_found:"Found",
     // Onboarding
     onboard1_title:"Welcome to Arctic Adventure! 🦭",
@@ -348,7 +348,7 @@ const STRINGS = {
     editLabel:"Изменить",
     accShort:"верно",
     catchFishWith:"Поймай рыбку с числом",
-    cardLabel:"Карточка", cardProblem:"пример", cardAnswer:"ответ",
+    cardLabel:"Карточка",
     confirmResetStats:"Сбросить статистику учёбы? Награды и прогресс останутся.",
     confirmNewAdventure:"Начать приключение заново? Покупки и достижения останутся.",
     confirmResetAll:"Сбросить всё для этого игрока? Вернуть будет нельзя.",
@@ -567,7 +567,7 @@ const STRINGS = {
     // Parent dashboard labels
     playerLabel:"Игрок", languageLabel:"Язык",
     // Match Pairs mini-game
-    matchPairs_title:"Найди пару!", matchPairs_text:"Под снежинкой - пример, под рыбкой - ответ. Найди пары!",
+    matchPairs_title:"Найди пару!", matchPairs_text:"Открывай по две карточки и ищи одинаковых зверей!",
     matchPairs_win:"Все пары найдены! Молодец!", matchPairs_moves:"Ходов", matchPairs_found:"Найдено",
     // Onboarding
     onboard1_title:"Добро пожаловать в Арктику! 🦭",

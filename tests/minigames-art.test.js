@@ -25,7 +25,8 @@ for (const kind of ["catchfish", "penguin", "slide", "snowball", "pairs", "lucky
 
 // Motion: transform and opacity only, and none of it for those who ask for less.
 const css = read("css/minigames.css");
-const moved = [...css.matchAll(/@keyframes \w+ \{((?:[^{}]|\{[^{}]*\})*)\}/g)].flatMap(m => [...m[1].matchAll(/([\w-]+)\s*:/g)].map(p => p[1]));
+const moved = [...css.matchAll(/@keyframes \w+ \{((?:[^{}]|\{[^{}]*\})*)\}/g)].flatMap(m => [...m[1].matchAll(/([\w-]+)\s*:/g)].map(p => p[1]))
+  .filter(p => p !== "animation-timing-function");
 check("minigames css: only transform and opacity move", moved.length > 20 && moved.every(p => p === "transform" || p === "opacity"), moved.find(p => p !== "transform" && p !== "opacity"));
 check("minigames css: backgrounds stop on reduced motion", /prefers-reduced-motion: reduce\) \{\s*\.ms,/.test(css));
 

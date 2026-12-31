@@ -18,6 +18,8 @@ function stageGame() {
       on, style: { setProperty() {} },
       classList: { add: c => classes.add(c), remove: c => classes.delete(c), toggle() {}, contains: c => classes.has(c) },
       addEventListener: (type, fn) => { on[type] = fn; },
+      setAttribute: (name, value) => { el[name] = value; }, insertAdjacentHTML() {},
+      remove: () => { const i = added.indexOf(el); if (i >= 0) added.splice(i, 1); },
       animate() { const a = {}; anims.push(a); return a; },
     });
     return el;
@@ -65,11 +67,11 @@ const PLAY = {
     let a; while ((a = g.anims.shift()) && !a.onfinish); a?.onfinish();
   },
   pairs: g => {
-    const cards = g.added.filter(el => /^pairs-card /.test(el.className));
+    const cards = g.added.filter(el => el.className === "pairs-card");
     for (const a of cards) {
       if (a.classList.contains("matched")) continue;
       a.on.click();
-      cards.find(b => b !== a && b.dataset.pair === a.dataset.pair).on.click();
+      cards.find(b => b !== a && b.dataset.animal === a.dataset.animal).on.click();
     }
   },
 };
@@ -171,53 +173,45 @@ for (const [starter, type] of GAMES) {
   check("slide: leaning away is not", hits(-0.3) === false);
 }
 
-// Match Pairs: eight problems, eight different answers, whoever is playing.
+// Match Pairs: eight different animals, two cards of each, one back for all.
 {
-  // Every game here shares Math with the tests, and some of those left it fixed.
-  const fixed = Math.random, dice = require("crypto").randomInt;
-  Math.random = () => dice(2 ** 32) / 2 ** 32;
-  const g = createGame();
-  // What a card asks, worked out from its text alone.
-  const solve = text => {
-    const js = s => s.replace(/×/g, "*").replace(/÷/g, "/").replace(/½ (от|of) /, "1/2*").replace(/¼ (от|of) /, "1/4*")
-      .replace(/¾ (от|of) /, "3/4*").replace(/⅓ (от|of) /, "1/3*");
-    const same = (a, b) => Math.abs(a - b) < 1e-9;
-    if (!text.includes("=")) return [Math.round(eval(js(text)) * 1e6) / 1e6];
-    const [l, r] = js(text).replace(/[x?☐]/g, "N").split("=");
-    const test = new Function("N", `return [${l}, ${r}]`), found = [];
-    for (let n = 0; n <= 400; n++) { const [a, b] = test(n); if (same(a, b)) found.push(n); }
-    return found;
-  };
-  let boards = 0, short = 0, twins = 0, wrong = [], long = [], kinds = new Set();
-  for (const lang of ["en", "ru"]) for (let world = 0; world < 8; world++) for (const level of [1, 6, 20]) for (let i = 0; i < 25; i++) {
-    g.run(`currentLang = "${lang}"; state.unlockedWorld = ${world}; state.level = ${level}`);
-    const pairs = g.run("makePairs()");
-    boards++;
-    if (pairs.length !== 8) short++;
-    if (new Set(pairs.map(p => p.answer)).size !== 8 || new Set(pairs.map(p => p.text)).size !== 8) twins++;
-    for (const p of pairs) {
-      const right = solve(p.text);
-      if (right.length !== 1 || right[0] !== p.answer) wrong.push(`${p.text} -> ${p.answer}`);
-      if (p.text.length > 13) long.push(p.text);
-      kinds.add(p.text.replace(/\d+/g, "n"));
-    }
+  const g = stageGame();
+  g.run("startMatchPairs()");
+  const cards = g.added.filter(el => el.className === "pairs-card");
+  const kinds = [...new Set(cards.map(c => c.dataset.animal))];
+  const art = c => String(c.innerHTML).split('<span class="pairs-back">');
+  // Gradient ids are made fresh for every drawing, so they are left out.
+  const plain = s => s.replace(/(id="|url\(#|href="#)[^")]+/g, "$1");
+  check("pairs: 16 cards, eight animals, two of each", cards.length === 16 && kinds.length === 8
+    && kinds.every(k => cards.filter(c => c.dataset.animal === k).length === 2), `${cards.length} cards, ${kinds.length} animals`);
+  check("pairs: eight different drawings", new Set(cards.map(c => plain(art(c)[0]))).size === 8);
+  check("pairs: one back for every card", new Set(cards.map(c => plain(art(c)[1]))).size === 1);
+  const css = require("fs").readFileSync(require("path").join(__dirname, "../css/minigames.css"), "utf8");
+  const colours = kinds.map(k => css.match(new RegExp(`data-animal="${k}"\\] \\{ --card: (#\\w+)`))?.[1]);
+  check("pairs: every animal has a card colour of its own", !colours.includes(undefined) && new Set(colours).size === 8, colours.join(" "));
+  check("pairs: a closed card does not tell who is on it", cards.every(c => /^\D+\d+$/.test(c["aria-label"])));
+}
+
+// Find the Penguin: three rounds at every level; all three win, fewer do not.
+for (const level of ["easy", "normal", "hard"]) for (const right of [0, 1, 2, 3]) {
+  const g = stageGame();
+  g.run(`{ const make = generateProblem; globalThis.generateProblem = topic => globalThis.asked = make(topic); }
+    startFindPenguin("${level}")`);
+  const before = g.run("({ coins: state.coins, stars: state.stars, fish: state.fish })");
+  const done = () => String(g.stage.innerHTML).includes("mini-result");
+  let rounds = 0;
+  while (!done() && rounds < 10) {
+    const bergs = g.added.filter(el => el.className === "iceberg-btn").slice(-5);
+    const answer = String(g.run("asked.answer"));
+    const good = bergs.find(b => String(b.innerHTML).includes(`>${answer}<`));
+    if (rounds < right) good.on.click();
+    else for (const b of bergs) if (b !== good && !b.disabled) b.on.click();
+    rounds++;
+    const asked = g.run("asked");
+    while (!done() && g.run("asked") === asked && g.tick());
   }
-  check(`pairs: always 8 pairs (${boards} boards)`, short === 0, short);
-  check("pairs: no two pairs share an answer or a problem", twins === 0, twins);
-  check("pairs: each problem has one answer, the one on its card", wrong.length === 0, wrong.slice(0, 5).join("; "));
-  check("pairs: every problem is short enough for a card", long.length === 0, long.slice(0, 3).join("; "));
-  check("pairs: the topics are mixed", kinds.size > 8, kinds.size);
-
-  // The youngest get sums and differences to 20 and a little over, nothing else.
-  g.run("state.unlockedWorld = 0; state.level = 1");
-  const first = Array.from({ length: 20 }, () => g.run("makePairs()")).flat();
-  check("pairs: the first year sees only + and -", first.every(p => /^\d+ [+-] \d+$/.test(p.text)), first.find(p => !/^\d+ [+-] \d+$/.test(p.text))?.text);
-
-  // Generators that repeat themselves still fill the board.
-  g.run("globalThis.generateProblem = () => ({ text: '2 + 2 = ?', answer: 4 })");
-  const poor = g.run("makePairs()");
-  check("pairs: a full board from one problem", poor.length === 8 && new Set(poor.map(p => p.answer)).size === 8);
-  Math.random = fixed;
+  const got = [g.run("state.coins") - before.coins, g.run("state.stars") - before.stars, g.run("state.fish") - before.fish].join();
+  check(`penguin, ${level}: ${right} of 3 right`, rounds === 3 && got === [[0, 2, 4, 5][right], right === 3 ? 2 : 0, right * 2].join(), `${rounds} rounds; coins, stars, fish: ${got}`);
 }
 
 // Match Pairs has no clock: left alone, it never ends.
