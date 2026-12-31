@@ -237,6 +237,7 @@ function startCatchFish() {
   let caught   = 0;
   let resolved = 0;   // caught + escaped off-screen
   let finished = false;
+  let paid = 0;       // most fish caught in this game: a restart pays none of them twice
   const fishEls = [];
 
   function finish() {
@@ -262,8 +263,11 @@ function startCatchFish() {
       fish.innerHTML = FISH_SVG;
       fish.style.left = `${-90 - i * 80}px`;
       fish.style.top  = `${topMin + Math.random() * safeH}px`;
-      fish.style.setProperty("--swim-dist", `${stageW + 140}px`);
-      fish.style.setProperty("--swim-dur",  `${speed + i * 200}ms`);
+      // A fish that starts further left swims that much further and longer, at
+      // the same pace, so every one crosses the whole stage.
+      const dist = stageW + 140 + i * 80;
+      fish.style.setProperty("--swim-dist", `${dist}px`);
+      fish.style.setProperty("--swim-dur",  `${Math.round((speed + i * 200) * dist / (stageW + 140))}ms`);
       fish.style.animationDelay = `${i * 0.3}s`;
       fish.setAttribute("aria-label", currentLang === "ru" ? "Поймай эту рыбку" : "Catch this fish");
       // A fish that reaches the far edge without being caught "escapes"
@@ -279,10 +283,15 @@ function startCatchFish() {
         caught++; resolved++;
         fish.style.opacity = "0";
         fish.style.pointerEvents = "none";
-        state.fish += 2;
         playSound("fish");
-        toast(currentLang === "ru" ? `+2 рыбки! (${caught}/5)` : `+2 fish! (${caught}/5)`);
-        renderHeader();
+        if (caught > paid) {
+          paid = caught;
+          state.fish += 2;
+          toast(currentLang === "ru" ? `+2 рыбки! (${caught}/5)` : `+2 fish! (${caught}/5)`);
+          renderHeader();
+        } else {
+          toast(`🐟 ${caught}/5`);
+        }
         if (caught >= 5 || resolved >= TOTAL) finish();
       });
       stage.appendChild(fish);
@@ -504,12 +513,16 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
       miniGameTimer = setTimeout(() => { if (gen === miniGen) nextRound(); }, berg ? 1200 : 400);
     };
 
+    // Five in one row need about 500px; a narrower stage gets rows of 3 and 2.
+    const narrow = (stage.clientWidth || 360) < 500;
+    let answerBerg = null;    // shown when the time runs out
     values.forEach((val, i) => {
       const berg = document.createElement("button");
       berg.className = "iceberg-btn";
       berg.setAttribute("aria-label", currentLang === "ru" ? `Айсберг с числом ${val}` : `Iceberg showing ${val}`);
-      berg.style.left   = `${8+(i*18)}%`;
-      berg.style.bottom = `${25+Math.random()*15}%`;
+      berg.style.left   = narrow ? `calc(${[18,50,82,34,66][i]}% - 45px)` : `${8+(i*18)}%`;
+      // The rows are 60px apart: room for the penguin over a lower iceberg.
+      berg.style.bottom = narrow ? `calc(${6+Math.random()*3}% + ${i < 3 ? 140 : 0}px)` : `${25+Math.random()*15}%`;
       berg.innerHTML = `<svg viewBox="0 0 90 80" aria-hidden="true">
         <ellipse cx="45" cy="68" rx="40" ry="14" fill="${colors[i]}"/>
         <path d="M12 65 Q25 20 45 15 Q65 20 78 65z" fill="white"/>
@@ -528,6 +541,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
         }
       });
       stage.appendChild(berg);
+      if (i === secretIdx) answerBerg = berg;
     });
 
     if (miniGameTimer) clearTimeout(miniGameTimer);
@@ -540,12 +554,12 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
         secondsLeft--;
         timerEl.textContent = `⏱ ${secondsLeft}`;
         timerEl.classList.toggle("urgent", secondsLeft <= 5);
-        if (secondsLeft <= 0) endRound(false, null);
+        if (secondsLeft <= 0) endRound(false, answerBerg);
       }, 1000);
       _miniCleanup = clearCountdown;
       // Safety net in case the tab is backgrounded and setInterval stalls —
       // same guard pattern as the always-on 30s fallback below.
-      miniGameTimer = setTimeout(() => endRound(false, null), (PENGUIN_TIMER_SECONDS + 3) * 1000);
+      miniGameTimer = setTimeout(() => endRound(false, answerBerg), (PENGUIN_TIMER_SECONDS + 3) * 1000);
     } else {
       timerEl.textContent = "⏱";     // no countdown shown, so none runs
     }
@@ -836,8 +850,13 @@ function startIceSlide() {
   // to still be enough to get out from under a rock.
   const moveLeft  = () => { if (!active) return; pos = Math.max(10, pos-22); sealEl.style.left = pos+"%"; };
   const moveRight = () => { if (!active) return; pos = Math.min(90, pos+22); sealEl.style.left = pos+"%"; };
-  btnWrap.querySelector("#slideLeft").addEventListener("click",  moveLeft);
-  btnWrap.querySelector("#slideRight").addEventListener("click", moveRight);
+  // The seal moves as the finger lands. A click with no pointer behind it
+  // (Enter or Space on the button) has detail 0 and still moves it.
+  [["#slideLeft", moveLeft], ["#slideRight", moveRight]].forEach(([id, move]) => {
+    const btn = btnWrap.querySelector(id);
+    btn.addEventListener("pointerdown", e => { if (!e.button) move(); });
+    btn.addEventListener("click", e => { if (!e?.detail) move(); });
+  });
   // keyboard
   const keyHandler = e => {
     if (e.key==="ArrowLeft")  moveLeft();
@@ -929,7 +948,7 @@ function startIceSlide() {
 // initialSpeed carries the child's speed choice across the restart that a
 // speed change triggers — without it, picking "Fast" would immediately snap
 // the selector back to the default.
-function startSnowballCatch(initialSpeed) {
+function startSnowballCatch(initialSpeed, alreadyPaid) {
   $("miniTitle").textContent = t("minigame_snow_title");
   $("miniText").textContent  = t("minigame_snow_text");
   const stage = $("miniStage");
@@ -944,6 +963,7 @@ function startSnowballCatch(initialSpeed) {
   let active = true;
   const TOTAL = 14;
   let spawned = 0;
+  let paid = alreadyPaid || 0;   // fish already given in this game, across restarts
   // Fall time for the first snowball. Was a fixed 1200ms accelerating to
   // 600ms, which is genuinely hard for a 6-year-old — same problem Catch Fish
   // already solved with a speed selector, so this reuses that exact control
@@ -1000,16 +1020,22 @@ function startSnowballCatch(initialSpeed) {
     // faster base that made the back half of a round much harder than the
     // front, which reads as the game "breaking" rather than getting harder.
     const dur = Math.max(700, ballSpeed - Math.min(caught*35, 420));
-    const landTop = stage.offsetHeight-30;
+    // The catch is judged with the ball's middle on the bucket's rim (the bucket
+    // is 38px tall, 16px off the floor); a missed ball falls on to the floor.
+    const floorTop = stage.clientHeight-26;
+    const landTop  = stage.clientHeight - 16 - 38 - 13;
+    const pace = (floorTop + 20) / dur;   // px per ms, as before
     const anim = ball.animate(
       [{ top:"-20px" }, { top: landTop+"px" }],
-      { duration: dur, easing:"linear", fill: "forwards" }
+      { duration: (landTop + 20) / pace || dur, easing:"linear", fill: "forwards" }
     );
     anim.onfinish = () => {
       if (!active || gen !== miniGen) return;
-      if (Math.abs(ballX - bucketX) < 14) {
+      // Caught when the drawn ball is at least touching the drawn bucket.
+      const b = ball.getBoundingClientRect(), c = bucket.getBoundingClientRect();
+      if (Math.abs((b.left + b.width/2) - (c.left + c.width/2)) <= (b.width + c.width) / 2) {
         caught++;
-        state.fish++;
+        if (caught > paid) { paid = caught; state.fish++; }
         playSound("coin");
         scoreEl.textContent = `${t("miniCaught")}: ${caught}/${goal}`;
         renderHeader();
@@ -1029,6 +1055,8 @@ function startSnowballCatch(initialSpeed) {
       } else {
         missed++;
         ball.classList.add("ball-missed");
+        ball.animate([{ top: landTop+"px" }, { top: floorTop+"px" }],
+          { duration: (floorTop - landTop) / pace || 0, easing: "linear", fill: "forwards" });
         setTimeout(() => ball.remove(), 200);
       }
       const remaining = TOTAL - caught - missed;   // not landed yet, in the air or to come
@@ -1059,7 +1087,7 @@ function startSnowballCatch(initialSpeed) {
       speedBar.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       stopMiniGame();
-      startSnowballCatch(Number(btn.dataset.speed));
+      startSnowballCatch(Number(btn.dataset.speed), paid);
     });
   });
 
