@@ -3,9 +3,9 @@
 <linearGradient id="v3m-bank"><stop stop-color="#ffffff"/><stop offset=".6" stop-color="#eef7ff"/><stop offset="1" stop-color="#bcdcf3"/></linearGradient>
 <linearGradient id="v3m-pine" x2="0" y2="1"><stop stop-color="#4fb594"/><stop offset="1" stop-color="#1c6b66"/></linearGradient>
 </defs>
-<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M-4-2H44C54 18 40 40 46 62C52 84 58 98 48 122C40 142 52 160 50 182C48 204 38 220 44 242H-4Z" fill="url(#v3m-bank)" stroke="none"/>
-<path d="M44-2C54 18 40 40 46 62C52 84 58 98 48 122C40 142 52 160 50 182C48 204 38 220 44 242" fill="none" stroke="#7fb2da" stroke-width="3"/>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-4-1H43V3H-4ZM-4 237H43V241H-4Z" fill="url(#v3m-bank)" stroke="none"/>
+<path d="M-4 0H44C54 18 40 40 46 62C52 84 58 98 48 122C40 142 52 160 50 182C48 204 38 220 44 240H-4Z" fill="url(#v3m-bank)" stroke="none"/>
+<path d="M44 0C54 18 40 40 46 62C52 84 58 98 48 122C40 142 52 160 50 182C48 204 38 220 44 240" fill="none" stroke="#7fb2da" stroke-width="3"/>
 <g transform="translate(18 92) scale(.8)"><ellipse cx="3" cy="2" rx="17" ry="4" fill="#5d8fc0" opacity=".3" stroke="none"/><path d="M-3 0V-8H3V0Z" fill="#8a5530" stroke-width="2.400"/><path d="M0-52L-13-32H-8L-18-18H-11L-19-5H19L11-18H18L8-32H13Z" fill="url(#v3m-pine)"/><path d="M0-52L-9-38Q-4-34 0-38Q5-34 9-38ZM-15-21Q-8-17-3-21Q3-17 8-21Q12-19 15-21L11-26H-11Z" fill="#fff" stroke="none"/><path d="M0-52L-13-32H-8L-18-18H-11L-19-5H19L11-18H18L8-32H13Z" fill="none"/></g>
 <g transform="translate(24 206) scale(.62)"><ellipse cx="3" cy="2" rx="17" ry="4" fill="#5d8fc0" opacity=".3" stroke="none"/><path d="M-3 0V-8H3V0Z" fill="#8a5530" stroke-width="2.400"/><path d="M0-52L-13-32H-8L-18-18H-11L-19-5H19L11-18H18L8-32H13Z" fill="url(#v3m-pine)"/><path d="M0-52L-9-38Q-4-34 0-38Q5-34 9-38ZM-15-21Q-8-17-3-21Q3-17 8-21Q12-19 15-21L11-26H-11Z" fill="#fff" stroke="none"/><path d="M0-52L-13-32H-8L-18-18H-11L-19-5H19L11-18H18L8-32H13Z" fill="none"/></g>
 <path d="M8 128Q16 122 25 128M12 30Q20 24 30 30" fill="none" stroke="#b5d6ee" stroke-width="2.500"/>

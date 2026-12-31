@@ -18,6 +18,7 @@ require("./friends.test");
 require("./daily-path.test");
 require("./surprise.test");
 require("./minigames.test");
+require("./minigames-art.test");
 require("./saves.test");
 const later = require("./sw.test");   // this one and audio are asynchronous
 const sound = require("./audio.test");
