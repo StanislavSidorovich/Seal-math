@@ -1140,6 +1140,7 @@ function renderQuest() {
   const next = nextIslandOffer();
   if (next !== null) $("dialogBox").textContent = `${t("newIsland")}: ${t(`world${next}`)}!`;
   updateSealQuickBubble(done, mission, rec);
+  syncVoice();
 }
 
 // Where the island map is not beside the card (upright phone or tablet) the

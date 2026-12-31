@@ -38,6 +38,8 @@ const FILES = [
   "js/saves.js",
   "js/sound-engine.js",
   "js/audio.js",
+  "js/voice-phrases.js",
+  "js/voice.js",
   "js/friends.js",
   "js/seal.js",
   "js/scenes.js",
@@ -80,6 +82,11 @@ const FILES = [
 const exists = async (p) => access(p).then(() => true, () => false);
 
 async function main() {
+  // The recorded phrases come and go with scripts/voice.mjs, which lists them in sw.js.
+  const sw = await readFile(join(root, "sw.js"), "utf8");
+  const voice = sw.match(/VOICE_TO_CACHE\s*=\s*\[([\s\S]*?)\]/)[1];
+  FILES.push(...[...voice.matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1]));
+
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
 
@@ -97,8 +104,7 @@ async function main() {
   // sw.js pre-caches with cache.addAll(), which is all-or-nothing: one missing
   // path rejects the whole install and the app silently loses offline support.
   // Catch that here, at build time, rather than on a player's phone.
-  const sw = await readFile(join(root, "sw.js"), "utf8");
-  const cached = [...sw.matchAll(/(?:ASSETS|MUSIC)_TO_CACHE\s*=\s*\[([\s\S]*?)\]/g)]
+  const cached = [...sw.matchAll(/(?:ASSETS|MUSIC|VOICE)_TO_CACHE\s*=\s*\[([\s\S]*?)\]/g)]
     .flatMap((block) => [...block[1].matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1]))
     .filter(Boolean);
   const notShipped = cached.filter((f) => !FILES.includes(f));

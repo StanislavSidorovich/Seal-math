@@ -52,9 +52,11 @@ const soundsIn = list => list.filter(f => f.startsWith("audio/")).sort();
 check("there are sound files", sounds.length > 0);
 const music = fs.readdirSync(path.join(ROOT, "audio", "music")).map(f => `audio/music/${f}`);
 const musicCache = listIn("sw.js", "MUSIC_TO_CACHE");
+const voice = listIn("sw.js", "VOICE_TO_CACHE");   // tests/voice.test.js compares it with the folder
 const audio = [...sounds, ...music].sort();
 check("there are music files", music.length > 0 && music.every(f => f.endsWith(".mp3")), music.join());
 check("sw.js caches every sound and tune and nothing else from audio/", same(soundsIn([...cache, ...musicCache]), audio), soundsIn([...cache, ...musicCache]).join());
+check("the voice is not in the all-or-nothing list", !cache.some(f => f.startsWith("audio/voice/")) && voice.every(f => f.startsWith("audio/voice/")));
 check("music is not in the all-or-nothing list", !cache.some(f => f.startsWith("audio/music/")));
 check("build-www.mjs copies every sound and tune and nothing else from audio/", same(soundsIn(build), audio), soundsIn(build).join());
 

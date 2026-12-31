@@ -212,8 +212,8 @@
               <button class="to-map-btn" id="toMapBtn" type="button">🗺️ <span data-i18n="mapButton">Map</span></button>
               <div>
                 <h2 id="questTitle">Choose an island</h2>
-                <!-- a "listen" button to come goes before the p, with class listen-btn -->
-                <div class="quest-phrase"><p id="questText">Let's find the friends' tracks.</p></div>
+                <!-- shown only when the phrase has a recording, see js/voice.js -->
+                <div class="quest-phrase"><button class="listen-btn" id="listenBtn" type="button" hidden aria-label="Listen to the mission" data-i18n-aria="listenAria">🔊</button><p id="questText">Let's find the friends' tracks.</p></div>
               </div>
             </div>
             <div class="dialog" id="dialogBox"></div>
@@ -525,7 +525,7 @@
   <div id="aboutModal" class="profile-modal-overlay" hidden role="dialog" aria-labelledby="aboutModalTitle">
     <div class="profile-modal-box" style="max-width:420px;text-align:left;max-height:calc(100vh - 16px);overflow-y:auto;">
       <h2 id="aboutModalTitle" class="profile-modal-title" style="text-align:center">🦭 Arctic Math Rescue</h2>
-      <p style="color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 16px"><span data-i18n="titleTagline">Seal Adventure</span> · v<span id="aboutVersion">2.7.1</span></p>
+      <p style="color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 16px"><span data-i18n="titleTagline">Seal Adventure</span> · v<span id="aboutVersion">2.7.2</span></p>
 
       <div id="aboutTabs" style="display:flex;gap:6px;margin-bottom:14px">
         <button class="about-tab-btn active" data-tab="about" onclick="switchAboutTab('about')" data-i18n="aboutTabAboutLbl">About</button>
@@ -542,6 +542,12 @@
           <input type="checkbox" id="musicToggle" checked style="width:22px;height:22px;margin:0">
           <span>🎵 <span data-i18n="musicLabel">Music</span></span>
         </label>
+        <div id="voiceRow" hidden>
+          <label style="display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;color:var(--deep);cursor:pointer">
+            <input type="checkbox" id="voiceToggle" checked style="width:22px;height:22px;margin:0">
+            <span>🗣️ <span data-i18n="voiceLabel">Voice reads the mission</span></span>
+          </label>
+        </div>
         <p style="color:var(--muted);font-size:.85rem"><span data-i18n="aboutFeedback">For feedback:</span> <b>arcticlearningapp@gmail.com</b></p>
       </div>
 
@@ -987,6 +993,8 @@
   <script src="js/saves.js"></script>
   <script src="js/sound-engine.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/voice-phrases.js"></script>
+  <script src="js/voice.js"></script>
   <script src="js/friends.js"></script>
   <script src="js/seal.js"></script>
   <script src="js/scenes.js"></script>

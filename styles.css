@@ -342,7 +342,13 @@ button { font: inherit; color: inherit; }
 .paws .now { background: var(--sun); box-shadow: 0 0 0 3px #f0a818; filter: none; opacity: 1; }
 /* The button brings its own room: without it the phrase stands as plain text. */
 .quest-phrase { display: flex; align-items: center; gap: 8px; }
-.listen-btn { flex: none; width: 48px; height: 48px; border-radius: 50%; }
+.listen-btn {
+  flex: none; width: 48px; height: 48px; padding: 0; display: grid; place-items: center;
+  border: 3px solid #d8f5ff; border-radius: 50%; background: #fff; font-size: 1.35rem; line-height: 1;
+  cursor: pointer; box-shadow: 0 4px 10px rgba(24,84,125,.14);
+}
+.listen-btn[hidden] { display: none; }
+.listen-btn.on { background: var(--sun); border-color: #f0a818; }
 .seal-card { position: relative; }
 /* Only where the map is not beside the card (styles-mobile.css). */
 .to-map-btn, .map-back-btn {

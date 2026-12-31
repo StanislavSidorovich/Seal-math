@@ -43,6 +43,8 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 | `saves.js` | Players in storage, `SAVE_VERSION`, `MIGRATIONS`, `state`, autosave, export / import |
 | `sound-engine.js` | `window.SealAudio`: effects (WAV from `audio/sfx/`, the rest synthesised) and the looped music: crossfade, duck under effects |
 | `audio.js` | `playSound()`: one sound per event, the player's mute and volume, the button click; `syncMusic()`: which tune a screen plays, the Music switch |
+| `voice-phrases.js` | `VOICE_PHRASES`, what the voice says (also read by `scripts/voice.mjs`); `VOICE_READY`, which files exist |
+| `voice.js` | The mission read aloud on the main screen, the 🔊 button |
 | `friends.js` | `ANIMAL_SVGS` |
 | `seal.js` | Seal poses and reactions, the live seal (blink, turning head), costume rig, equipment zones |
 | `scenes.js` | `ISLAND_SCENES`, the eight mission scenes |
@@ -68,6 +70,16 @@ Music (`audio/music/`) is the exception: `sw.js` lists it in `MUSIC_TO_CACHE`,
 not `ASSETS_TO_CACHE`, so a slow download never fails the install. Each MP3 is
 the loop with half a second of itself repeated at both ends (that is why it
 repeats without a gap); its loop length is written in `TUNES` in `js/audio.js`.
+
+The voice (`audio/voice/<lang>/<id>.mp3`) is made by `scripts/voice.mjs` with
+Google Cloud Text-to-Speech, **WaveNet voices only**: the rules of Gemini TTS and
+Chirp 3 HD forbid children's apps, and the script refuses them. The script writes
+the list of files into `VOICE_READY` (`js/voice-phrases.js`) and
+`VOICE_TO_CACHE` (`sw.js`); never by hand. A phrase without a file has no button.
+The key stays in `games/_work/google-tts-key.txt`, outside git. Change a text on
+the main screen and you must change it in `js/voice-phrases.js` and run the script
+again; `tests/voice.test.js` compares them. New recordings need a new
+`CACHE_VERSION`. The two-language mode reads English, then Russian.
 
 ## Running it
 

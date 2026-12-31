@@ -16,7 +16,7 @@
 // changes any of these files. Online players get the new files either way, but
 // without a bump the offline copy stays at the version it was installed with.
 // The activate handler deletes every cache of another version.
-const CACHE_VERSION = "v29";
+const CACHE_VERSION = "v30";
 const CACHE_NAME = `sausage-seal-${CACHE_VERSION}`;
 
 // NOTE: cache.addAll() below is all-or-nothing — ONE missing file rejects the
@@ -38,6 +38,8 @@ const ASSETS_TO_CACHE = [
   "./js/saves.js",
   "./js/sound-engine.js",
   "./js/audio.js",
+  "./js/voice-phrases.js",
+  "./js/voice.js",
   "./audio/sfx/coin.wav",
   "./audio/sfx/correct-1.wav",
   "./audio/sfx/correct-2.wav",
@@ -82,10 +84,41 @@ const MUSIC_TO_CACHE = [
   "./audio/music/peaceful.mp3",
   "./audio/music/underwater.mp3"
 ];
+// The voice, on the same terms. scripts/voice.mjs writes this list.
+// voice:start
+const VOICE_TO_CACHE = [
+  "./audio/voice/en/task-0.mp3",
+  "./audio/voice/en/task-1.mp3",
+  "./audio/voice/en/task-2.mp3",
+  "./audio/voice/en/task-3.mp3",
+  "./audio/voice/en/task-4.mp3",
+  "./audio/voice/en/island-done.mp3",
+  "./audio/voice/en/next-1.mp3",
+  "./audio/voice/en/next-2.mp3",
+  "./audio/voice/en/next-3.mp3",
+  "./audio/voice/en/next-4.mp3",
+  "./audio/voice/en/next-5.mp3",
+  "./audio/voice/en/next-6.mp3",
+  "./audio/voice/en/next-7.mp3",
+  "./audio/voice/ru/task-0.mp3",
+  "./audio/voice/ru/task-1.mp3",
+  "./audio/voice/ru/task-2.mp3",
+  "./audio/voice/ru/task-3.mp3",
+  "./audio/voice/ru/task-4.mp3",
+  "./audio/voice/ru/island-done.mp3",
+  "./audio/voice/ru/next-1.mp3",
+  "./audio/voice/ru/next-2.mp3",
+  "./audio/voice/ru/next-3.mp3",
+  "./audio/voice/ru/next-4.mp3",
+  "./audio/voice/ru/next-5.mp3",
+  "./audio/voice/ru/next-6.mp3",
+  "./audio/voice/ru/next-7.mp3"
+];
+// voice:end
 const MUSIC_WAIT_MS = 15000;
 
 function cacheMusic(cache) {
-  const all = Promise.all(MUSIC_TO_CACHE.map((url) =>
+  const all = Promise.all([...VOICE_TO_CACHE, ...MUSIC_TO_CACHE].map((url) =>
     cache.add(new Request(url, { cache: "reload" })).catch(() => {})));
   return Promise.race([all, new Promise((done) => setTimeout(done, MUSIC_WAIT_MS))]);
 }
