@@ -262,7 +262,10 @@ const PENGUIN_DIFFICULTY_TOPICS = {
   normal: ["add20","sub20","multiply"],
   hard:   ["multiply","divide","missing"]
 };
-const PENGUIN_ROUNDS = 5;
+const PENGUIN_ROUNDS = 3;
+// Three rounds pay what five used to: up to 5 coins, and the 2 stars for all of
+// them. 0, 1, 2, 3 right answers → 0, 2, 4, 5 (finishMiniGame counts to 5).
+const penguinScore = correct => Math.ceil(correct * 5 / PENGUIN_ROUNDS);
 // Optional per-round countdown — off by default (see roadmap note: rushing
 // hurts a skill still being formed). Long enough that reading + solving a
 // hard-difficulty problem isn't itself the challenge.
@@ -341,7 +344,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
   function nextRound() {
     if (gen !== miniGen) return;
     if (roundIdx >= PENGUIN_ROUNDS) {
-      finishMiniGame(correctTotal, "penguin");
+      finishMiniGame(penguinScore(correctTotal), "penguin");
       return;
     }
     scoreEl.textContent = t("findPenguin_progress").replace("{n}", roundIdx+1).replace("{total}", PENGUIN_ROUNDS);
@@ -376,7 +379,8 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
       if (miniGameTimer) clearTimeout(miniGameTimer);
       if (berg) {
         berg.querySelector(".iceberg-number")?.remove();
-        berg.innerHTML += `<div class="penguin-found">${animalSvg(1)}</div>`;
+        berg.classList.add("found");
+        berg.insertAdjacentHTML("beforeend", `<div class="penguin-found"><i></i><i></i><i></i><i></i><i></i><i></i><div class="penguin-leap">${animalSvg(1)}</div></div>`);
       }
       if (correct) {
         correctTotal++;
@@ -389,7 +393,7 @@ function startFindPenguin(initialDifficulty, initialTimerOn) {
       miniSealReact(seal, correct ? "happy" : "oops");
       renderHeader();
       roundIdx++;
-      miniGameTimer = setTimeout(() => { if (gen === miniGen) nextRound(); }, berg ? 1200 : 400);
+      miniGameTimer = setTimeout(() => { if (gen === miniGen) nextRound(); }, berg ? 2300 : 400); // the leap takes 1.7 s
     };
 
     // Five in one row need about 500px; a narrower stage gets rows of 3 and 2.
@@ -1008,43 +1012,12 @@ function startSnowballCatch(initialSpeed, alreadyPaid) {
   miniGameTimer = setTimeout(() => { if (active) endSnow(); }, 24000);
 }
 
-// ─── S6: Mini-game 6 — Match Pairs: a problem and its answer ─────────────────
-const PAIRS_COUNT = 8;
-
-// A problem short enough for a card, or null: "7 × 8", "13 + ☐ = 20". Word
-// problems, patterns and fraction comparing do not fit and are passed over.
-function pairText(problem) {
-  const text = problem.text.replace(/\s*=\s*\?$/, "").trim();
-  return problem.optionLabels || text.length > 13 ? null : text;
-}
-
-// Eight problems from the child's own generators, on the topics of the newest
-// islands open to them (the school year picked at the start opens the first
-// ones). No two share an answer, so every problem has exactly one pair.
-function makePairs() {
-  const open = worlds.slice(Math.max(0, state.unlockedWorld - 2), state.unlockedWorld + 1)
-    .flatMap(w => w.topics).filter(tp => tp !== "adaptive");
-  const topics = open.length ? [...new Set(open)] : ["add20"];
-  const byAnswer = new Map();
-  for (let i = 0; i < 400 && byAnswer.size < PAIRS_COUNT; i++) {
-    const problem = generateProblem(chooseTopic(topics)), text = pairText(problem);
-    if (text && !byAnswer.has(problem.answer)) byAnswer.set(problem.answer, text);
-  }
-  // The dice may run dry on a narrow topic; the board is full all the same.
-  for (let n = 2; byAnswer.size < PAIRS_COUNT; n++) if (!byAnswer.has(n)) byAnswer.set(n, `${n - 1} + 1`);
-  return [...byAnswer].map(([answer, text]) => ({ text, answer }));
-}
-
-// What is on a card. A long problem takes two lines, broken before "=" or its
-// last sign, never inside a number.
-function pairFace(kind, value) {
-  const text = String(value);
-  if (kind === "answer") return `<span class="pairs-face"><b class="${text.length > 2 ? "small" : ""}">${text}</b></span>`;
-  const cut = text.length > 8 ? (text.includes(" = ") ? text.lastIndexOf(" = ") : text.search(/ [+\-×÷] [^+\-×÷]*$/)) : -1;
-  const lines = cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text];
-  const longest = Math.max(...lines.map(l => l.length));
-  return `<span class="pairs-face ${longest > 7 ? "tiny" : longest > 5 ? "small" : ""}">${lines.map(l => `<span>${l}</span>`).join("")}</span>`;
-}
+// ─── S6: Mini-game 6 — Match Pairs: two of the same animal ───────────────────
+// Eight friends no two of which look alike on a small card: the puffin is left
+// out because of the penguin, the whale because of the narwhal. Each has a card
+// colour of its own in css/minigames.css (data-animal).
+const PAIR_ANIMALS = [0, 1, 3, 4, 6, 7, 8, 9];
+const PAIRS_COUNT = PAIR_ANIMALS.length;
 
 function startMatchPairs() {
   $("miniTitle").textContent = t("matchPairs_title");
@@ -1058,8 +1031,7 @@ function startMatchPairs() {
   // stage.innerHTML doesn't remove it.
   document.querySelectorAll(".pairs-info").forEach(el => el.remove());
 
-  const deck = shuffle(makePairs().flatMap((p, pair) => [
-    { pair, kind: "problem", value: p.text }, { pair, kind: "answer", value: p.answer }]));
+  const deck = shuffle([...PAIR_ANIMALS, ...PAIR_ANIMALS]);
 
   let flipped   = [];   // indices of currently face-up (unmatched) cards
   let matched   = 0;
@@ -1078,27 +1050,27 @@ function startMatchPairs() {
   renderInfo();
   stage.before(infoEl);    // insert before the stage grid
 
-  deck.forEach(({ pair, kind, value }, idx) => {
+  deck.forEach((animal, idx) => {
     const card = document.createElement("button");
-    card.className = `pairs-card is-${kind}`;
-    card.dataset.pair = pair;
-    card.dataset.kind = kind;
-    const name = `${t("cardLabel")} ${idx+1}, ${t(kind === "problem" ? "cardProblem" : "cardAnswer")}`;
+    card.className = "pairs-card";
+    card.dataset.animal = animal;
+    const name = `${t("cardLabel")} ${idx+1}`;
+    const species = currentLang === "ru" ? animalSpeciesRu[animal] : animals[animal].species;
     card.setAttribute("aria-label", name);
-    card.innerHTML = `${pairFace(kind, value)}<span class="pairs-back">${miniArt(kind === "problem" ? "card-back" : "card-back-fish")}</span>`;
+    card.innerHTML = `<span class="pairs-face">${animalSvg(animal)}</span><span class="pairs-back">${miniArt("card-back")}</span>`;
 
     card.addEventListener("click", () => {
       if (locked || gen !== miniGen || card.classList.contains("matched") || card.classList.contains("flipped")) return;
 
       card.classList.add("flipped");
-      card.setAttribute("aria-label", `${name}: ${value}`);
+      card.setAttribute("aria-label", `${name}: ${species}`);
       flipped.push(idx);
       if (flipped.length < 2) return;
 
       moves++;
       const pairCards = flipped.map(i => cards[i]);
       flipped = [];
-      if (pairCards[0].dataset.pair === pairCards[1].dataset.pair) {
+      if (pairCards[0].dataset.animal === pairCards[1].dataset.animal) {
         pairCards.forEach(c => c.classList.add("matched"));
         matched++;
         playSound("coin");
@@ -1111,7 +1083,7 @@ function startMatchPairs() {
           miniGameTimer = setTimeout(() => finishMiniGame(5, "pairs"), 900);
         }
       } else {
-        // Both stay open long enough to work the problem out and see why not.
+        // Both stay open long enough to see who is where.
         locked = true;
         miniSealReact(infoEl, "oops");
         pairCards.forEach(c => c.classList.add("wrong"));
@@ -1120,7 +1092,7 @@ function startMatchPairs() {
           pairCards.forEach(c => c.classList.remove("wrong", "flipped"));
           pairCards.forEach(c => c.setAttribute("aria-label", c.dataset.name));
           locked = false;
-        }, 1500);
+        }, 1000);
       }
       renderInfo();
     });
