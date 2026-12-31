@@ -485,6 +485,64 @@
   .mini-penguin .iceberg-btn { translate: 0 32px; }
 }
 
+/* Match Pairs on a phone held upright: the board stands in the middle of the
+   free water, and the cards grow taller than wide while there is room for it
+   (four rows, three gaps and the padding come off the stage's height). */
+@media (orientation: portrait) and (max-width: 600px) {
+  body.in-mini .mini-stage.mini-pairs { container-type: size; align-content: center; gap: 8px; padding: 8px; }
+  body.in-mini .mini-pairs .pairs-card {
+    aspect-ratio: auto;
+    height: min((100cqh - 40px) / 4, (100cqw - 24px) / 4 * 1.35);
+    font-size: 11.5cqw;
+  }
+  body.in-mini .mini-pairs .pairs-card:before { font-size: 10cqw; }
+}
+
+/* Daily on a phone held upright: the week, the streak, the prize and the
+   button come first and fit one screen; the story and the shelf follow. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .daily-wrap .streak-summary, .daily-wrap .streak { display: none; }
+  .daily-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 18px; }
+  .daily-card h2 { margin: 0; }
+  .daily-week { order: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 3px 0; }
+  .daily-week span {
+    height: 36px; display: grid; place-items: center; font-weight: 900; color: var(--deep);
+    background: #e3f4fb; border-radius: 45% 45% 38% 38%; border-bottom: 4px solid #8cc9e4;
+  }
+  .daily-week .done { background: #c9ffd9; border-bottom-color: var(--mint); }
+  .daily-week .today { box-shadow: 0 0 0 3px #f0a818; }
+  .daily-week .today:not(.done) { background: var(--sun); }
+  .daily-card .daily-streak-line { order: 2; display: block; text-align: center; font-size: .9rem; font-weight: 800; color: var(--deep); }
+  .daily-bonus { order: 3; margin: 0; padding: 8px 12px; }
+  .daily-bonus .bonus-words, .daily-left {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .daily-bonus .bonus-icons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; font-size: 1.15rem; }
+  .bonus-icons b { font-size: 1.5rem; }
+  .daily-card .primary { order: 4; width: 100%; min-height: 52px; }
+  .daily-card .daily-pips { order: 5; display: flex; justify-content: center; gap: 6px; }
+  .daily-pips span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #e3f1f7; }
+  .daily-pips span:not(.on) { filter: grayscale(1); opacity: .45; }
+  .daily-pips span.on { background: #c9ffd9; }
+  .daily-card #dailyText { order: 6; font-size: .95rem; line-height: 1.3; text-align: center; }
+  #dailyCollected { order: 7; }
+  .daily-card .daily-collected-label { margin: 0 0 4px; font-size: .8rem; text-align: center; }
+  .daily-collected-grid { flex-wrap: nowrap; justify-content: center; gap: 3px; }
+  .daily-badge { flex: 0 1 42px; min-width: 0; height: 42px; display: grid; place-items: center; padding: 0; font-size: 1.25rem; }
+  .daily-badge > span { display: none; }
+}
+
+/* One column: the map is below the card, so there is a way down and back,
+   and Sausage moves left to make room for the button. */
+@media (max-width: 768px), (max-width: 900px) and (orientation: portrait) {
+  .to-map-btn, .map-back-btn { display: flex; }
+  .map-back-btn { top: 8px; right: 8px; }
+  .map-panel .map { padding-top: 62px; }
+  .quest-panel .seal-card { --seal-w: min(170px, 50%); }
+  .quest-panel .seal-card .seal-svg { width: var(--seal-w); margin: 0; }
+  .quest-panel .seal-quick-bubble { top: 48%; left: calc(var(--seal-w) - 4px); max-width: calc(100% - var(--seal-w)); }
+}
+
 /* ── Windows and screens a child acts in ── */
 @media (orientation: landscape) and (max-height: 500px) {
   .briefing-modal, .welcome-back-overlay, .profile-modal-overlay, .lucky-catch-overlay { padding: 6px; }

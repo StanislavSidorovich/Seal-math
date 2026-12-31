@@ -95,6 +95,7 @@ const TOWN = ".town-building, .town-school, .town-fishing, .town-decor, .town-fr
 const townTaps = ".town-school, .town-fishing, .town-building, .town-friend";
 
 // `apart` = things none of which may lie on another.
+// `upright` = also needed on a phone held upright.
 // `wide` = also needed on laptops, where the whole screen fits without scrolling.
 // `clear` = a card that may touch nothing of `need` (its own buttons aside).
 // `need` = what the child taps (or must read) on that screen.
@@ -102,10 +103,10 @@ const townTaps = ".town-school, .town-fishing, .town-building, .town-friend";
 // must also fit: no page scroll, no inner scroll, nothing out of its card.
 const SCREENS = {
   map:       { run: `switchView("adventure")`, need: "#startChallengeBtn, #miniGameBtn", wide: ".island" },
-  quest:     { run: `switchView("adventure"); ${LONGEST_QUEST}`, need: "#startChallengeBtn, #miniGameBtn", wide: "#questText, #dialogBox, .progress-stack > div:last-child, #levelNumber" },
+  quest:     { run: `switchView("adventure"); ${LONGEST_QUEST}`, need: "#startChallengeBtn, #miniGameBtn", wide: "#questText, #dialogBox, #missionPaws, #nextRewardText, #levelNumber" },
   album:     { run: `state.animals = animals.map(a => a.id); state.animalFeeds = Object.fromEntries(animals.map(a => [a.id, 125])); switchView("album")`, need: ".topbar", wide: ".feed-btn, #albumGrid p" },
   daily:     { run: `state.specialCosmetics = [...dailySpecialNames]; state.streak = { count: 2, last: new Date(Date.now() - 864e5).toISOString().slice(0, 10), days: [], freezeTokens: 1, longestStreak: 2 }; switchView("daily")`,
-               need: ".topbar", wide: "#dailyBtn, .floe-label, .daily-badge" },
+               need: ".topbar", upright: "#dailyBtn, .daily-week span", wide: "#dailyBtn, .floe-label, .daily-badge" },
   parents:   { run: `Object.keys(state.topics).forEach((k, i) => state.topics[k] = { correct: 9, wrong: 3 + i, time: 0, fast: 0 }); parentGateVerified = true; switchView("parent")`,
                need: ".topbar", wide: "#parent button, #saveBox, .stat-card, .topic-bar-row" },
   mission:   { run: mission, need: "#backToMapBtn, #problemText, .answer, #hintBtn" },
@@ -173,8 +174,9 @@ function serve() {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Runs in the page.
-function inspect([need, clear, apart, wide]) {
+function inspect([need, clear, apart, wide, upright]) {
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  if (upright && vh > vw && vw <= 600) need += ", " + upright;
   const laptop = wide && vw > vh && vw >= 1024 && vh >= 540;
   const bad = [], seen = [];
   const card = clear && document.querySelector(clear), c = card?.getBoundingClientRect();
@@ -274,7 +276,7 @@ async function checkScreen(name) {
       if ($("town").classList.contains("active") && innerWidth > innerHeight && innerHeight < 540) $("townScene").scrollIntoView({ block: "center" });
     });
     await sleep(700);
-    const res = await page.evaluate(inspect, [shot.need, shot.clear, shot.apart, shot.wide]);
+    const res = await page.evaluate(inspect, [shot.need, shot.clear, shot.apart, shot.wide, shot.upright]);
     (report[name] ||= {})[size] = res;
     const file = path.join(OUT, `${name}-${size}${SUFFIX}.png`);
     await page.screenshot({ path: file });

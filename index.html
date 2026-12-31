@@ -188,6 +188,7 @@
             </div>
             <div class="ocean" aria-hidden="true"></div>
             <svg class="island-path-svg" id="islandPathSvg" aria-hidden="true"></svg>
+            <button class="map-back-btn" id="mapBackBtn" type="button">⬆️ <span data-i18n="mapBack">Back</span></button>
             <div class="map" id="worldMap" aria-label="Arctic world map" data-i18n-aria="mapName"></div>
             <div class="travel-seal" id="travelSeal" aria-hidden="true">
               <svg id="travelSealSvg" viewBox="0 0 260 220"><use href="#sausage-body"/><g class="seal-overlays" id="travelSealOverlays"></g></svg>
@@ -208,16 +209,18 @@
               </svg>
               <div class="seal-quick-bubble" id="sealQuickBubble" aria-hidden="true"></div>
               </div><!-- /seal-svg-wrap -->
+              <button class="to-map-btn" id="toMapBtn" type="button">🗺️ <span data-i18n="mapButton">Map</span></button>
               <div>
                 <h2 id="questTitle">Choose an island</h2>
-                <p id="questText">A storm scattered Sausage's friends. Sail out, solve adventure problems, and bring everyone home.</p>
+                <!-- a "listen" button to come goes before the p, with class listen-btn -->
+                <div class="quest-phrase"><p id="questText">Let's find the friends' tracks.</p></div>
               </div>
             </div>
             <div class="dialog" id="dialogBox"></div>
-            <div class="progress-stack">
-              <div><span id="islandProgressText">Island 0%</span><div class="meter small"><i id="islandMeter"></i></div></div>
-              <div><span id="missionProgressText">Mission 0/5</span><div class="meter small"><i id="missionMeter"></i></div></div>
-              <div><span id="nextRewardText">Next reward: rescue friend</span></div>
+            <div class="quest-progress">
+              <div class="paws" id="missionPaws" role="img" aria-label="Mission 1 of 5"></div>
+              <p id="nextRewardText"></p>
+              <p id="questNote" hidden></p>
             </div>
             <div class="level-meter">
               <span><span data-i18n="level">Level</span> <b id="levelNumber">1</b></span>
@@ -362,6 +365,9 @@
         <div class="daily-wrap">
           <div class="daily-card">
             <h2 data-i18n="dailyChallengePanel">Daily Challenge</h2>
+            <!-- Upright phone only: the week and the streak above the button -->
+            <div class="daily-week" id="dailyWeek"></div>
+            <p class="daily-streak-line" id="dailyStreakLine"></p>
             <!-- P9: narrative text set by JS -->
             <p id="dailyText">Complete 5 rescue problems today for a bonus treasure.</p>
             <div class="daily-pips" id="dailyPips" aria-hidden="true"></div>

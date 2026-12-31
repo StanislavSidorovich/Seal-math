@@ -46,8 +46,8 @@ function chooseIsland(id) {
   react("swim");
   renderMap();
   renderQuest();
-  speak("before");
   playSound("tap");
+  if ($("toMapBtn").offsetParent) scrollPage();
   // S5: show island briefing on first visit
   if (!state.missions[`brief_${id}`]) {
     showIslandBriefing(id);
@@ -1118,23 +1118,37 @@ function renderQuest() {
   const done    = completedMissions();
   const mission = nextMission();
   const details = md(mission) || md(4);
-  const islandPct = Math.round((done/5)*100);
-  const wName   = t(`world${selectedWorld}`) || w.name;
-  $("questTitle").textContent    = wName;
+  const finished = done >= 5;
+  $("questTitle").textContent = t(`world${selectedWorld}`) || w.name;
   const rec = recommendedLevels[selectedWorld];
-  const wSub = currentLang === "ru" ? (w.subtitleRu || w.subtitle) : w.subtitle;
-  $("questText").textContent     = `${wSub}. ${details.story} ${t("recommendedLevel")} ${rec}.`;
-  $("dialogBox").textContent     = state.level < rec ? t("underleveledHint").replace("{character}", charName(w.character)).replace("{rec}", rec) : dialogFor(w, mission);
-  $("islandProgressText").textContent  = `${t("islandProgress")} ${islandPct}%`;
-  $("islandMeter").style.width   = `${islandPct}%`;
-  $("missionProgressText").textContent = done >= 5 ? t("islandComplete") : `${t("missionOf")} ${mission+1} / 5`;
-  $("missionMeter").style.width  = `${done >= 5 ? 100 : 0}%`;
-  $("nextRewardText").textContent = `${t("objective")}: ${details.objective}. ${t("rewardLabel")}: ${details.reward}.`;
-  if (w.bonusAnimal !== undefined && !state.animals.includes(w.bonusAnimal)) $("nextRewardText").textContent += ` ${t("secondFriend")}`;
+  const low = state.level < rec;
+  $("questText").textContent  = finished ? t("questIslandDone") : details.story;
+  $("dialogBox").textContent  = low ? t("underleveledHint").replace("{character}", charName(w.character)) : dialogFor(w, finished ? 5 : mission);
+  // Five paws for the five missions: done, the one to play now, still ahead.
+  const paws = $("missionPaws");
+  paws.innerHTML = Array.from({ length: 5 }, (_, i) =>
+    `<span class="${i < done ? "done" : i === mission && !finished ? "now" : ""}">🐾</span>`).join("");
+  paws.setAttribute("aria-label", finished ? t("islandComplete") : `${t("missionOf")} ${mission+1} / 5`);
+  const second = w.bonusAnimal !== undefined && !state.animals.includes(w.bonusAnimal);
+  const reward = $("nextRewardText");
+  reward.textContent = `🎁 ${details.icons}${second ? ` · ${t("secondFriend")}` : ""}`;
+  reward.setAttribute("aria-label", `${t("rewardLabel")}: ${details.reward}.${second ? ` ${t("secondFriend")}` : ""}`);
+  // The level is said only to a child who has not grown to it.
+  $("questNote").textContent = low ? `⭐ ${t("recommendedLevel")}: ${rec}` : "";
+  $("questNote").hidden = !low;
   updateStartButton();
   const next = nextIslandOffer();
   if (next !== null) $("dialogBox").textContent = `${t("newIsland")}: ${t(`world${next}`)}!`;
   updateSealQuickBubble(done, mission, rec);
+}
+
+// Where the island map is not beside the card (upright phone or tablet) the
+// card has a button down to the map, and the map one back up.
+function scrollPage(el) {
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const behavior = calm ? "auto" : "smooth";
+  if (el) el.scrollIntoView({ behavior, block: "start" });
+  else window.scrollTo({ top: 0, behavior });
 }
 
 function updateStartButton() {

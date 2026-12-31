@@ -408,31 +408,24 @@ function dialogFor(world, mission) {
   // stranded, then a grateful companion — closing the loop with the
   // "storm scattered everyone" premise from onboarding.
   const who = charName(world.character);
-  const nb = nextBuilding();
-  // The EN line already says "build the …", so the fallback is "town", not
-  // "the town" (it read "build the the town" once every building was up).
-  // RU quotes a building's name but not the plain word «город».
-  const buildLabel = nb ? buildingName(nb) : (currentLang === "ru" ? "город" : "town");
-  const buildLabelRu = nb ? `здание «${buildLabel}»` : buildLabel;
+  // One short line each, so the set stays small enough to be voiced.
   const linesEn = [
-    `${who}: I hear something out there, Sausage — almost like a tiny cry on the wind. Let's follow the clues.`,
-    `${who}: Over here! I'm stuck and so cold... five good answers and that sled will reach me!`,
-    `${who}: Phew, thank you! Let's help build the ${buildLabel} for whoever the storm scattered next.`,
-    `${who}: I spotted something shiny while I was waiting to be found. Let's dig it out together!`,
-    `${who}: One more push, Sausage. After this, the storm that scattered us all will finally rest.`
+    "I hear a tiny cry. Let's go!",
+    "I'm stuck and cold!",
+    "Thank you! Let's build!",
+    "I see something shiny!",
+    "Just one more push!",
+    "It's safe here now!"
   ];
-  const g = (he, she) => ruGender(world.character, he, she);
   const linesRu = [
-    `${who}: Я что-то слышу, Сосиска, — будто тихий зов на ветру. Пойдём по следам.`,
-    `${who}: Я тут! ${g("Застрял и так замёрз", "Застряла и так замёрзла")}... пять верных ответов — и нарты доберутся до меня!`,
-    `${who}: Уф, спасибо! Поможем построить ${buildLabelRu} для тех, кого буря разбросала вслед за мной.`,
-    `${who}: Я ${g("заметил", "заметила")} что-то блестящее, пока ${g("ждал", "ждала")} спасения. Давай выкопаем это вместе!`,
-    `${who}: Ещё немного, Сосиска. После этого буря, что разбросала всех нас, наконец утихнет.`
+    "Слышу тихий зов. Идём!",
+    ruGender(world.character, "Застрял и замёрз!", "Застряла и замёрзла!"),
+    "Спасибо! Давай строить!",
+    "Вижу что-то блестящее!",
+    "Ещё чуть-чуть!",
+    "Здесь теперь спокойно!"
   ];
-  const lines = currentLang === "ru" ? linesRu : linesEn;
-  return lines[mission] || (currentLang === "ru"
-    ? `${who}: Теперь этот остров в безопасности благодаря тебе. Хочешь исследовать его снова за дополнительное сокровище?`
-    : `${who}: This island is safe now, thanks to you. Want to explore it again for extra treasure?`);
+  return `${who}: ${(currentLang === "ru" ? linesRu : linesEn)[mission]}`;
 }
 
 function rescueQuote(animal) {
