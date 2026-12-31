@@ -79,7 +79,8 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 
 - [x] Release to open testing: shipped as **2.5 (18)**, uploaded 26 Sep 2026.
 - [x] **2.7 (20)** approved and published to open testing, 30 Dec 2026. Production track is still empty.
-- [ ] **2.7.2 (22)** sent for review to open testing, 31 Dec 2026, with the Russian store name «Тюленья математика для детей». Then production.
+- [x] **2.7.2 (22)** published to open testing, 31 Dec 2026, with the Russian store name «Тюленья математика для детей».
+- [ ] **2.7.3 (23)** redrawn mini-games, sent for review to open testing, 31 Dec 2026. Then production, after the owner's phone check and trader status.
 - [x] Web game moved to math.simexio.com, seal.simexio.com forwards saves, 30 Dec 2026.
 - [x] New store screenshots: `scripts/store-shots.mjs`, 2026-09 pack uploaded.
 - [x] Families / target audience / Data Safety: all green, 26 Sep 2026.
