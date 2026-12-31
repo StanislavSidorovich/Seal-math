@@ -14,8 +14,17 @@ const PROFILES = "sausage-profiles-v1", SINGLE = "sausage-arctic-math-save-v1", 
 const clone = v => JSON.parse(JSON.stringify(v));
 
 // A game that has just started on this storage.
+// The fixtures were played on this day; the daily challenge and the streak are
+// reset on any other, so the game's clock stands here.
+const PLAYED_ON = Date.parse("2026-12-30T12:00:00Z");
+class FixtureDate extends Date {
+  constructor(...args) { super(...(args.length ? args : [PLAYED_ON])); }
+  static now() { return PLAYED_ON; }
+}
+
 function boot(storage = {}) {
   const g = createGame();
+  g.sandbox.Date = FixtureDate;
   const elements = {};
   g.documentStub.getElementById = id => elements[id] || (elements[id] = makeElement());
   const ls = g.sandbox.localStorage;
