@@ -127,9 +127,10 @@ for (const p of phrases) {
 // ── The script ──
 module.exports = (async () => {
   const file = path.join(ROOT, "scripts", "voice.mjs");
-  const { checkVoice, request } = await import(pathToFileURL(file).href);
+  const { checkVoice, request, VOICES } = await import(pathToFileURL(file).href);
   const refused = (lang, name) => { try { checkVoice(lang, name); return false; } catch { return true; } };
   ok(checkVoice("ru", "ru-RU-Wavenet-A") && checkVoice("en", "en-GB-Wavenet-B"), "WaveNet voices are taken");
+  ok(checkVoice("ru", VOICES.ru) === "ru-RU-Wavenet-B" && checkVoice("en", VOICES.en) === "en-US-Wavenet-C", "the owner's voices are the default");
   for (const name of ["ru-RU-Chirp3-HD-Kore", "ru-RU-Standard-A", "Kore", "gemini-2.5-flash-tts", "ru-RU-Neural2-A", "ru-RU-Chirp-Wavenet-A", "ru-RU-wavenet-A", ""])
     ok(refused("ru", name), `"${name}" is refused`);
   ok(refused("ru", "en-US-Wavenet-A"), "a voice of another language is refused");
@@ -140,6 +141,8 @@ module.exports = (async () => {
   ok(bad.status === 1 && /Only WaveNet/.test(bad.stderr), "the command refuses another kind of voice", bad.stderr);
   const dry = run("--samples", "--dry-run", "--key=no/such/file");
   ok(dry.status === 0 && /to make: \d+ characters/.test(dry.stdout), "a dry run needs no key", dry.stderr);
+  const sampled = dry.stdout.match(/^\S+ x[\d.]+/gm) || [];
+  ok(/^16 files/.test(dry.stdout) && new Set(sampled).size <= 4 && sampled.every(s => s.startsWith(VOICES.ru) || s.startsWith(VOICES.en)), "samples: four phrases, two languages, two speeds", dry.stdout);
   const inside = run("--samples", "--force", "--key=" + path.join(ROOT, "package.json"));
   ok(inside.status === 1 && /outside/.test(inside.stderr), "a key inside the repo is refused", inside.stderr);
 })();

@@ -1,13 +1,14 @@
 // Makes the recorded phrases (js/voice-phrases.js) with Google Cloud
 // Text-to-Speech and lists them for the game, the offline copy and the build.
 //
-//   node scripts/voice.mjs --samples             a few phrases in several voices, to
-//                                                choose by ear: games/_work/voice-samples/
-//   node scripts/voice.mjs --ru=ru-RU-Wavenet-A --en=en-US-Wavenet-F
-//                                                the game's files; one language is fine too
+//   node scripts/voice.mjs --samples   four phrases in each language at two speeds, to
+//                                      choose by ear: games/_work/voice-samples/
+//   node scripts/voice.mjs             the game's files, in the voices of VOICES
+//   --lang=ru        one language only
+//   --ru=, --en=     another WaveNet voice, for example --ru=ru-RU-Wavenet-A
 //   --dry-run        say what would be made, no network, no key, nothing written
 //   --group=task     which phrases (default); --group=all or a list for more
-//   --rate=0.9       how fast it speaks
+//   --rate=0.85      how fast it speaks (default 1, the voice's own speed)
 //   --no-stress      without the accent marks, if a voice stumbles over them
 //   --force          make again what is already there
 //   --key=path       the file with the key (default games/_work/google-tts-key.txt)
@@ -28,10 +29,9 @@ const UP = path.dirname(ROOT);
 const WORK = path.basename(UP) === "_work" ? UP : path.join(UP, "_work");
 const API = "https://texttospeech.googleapis.com/v1/text:synthesize";
 const LANGS = { ru: "ru-RU", en: "en-" };
-const SAMPLE_VOICES = {
-  ru: ["A", "B", "C", "D", "E"].map(v => `ru-RU-Wavenet-${v}`),
-  en: ["A", "C", "D", "F"].map(v => `en-US-Wavenet-${v}`),
-};
+// Chosen by the owner on 31 Dec 2026: a man in Russian, a woman in English.
+export const VOICES = { ru: "ru-RU-Wavenet-B", en: "en-US-Wavenet-C" };
+const SAMPLE_RATES = [1, 0.85];
 const SAMPLE_IDS = ["task-0", "task-3", "next-1", "friend-1"];
 
 export function checkVoice(lang, name) {
@@ -55,15 +55,17 @@ export function request(voice, text, rate) {
 }
 
 function options(argv) {
-  const known = ["samples", "dry-run", "no-stress", "force", "ru", "en", "group", "rate", "key"];
+  const known = ["samples", "dry-run", "no-stress", "force", "lang", "ru", "en", "group", "rate", "key"];
   const o = {};
   for (const a of argv) {
     const [, name, , value] = a.match(/^--([a-z-]+)(=(.+))?$/) || [];
     if (!known.includes(name)) throw new Error(`Unknown option: ${a.split("=")[0]}`);
     o[name] = value ?? true;
   }
-  for (const name of ["ru", "en", "group", "rate", "key"]) if (o[name] === true) throw new Error(`--${name} needs a value`);
-  o.rate = Number(o.rate ?? 0.9);
+  for (const name of ["lang", "ru", "en", "group", "rate", "key"]) if (o[name] === true) throw new Error(`--${name} needs a value`);
+  if (o.lang && !VOICES[o.lang]) throw new Error("--lang is ru or en");
+  o.rates = o.rate ? [Number(o.rate)] : o.samples ? SAMPLE_RATES : [1];
+  o.rate = o.rates[0];
   if (!(o.rate >= 0.25 && o.rate <= 2)) throw new Error("--rate is a number from 0.25 to 2");
   return o;
 }
@@ -78,16 +80,16 @@ function readKey(file) {
   return key;
 }
 
-async function speak(key, job, rate) {
+async function speak(key, job) {
   const res = await fetch(API, {
     method: "POST", redirect: "error", signal: AbortSignal.timeout(30000),
     headers: { "content-type": "application/json", "x-goog-api-key": key },
-    body: JSON.stringify(request(job.voice, job.say, rate)),
+    body: JSON.stringify(request(job.voice, job.say, job.rate)),
   });
   const answer = await res.json().catch(() => ({}));
   if (!res.ok) {
     const why = String(answer.error?.message || "no explanation").replaceAll(key, "<key>").replace(/AIza[\w-]+/g, "<key>");
-    throw Object.assign(new Error(`Google answered ${res.status}: ${why}`), { status: res.status });
+    throw new Error(`Google answered ${res.status}: ${why}`);
   }
   const mp3 = Buffer.from(answer.audioContent || "", "base64");
   if (mp3.length < 200 || !(mp3.subarray(0, 3).toString("latin1") === "ID3" || mp3[0] === 0xff)) throw new Error(`${job.id}: the answer is not an MP3`);
@@ -122,10 +124,11 @@ const html = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 // One page with every sample beside its voice, to listen to in a row.
 function listenPage(jobs, dir) {
   const row = j => `<p>${html(j.say)}<br><audio controls preload="none" src="${path.basename(j.file)}"></audio></p>`;
-  const voices = [...new Set(jobs.map(j => j.voice))];
+  const title = j => `${j.voice}, ${j.rate === 1 ? "обычный темп" : `темп ${j.rate}`}`;
+  const parts = [...new Set(jobs.map(title))];
   fs.writeFileSync(path.join(dir, "listen.html"), `<!doctype html><meta charset="utf-8"><title>Голоса</title>
 <style>body{font:18px sans-serif;max-width:700px;margin:20px auto;padding:0 12px}</style>
-${voices.map(v => `<h2>${v}</h2>\n${jobs.filter(j => j.voice === v && fs.existsSync(j.file)).map(row).join("\n")}`).join("\n")}\n`);
+${parts.map(v => `<h2>${v}</h2>\n${jobs.filter(j => title(j) === v && fs.existsSync(j.file)).map(row).join("\n")}`).join("\n")}\n`);
 }
 
 async function main() {
@@ -133,23 +136,23 @@ async function main() {
   const { list, ready } = readPhrases();
   const words = s => o["no-stress"] ? s.replaceAll("\u0301", "") : s;
   const samples = path.join(WORK, "voice-samples");
-  const mark = (voice, say) => crypto.createHash("sha256").update([voice, o.rate, say].join("|")).digest("hex").slice(0, 8);
-  for (const lang of ["ru", "en"]) if (o[lang]) checkVoice(lang, o[lang]);
+  const mark = (voice, say, rate) => crypto.createHash("sha256").update([voice, rate, say].join("|")).digest("hex").slice(0, 8);
+  const langs = o.lang ? [o.lang] : ["ru", "en"];
+  const voices = Object.fromEntries(["ru", "en"].map(lang => [lang, checkVoice(lang, o[lang] || VOICES[lang])]));
 
   const jobs = [];
-  const add = (lang, p, voice, file) => {
-    const say = words(p[lang].say);
-    jobs.push({ lang, id: p.id, voice: checkVoice(lang, voice), say, mark: mark(voice, say), file: file(mark(voice, say)) });
+  const add = (lang, p, rate, file) => {
+    const voice = voices[lang], say = words(p[lang].say), m = mark(voice, say, rate);
+    jobs.push({ lang, id: p.id, voice, rate, say, mark: m, file: file(m) });
   };
   if (o.samples) {
-    for (const lang of ["ru", "en"]) for (const voice of o[lang] ? [o[lang]] : SAMPLE_VOICES[lang]) for (const id of SAMPLE_IDS)
-      add(lang, list.find(p => p.id === id), voice, m => path.join(samples, `${voice}-${id}-${m}.mp3`));
+    for (const lang of langs) for (const rate of o.rates) for (const id of SAMPLE_IDS)
+      add(lang, list.find(p => p.id === id), rate, m => path.join(samples, `${voices[lang]}-x${rate}-${id}-${m}.mp3`));
   } else {
-    if (!o.ru && !o.en) throw new Error("Name the voice: --ru=ru-RU-Wavenet-… and / or --en=en-US-Wavenet-… (or --samples to choose one)");
     const groups = String(o.group || "task").split(",");
     for (const g of groups) if (g !== "all" && !list.some(p => p.group === g)) throw new Error(`No such group: ${g}`);
-    for (const lang of ["ru", "en"]) if (o[lang]) for (const p of list)
-      if (groups.includes("all") || groups.includes(p.group)) add(lang, p, o[lang], () => gameFile(lang, p.id));
+    for (const lang of langs) for (const p of list)
+      if (groups.includes("all") || groups.includes(p.group)) add(lang, p, o.rate, () => gameFile(lang, p.id));
   }
 
   const there = j => !o.force && fs.existsSync(j.file) && (o.samples || ready[j.lang][j.id] === j.mark);
@@ -157,22 +160,15 @@ async function main() {
   const chars = todo.reduce((n, j) => n + j.say.length, 0);
   console.log(`${jobs.length} files, ${jobs.length - todo.length} already there, ${todo.length} to make: ${chars} characters.`);
   if (o["dry-run"]) {
-    for (const j of todo) console.log(`${j.voice}  ${j.id.padEnd(14)} ${j.say}`);
+    for (const j of todo) console.log(`${j.voice} x${j.rate}  ${j.id.padEnd(14)} ${j.say}`);
     return;
   }
 
   const key = todo.length ? readKey(o.key) : null;
-  const without = new Set();             // sample voices Google does not have
   let made = 0;
   try {
     for (const j of todo) {
-      if (without.has(j.voice)) continue;
-      try { await speak(key, j, o.rate); } catch (e) {
-        if (!o.samples || !/voice/i.test(e.message) || ![400, 404].includes(e.status)) throw e;
-        without.add(j.voice);
-        console.log(`${j.voice}: skipped. ${e.message}`);
-        continue;
-      }
+      await speak(key, j);
       ready[j.lang][j.id] = j.mark;
       made++;
     }
