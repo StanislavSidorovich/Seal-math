@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60">
+<defs>
+<linearGradient id="v3m-cloud" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d5e8f8"/></linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M26 54C10 54 4 44 8 35C11 27 20 25 26 28C28 14 40 6 53 8C64 9 71 16 73 24C82 18 95 21 98 32C110 31 116 38 114 46C112 52 106 54 98 54Z" fill="url(#v3m-cloud)" stroke="none"/>
+</g>
+</svg>

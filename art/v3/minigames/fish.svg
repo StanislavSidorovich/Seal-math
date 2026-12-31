@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 34">
+<defs>
+<radialGradient id="v3m-fish" cx=".45" cy=".2" r=".95"><stop stop-color="#ffe9a8"/><stop offset=".45" stop-color="var(--fish, #ffb52e)"/><stop offset="1" stop-color="var(--fish-deep, #ef7d1a)"/></radialGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-width="2.400"><path d="M17 17L4 5C1.500 13 1.500 21 4 29Z" fill="var(--fish-deep, #ef7d1a)"/>
+<path d="M30 6C34 1.500 42 1.500 46 5.500Z" fill="var(--fish-deep, #ef7d1a)"/>
+<path d="M13 17C19 2 48 0 61 16.500C49 34 19 32 13 17Z" fill="url(#v3m-fish)"/>
+<path d="M32 27C32 31 36 33 40 32C40 29 39 27 37 26Z" fill="var(--fish-deep, #ef7d1a)" stroke-width="1.800"/>
+<circle cx="51" cy="13.500" r="3.200" fill="#17324f" stroke="none"/><circle cx="52.200" cy="12.300" r="1.100" fill="#fff" stroke="none"/>
+<path d="M53 21.500Q56 22.500 58 20.500" fill="none" stroke-width="1.700"/><path d="M22 10Q28 5.500 35 5.500" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/></g>
+</g>
+</svg>

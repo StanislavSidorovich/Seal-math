@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" preserveAspectRatio="none">
+<defs><linearGradient id="v3m-aur"><stop stop-color="#5ff0c4" stop-opacity="0"/><stop offset=".3" stop-color="#5ff0c4"/><stop offset=".7" stop-color="#b58cf5"/><stop offset="1" stop-color="#b58cf5" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 120C120 30 230 150 380 80C520 16 640 90 800 30V96C660 150 540 92 400 156C250 220 130 110 0 190Z" fill="url(#v3m-aur)" opacity=".55"/>
+<path d="M0 150C120 70 230 180 380 112C520 50 640 118 800 62V80C650 132 530 80 390 142C250 200 120 100 0 172Z" fill="#fff" opacity=".22"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 110">
+<defs>
+<linearGradient id="v3m-ridge" x2="0" y2="1"><stop stop-color="#f3f0ff"/><stop offset="1" stop-color="#a9b8e6"/></linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-10 112V60L60 14L104 58L156 34L236 96L300 70L352 108L420 100L486 62L540 92L620 24L672 66L724 40L812 92V112Z" fill="url(#v3m-ridge)" stroke="none"/>
+<path d="M60 14L70 60L40 112H-10V60ZM156 34L164 74L140 112H250L236 96ZM620 24L632 70L600 112H520L540 92ZM724 40L734 78L712 112H812V92Z" fill="#8497d6" opacity=".35" stroke="none"/>
+</g>
+</svg>

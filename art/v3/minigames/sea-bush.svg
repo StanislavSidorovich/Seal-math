@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+<defs>
+<linearGradient id="v3m-bush" x2="0" y2="1"><stop stop-color="#5fd3c0"/><stop offset="1" stop-color="#14798a"/></linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M26 84C8 66 10 44 4 26C22 34 32 52 36 84Z" fill="url(#v3m-bush)"/>
+<path d="M54 84C70 66 66 46 76 24C58 34 48 54 44 84Z" fill="url(#v3m-bush)"/>
+<path d="M30 84C26 56 40 34 38 6C52 28 52 58 50 84Z" fill="url(#v3m-bush)"/>
+<path d="M40 76C38 56 42 42 42 26" fill="none" stroke="#d3fff4" stroke-width="2" opacity=".6"/>
+</g>
+</svg>

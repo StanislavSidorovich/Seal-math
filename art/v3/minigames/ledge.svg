@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 70">
+<defs>
+<linearGradient id="v3m-ledge" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2f8"/></linearGradient>
+</defs>
+<g stroke="#17324f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M4 20C30 12 150 10 210 14V74H150C140 60 120 66 108 58C96 50 84 62 66 52C48 44 30 52 18 42C8 36 0 28 4 20Z" fill="#7fb4e0" stroke-width="3.500"/><path d="M4 20C30 12 150 10 210 14V34C190 40 176 32 160 38C140 44 120 34 100 38C76 42 60 32 40 34C22 36 4 32 4 20Z" fill="url(#v3m-ledge)" stroke-width="3.500"/>
+</g>
+</svg>
