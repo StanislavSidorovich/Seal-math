@@ -105,7 +105,7 @@ const SCREENS = {
   quest:     { run: `switchView("adventure"); ${LONGEST_QUEST}`, need: "#startChallengeBtn, #miniGameBtn", wide: "#questText, #dialogBox, .progress-stack > div:last-child, #levelNumber" },
   album:     { run: `state.animals = animals.map(a => a.id); state.animalFeeds = Object.fromEntries(animals.map(a => [a.id, 125])); switchView("album")`, need: ".topbar", wide: ".feed-btn, #albumGrid p" },
   daily:     { run: `state.specialCosmetics = [...dailySpecialNames]; state.streak = { count: 2, last: new Date(Date.now() - 864e5).toISOString().slice(0, 10), days: [], freezeTokens: 1, longestStreak: 2 }; switchView("daily")`,
-               need: ".topbar", wide: "#dailyBtn, .floe-label, .daily-badge" },
+               need: ".topbar, #dailyBtn, .daily-week span", wide: "#dailyBtn, .floe-label, .daily-badge" },
   parents:   { run: `Object.keys(state.topics).forEach((k, i) => state.topics[k] = { correct: 9, wrong: 3 + i, time: 0, fast: 0 }); parentGateVerified = true; switchView("parent")`,
                need: ".topbar", wide: "#parent button, #saveBox, .stat-card, .topic-bar-row" },
   mission:   { run: mission, need: "#backToMapBtn, #problemText, .answer, #hintBtn" },

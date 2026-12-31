@@ -173,23 +173,23 @@ const DAILY_SPECIAL_ICONS = {
 
 // ─── Daily challenge narratives ──────────────────────────────────────────────
 const dailyNarratives = [
-  { who:"Pip",     text:"Pip needs help finding breakfast today. Answer 5 questions to fill the fish bowl!" },
-  { who:"Nori",    text:"Nori spotted a storm cloud heading for the docks. Help secure everything in time!" },
-  { who:"Bluebell",text:"Bluebell wants to teach you a new song. Solve 5 puzzles and learn the first verse!" },
-  { who:"Pebble",  text:"Pebble lost their favorite pebble in the snow. Can you help find it in 5 answers?" },
-  { who:"Miska",   text:"Miska set up an extra training session at the Academy. Show off your skills today!" },
-  { who:"Nova",    text:"Nova is delivering supplies to the castle. Answer 5 questions and help carry the load!" },
-  { who:"Tumble",  text:"Tumble is practicing for the Arctic Games. Be their training partner for 5 rounds!" }
+  { who:"Pip",     text:"Pip needs breakfast. Solve 5 problems!" },
+  { who:"Nori",    text:"A storm is coming! Help Nori." },
+  { who:"Bluebell",text:"Bluebell has a new song. Solve 5 to learn it!" },
+  { who:"Pebble",  text:"Pebble lost a pebble. Let's find it!" },
+  { who:"Miska",   text:"Miska is training. Show your skills!" },
+  { who:"Nova",    text:"Nova has a heavy load. Help carry it!" },
+  { who:"Tumble",  text:"Tumble is practising. Train together!" }
 ];
 // RU narratives, same order/index as dailyNarratives.
 const dailyNarrativesRu = [
-  "Пипу сегодня нужна помощь с завтраком. Реши 5 задач и наполни миску рыбками!",
-  "Нори заметила грозовую тучу над пристанью. Помоги всё закрепить вовремя!",
-  "Блюбелл хочет научить тебя новой песне. Реши 5 задач и выучи первый куплет!",
-  "Пебл потерял любимый камушек в снегу. Поможешь найти его за 5 ответов?",
-  "Миска устроил дополнительную тренировку в Академии. Покажи, что ты умеешь!",
-  "Нова везёт припасы в замок. Реши 5 задач и помоги донести груз!",
-  "Тамбл готовится к Арктическим играм. Реши 5 задач и помоги ему с тренировкой!"
+  "Пипу нужен завтрак. Реши 5 задач!",
+  "Идёт буря! Помоги Нори.",
+  "Блюбелл учит песню. Реши 5 задач!",
+  "Пебл потерял камушек. Найдём его!",
+  "Миска на тренировке. Покажи, что умеешь!",
+  "У Новы тяжёлый груз. Помоги донести!",
+  "Тамбл тренируется. Давай вместе!"
 ];
 
 function topicLabel(topic) {

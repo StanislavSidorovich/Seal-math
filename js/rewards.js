@@ -112,21 +112,27 @@ function renderDaily() {
   const narrativeText = currentLang === "ru" ? dailyNarrativesRu[dayIdx] : dailyNarratives[dayIdx].text;
   const remaining = Math.max(0, 5 - state.daily.solved);
 
-  $("dailyText").textContent = state.daily.claimed
-    ? t("dailyClaimed")
-    : narrativeText + (currentLang === "ru" ? ` (осталось\u00a0${remaining})` : ` (${remaining}\u00a0more\u00a0to\u00a0go)`);
+  const ru = currentLang === "ru";
+  $("dailyText").innerHTML = state.daily.claimed
+    ? escapeHtml(t("dailyClaimed"))
+    : `${escapeHtml(narrativeText)} <span class="daily-left">(${ru ? `осталось\u00a0${remaining}` : `${remaining}\u00a0more\u00a0to\u00a0go`})</span>`;
   const streakBonus = Math.min(20, state.streak.count*3);
   const specialName = dailySpecialDisplay(state.dailySpecial);
   const specialIcon = DAILY_SPECIAL_ICONS[state.dailySpecial]||"✨";
   // Before the claim: the whole prize, the same numbers as on today's floe.
   // After it the streak has already grown, so the bonus is tomorrow's.
-  const coins = 20 + streakBonus, fish = 15 + streakBonus, ru = currentLang === "ru";
+  const coins = 20 + streakBonus, fish = 15 + streakBonus;
   const prize = `${specialIcon} ${specialName}`;
-  $("dailyBonus").textContent = state.daily.claimed
+  const words = state.daily.claimed
     ? (ru ? `Приз дня получен: ${prize}. Бонус за серию завтра: +${ruN(streakBonus, "fish")} и +${ruN(streakBonus, "coin")}.`
           : `Today's treasure is yours: ${prize}. Tomorrow's streak bonus: +${streakBonus} fish and coins.`)
     : (ru ? `Приз дня: ${prize}, +${ruN(coins, "coin")} и +${ruN(fish, "fish")}${streakBonus ? ` (из них по ${streakBonus} за серию)` : ""}.`
           : `Today's treasure: ${prize}, +${coins} coins and +${fish} fish${streakBonus ? ` (${streakBonus} of each for your streak)` : ""}.`);
+  // The same prize in pictures, for an upright phone.
+  const pictures = state.daily.claimed
+    ? `<b>✓ ${specialIcon}</b><span>${ru ? "завтра" : "tomorrow"} +${streakBonus} 🪙 +${streakBonus} 🐟</span>`
+    : `<b>${specialIcon}</b><span>+${coins} 🪙</span><span>+${fish} 🐟</span>`;
+  $("dailyBonus").innerHTML = `<span class="bonus-words">${escapeHtml(words)}</span><span class="bonus-icons" aria-hidden="true">${pictures}</span>`;
   $("dailyBtn").disabled      = state.daily.claimed;
 
   $("dailyPips").innerHTML = Array.from({ length: 5 }, (_, i) =>
@@ -138,32 +144,47 @@ function renderDaily() {
   if (collectedEl) {
     if (state.specialCosmetics.length > 0) {
       collectedEl.innerHTML = `<p class="daily-collected-label">${t("yourCollection")} (${state.specialCosmetics.length}):</p>
-        <div class="daily-collected-grid">${state.specialCosmetics.map(n=>`<span class="daily-badge" title="${escapeHtml(dailySpecialDisplay(n))}">${DAILY_SPECIAL_ICONS[n]||"✨"} <span>${escapeHtml(dailySpecialDisplay(n))}</span></span>`).join("")}</div>`;
+        <div class="daily-collected-grid">${state.specialCosmetics.map(n => {
+          const name = escapeHtml(dailySpecialDisplay(n));
+          return `<span class="daily-badge" role="button" tabindex="0" title="${name}" aria-label="${name}" data-name="${name}">${DAILY_SPECIAL_ICONS[n]||"✨"} <span>${name}</span></span>`;
+        }).join("")}</div>`;
+      // A phone shows the treasures without their names: a tap says it.
+      const say = e => {
+        const badge = e.target.closest?.(".daily-badge");
+        if (badge && (e.type === "click" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); toast(badge.dataset.name); }
+      };
+      collectedEl.onclick = collectedEl.onkeydown = say;
       collectedEl.hidden = false;
     } else {
       collectedEl.hidden = true;
     }
   }
 
-  // P11: streak grid shows progress through the *current* 7-day cycle so it
-  // stays meaningful past day 7, plus a summary line with the real streak
-  // count, next milestone, and any banked freeze tokens.
-  const dayInCycle = state.streak.count > 0 ? ((state.streak.count - 1) % 7) + 1 : 0;
-  const dayWord = currentLang === "ru" ? "День" : "Day";
-  const doneWord = currentLang === "ru" ? " — выполнено" : " - completed";
-  $("streakGrid").innerHTML = Array.from({length:7}, (_,i) =>
-    `<div class="day ${i < dayInCycle?"done":""}" aria-label="${dayWord} ${i+1}${i<dayInCycle?doneWord:""}">${dayWord}<br>${i+1}</div>`
+  // P11: the seven days of the *current* cycle, the same ones the path shows,
+  // plus a summary with the real streak count, next milestone and freezes.
+  const week = streakWeek();
+  const dayWord = t("dayWord");
+  const doneWord = ru ? " — выполнено" : " - completed";
+  $("streakGrid").innerHTML = week.map((d, i) =>
+    `<div class="day ${d.done ? "done" : ""}" aria-label="${dayWord} ${i+1}${d.done ? doneWord : ""}">${dayWord}<br>${i+1}</div>`
+  ).join("");
+  $("dailyWeek").innerHTML = week.map((d, i) =>
+    `<span class="${d.when} ${d.done ? "done" : ""}" role="img" aria-label="${dayWord} ${i+1}${d.when === "today" ? `, ${t("lastToday")}` : ""}${d.done ? doneWord : ""}">${d.done ? "✓" : i+1}</span>`
   ).join("");
 
   const milestones     = [7, 14, 30, 60, 100];
   const nextMilestone  = milestones.find(m => m > state.streak.count);
   const freezeTokens   = state.streak.freezeTokens || 0;
+  const days = ru ? ruN(state.streak.count, "day") : `${state.streak.count} day${state.streak.count===1?"":"s"}`;
+  $("dailyStreakLine").textContent = ru
+    ? `🔥 Серия: ${days} · ❄️ Заморозки: ${freezeTokens}`
+    : `🔥 Streak: ${days} · ❄️ Freezes: ${freezeTokens}`;
   const streakSummaryEl = $("streakSummary");
   if (streakSummaryEl) {
-    streakSummaryEl.innerHTML = currentLang === "ru"
-      ? `<p>🔥 Серия: ${ruN(state.streak.count,"day")}${nextMilestone?` · значок на ${nextMilestone}-й день`:""}</p>
+    streakSummaryEl.innerHTML = ru
+      ? `<p>🔥 Серия: ${days}${nextMilestone?` · значок на ${nextMilestone}-й день`:""}</p>
          <p>❄️ Заморозок серии: ${freezeTokens}</p>`
-      : `<p>🔥 Streak: ${state.streak.count} day${state.streak.count===1?"":"s"}${nextMilestone?` · next badge at day ${nextMilestone}`:""}</p>
+      : `<p>🔥 Streak: ${days}${nextMilestone?` · next badge at day ${nextMilestone}`:""}</p>
          <p>❄️ ${freezeTokens} streak freeze${freezeTokens===1?"":"s"} banked — auto-protects one missed day</p>`;
   }
 }

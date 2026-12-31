@@ -1126,6 +1126,9 @@ button { font: inherit; color: inherit; }
   border: 2px solid #fff;
   font-weight: 900;
 }
+/* Upright phone only (styles-mobile.css). */
+.daily-week, .daily-streak-line, .bonus-icons { display: none; }
+.daily-badge { cursor: pointer; }
 /* P11: streak summary banner — current streak, next milestone, freeze tokens */
 .streak-summary {
   margin-bottom: 12px;
