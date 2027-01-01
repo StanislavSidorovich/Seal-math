@@ -1,0 +1,46 @@
+/* The two new mini-games. Motion is transform and opacity only. */
+.mini-stage.mini-round { overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.mini-round svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mr-world, .mr-layer, .mr-layer > * { position: absolute; }
+.mr-world, .mr-layer { inset: 0; pointer-events: none; }
+.mr-layer > svg { inset: 0; }
+/* Sprites order themselves inside the world; the words and the road stay above it. */
+.mr-world { z-index: 0; }
+/* Out of sight it is hidden, not removed: building a drawing anew costs a hitch. */
+.mr-sprite { visibility: hidden; pointer-events: none; will-change: transform; }
+.mr-sprite.on { visibility: visible; }
+.mr-slide { background: linear-gradient(#7fb9f2, #cfe8fb 30%); }
+.mr-shark { background: linear-gradient(#8fe6f5 0, #3fb7d8 34%, #1b86b0 72%, #136a94 100%); }
+.mr-ring { position: absolute; left: 0; top: 0; width: 100%; }
+.mr-ring svg { height: auto; }
+.mr-rider { position: absolute; left: 9%; bottom: 14%; width: 86%; }
+.mr-shadow { border-radius: 50%; background: #17324f; opacity: .24; }
+.mr-glint { border-radius: 5px; background: #fff; opacity: .85; }
+.mr-bubble { border-radius: 50%; border: 1.5px solid #ffffffcc; opacity: .7; box-sizing: border-box; }
+.mr-kelp { display: flex; height: 100%; } .mr-kelp svg { flex: 1; min-width: 0; }
+.mr-floor { position: absolute; bottom: 0; height: 100%; overflow: hidden; } .mr-floor svg { position: absolute; left: -4%; bottom: 0; width: 108%; height: auto; }
+.mr-sea-scene { visibility: hidden; } .mr-sea-scene.near { visibility: visible; opacity: 0; will-change: opacity; transition: opacity .25s; } .mr-sea-scene.near.on { opacity: 1; }
+.mr-swimmer.happy .mini-face-happy, .mr-swimmer.oops .mini-face-oops { display: inline; }
+.mr-arm { transform-origin: 52% 84%; }
+.tickling .mr-arm { animation: mrTickle .22s ease-in-out infinite alternate; }
+@keyframes mrTickle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+/* the road, the fish, the words */
+.mr-top { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; align-items: center; gap: 22px; pointer-events: none; }
+.mr-way { flex: 1; position: relative; height: 12px; border-radius: 9px; background: #ffffffb8; border: 2.5px solid #17324f; }
+.mr-way i { display: block; height: 100%; border-radius: 7px; background: #ffb444; transform-origin: 0 0; transform: scaleX(0); }
+.mr-way em { position: absolute; right: -6px; top: -17px; width: 20px; height: 32px; }
+.mr-way b { position: absolute; left: 0; top: 50%; will-change: transform; }
+.mr-way b span { display: block; width: 32px; height: 32px; margin: -19px 0 0 -16px; border-radius: 50%; background: #eaf7ff; border: 2.5px solid #17324f; overflow: hidden; box-sizing: border-box; }
+.mr-way b svg { width: 62px; height: 52px; margin: -2px 0 0 -6px; }
+.mr-fish { display: flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border-radius: 16px; background: #fff; border: 2.5px solid #17324f; font-weight: 800; font-size: 17px; color: #17324f; }
+.mr-fish svg { width: 30px; height: 16px; } .mr-fish span { min-width: 20px; text-align: center; }
+.mr-say { position: absolute; left: 0; top: 0; visibility: hidden; padding: 5px 13px; border-radius: 18px; background: #fff; border: 3px solid #17324f; color: #17324f; font-weight: 800; font-size: 19px; white-space: nowrap; pointer-events: none; }
+.mr-say.on { visibility: visible; }
+.mr-hint { position: absolute; left: 50%; bottom: 7%; pointer-events: none; }
+.mr-shark .mr-hint { left: 78%; bottom: 40%; }
+.mr-hint i { display: block; width: 48px; height: 48px; margin-left: -24px; box-sizing: border-box; border-radius: 50%; background: #ffffff77; border: 3px solid #fff; box-shadow: 0 0 0 2px #17324f88; animation: mrHintX 1.1s ease-in-out infinite alternate; }
+.mr-hint-y i { animation-name: mrHintY; }
+@keyframes mrHintX { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+@keyframes mrHintY { from { transform: translateY(-46px); } to { transform: translateY(46px); } }
+.mr-calm .mr-hint i, .mr-calm .mr-arm { animation: none; } .mr-calm .mr-sea-scene { transition: none; }
+@media (max-height: 420px) { .mr-say { font-size: 16px; padding: 3px 11px; } }

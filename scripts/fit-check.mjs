@@ -158,11 +158,17 @@ const SCREENS = {
   closet:    { run: `switchView("seal")`, need: "#customSeal", wide: ".tile-pick, [data-closet-act], .equipped-summary-chip" },
   catchfish: { run: game("startCatchFish"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn" },
   penguin:   { run: game("startFindPenguin"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn, .penguin-hud" },
-  iceslide:  { run: game("startIceSlide"), need: "#closeMiniBtn, #slideLeft, #slideRight" },
+  pick:      { run: `switchView("adventure"); startMiniGame()`, need: "#closeMiniBtn, .mini-tile" },
+  slidespeed:{ run: game("startIceSlide"), need: "#closeMiniBtn, #skipMiniBtn, .level-btn" },
+  sharkspeed:{ run: game("startSharkTag"), need: "#closeMiniBtn, #skipMiniBtn, .level-btn" },
+  iceslide:  { run: `${game("startIceSlide")}; playRound("slide", 1)`, need: "#closeMiniBtn, #skipMiniBtn, #miniStage" },
+  sharktag:  { run: `${game("startSharkTag")}; playRound("shark", 2)`, need: "#closeMiniBtn, #skipMiniBtn, #miniStage" },
+  again:     { run: `${game("startIceSlide")}; playRound("slide", 2); while (!_miniCleanup.rules().done) _miniCleanup.rules().step(.05)`, need: "#closeMiniBtn, #skipMiniBtn, .mr-again" },
   snowball:  { run: game("startSnowballCatch"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn, .snowball-catcher" },
   pairs:     { run: game("startMatchPairs"), need: "#closeMiniBtn, #skipMiniBtn, .pairs-card" },
   lucky:     { run: `switchView("town"); startLuckyCatch()`, need: "#luckyCatchClose, #luckyCatchProblem, #luckyCatchStage" },
   gameover:  { run: `${game("startCatchFish")}; finishMiniGame(5, "catchfish")`, need: ".mini-result-btns button" },
+  roundwon:  { run: `${game("startSharkTag")}; finishMiniGame(5, "shark", 12)`, need: ".mini-result-btns button, .mini-result-fish" },
 };
 
 function serve() {

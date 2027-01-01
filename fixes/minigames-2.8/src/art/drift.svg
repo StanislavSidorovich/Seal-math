@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 70">
+<defs><linearGradient id="v3k-snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#eef7ff"/><stop offset="1" stop-color="#a9cdea"/></linearGradient></defs>
+<g stroke="#17324f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M6 62C4 44 22 36 34 38C38 18 62 8 80 20C94 8 122 16 124 36C142 32 158 46 154 62Q80 74 6 62Z" fill="url(#v3k-snow)"/>
+<path d="M34 38Q44 38 50 46M124 36Q112 36 106 46M70 28Q80 24 88 30" fill="none" stroke="#8fbfe2" stroke-width="3"/>
+</g>
+</svg>

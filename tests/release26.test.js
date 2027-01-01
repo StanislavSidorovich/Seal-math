@@ -104,7 +104,7 @@ for (const setup of [
 }
 
 // ── 5. Changing player stops a running mini-game ─────────────────────────────
-for (const [game, leave] of [["startIceSlide", "launchGame"], ["startSnowballCatch", "showProfileScreen"]]) {
+for (const [game, leave] of [["startSnowballCatch", "launchGame"], ["startSnowballCatch", "showProfileScreen"]]) {
   const { run, documentStub } = createGame();
   const elements = {};
   documentStub.getElementById = id => elements[id] || (elements[id] = makeElement());

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 240">
+<defs><linearGradient id="v3k-kelp" x2="0" y2="1"><stop stop-color="#6fdc9a"/><stop offset="1" stop-color="#15705f"/></linearGradient></defs>
+<g stroke="#17324f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M44 246C30 200 54 176 42 136C34 104 50 70 62 6C80 62 64 100 74 136C86 180 64 204 74 246Z" fill="url(#v3k-kelp)"/>
+<path d="M12 246C4 214 22 190 12 160C6 136 16 116 26 84C38 114 30 138 38 162C46 192 30 216 36 246Z" fill="url(#v3k-kelp)"/>
+<path d="M82 246C74 210 96 186 84 150C78 122 90 92 102 54C116 92 104 124 110 152C118 186 102 212 108 246Z" fill="url(#v3k-kelp)"/>
+<path d="M58 236C48 200 66 174 56 136C50 104 60 76 63 42M24 238C18 212 30 190 23 160C20 140 24 124 27 108M96 238C90 208 106 184 97 150C93 124 100 102 103 82" fill="none" stroke="#c9ffd9" stroke-width="2.500" opacity=".7"/>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 92">
+<defs><linearGradient id="v3m-r-tube" x2="0" y2="1"><stop stop-color="#ff9a86"/><stop offset=".55" stop-color="#f0533f"/><stop offset="1" stop-color="#b92f3a"/></linearGradient></defs>
+<g stroke="#17324f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="100" cy="42" rx="95" ry="38" fill="url(#v3m-r-tube)"/><ellipse cx="100" cy="36" rx="58" ry="19" fill="#8f2430"/>
+</g>
+</svg>

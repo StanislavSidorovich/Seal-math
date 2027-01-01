@@ -7,13 +7,13 @@
 // One event, one sound. Everything asked for in the same tap is collected and
 // only the most important is played, so a win with a level-up and three
 // achievements does not turn into a pile. Most important first.
-const SOUND_RANK = ["perfect","build","level","wrong","correct","achievement","fish","coin","tap"];
+const SOUND_RANK = ["perfect","build","level","wrong","correct","achievement","lid","fish","coin","tap"];
 
 // The main buttons click. A button whose action has its own sound stays with
 // that sound, because "tap" is last in the list above.
 const TAP_BUTTONS = "#startChallengeBtn, #dailyBtn, #miniGameBtn, #skipMiniBtn, #closeMiniBtn, " +
   "#luckyCatchEntryBtn, #schoolEntryBtn, #menuBtn, #muteBtn, #hintBtn, #continueBtn, #rewardClose, " +
-  "#goIslandBtn, .tab, .bnav-btn, .mini-retry-btn, .mini-play-again-btn, .mini-map-btn, .mini-tile";
+  "#goIslandBtn, .tab, .bnav-btn, .mini-retry-btn, .mini-play-again-btn, .mini-map-btn, .mini-tile, .level-btn, .mr-again";
 
 // audio/music/: each file is the loop with half a second of itself repeated at
 // both ends, so it loops without a gap whatever silence the decoder adds.

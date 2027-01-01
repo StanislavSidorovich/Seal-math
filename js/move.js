@@ -109,6 +109,8 @@ function movedState(v) {
     animalFeeds: movedMap(/^\d{1,3}$/, movedNum),
     miniOpens: movedMap(/^[a-z]{1,20}$/, movedNum),   // by the ids of MINI_GAMES
     miniPlays: movedMap(/^[a-z]{1,20}$/, movedNum),
+    miniLevels: movedMap(/^[a-z]{1,20}$/, movedNum),
+    miniRounds: movedMap(/^[a-z]{1,20}$/, movedNum),
     equipped: movedZones(),
     visitors: movedList(x => movedIndex(x) ?? movedWord(x)),
     specialCosmetics: movedList(movedWord),

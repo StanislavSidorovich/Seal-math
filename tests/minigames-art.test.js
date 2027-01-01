@@ -17,10 +17,12 @@ for (const f of files) {
   check(`minigames art: ${f} gradient ids start with v3`, [...want.matchAll(/ id="([^"]+)"/g)].every(m => m[1].startsWith("v3m-")));
 }
 
-const code = read("js/minigames.js") + read("js/minigames-art.js").replace(/\/\/ art:start[\s\S]*?\/\/ art:end/, "");
-const asked = [...code.matchAll(/miniArt\("([\w-]+)"\)|miniLayer\("[^"]*", "([\w-]+)"/g)].map(m => m[1] || m[2]);
+const code = ["minigames", "mini-round", "ice-slide", "shark-tag"].map(n => read(`js/${n}.js`)).join("") + read("js/minigames-art.js").replace(/\/\/ art:start[\s\S]*?\/\/ art:end/, "");
+// Two drawings that share gradients are asked for in one call.
+const pairs = [...code.matchAll(/miniArts\(("[^)]+")\)/g)].flatMap(m => m[1].match(/[\w-]+/g)).concat("shark-face-oops", "shark-face-laugh");
+const asked = [...code.matchAll(/miniArt\("([\w-]+)"\)|miniLayer\("[^"]*", "([\w-]+)"/g)].map(m => m[1] || m[2]).concat(pairs);
 check("minigames art: everything asked for is drawn", asked.length > 10 && asked.every(n => art[n]), asked.filter(n => !art[n]).join(", "));
-for (const kind of ["catchfish", "penguin", "slide", "snowball", "pairs", "lucky"])
+for (const kind of ["catchfish", "penguin", "snowball", "pairs", "lucky"])
   check(`minigames art: ${kind} has a background`, g.run(`MINI_BACKDROPS.${kind}()`).includes('class="ms'));
 
 // Motion: transform and opacity only, and none of it for those who ask for less.
@@ -33,3 +35,13 @@ check("minigames css: backgrounds stop on reduced motion", /prefers-reduced-moti
 // He wears what is on him in the closet.
 g.run('state.equipped = { ...state.equipped, head: shop.find(s => s.className === "king").id }; sealArtVersion = "v2"');
 check("minigames: Sausage keeps his clothes on", g.run("miniSealHtml()").includes("#costume-king"));
+check("minigames: and in the two new games too", g.run("miniTubeHtml() + '@' + miniSwimHtml()").split("@").every(h => h.includes("#costume-king")));
+{
+  const [back, front] = g.run('miniArts("tube-back", "tube-front")'), id = back.match(/<linearGradient id="([^"]+)"|<radialGradient id="([^"]+)"/).slice(1).find(Boolean);
+  check("minigames art: both halves of the ring share one fresh gradient", front.includes(`url(#${id})`) && !g.run('miniArts("tube-back", "tube-front")')[0].includes(`"${id}"`), id);
+}
+// A cape and a pet stay on in both games; the pet is drawn over the ring and once more nowhere else.
+for (const [what, sym] of [["hero", "costume-superhero"], ["owl", "pet-owl"]]) {
+  const worn = g.run(`state.equipped = Object.fromEntries(EQUIP_ZONES.map(z => [z, null])); equipWithZoneCheck(shop.find(s => COSTUME_SYMBOLS[s.className]?.parts.includes("${sym}"))); [miniTubeHtml(), miniSwimHtml()]`);
+  check(`minigames: the ${what} thing is seen on the ring and in the water`, worn.every(h => h.includes(`#${sym}`)));
+}

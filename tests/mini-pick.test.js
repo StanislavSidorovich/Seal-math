@@ -25,7 +25,7 @@ function game() {
 {
   const g = game(), tiles = g.open();
   const ids = tiles.map(t => t.dataset.game).join();
-  check("pick: five tiles in their places", ids === "catchfish,penguin,slide,snowball,pairs", ids);
+  check("pick: six tiles in their places", ids === "catchfish,penguin,slide,snowball,pairs,shark", ids);
   check("pick: every tile has a picture and a name", tiles.every(t => /<svg/.test(t.innerHTML) && /mini-tile-name">[^<]+</.test(t.innerHTML)));
   check("pick: no \"Other game\" button on the choice", g.byId.skipMiniBtn.hidden === true);
   for (const lang of ["en", "ru"]) for (const k of g.run("MINI_GAMES.map(g => g.name).concat('pickGame_title','pickGame_text','favGames','favGamesNote','favGamesNone')"))
@@ -53,7 +53,7 @@ function game() {
     JSON.stringify(old.miniOpens) === "{}" && JSON.stringify(old.miniPlays) === "{}" && old.coins === 12 && old.miniGamesPlayed === 7);
   const bad = load({ miniOpens: [1], miniPlays: { pairs: "3", slide: -1, snowball: "x" } });
   check("save: wrong values are dropped", JSON.stringify(bad.miniOpens) === "{}" && JSON.stringify(bad.miniPlays) === '{"pairs":3}', JSON.stringify(bad.miniPlays));
-  check("save: a game this version does not know keeps its count", load({ miniOpens: { shark: 4 } }).miniOpens.shark === 4);
+  check("save: a game this version does not know keeps its count", load({ miniOpens: { kraken: 4 } }).miniOpens.kraken === 4);
 }
 
 // The parents' block: most opened first.
