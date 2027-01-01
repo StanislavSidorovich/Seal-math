@@ -88,7 +88,7 @@ const SCENES = {   // game, how far to run before the picture, who steers
     // A whole round of each at real speed with the processor six times slower.
     for (const game of ["slide", "shark"]) {
       const p = await open([390, 844], { deviceScaleFactor: 2.5 }), cdp = await p.context().newCDPSession(p);
-      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: +(process.env.RATE || 6) });
       await p.evaluate(game => {
         play(game); const r = stop.rules, step = r.step, draw = []; window.gaps = []; window.work = draw; let prev = 0;
         r.step = dt => { const c = r.items.find(i => i.type === "crack" && i.s > r.s); if (c && c.s - r.s < .15 && !r.air) r.jump(); const f = r.items.find(i => i.type === "fish" && i.s > r.s + .3); if (f) r.steer(r.u === undefined ? f.y - r.y : (f.u - r.u) * .2); step(dt); };
