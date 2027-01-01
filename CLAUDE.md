@@ -57,6 +57,9 @@ it stays last. Before v17 of the cache all of this was one `game.js`.
 | `town.js`, `album.js`, `shop.js`, `school.js` | One screen each; `shop.js` also has the closet, `town.js` the decorations |
 | `minigames-art.js` | The mini-games' drawings, moving backgrounds and small Sausage (`miniSealHtml`, `miniSealReact`) |
 | `minigames.js` | The mini-games and Lucky Catch: the rules |
+| `mini-loop.js` | The loop of the running mini-games: time, finger, keys, pause |
+| `mini-round.js` | What Ice Slide and Shark Tag share: choice of speed, hearts, road, bubble, seeded chance (`roundDice`), "Once more!", sounds |
+| `ice-slide.js`, `shark-tag.js` | One game each: numbers, course from a seed, rules without a page, then the picture |
 | `onboarding.js` | Welcome slides and the first tour |
 | `parent.js` | Parent gate, dashboard, reset buttons |
 | `profiles.js` | Player screens, welcome back |
@@ -235,12 +238,26 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 - **Mini-game drawings** live in `art/v3/minigames/`; edit there, then
   `node scripts/minigames-art.mjs`. A background is separate layers
   (`MINI_BACKDROPS`) moved by transform and opacity only.
-- **What is hit is what is drawn.** On the slide the hit is measured from the
-  empty `.slide-seal-box` and turned by his lean: `SLIDE_LEAN_PIVOT` must equal
-  the `transform-origin` in `css/minigames.css`. In Snowball Catch the box of
-  `.snow-bucket` (52×38, 16px off the floor) catches and the pail is drawn to its
-  edges; the seal beside it catches nothing. Check with
-  `node scripts/slide-hit-check.cjs`.
+- **Ice Slide and Shark Tag** (`js/mini-round.js`, 2.8): rules are pure, the
+  picture only draws them, so tests play whole rounds. Places are in seconds of a
+  calm ride, not pixels. Three speeds (`SLIDE_LEVELS`, `SHARK_LEVELS`): Calm has no
+  hearts and always arrives; Normal and Fast have three, and a round nobody
+  steers must end early. Words stay kind, never "you lost". The finish pays 5
+  coins, 2 stars and the fish of the run, the same at every speed; leaving or
+  running out of hearts pays nothing.
+- **A course is built from a seed** (`makeSlideTrack`, `makeSharkSea`): no danger
+  in the first 12 s, a gift between two dangers, never three alike in a row, 12
+  fish, the last stretch fastest. After changing any number run `npm test`:
+  `tests/mini-rounds.test.js` plays 500 courses at every level and holds the time
+  a danger is in sight (slide 1.2 s, shark 1 s).
+- **Save fields**: `state.miniLevels` (last speed) and `state.miniRounds`
+  (finished rounds of these two games; the "New" badge goes by it, because
+  `miniPlays.slide` also counts the old slide).
+- **Sprites are hidden by `visibility`, never `display`**, and moved by transform
+  only: a rebuilt drawing costs a hitch. `.mr-again` is centred by margins,
+  because a pressed `.primary` has a transform of its own.
+- **Snowball Catch**: the box of `.snow-bucket` (52×38, 16px off the floor)
+  catches and the pail is drawn to its edges; the seal beside it catches nothing.
 - **Match Pairs**: eight friends (`PAIR_ANIMALS`), two cards each, one back for
   all. The puffin and the whale are left out: on a small card they look like the
   penguin and the narwhal. Each animal has its own card colour (`data-animal` in
@@ -389,14 +406,18 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Current state
 
+**v2.8** (`versionCode 25`, `CACHE_VERSION v35`): new Ice Slide (jumps, snow,
+arrows) in place of the old one, new Shark Tag, three speeds, hearts, a different
+course every time. Live on the web 1 Jan 2027, next for Google Play with 2.7.4
+inside. Texts and steps: `fixes/release-2.8/` (gitignored).
+
 **v2.7.4** (`versionCode 24`, `CACHE_VERSION v34`): the bottom row of sections on
 phones, the child picks the mini-game, favourite games counted on the device.
-Live on the web 1 Jan 2027; goes to Google Play after 2.7.3 passes review.
-Texts and steps: `fixes/release-2.7.4/` (gitignored).
+Live on the web 1 Jan 2027; reaches Google Play inside 2.8.
 
 **v2.7.3** (`versionCode 23`, `CACHE_VERSION v33`): the mini-games redrawn
 (Sausage in each, moving backgrounds, fair hits, animals in Match Pairs, three
-rounds in Find the Penguin). In open testing 31 Dec 2026, sent to Production 1 Jan 2027. Texts and
+rounds in Find the Penguin). **In Production since 1 Jan 2027**, 178 countries. Texts and
 steps: `fixes/release-2.7.3/` (gitignored).
 
 **v2.7.2** (`versionCode 22`, `CACHE_VERSION v30`) — live on the web, AAB sent
