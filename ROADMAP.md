@@ -81,9 +81,9 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 - [x] **2.7 (20)** approved and published to open testing, 30 Dec 2026. Production track is still empty.
 - [x] **2.7.2 (22)** published to open testing, 31 Dec 2026, with the Russian store name «Тюленья математика для детей».
 - [x] **2.7.3 (23)** redrawn mini-games, published to open testing 31 Dec 2026.
-- [ ] **2.7.3 in Production**: full rollout sent for review 1 Jan 2027, usually up to 7 days.
-- [ ] **2.7.4 (24)** bottom row of sections on phones, choice of mini-game, favourites counted on the device. On the web 1 Jan 2027; to Google Play once 2.7.3 is approved.
-- [ ] **2.8** new Ice Slide and Shark Tag («Салки с акулой»), sketches approved by the owner 1 Jan 2027 (branch `claude/math-minigames`, `fixes/minigames-2.8/`). Order: rough version → the owner's phone → final art, sounds, wiring into `MINI_GAMES`.
+- [x] **2.7.3 in Production**: full rollout live 1 Jan 2027, 178 countries.
+- [x] **2.7.4 (24)** bottom row of sections on phones, choice of mini-game, favourites counted on the device. On the web 1 Jan 2027; reaches Google Play inside 2.8.
+- [ ] **2.8** new Ice Slide and Shark Tag («Салки с акулой»), sketches approved by the owner 1 Jan 2027 (branch `claude/math-minigames`, `fixes/minigames-2.8/`). Rough version played by the owner 1 Jan: smooth. Now: three levels, losing possible on two of them, a different track each time, final art, sounds, wiring into `MINI_GAMES`.
 - [ ] **2.9** rewards rework (moved from 2.8).
 - [x] Web game moved to math.simexio.com, seal.simexio.com forwards saves, 30 Dec 2026.
 - [x] New store screenshots: `scripts/store-shots.mjs`, 2026-09 pack uploaded.
