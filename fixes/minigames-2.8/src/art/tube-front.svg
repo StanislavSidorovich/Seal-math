@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 92">
+<defs><clipPath id="v3k-tubeclip"><path d="M5 42C5 74 48 88 100 88C152 88 195 74 195 42C190 36 166 32 158 36C158 50 132 57 100 57C68 57 42 50 42 36C34 32 10 36 5 42Z"/></clipPath></defs>
+<g stroke="#17324f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 42C5 74 48 88 100 88C152 88 195 74 195 42C190 36 166 32 158 36C158 50 132 57 100 57C68 57 42 50 42 36C34 32 10 36 5 42Z" fill="url(#v3k-tube)"/>
+<g clip-path="url(#v3k-tubeclip)"><path d="M34 30L46 92H74L64 30ZM136 30L126 92H154L166 30Z" fill="#fff3e6" stroke-width="2.600"/></g>
+<path d="M5 42C5 74 48 88 100 88C152 88 195 74 195 42" fill="none"/>
+<path d="M14 50Q20 62 32 68" fill="none" stroke="#fff" stroke-width="4.500" opacity=".7"/>
+<path d="M178 64C186 66 194 74 190 82" fill="none" stroke="#17324f" stroke-width="7"/><path d="M178 64C186 66 194 74 190 82" fill="none" stroke="#ffd25e" stroke-width="3.400"/>
+</g>
+</svg>
