@@ -874,10 +874,10 @@ button { font: inherit; color: inherit; }
 .tour-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 .tour-skip {
   border: 0; background: #eef7fb; color: var(--deep); font-weight: 800;
-  min-height: 40px; padding: 0 14px; border-radius: 12px; cursor: pointer;
+  min-height: 44px; padding: 0 14px; border-radius: 12px; cursor: pointer;
 }
 .tour-next {
-  border: 0; min-height: 40px; padding: 0 16px; border-radius: 12px;
+  border: 0; min-height: 44px; padding: 0 16px; border-radius: 12px;
   font-weight: 900; cursor: pointer;
 }
 .school-eq {
@@ -1713,45 +1713,7 @@ button { font: inherit; color: inherit; }
   pointer-events: none;
 }
 
-/* S2: Mini-game — Ice Slide */
-.mini-stage.mini-slide {
-  background: linear-gradient(#d6f0ff 0 30%, #eaf8ff 30% 100%);
-  overflow: hidden;
-}
-.slide-seal {
-  position: absolute;
-  bottom: 14%;
-  transform: translateX(-50%);
-  transition: left .12s ease;
-  z-index: 3;
-}
-.slide-seal.slide-ouch { animation: shake .25s ease; }
-/* translateX(-50%) makes `left` mean the rock's CENTRE, exactly as it already
-   does for .slide-seal. Without it the two sprites were measured from
-   different anchors — seal centre vs rock left edge — which biased the hit
-   test by half a rock and counted clean dodges to the right as hits. */
-.slide-rock {
-  position: absolute;
-  transform: translateX(-50%);
-  background: #788fa0;
-  border-radius: 40% 44% 36% 48%;
-  box-shadow: inset -5px -5px 0 rgba(0,0,0,.15), inset 4px 4px 0 rgba(255,255,255,.25);
-  z-index: 2;
-}
-/* Remaining lives in Ice Slide, mirroring .slide-score on the opposite
-   corner so the two HUD chips frame the top of the stage. */
-.slide-lives {
-  position: absolute;
-  top: 10px;
-  left: 12px;
-  background: rgba(255,255,255,.85);
-  border-radius: 10px;
-  padding: 4px 10px;
-  font-size: 1rem;
-  letter-spacing: 2px;
-  line-height: 1.2;
-  z-index: 5;
-}
+/* The score chip of Snowball Catch and Find the Penguin. */
 .slide-score {
   position: absolute;
   top: 10px;
@@ -1764,30 +1726,6 @@ button { font: inherit; color: inherit; }
   color: var(--deep);
   z-index: 5;
 }
-.slide-controls {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 16px;
-  z-index: 5;
-}
-.slide-btn {
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(180deg,#ffdd68,#ffb847);
-  color: #5b3400;
-  font-weight: 1000;
-  font-size: 1rem;
-  padding: 10px 20px;
-  cursor: pointer;
-  box-shadow: inset 0 -3px 0 rgba(142,78,0,.2);
-  min-height: 48px;
-  font: inherit;
-}
-.slide-btn:active { transform: translateY(2px); }
-
 /* S2: Mini-game — Snowball Catch */
 .mini-stage.mini-snowball {
   background: linear-gradient(#cfeaff 0 34%, #e8f4fd 34% 100%);
@@ -1913,20 +1851,6 @@ button { font: inherit; color: inherit; }
 @media (max-width: 560px) {
   .lang-btn { padding: 5px 7px; font-size: .8rem; min-width: 34px; }
 }
-
-/* rock-hit flash */
-.slide-rock.rock-hit {
-  animation: rockHitFlash .3s ease;
-  background: #ff7b7b;
-}
-/* Keeps the translateX(-50%) anchor from .slide-rock — a bare scale() here
-   would drop it and make the rock jump half its width to the right. */
-@keyframes rockHitFlash {
-  from { transform: translateX(-50%) scale(1); }
-  50%  { transform: translateX(-50%) scale(1.4); opacity:.5; }
-  to   { transform: translateX(-50%) scale(1); }
-}
-
 
 /* ═══════════════════════════════════════════════════════
    SPRINT 3 FIXES

@@ -122,9 +122,18 @@ const STRINGS = {
     // Mini-games
     returnToMap:"Return to Map",
     backToMap:"Map",
-    minigame_slide_title:"Ice Slide!", minigame_slide_text:"Tap Left / Right to dodge the rocks!",
+    minigame_slide_title:"Ice Slide!",
+    // Ice Slide and Shark Tag (js/mini-round.js)
+    minigame_shark_title:"Shark Tag!",
+    slideAsk:"How fast shall we ride?", sharkAsk:"How fast shall we swim?",
+    slideHow:"Slide your finger left and right. Tap to jump!", slideKeys:"Arrows ← → steer, space jumps.",
+    sharkHow:"Slide your finger up and down. Dodge the seaweed!", sharkKeys:"Arrows ↑ ↓ steer. Dodge the seaweed!",
+    roundCalm:"Calm", roundNormal:"Normal", roundFast:"Fast", roundHearts:"Three hearts",
+    roundNoHearts:"No hearts, you always get there", roundAgain:"Once more!", tileNew:"New", jumpNow:"Tap!",
+    hop:"Hop!", splash:"Splash!", drift:"Oops, snow!", boost:"Whee!", seaDone:"Hooray! We made it!",
+    slideOver:"Whoa, my head is spinning!", sharkStart:"I'm it!", stream:"Faster!", kelp:"Oops, seaweed!",
+    tag:"Tag!", giggle:"Hee-hee-hee!", stuck:"Oops, I'm stuck!", sharkOver:"Ha-ha-ha! That tickles!",
     minigame_snow_title:"Snowball Catch!", minigame_snow_text:"Move the bucket to catch falling snowballs!",
-    left:"Left", right:"Right",
     catchFish_title:"Catch Fish!", catchFish_text:"Tap the fish before they swim away! Catch 5 to win.",
     speedSlow:"Slow", speedNormal:"Normal", speedFast:"Fast",
     treasureHunt_title:"Treasure Hunt!", treasureHunt_text:"One shell hides a treasure chest. Find it!",
@@ -135,11 +144,8 @@ const STRINGS = {
     miniWellDone:"Well done!", miniGoodEffort:"Good effort!",
     miniPlayAgain:"Play Again", miniNextGame:"Other Game", miniReturnMap:"Return to Map",
     // In-stage HUD labels — these were hardcoded English and showed up
-    // untranslated on a Russian device ("Dodge: 0", "Caught: 5/9").
-    miniDodged:"Dodged", miniCaught:"Caught", miniSkip:"Other game",
-    miniSlideWin:"Ice Slide! Dodged {n} rocks! +4 coins",
-    miniSlideTry:"Rocks dodged: {n}. Nice try!",
-    miniSlideOut:"Ouch! Out of hearts — try again!",
+    // untranslated on a Russian device ("Caught: 5/9").
+    miniCaught:"Caught", miniSkip:"Other game",
     miniSnowWin:"Snowball catch! {n} caught! +3 coins",
     miniSnowTry:"Caught {n}. Slippery snowballs!",
     // Rewards / shop
@@ -268,7 +274,7 @@ const STRINGS = {
     // Match Pairs mini-game
     matchPairs_title:"Match Pairs!", matchPairs_text:"Turn over two cards at a time and find the animals that match!",
     pickGame_title:"What shall we play?", pickGame_text:"Tap a picture.",
-    tileCatchFish:"Catch Fish", tilePenguin:"Find the Penguin", tileSlide:"Ice Slide", tileSnowball:"Snowball Catch", tilePairs:"Match Pairs",
+    tileCatchFish:"Catch Fish", tilePenguin:"Find the Penguin", tileSlide:"Ice Slide", tileSnowball:"Snowball Catch", tilePairs:"Match Pairs", tileShark:"Shark Tag",
     favGames:"Favourite mini-games", favGamesNote:"opened / finished", favGamesNone:"None played yet.",
     matchPairs_win:"All pairs matched! Great job!", matchPairs_moves:"Moves", matchPairs_found:"Found",
     // Onboarding
@@ -417,9 +423,18 @@ const STRINGS = {
     // Mini-games
     returnToMap:"На карту",
     backToMap:"Карта",
-    minigame_slide_title:"Ледяная горка!", minigame_slide_text:"Нажимай Влево / Вправо, чтобы уклоняться!",
+    minigame_slide_title:"Ледяная горка!",
+    // Ice Slide and Shark Tag (js/mini-round.js)
+    minigame_shark_title:"Салки с акулой!",
+    slideAsk:"Как быстро поедем?", sharkAsk:"Как быстро поплывём?",
+    slideHow:"Веди пальцем влево и вправо. Нажми — прыжок!", slideKeys:"Стрелки ← → ведут, пробел — прыжок.",
+    sharkHow:"Веди пальцем вверх и вниз. Обходи водоросли!", sharkKeys:"Стрелки ↑ ↓ ведут. Обходи водоросли!",
+    roundCalm:"Спокойно", roundNormal:"Обычно", roundFast:"Быстро", roundHearts:"Три сердечка",
+    roundNoHearts:"Без сердечек, всегда доезжаешь", roundAgain:"Ещё раз!", tileNew:"Новая", jumpNow:"Нажми!",
+    hop:"Хоп!", splash:"Плюх!", drift:"Ой, сугроб!", boost:"Ух!", seaDone:"Ура! Доехали!",
+    slideOver:"Ой, голова кружится!", sharkStart:"Я вожу!", stream:"Быстрее!", kelp:"Ой, водоросли!", tag:"Салки!",
+    giggle:"Хи-хи-хи!", stuck:"Ой, застряла!", sharkOver:"Ха-ха-ха! Щекотно!",
     minigame_snow_title:"Лови снежки!", minigame_snow_text:"Двигай ведро и лови снежки!",
-    left:"Влево", right:"Вправо",
     catchFish_title:"Лови рыбу!", catchFish_text:"Нажимай на рыбок, пока они не уплыли! Поймай 5, чтобы выиграть.",
     speedSlow:"Медленно", speedNormal:"Нормально", speedFast:"Быстро",
     treasureHunt_title:"Охота за сокровищем!", treasureHunt_text:"В одной ракушке спрятан сундук с сокровищем. Найди её!",
@@ -429,10 +444,7 @@ const STRINGS = {
     penguinTimerToggle:"Таймер раунда",
     miniWellDone:"Отлично!", miniGoodEffort:"Хорошая попытка!",
     miniPlayAgain:"Играть снова", miniNextGame:"Другая игра", miniReturnMap:"На карту",
-    miniDodged:"Мимо", miniCaught:"Поймано", miniSkip:"Другая игра",
-    miniSlideWin:"Пролетело мимо: {n}! +4 монеты",
-    miniSlideTry:"Камней мимо: {n}. Хорошая попытка!",
-    miniSlideOut:"Ой! Сердечки кончились — попробуй ещё!",
+    miniCaught:"Поймано", miniSkip:"Другая игра",
     miniSnowWin:"Снежки пойманы: {n}! +3 монеты",
     miniSnowTry:"Поймано: {n}. Какие скользкие снежки!",
     // Rewards / shop
@@ -574,7 +586,7 @@ const STRINGS = {
     // Match Pairs mini-game
     matchPairs_title:"Найди пару!", matchPairs_text:"Открывай по две карточки и ищи одинаковых зверей!",
     pickGame_title:"Во что поиграем?", pickGame_text:"Нажми на картинку.",
-    tileCatchFish:"Поймай рыбу", tilePenguin:"Найди пингвина", tileSlide:"Ледяная горка", tileSnowball:"Лови снежки", tilePairs:"Найди пару",
+    tileCatchFish:"Поймай рыбу", tilePenguin:"Найди пингвина", tileSlide:"Ледяная горка", tileSnowball:"Лови снежки", tilePairs:"Найди пару", tileShark:"Салки с акулой",
     favGames:"Любимые мини-игры", favGamesNote:"открыли / доиграли", favGamesNone:"Пока не играли.",
     matchPairs_win:"Все пары найдены! Молодец!", matchPairs_moves:"Ходов", matchPairs_found:"Найдено",
     // Onboarding

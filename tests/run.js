@@ -19,6 +19,7 @@ require("./daily-path.test");
 require("./surprise.test");
 require("./minigames.test");
 require("./minigames-art.test");
+require("./mini-rounds.test");
 require("./bottom-nav.test");
 require("./mini-pick.test");
 require("./saves.test");

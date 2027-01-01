@@ -33,15 +33,6 @@
   100% { transform: translate(3px, -104cqh); opacity: 0; }
 }
 
-.mini-stage.mini-slide { background: linear-gradient(#cfe9fb, #b4daf5); }
-.ms-run { --bank: clamp(34px, 10.5cqw, 84px); left: 0; right: 0; top: 0; animation: msRun 2.4s linear infinite; }
-.ms-row { position: relative; height: calc(var(--bank) * 4); }
-.ms-track { inset: 0 6%; }
-.ms-track > svg { height: 100%; }
-.ms-bank { left: 0; top: 0; width: var(--bank); }
-.ms-bank-right { left: auto; right: 0; transform: scaleX(-1); }
-@keyframes msRun { from { transform: translateY(-14.2857%); } to { transform: translateY(0); } }
-
 .mini-stage.mini-snowball { background: linear-gradient(#5b9fdc 0, #94c9f0 45%, #cfe8fa 78%); }
 .ms-cloud { left: -130px; opacity: .85; animation: msCloud 70s linear infinite; }
 @keyframes msCloud { to { transform: translateX(calc(100cqw + 150px)); } }
@@ -144,17 +135,6 @@
 }
 @keyframes penguinFlip { 0%, 10% { transform: none; } 44%, 58% { transform: rotate(360deg); } 64% { transform: rotate(350deg); } 86% { transform: rotate(370deg); } 100% { transform: rotate(360deg); } }
 @keyframes penguinDrop { 0% { transform: scale(.4); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(.8); opacity: 0; } }
-
-/* ── Ice Slide ── */
-.slide-seal { width: 92px; }
-.slide-seal-box { display: block; width: 100%; visibility: hidden; }
-.slide-seal .mini-seal { position: absolute; inset: 0; transform-origin: 46% 90%; transition: transform .12s ease; }
-.slide-seal.lean-left .mini-seal  { transform: rotate(-13deg); }
-.slide-seal.lean-right .mini-seal { transform: rotate(13deg); }
-.slide-rock { background: none; box-shadow: none; border-radius: 0; }
-.slide-rock > svg { display: block; width: 100%; height: 100%; }
-.slide-rock.rock-hit { background: none; filter: drop-shadow(0 0 7px #ff3d4d); }
-.slide-btn { white-space: nowrap; }
 
 /* ── Snowball Catch ── The box of .snow-bucket is what catches (52×38, 16px off
    the floor, see spawnBall in js/minigames.js); the pail is drawn to its edges. */
@@ -273,15 +253,21 @@
 .tp-berg { left: 50%; top: 42cqh; width: 62cqh; margin-left: -31cqh; }
 .tp-berg-left { left: 5cqw; top: 58cqh; width: 32cqh; }
 .tp-berg-right { right: 5cqw; top: 62cqh; width: 32cqh; }
-.mini-tile-slide { background: linear-gradient(#cfe9fb, #b4daf5); }
-.tp-track { inset: 0 8%; }
-.tp-track > svg { height: 100%; }
-.tp-bank { left: 0; top: 0; bottom: 0; width: 15cqw; }
-.tp-bank > svg { height: 100%; }
-.tp-bank > svg { object-fit: cover; }
-.tp-bank-right { left: auto; right: 0; transform: scaleX(-1); }
-.tp-rock { left: 17cqw; bottom: 7cqh; width: 30cqh; }
-.mini-tile-slide .tp-seal { left: 50%; top: 8cqh; width: min(68cqh, 62cqw); margin-left: -18cqh; }
+.mini-tile-slide { background: linear-gradient(#7fb9f2, #dff1ff 42%, #f3faff 42%); }
+.mini-tile-slide .tp-hills { bottom: 54cqh; }
+.tp-run { left: 50%; top: 42cqh; bottom: 0; width: 120cqh; margin-left: -60cqh; background: linear-gradient(#d9f0ff, #9fd0f2); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); }
+.tp-pine { left: 4cqw; bottom: 22cqh; width: 26cqh; }
+.tp-pine-right { left: auto; right: 4cqw; bottom: 30cqh; width: 20cqh; }
+.mini-tile-slide .tp-seal { left: 50%; bottom: 5cqh; width: min(76cqh, 70cqw); aspect-ratio: 200 / 92; transform: translateX(-50%); }
+.mini-tile-shark { background: linear-gradient(#8fe6f5, #3fb7d8 45%, #1b86b0); }
+.tp-shark { left: 50%; top: 32cqh; width: min(84cqh, 62cqw); aspect-ratio: 270 / 190; margin-left: calc(min(84cqh, 62cqw) * -.86); }
+.tp-swimmer { left: 50%; top: 9cqh; width: min(62cqh, 48cqw); margin-left: calc(min(62cqh, 48cqw) * -.02); }
+.tp-swimmer .mini-face-happy { display: inline; }
+.mini-tile { position: relative; }
+.mini-tile-new {
+  position: absolute; right: 6px; top: 6px; padding: 2px 9px 3px; border: 2.5px solid #17324f; border-radius: 14px;
+  background: #ffdc5e; color: #17324f; font-size: .82rem; font-weight: 900; line-height: 1.2;
+}
 .mini-tile-snowball { background: linear-gradient(#5b9fdc, #cfe8fa 75%); }
 .tp-hills { left: -30cqw; width: 160cqw; bottom: -2cqh; }
 .tp-ball { width: 15cqh; }
@@ -299,3 +285,80 @@
 }
 .tp-card-right { left: calc(50% + 6cqh); transform: rotate(7deg); }
 @media (prefers-reduced-motion: reduce) { .mini-tile:active { transform: none; } }
+
+/* ── Ice Slide and Shark Tag (js/mini-round.js) ── */
+/* The choice of speed: the game's picture and three buttons. */
+.mini-stage.mini-levels { display: flex; flex-direction: column; gap: 12px; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; max-width: 720px; }
+.level-pic { flex: 1 1 0; min-height: 90px; border: 3px solid #17324f; border-radius: 20px; }
+.level-row { display: grid; gap: 10px; }
+.level-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px 18px; cursor: pointer;
+  border: 3px solid #17324f; border-radius: 18px; color: #17324f; font: inherit; box-shadow: 0 4px 0 rgba(23,50,79,.18);
+}
+.level-btn b { font-size: 1.25rem; font-weight: 900; text-align: left; }
+.level-btn small { display: flex; gap: 3px; font-size: 1.5rem; font-weight: 900; line-height: 1; }
+.level-btn small svg { width: 24px; height: 23px; }
+.level-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(23,50,79,.18); }
+.level-0 { background: #c8f2dc; } .level-1 { background: #ffe38a; } .level-2 { background: #ffc0a6; }
+.level-btn.last { outline: 4px solid #1f7fd0; outline-offset: 2px; }
+@media (orientation: landscape) {
+  .level-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .level-btn { flex-direction: column; justify-content: center; gap: 4px; }
+  .level-btn b { text-align: center; }
+}
+
+/* The round. Motion is transform and opacity only. */
+.mini-stage.mini-round { overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.mini-round svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mr-world, .mr-layer, .mr-layer > * { position: absolute; }
+.mr-world, .mr-layer { inset: 0; pointer-events: none; }
+.mr-layer > svg { inset: 0; }
+/* Sprites order themselves inside the world; the words and the road stay above it. */
+.mr-world { z-index: 0; }
+/* Out of sight it is hidden, not removed: building a drawing anew costs a hitch. */
+.mr-sprite { visibility: hidden; pointer-events: none; will-change: transform; }
+.mr-sprite.on { visibility: visible; }
+.mini-stage.mr-slide { background: linear-gradient(#7fb9f2, #cfe8fb 30%); }
+.mini-stage.mr-shark { background: linear-gradient(#8fe6f5 0, #3fb7d8 34%, #1b86b0 72%, #136a94 100%); }
+.mr-ring { position: absolute; left: 0; top: 0; width: 100%; }
+.mr-ring svg { height: auto; }
+.mr-rider { position: absolute; left: 9%; bottom: 14%; width: 86%; }
+.mr-shadow { border-radius: 50%; background: #17324f; opacity: .24; }
+.mr-glint { border-radius: 5px; background: #fff; opacity: .85; }
+.mr-bubble { border-radius: 50%; border: 1.5px solid #ffffffcc; opacity: .7; box-sizing: border-box; }
+.mr-kelp { display: flex; height: 100%; } .mr-kelp svg { flex: 1; min-width: 0; }
+.mr-floor { position: absolute; bottom: 0; height: 100%; overflow: hidden; } .mr-floor svg { position: absolute; left: -4%; bottom: 0; width: 108%; height: auto; }
+.mr-sea-scene { visibility: hidden; } .mr-sea-scene.near { visibility: visible; opacity: 0; will-change: opacity; transition: opacity .25s; } .mr-sea-scene.near.on { opacity: 1; }
+.mr-swimmer.happy .mini-face-happy, .mr-swimmer.oops .mini-face-oops { display: inline; }
+.mr-face-oops, .mr-face-laugh, .oops > .mr-face, .laugh > .mr-face { visibility: hidden; }
+.oops > .mr-face-oops, .laugh > .mr-face-laugh { visibility: visible; }
+.mr-hangs > * { transform: scaleY(-1); }
+.mr-stream { display: flex; align-items: center; justify-content: space-around; height: 100%; border-radius: 99px; background: rgba(201,251,255,.42); } .mr-stream svg { width: 15%; }
+.mr-arm { transform-origin: 52% 84%; }
+.tickling .mr-arm { animation: mrTickle .22s ease-in-out infinite alternate; }
+@keyframes mrTickle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+/* the road, the fish, the words */
+.mr-top { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; align-items: center; gap: 22px; pointer-events: none; }
+.mr-way { flex: 1; position: relative; height: 12px; border-radius: 9px; background: #ffffffb8; border: 2.5px solid #17324f; }
+.mr-way i { display: block; height: 100%; border-radius: 7px; background: #ffb444; transform-origin: 0 0; transform: scaleX(0); }
+.mr-way em { position: absolute; right: -6px; top: -17px; width: 20px; height: 32px; }
+.mr-way b { position: absolute; left: 0; top: 50%; will-change: transform; }
+.mr-way b span { display: block; width: 32px; height: 32px; margin: -19px 0 0 -16px; border-radius: 50%; background: #eaf7ff; border: 2.5px solid #17324f; overflow: hidden; box-sizing: border-box; }
+.mr-way b svg { width: 62px; height: 52px; margin: -2px 0 0 -6px; }
+.mr-fish { display: flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border-radius: 16px; background: #fff; border: 2.5px solid #17324f; font-weight: 800; font-size: 17px; color: #17324f; }
+.mr-fish svg { width: 30px; height: 16px; } .mr-fish span { min-width: 20px; text-align: center; }
+.mr-say { position: absolute; left: 0; top: 0; visibility: hidden; padding: 5px 13px; border-radius: 18px; background: #fff; border: 3px solid #17324f; color: #17324f; font-weight: 800; font-size: 19px; white-space: nowrap; pointer-events: none; }
+.mr-say.on { visibility: visible; }
+.mr-hint { position: absolute; left: 50%; bottom: 7%; pointer-events: none; }
+.mr-shark .mr-hint { left: 78%; bottom: 40%; }
+.mr-hint i { display: block; width: 48px; height: 48px; margin-left: -24px; box-sizing: border-box; border-radius: 50%; background: #ffffff77; border: 3px solid #fff; box-shadow: 0 0 0 2px #17324f88; animation: mrHintX 1.1s ease-in-out infinite alternate; }
+.mr-hint-y i { animation-name: mrHintY; }
+@keyframes mrHintX { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+@keyframes mrHintY { from { transform: translateY(-46px); } to { transform: translateY(46px); } }
+.mr-calm .mr-hint i, .mr-calm .mr-arm { animation: none; } .mr-calm .mr-sea-scene { transition: none; }
+.mr-hearts { position: absolute; left: 10px; top: 42px; display: flex; gap: 4px; pointer-events: none; }
+.mr-hearts i { width: 26px; height: 25px; transition: transform .35s, opacity .35s; }
+.mr-hearts i.gone { transform: scale(.72); opacity: .28; }
+.mr-again { position: absolute; left: 50%; top: 50%; z-index: 2; min-width: 210px; min-height: 76px; transform: translate(-50%, -50%); font-size: 1.6rem; }
+.mr-again .learn-ru, .mr-say .learn-ru, .level-btn .learn-ru { margin: 0; line-height: 1.1; }
+@media (max-height: 420px) { .mr-say { font-size: 16px; padding: 3px 11px; } }

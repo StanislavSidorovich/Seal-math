@@ -266,6 +266,8 @@ function cleanState(saved) {
   if (raw.animalFeeds) raw.animalFeeds = numbers(raw.animalFeeds, {});
   if (raw.miniOpens)   raw.miniOpens   = numbers(raw.miniOpens, {});   // how often each mini-game was opened
   if (raw.miniPlays)   raw.miniPlays   = numbers(raw.miniPlays, {});   // and played to the end
+  if (raw.miniLevels)  raw.miniLevels  = numbers(raw.miniLevels, {});  // the speed last chosen: 0, 1, 2
+  if (raw.miniRounds)  raw.miniRounds  = numbers(raw.miniRounds, {});  // finished rounds of the games of js/mini-round.js
   if (raw.streak)      raw.streak      = numbers(raw.streak, base.streak);
   if (raw.daily)       raw.daily       = numbers(raw.daily, base.daily);
   raw.topics = Object.fromEntries(Object.keys({ ...base.topics, ...(isPlainObject(raw.topics) ? raw.topics : {}) })
@@ -348,7 +350,7 @@ function defaultState() {
     topics, buildings:[], animals:[], shop:[], achievements:[], decorations:[],
     muted:false, volume:1.0, music:true, voice:true, streak:{ count:0, last:"", days:[], freezeTokens:1, longestStreak:0 }, daily:{ date:"", solved:0, claimed:false },
     hintsUsed:0, perfectTrips:0, missions:{}, equipped:{ head:null, face:null, neck:null, back:null, pet:null },
-    miniGamesPlayed:0, miniOpens:{}, miniPlays:{}, rareTreasures:0, visitors:[], specialCosmetics:[],
+    miniGamesPlayed:0, miniOpens:{}, miniPlays:{}, miniLevels:{}, miniRounds:{}, rareTreasures:0, visitors:[], specialCosmetics:[],
     dialogueHistory:{}, dailySpecial:"", doubleRewardsUntil:0, mysteryVisits:0, animalFeeds:{},
     onboarded: false, tourDone: false, gameVersion: GAME_VERSION, guardianCrowned:false,
     comeBack: [],   // problems missed twice, see js/explain.js

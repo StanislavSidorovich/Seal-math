@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 60" preserveAspectRatio="none">
+<defs><linearGradient id="v3m-r-deep" x2="0" y2="1"><stop stop-color="#155a96"/><stop offset=".55" stop-color="#2687c6"/><stop offset="1" stop-color="#5cc0ec"/></linearGradient></defs>
+<g stroke="#17324f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-5 49L25 57L55 49L85 57L115 49L145 57L175 49L205 57L235 49L265 57L265 13L235 5L205 13L175 5L145 13L115 5L85 13L55 5L25 13L-5 5Z" fill="url(#v3m-r-deep)"/>
+<path d="M-5 13L25 21L55 13L85 21L115 13L145 21L175 13L205 21L235 13L265 21" fill="none" stroke="#d8f4ff" stroke-width="4.500"/>
+<path d="M28 34Q40 29 52 34T76 34M112 40Q124 35 136 40T160 40M188 31Q200 26 212 31T236 31" fill="none" stroke="#bfeaff" stroke-width="2.600" opacity=".8"/>
+</g>
+</svg>

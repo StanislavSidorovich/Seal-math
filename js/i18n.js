@@ -164,7 +164,8 @@ function setLang(lang) {
   if (btn) btn.textContent = langLabel(lang);
   applyLangToDOM();
   renderAll();
-  if (_miniPicking) startMiniGame();   // the choosing screen is drawn by hand
+  if (_miniPicking) startMiniGame();   // the choosing screens are drawn by hand
+  else if (_levelsFor) startRoundGame(_levelsFor);
 }
 
 function applyLangToDOM() {

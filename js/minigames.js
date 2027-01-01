@@ -3,12 +3,12 @@
 
 // ─── S2: Mini-games (the child picks one, Treasure Hunt removed) ─────────────
 // ─── Mini-game session plumbing ──────────────────────────────────────────────
-// Every mini-game runs open-ended async loops (rock/snowball spawn chains,
+// Every mini-game runs open-ended async loops (fish/snowball spawn chains,
 // Web Animations onfinish callbacks) that live in their own closure and only
 // stop when that closure's own `active` flag is cleared by its end function.
 // That was fine while the ONLY way out of a game was finishing it — but the
 // skip button lets a child abandon a game mid-flight, leaving the old chain
-// running and spawning rocks into the new game's stage (same #miniStage DOM
+// running and spawning things into the new game's stage (same #miniStage DOM
 // node gets reused). `miniGen` is a generation token: every starter takes a
 // fresh one, and every loop checks it's still the current generation before
 // touching anything. Anything from a previous generation quietly no-ops.
@@ -21,6 +21,7 @@ function stopMiniGame() {
   if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
   if (_miniCleanup) _miniCleanup();
   _miniCleanup = null;
+  _levelsFor = null;
   // Match Pairs keeps its move counter outside the stage.
   document.querySelectorAll(".pairs-info").forEach(el => el.remove());
 }
@@ -35,6 +36,7 @@ const MINI_GAMES = [
   { id:"slide",     name:"tileSlide",     start:() => startIceSlide() },
   { id:"snowball",  name:"tileSnowball",  start:() => startSnowballCatch() },
   { id:"pairs",     name:"tilePairs",     start:() => startMatchPairs() },
+  { id:"shark",     name:"tileShark",     start:() => startSharkTag() },
 ];
 let _miniPicking = false;   // the choosing screen is up: Back goes to the map
 
@@ -69,7 +71,7 @@ function startMiniGame() {
     tile.type = "button";
     tile.className = "mini-tile";
     tile.dataset.game = game.id;
-    tile.innerHTML = `<span class="mini-tile-pic mini-tile-${game.id}" aria-hidden="true">${miniTileArt(game.id)}</span><span class="mini-tile-name">${tLearn(game.name)}</span>`;
+    tile.innerHTML = `<span class="mini-tile-pic mini-tile-${game.id}" aria-hidden="true">${miniTileArt(game.id)}</span><span class="mini-tile-name">${tLearn(game.name)}</span>${roundIsNew(game.id) ? `<span class="mini-tile-new">${tLearn("tileNew")}</span>` : ""}`;
     tile.addEventListener("click", () => playMiniGame(game.id));
     stage.appendChild(tile);
   });
@@ -631,7 +633,9 @@ function closeLuckyCatch() {
   if (stage) stage.innerHTML = "";
 }
 
-function finishMiniGame(caught, type) {
+// fish: what the round brought besides the coins (Ice Slide, Shark Tag); the
+// other games pay theirs as they are caught.
+function finishMiniGame(caught, type, fish = 0) {
   if ($("miniGame").hidden) return;
   // The round is over: nothing it still has pending may draw on the result card
   // (Catch Fish places its fish a frame after it starts).
@@ -639,6 +643,7 @@ function finishMiniGame(caught, type) {
   state.miniGamesPlayed++;
   if (MINI_GAMES.some(g => g.id === type)) state.miniPlays[type] = (state.miniPlays[type] || 0) + 1;
   state.coins += Math.min(caught, 5);
+  state.fish += fish;
   if (caught >= 5) {
     state.stars += 2;
     react("victory");
@@ -662,7 +667,8 @@ function finishMiniGame(caught, type) {
     <div class="mini-result">
       <div class="mini-result-icon">${miniSealHtml()}</div>
       <div class="mini-result-msg">${resultMsg}</div>
-      <div class="mini-result-sub">${coinsBit}</div>
+      <div class="mini-result-sub">${coinsBit}</div>${fish ? `
+      <div class="mini-result-sub mini-result-fish">${isRu ? `+${ruN(fish, "fish")}` : `+${fish} fish`} 🐟</div>` : ""}
       <div class="mini-result-btns">
         <button class="secondary mini-retry-btn">🔁 ${t("miniPlayAgain")}</button>
         <button class="primary mini-play-again-btn">${t("miniNextGame")} 🎮</button>
@@ -679,207 +685,6 @@ function finishMiniGame(caught, type) {
     renderAll();
   });
   renderHeader();
-}
-
-// ─── S2: Mini-game 4 — Ice Slide: tap LEFT/RIGHT to dodge rocks ──────────────
-// The seal as drawn: ovals just inside its outline, [x, y, rx, ry] in the
-// 260×220 units of #sausage-body. The empty corners of the picture and the
-// whiskers are not the seal. Redraw these if the seal art changes.
-const SLIDE_SEAL_BODY = [
-  [ 79,  65, 38, 42],   // head
-  [ 96, 130, 46, 48],   // chest
-  [146, 143, 46, 33],   // back
-  [216, 150, 19,  8],   // tail
-  [ 87, 183, 20, 11],   // near flipper
-  [ 36, 172, 17,  8],   // far flipper
-];
-// The rock counts a little smaller than drawn: a graze goes to the child.
-const SLIDE_ROCK_SOFT = 0.8;
-// What he leans about, in parts of his picture: transform-origin of
-// .slide-seal .mini-seal in css/minigames.css.
-const SLIDE_LEAN_PIVOT = [0.46, 0.9];
-
-// Does the drawn rock touch the drawn seal? Both arguments are on-screen boxes:
-// the rock's and the seal <svg>'s.
-// `tilt` is how far he leans at that moment, in radians.
-function slideRockHits(rock, seal, tilt = 0) {
-  if (!rock.width || !seal.width) return false;   // not laid out
-  const sx = seal.width / 260, sy = seal.height / 220;
-  const a = rock.width / 2 * SLIDE_ROCK_SOFT, b = rock.height / 2 * SLIDE_ROCK_SOFT;
-  let cx = rock.left + rock.width / 2, cy = rock.top + rock.height / 2;
-  if (tilt) {
-    // He leans about SLIDE_LEAN_PIVOT: turn the rock back by as much instead.
-    const px = seal.left + seal.width * SLIDE_LEAN_PIVOT[0], py = seal.top + seal.height * SLIDE_LEAN_PIVOT[1];
-    const x = cx - px, y = cy - py, c = Math.cos(tilt), s = Math.sin(tilt);
-    cx = px + x * c + y * s; cy = py - x * s + y * c;
-  }
-  return SLIDE_SEAL_BODY.some(([x, y, rx, ry]) => {
-    const dx = (cx - seal.left - x * sx) / (rx * sx + a);
-    const dy = (cy - seal.top  - y * sy) / (ry * sy + b);
-    return dx * dx + dy * dy < 1;
-  });
-}
-
-function startIceSlide() {
-  $("miniTitle").textContent = t("minigame_slide_title");
-  $("miniText").textContent  = t("minigame_slide_text");
-  const stage = $("miniStage");
-  const gen = ++miniGen;
-  stage.innerHTML = "";
-  stage.className = "mini-stage mini-slide";
-  addMiniScenery(stage, "slide");
-
-  let pos = 50; // seal x% position
-  let score = 0;
-  let missed = 0;
-  let active = true;
-  const ROCKS = 12;
-  const LIVES = 2; // was an invisible 3 — see the hearts row below
-  let rocksDone = 0;
-
-  // Seal on slide. Was 60px, which on a phone made both the seal and the
-  // rocks read as small specks in a large empty stage.
-  const sealEl = document.createElement("div");
-  sealEl.className = "slide-seal";
-  sealEl.style.left = pos + "%";
-  // The empty svg is his box, upright and still: hits are measured from it, and
-  // the drawing inside may lean and hop.
-  sealEl.innerHTML = `<svg class="slide-seal-box" viewBox="0 0 260 220"></svg>${miniSealHtml()}`;
-  stage.appendChild(sealEl);
-  const sealArt = sealEl.querySelector("svg"), sealRig = sealEl.querySelector(".mini-seal");
-  const sealTilt = () => {
-    const m = /^matrix\(([^,]+),([^,]+)/.exec(window.getComputedStyle?.(sealRig)?.transform || "");
-    return m ? Math.atan2(+m[2], +m[1]) : 0;
-  };
-  let leanTimer = 0;
-  const lean = side => {
-    clearTimeout(leanTimer);
-    sealEl.classList.remove("lean-left", "lean-right");
-    sealEl.classList.add(side);
-    leanTimer = setTimeout(() => sealEl.classList.remove(side), 240);
-  };
-
-  // Score display
-  const scoreEl = document.createElement("div");
-  scoreEl.className = "slide-score";
-  scoreEl.textContent = `${t("miniDodged")}: 0`;
-  stage.appendChild(scoreEl);
-
-  // Lives. `missed` used to be a purely internal counter — the child got no
-  // warning before the game ended, so a loss felt arbitrary. Hearts make the
-  // stake visible on every hit, which is also what makes 2 lives readable as
-  // a rule rather than as a bug.
-  const livesEl = document.createElement("div");
-  livesEl.className = "slide-lives";
-  const renderLives = () => {
-    livesEl.textContent = "❤️".repeat(Math.max(0, LIVES - missed)) + "🤍".repeat(Math.min(missed, LIVES));
-  };
-  renderLives();
-  stage.appendChild(livesEl);
-
-  // Left / Right buttons
-  const btnWrap = document.createElement("div");
-  btnWrap.className = "slide-controls";
-  btnWrap.innerHTML = `<button class="slide-btn" id="slideLeft">← ${t("left")}</button><button class="slide-btn" id="slideRight">${t("right")} →</button>`;
-  stage.appendChild(btnWrap);
-
-  // Step widened 18%->22% to stay ahead of the bigger sprites: a single tap has
-  // to still be enough to get out from under a rock.
-  const moveLeft  = () => { if (!active) return; pos = Math.max(10, pos-22); sealEl.style.left = pos+"%"; lean("lean-left"); };
-  const moveRight = () => { if (!active) return; pos = Math.min(90, pos+22); sealEl.style.left = pos+"%"; lean("lean-right"); };
-  // The seal moves as the finger lands. A click with no pointer behind it
-  // (Enter or Space on the button) has detail 0 and still moves it.
-  [["#slideLeft", moveLeft], ["#slideRight", moveRight]].forEach(([id, move]) => {
-    const btn = btnWrap.querySelector(id);
-    btn.addEventListener("pointerdown", e => { if (!e.button) move(); });
-    btn.addEventListener("click", e => { if (!e?.detail) move(); });
-  });
-  // keyboard
-  const keyHandler = e => {
-    if (e.key==="ArrowLeft")  moveLeft();
-    if (e.key==="ArrowRight") moveRight();
-  };
-  document.addEventListener("keydown", keyHandler);
-  _miniCleanup = () => { active = false; document.removeEventListener("keydown", keyHandler); };
-
-  // Spawn rocks from top
-  function spawnRock() {
-    if (!active || gen !== miniGen) return;
-    const rock = document.createElement("div");
-    rock.className = "slide-rock";
-    const rockX = 10 + Math.random()*80;
-    const scale = 0.9 + Math.random()*0.45; // size variety: some rocks are noticeably bigger
-    rock.style.width  = Math.round(62*scale) + "px";
-    rock.style.height = Math.round(54*scale) + "px";
-    rock.style.left = rockX+"%";
-    rock.style.top  = "-40px";
-    rock.innerHTML = miniArt("rock");
-    stage.appendChild(rock);
-    rocksDone++;
-
-    const fall = rock.animate(
-      [{ top:"-40px" }, { top: stage.offsetHeight+"px" }],
-      { duration: 1600 - Math.min(score*40,800), easing:"linear" }
-    );
-    // A rock is judged once: a hit the moment the two pictures touch, or a dodge
-    // when it reaches the bottom untouched.
-    let judged = false;
-    const judge = hit => {
-      if (judged || !active || gen !== miniGen) return;
-      judged = true;
-      if (hit) {
-        missed++;
-        renderLives();
-        // Stopped where it struck, and on top of the seal, so the child sees why.
-        fall.pause();
-        rock.style.zIndex = "4";
-        rock.classList.add("rock-hit");
-        playSound("wrong");
-        miniSealReact(sealEl, "oops");
-        setTimeout(() => rock.remove(), 300);
-      } else {
-        score++;
-        scoreEl.textContent = `${t("miniDodged")}: ${score}`;
-        state.fish++;
-        renderHeader();
-        miniSealReact(sealEl, "happy");
-        rock.remove();
-      }
-      if (missed >= LIVES || rocksDone >= ROCKS) {
-        endSlide(missed >= LIVES);
-      } else {
-        setTimeout(spawnRock, 500+Math.random()*600);
-      }
-    };
-    // Read every frame from what is on screen, so the fall, the seal's glide
-    // (`transition: left`) and any stage size are all accounted for.
-    const watch = () => {
-      if (judged || !active || gen !== miniGen) return;
-      if (slideRockHits(rock.getBoundingClientRect(), sealArt.getBoundingClientRect(), sealTilt())) judge(true);
-      else requestAnimationFrame(watch);
-    };
-    requestAnimationFrame(watch);
-    fall.onfinish = () => judge(false);
-  }
-
-  function endSlide(outOfLives) {
-    if (!active) return;
-    active = false;
-    document.removeEventListener("keydown", keyHandler);
-    const won = score >= 6 && !outOfLives;
-    if (won) {
-      toast(`${t("miniDodged")}: ${score} 🎉`);   // the reward is on the result card
-    } else if (outOfLives) {
-      toast(`${t("miniSlideOut")} 🪨`);
-    } else {
-      toast(`${t("miniSlideTry").replace("{n}", score)} 🧊`);
-    }
-    if (miniGameTimer) clearTimeout(miniGameTimer);
-    miniGameTimer = setTimeout(() => { if (gen === miniGen) finishMiniGame(won ? 5 : 2, "slide"); }, 1000);
-  }
-
-  setTimeout(spawnRock, 600);
-  miniGameTimer = setTimeout(() => { if (active) endSlide(false); }, 22000);
 }
 
 // ─── S2: Mini-game 5 — Snowball Catch: swipe bucket to catch snowballs ────────
