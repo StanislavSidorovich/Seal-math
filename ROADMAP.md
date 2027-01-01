@@ -84,7 +84,7 @@ makes the result look and feel as good as Seal Hospital (phases 4–5).
 - [x] **2.7.3 in Production**: full rollout live 1 Jan 2027, 178 countries.
 - [x] **2.7.4 (24)** bottom row of sections on phones, choice of mini-game, favourites counted on the device. On the web 1 Jan 2027; reaches Google Play inside 2.8.
 - [x] **2.8 (25) on the web**, 1 Jan 2027: new Ice Slide and Shark Tag, three speeds, hearts, a different course every time. The owner played it on his phone: fine, Normal a little easy for an adult.
-- [ ] **2.8 in Google Play**: signed AAB (owner) → open testing → update check on the phone → Production.
+- [ ] **2.8 in Google Play**: sent straight to Production 1 Jan 2027, in review. Then: update check on the phone, new store screenshots (`screenshots/store-2.8/`).
 - [ ] Ice Slide turning left and right: an idea, no date.
 - [ ] **2.9** rewards rework (moved from 2.8).
 - [x] Web game moved to math.simexio.com, seal.simexio.com forwards saves, 30 Dec 2026.
