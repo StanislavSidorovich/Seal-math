@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Source of og-image.png, the picture a messenger shows for math.simexio.com.
+     A template: `node scripts/og-image.mjs` fills the {{…}} marks with the game's
+     own drawings and shoots the page. It does not open usefully on its own. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1200px; height:630px; overflow:hidden; position:relative;
+         font-family:"Trebuchet MS","Segoe UI",sans-serif;
+         background:linear-gradient(#0d2350 0%, #1c4478 55%, #3f7fae 78%); }
+  svg.defs { position:absolute; width:0; height:0; overflow:hidden; }
+  .art { position:absolute; display:block; }
+  h1 { position:absolute; left:66px; top:125px; color:#fff; font-size:114px; line-height:1.04;
+       font-weight:900; letter-spacing:-1px; text-shadow:0 6px 0 rgba(6,22,52,.55); }
+  h2 { position:absolute; left:70px; top:394px; color:#a8efff; font-size:54px; font-weight:700;
+       text-shadow:0 4px 0 rgba(6,22,52,.55); }
+</style>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true">{{sealSymbols}}</svg>
+
+  <svg class="art" style="left:0;top:0" width="1200" height="630" viewBox="0 0 1200 630">
+    <g fill="#fff">
+      <circle cx="90" cy="60" r="3"/><circle cx="330" cy="40" r="2"/><circle cx="560" cy="82" r="3"/>
+      <circle cx="770" cy="44" r="2"/><circle cx="905" cy="110" r="3"/><circle cx="1110" cy="62" r="2.5"/>
+      <circle cx="38" cy="250" r="2"/><circle cx="1150" cy="210" r="2"/><circle cx="690" cy="128" r="2"/>
+    </g>
+  </svg>
+  <img class="art" src="{{aurora}}" style="left:-40px;top:-30px;width:1300px;height:300px;opacity:.75">
+
+  <!-- mountains, snow shore and sea, in the town's colours -->
+  <svg class="art" style="left:0;top:0" width="1200" height="630" viewBox="0 0 1200 630">
+    <path fill="#8fa8dc" d="M0 500 L110 398 L190 470 L330 372 L470 500 L590 440 L700 500 L880 350 L1030 480 L1110 420 L1200 490 V520 H0Z"/>
+    <path fill="#eef6ff" d="M330 372 L372 409 L345 404 L322 420 L298 396Z M880 350 L928 392 L897 386 L872 404 L845 380Z M110 398 L140 425 L112 420 L90 418Z"/>
+    <path fill="#e4f1fd" d="M0 486 C200 466 380 504 600 490 S1000 462 1200 482 V560 H0Z"/>
+    <path fill="#2a9db8" d="M0 522 C220 506 420 540 640 526 S1010 506 1200 520 V630 H0Z"/>
+    <path fill="none" stroke="#bdeef5" stroke-width="5" stroke-linecap="round"
+          d="M60 578 q20 -10 40 0 t40 0 M360 604 q20 -10 40 0 t40 0 M620 566 q20 -10 40 0 t40 0"/>
+  </svg>
+
+  <h1>Тюленья<br>математика</h1>
+  <h2>Arctic Math Rescue</h2>
+
+  <img class="art" src="{{floe}}" style="left:706px;top:462px;width:450px">
+  <svg class="art" style="left:698px;top:130px;overflow:visible" width="472" height="399" viewBox="0 0 260 220">
+    <use href="#sausage-body-v2" width="260" height="220"/>
+  </svg>
+
+  <img class="art" src="{{floe}}" style="left:92px;top:565px;width:140px">
+  <img class="art" src="{{pip}}" style="left:109px;top:473px;width:108px">
+  <img class="art" src="{{floe}}" style="left:282px;top:572px;width:140px">
+  <img class="art" src="{{nori}}" style="left:294px;top:482px;width:116px">
+</body>
+</html>

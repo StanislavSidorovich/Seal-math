@@ -72,6 +72,7 @@ const FILES = [
   "manifest.json",
   "icon-192.png",
   "icon-512.png",
+  "og-image.png", // link preview: named by index.html's og:image, not cached by sw.js
   "sealvert.jpeg",
   "sealhor.jpeg",
   "audio/sfx/coin.wav",

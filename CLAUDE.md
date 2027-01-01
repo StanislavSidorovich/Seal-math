@@ -18,6 +18,7 @@ via Capacitor.
 | `sw.js` | Service worker. Network-first online; the offline copy is one complete version, written only when a new worker installs. |
 | `tests/` | Node test suite, no DOM. `npm test`. |
 | `scripts/build-www.mjs` | Assembles `www/` for Capacitor and the web. |
+| `og-image.png` | The link preview (`og:` tags in `index.html`); redraw with `node scripts/og-image.mjs` from `scripts/og/og.html`. |
 | `seal-redirect/` | History: the page that stood at seal.simexio.com on 30 Dec 2026. Do not deploy. |
 | `android/` | Capacitor Android project. |
 | `AUDIT.md`, `FIXES.md` | Pre-publish audit and the fixes that answered it. |
