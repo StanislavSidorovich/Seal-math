@@ -248,7 +248,7 @@ function inspect([need, clear, apart, wide, upright]) {
       }
       // The town fits above the row.
       const town = document.querySelector("#town.active .town-scene");
-      if (town && !open && town.getBoundingClientRect().bottom > row.getBoundingClientRect().top + 1) bad.push("town under the bottom row");
+      if (town && !open && town.getBoundingClientRect().bottom > row.getBoundingClientRect().top + 1) bad.push(`town under the bottom row: town ${Math.round(town.getBoundingClientRect().top)}..${Math.round(town.getBoundingClientRect().bottom)}, row ${Math.round(row.getBoundingClientRect().top)}, scroll ${scrollY}, header ${document.querySelector(".topbar").offsetHeight}`);
     }
   }
   const other = document.querySelector("#miniStage.mini-pick") && document.getElementById("skipMiniBtn");

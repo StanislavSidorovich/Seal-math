@@ -701,5 +701,5 @@
 @media (max-width: 560px) and (orientation: portrait) and (max-height: 720px) {
   .brand p, .brand-mark { display: none; }
   .brand h1 { font-size: .92rem; white-space: nowrap; }
-  .town-scene { max-width: calc((100dvh - 206px - var(--safe-bottom)) * 400 / 562); margin-inline: auto; }
+  .town-scene { max-width: calc((100dvh - 220px - var(--safe-bottom)) * 400 / 562); margin-inline: auto; }
 }
