@@ -107,6 +107,8 @@ function movedState(v) {
     daily:    movedShape({ date:movedWord, solved:movedNum, claimed:movedBool }),
     missions: movedMap(/^w\d{1,2}$/, movedNum),
     animalFeeds: movedMap(/^\d{1,3}$/, movedNum),
+    miniOpens: movedMap(/^[a-z]{1,20}$/, movedNum),   // by the ids of MINI_GAMES
+    miniPlays: movedMap(/^[a-z]{1,20}$/, movedNum),
     equipped: movedZones(),
     visitors: movedList(x => movedIndex(x) ?? movedWord(x)),
     specialCosmetics: movedList(movedWord),

@@ -219,6 +219,19 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   through `ruGender()` in `js/i18n.js`.
 - **The map is laid out from the real island positions** (`islandArtBox`): the
   route, the seal beside the selected island. No fixed percentages.
+- **The bottom row** (`#bottomNav`: Home, Seal, Town, Album, Rewards) is only for
+  upright phones (`max-width: 560px` and portrait, end of `styles-mobile.css`);
+  elsewhere the tabs stay. Daily and Parents stay behind ☰. It is `--nav-h` tall,
+  `z-index 15` (under every window), hidden in a mission and a mini-game, and
+  `switchView()` moves `aria-current`. The quest buttons sit on it; `.hero`, the
+  other views and `.toast-stack` make room. Up to 720px tall the header is one
+  line and the town is narrower, so the whole scene is above the row.
+- **The child picks the mini-game** (`MINI_GAMES` in `js/minigames.js`, pictures
+  `MINI_TILES` in `js/minigames-art.js`): a new game goes at the end of the list,
+  so places do not move. Back: game or result → choice → map (`miniBack()`).
+- **Counters on the device only**: `state.miniOpens` / `state.miniPlays` by game
+  id; the Parents block «Любимые мини-игры». A new state field also needs its line
+  in `js/move.js`. Nothing is sent anywhere: the store says "no data collected".
 - **Mini-game drawings** live in `art/v3/minigames/`; edit there, then
   `node scripts/minigames-art.mjs`. A background is separate layers
   (`MINI_BACKDROPS`) moved by transform and opacity only.
@@ -376,9 +389,14 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ## Current state
 
+**v2.7.4** (`versionCode 24`, `CACHE_VERSION v34`): the bottom row of sections on
+phones, the child picks the mini-game, favourite games counted on the device.
+Live on the web 1 Jan 2027; goes to Google Play after 2.7.3 passes review.
+Texts and steps: `fixes/release-2.7.4/` (gitignored).
+
 **v2.7.3** (`versionCode 23`, `CACHE_VERSION v33`): the mini-games redrawn
 (Sausage in each, moving backgrounds, fair hits, animals in Match Pairs, three
-rounds in Find the Penguin). Meant for Production after open testing. Texts and
+rounds in Find the Penguin). In open testing 31 Dec 2026, sent to Production 1 Jan 2027. Texts and
 steps: `fixes/release-2.7.3/` (gitignored).
 
 **v2.7.2** (`versionCode 22`, `CACHE_VERSION v30`) — live on the web, AAB sent

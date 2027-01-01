@@ -75,7 +75,7 @@ function attachEvents() {
   $("dailyBtn").addEventListener("click",          () => startMission(true));
   $("miniGameBtn").addEventListener("click",       startMiniGame);
   $("closeMiniBtn").addEventListener("click",      closeMiniGame);
-  $("skipMiniBtn").addEventListener("click",       skipMiniGame);
+  $("skipMiniBtn").addEventListener("click",       startMiniGame);
   $("hintBtn").addEventListener("click",           showHint);
   $("rewardClose").addEventListener("click",       () => $("rewardModal").hidden = true);
   $("exportBtn").addEventListener("click",         exportProgress);
@@ -139,6 +139,12 @@ function attachEvents() {
     if (ov && !ov.hidden) showTourStep();
   });
   document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+  // The bottom row is tapped from anywhere down a long page: the section opens at its top.
+  document.querySelectorAll(".bnav-btn").forEach(btn => btn.addEventListener("click", () => {
+    $("tabs").classList.remove("open");
+    switchView(btn.dataset.view);
+    window.scrollTo(0, 0);
+  }));
   // S5: Island briefing buttons
   const briefingNext = $("briefingNext");
   const briefingSkip = $("briefingSkip");
@@ -228,9 +234,9 @@ function handleBackRequest() {
   const tabsEl = $("tabs");
   if (tabsEl && tabsEl.classList.contains("open")) { tabsEl.classList.remove("open"); return "consumed"; }
 
-  // Bonus mini-game panel open.
+  // Bonus mini-game panel open: a game goes back to the choice, the choice to the map.
   const miniGameEl = $("miniGame");
-  if (miniGameEl && !miniGameEl.hidden) { closeMiniGame(); return "consumed"; }
+  if (miniGameEl && !miniGameEl.hidden) { miniBack(); return "consumed"; }
 
   // Mission in progress — same confirm dialog as the on-screen back-to-map button.
   if (trip && trip.active) { exitMission(); return "consumed"; }
@@ -315,6 +321,9 @@ function switchView(id) {
   if (id === "parent" && !parentGateVerified) { showParentGate(); return; }
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === id));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
+  document.querySelectorAll(".bnav-btn").forEach(b => {
+    if (b.dataset.view === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
   if (id === "town") speak("town");
   renderHeader();
   const renderer = SECTION_RENDERERS[id];

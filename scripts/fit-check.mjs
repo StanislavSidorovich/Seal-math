@@ -111,6 +111,9 @@ const SCREENS = {
   album:     { run: `state.animals = animals.map(a => a.id); state.animalFeeds = Object.fromEntries(animals.map(a => [a.id, 125])); switchView("album")`, need: ".topbar", wide: ".feed-btn, #albumGrid p" },
   daily:     { run: `state.specialCosmetics = [...dailySpecialNames]; state.streak = { count: 2, last: new Date(Date.now() - 864e5).toISOString().slice(0, 10), days: [], freezeTokens: 1, longestStreak: 2 }; switchView("daily")`,
                need: ".topbar", upright: "#dailyBtn, .daily-week span", wide: "#dailyBtn, .floe-label, .daily-badge" },
+  pick:      { run: `switchView("adventure"); startMiniGame()`, need: "#closeMiniBtn, .mini-tile" },
+  parentsfav:{ run: `MINI_GAMES.forEach((g, i) => { state.miniOpens[g.id] = 40 - i; state.miniPlays[g.id] = 30 - i; }); parentGateVerified = true; switchView("parent")`,
+               need: ".topbar", wide: "#parent button, #saveBox, .stat-card, .fav-games li" },
   parents:   { run: `Object.keys(state.topics).forEach((k, i) => state.topics[k] = { correct: 9, wrong: 3 + i, time: 0, fast: 0 }); parentGateVerified = true; switchView("parent")`,
                need: ".topbar", wide: "#parent button, #saveBox, .stat-card, .topic-bar-row" },
   mission:   { run: mission, need: "#backToMapBtn, #problemText, .answer, #hintBtn" },
@@ -149,6 +152,9 @@ const SCREENS = {
   townfull:  { run: `${town(ALL(8), ALL(10), ALL(5))}; ALL_FED; showTownTab("decor")`.replace("ALL_FED", "state.animalFeeds = Object.fromEntries(state.animals.map(i => [i, 12])); renderTown()"),
                need: townTaps, apart: TOWN, wide: "#luckyCatchEntryBtn, #schoolEntryBtn, .town-buy" },
   towncard:  { run: `${town([0, 1, 2], [], [])}; pickBuilding(5)`, need: ".town-card-close", wide: ".town-school" },
+  rewards:   { run: `switchView("rewards")`, need: ".topbar" },
+  tour:      { run: `startTour()`, need: ".tour-tip", upright: "#tourNext, #tourSkip" },
+  title:     { run: `$("titleScreen").hidden = false`, need: "#titlePlayBtn" },
   closet:    { run: `switchView("seal")`, need: "#customSeal", wide: ".tile-pick, [data-closet-act], .equipped-summary-chip" },
   catchfish: { run: game("startCatchFish"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn" },
   penguin:   { run: game("startFindPenguin"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn, .penguin-hud" },
@@ -218,6 +224,35 @@ function inspect([need, clear, apart, wide, upright]) {
       }
     }
   }
+  // The bottom row (upright phones): all five in reach on a section's screen,
+  // never over a window, never in a mission or a mini-game, nowhere else.
+  const row = document.getElementById("bottomNav");
+  if (row) {
+    const shown = getComputedStyle(row).display !== "none" && !document.getElementById("app").hidden;
+    const phone = vh > vw && vw <= 560, playing = document.body.matches(".in-mission, .in-mini");
+    const open = ["titleScreen", "profileScreen", "profileEditModal", "parentGateModal", "exitMissionModal", "briefingModal",
+      "onboardingModal", "luckyCatchModal", "schoolModal", "aboutModal", "rewardModal", "welcomeBackOverlay"]
+      .concat("tourOverlay").some(id => { const el = document.getElementById(id); return el && el.getClientRects().length > 0; });
+    if (shown && !phone) bad.push("bottom row on a screen that has tabs");
+    if (phone && !playing && !open && !document.getElementById("app").hidden && !shown) bad.push("bottom row missing");
+    if (shown && playing) bad.push("bottom row during play");
+    if (shown && !playing) {
+      const current = row.querySelectorAll("[aria-current]");
+      if (current.length > 1 || (current.length === 1 && current[0].dataset.view !== document.querySelector(".view.active").id)) bad.push("wrong section marked");
+      for (const b of row.querySelectorAll("button")) {
+        const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (open) { if (b.contains(hit)) bad.push(`${b.dataset.view} button above a window`); continue; }
+        if (r.width < 48 || r.height < 48) bad.push(`${b.dataset.view} button ${Math.round(r.width)}x${Math.round(r.height)}`);
+        if (!b.contains(hit)) bad.push(`${b.dataset.view} button covered`);
+        for (const t of b.querySelectorAll("span")) if (t.scrollWidth > b.clientWidth + 1 || t.getBoundingClientRect().bottom > r.bottom + 1) bad.push(`${b.dataset.view} label cut`);
+      }
+      // The town fits above the row.
+      const town = document.querySelector("#town.active .town-scene");
+      if (town && !open && town.getBoundingClientRect().bottom > row.getBoundingClientRect().top + 1) bad.push(`town under the bottom row: town ${Math.round(town.getBoundingClientRect().top)}..${Math.round(town.getBoundingClientRect().bottom)}, row ${Math.round(row.getBoundingClientRect().top)}, scroll ${scrollY}, header ${document.querySelector(".topbar").offsetHeight}`);
+    }
+  }
+  const other = document.querySelector("#miniStage.mini-pick") && document.getElementById("skipMiniBtn");
+  if (other && other.getClientRects().length) bad.push("Other game shown on the choice");
   for (const el of document.querySelectorAll(need)) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;

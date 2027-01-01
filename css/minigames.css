@@ -227,3 +227,75 @@
   .iceberg-btn > svg, .lucky-rod, .penguin-leap, .penguin-leap svg, .pairs-card.matched .pairs-face { animation: none !important; }
   .penguin-found i { display: none; }
 }
+
+/* ── The choosing screen ── */
+/* Two columns upright, three sideways; a last row that is not full is centred,
+   so a sixth game takes its place without a change here. */
+.mini-stage.mini-pick {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px; height: clamp(480px, calc(100vh - 440px), 900px); min-height: 0; max-width: 720px;
+  overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.mini-tile {
+  grid-column: span 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0;
+  border: 3px solid #17324f; border-radius: 20px; background: #fff; overflow: hidden; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(23,50,79,.18); font: inherit; color: #17324f;
+}
+.mini-tile:active { transform: translateY(2px); box-shadow: 0 3px 0 rgba(23,50,79,.18); }
+.mini-tile:nth-child(odd):last-child { grid-column: 2 / span 2; }
+.mini-tile-name {
+  display: block; padding: 6px 4px 7px; border-top: 3px solid #17324f;
+  font-size: 1rem; font-weight: 900; line-height: 1.15; text-align: center;
+}
+.learning-mode .mini-tile-name { font-size: .88rem; padding: 3px 2px 4px; }
+.learning-mode .mini-tile-name .learn-ru { margin: 0; line-height: 1.1; }
+@media (orientation: landscape) {
+  .mini-stage.mini-pick {
+    grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 14px; height: auto; min-height: 260px; max-width: 1220px;
+  }
+  .mini-tile:nth-child(odd):last-child { grid-column: span 2; }
+  .mini-tile:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+  .mini-tile-name { font-size: 1.1rem; }
+}
+
+.mini-tile-pic { position: relative; display: block; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size; }
+.tp { position: absolute; display: block; pointer-events: none; }
+.tp > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tp-floor { width: max(100%, 260px); left: 50%; bottom: -3cqh; margin-left: calc(max(100%, 260px) / -2); }
+.mini-tile-catchfish { background: linear-gradient(#8fe6f5, #3fb7d8 45%, #1b86b0); }
+.tp-fish0 { left: 10cqw; top: 12cqh; width: min(46cqh, 44cqw); }
+.tp-fish1 { right: 9cqw; top: 36cqh; width: min(52cqh, 46cqw); transform: scaleX(-1); }
+.tp-fish2 { left: 17cqw; top: 60cqh; width: min(42cqh, 40cqw); }
+.mini-tile-penguin { background: linear-gradient(#a9b6f0, #ffdfe6 42%, #5fa0e0 42%, #2f6db8); }
+.tp-ridge { left: -20cqw; width: 140cqw; top: calc(42cqh - 19cqw); }
+.tp-penguin { left: 50%; top: 10cqh; width: 54cqh; margin-left: -27cqh; }
+.tp-berg { left: 50%; top: 42cqh; width: 62cqh; margin-left: -31cqh; }
+.tp-berg-left { left: 5cqw; top: 58cqh; width: 32cqh; }
+.tp-berg-right { right: 5cqw; top: 62cqh; width: 32cqh; }
+.mini-tile-slide { background: linear-gradient(#cfe9fb, #b4daf5); }
+.tp-track { inset: 0 8%; }
+.tp-track > svg { height: 100%; }
+.tp-bank { left: 0; top: 0; bottom: 0; width: 15cqw; }
+.tp-bank > svg { height: 100%; }
+.tp-bank > svg { object-fit: cover; }
+.tp-bank-right { left: auto; right: 0; transform: scaleX(-1); }
+.tp-rock { left: 17cqw; bottom: 7cqh; width: 30cqh; }
+.mini-tile-slide .tp-seal { left: 50%; top: 8cqh; width: min(68cqh, 62cqw); margin-left: -18cqh; }
+.mini-tile-snowball { background: linear-gradient(#5b9fdc, #cfe8fa 75%); }
+.tp-hills { left: -30cqw; width: 160cqw; bottom: -2cqh; }
+.tp-ball { width: 15cqh; }
+.tp-ball0 { left: 20cqw; top: 9cqh; }
+.tp-ball1 { left: 46cqw; top: 22cqh; }
+.tp-ball2 { left: 74cqw; top: 8cqh; }
+.mini-tile-snowball .tp-seal { left: calc(50% - 10cqh); bottom: 4cqh; width: min(66cqh, 55cqw); }
+.tp-bucket { left: calc(50% - 46cqh); bottom: 5cqh; width: 42cqh; }
+.mini-tile-pairs { background: linear-gradient(#1b2f6e, #4f86c4); }
+.tp-aurora { left: -10cqw; width: 120cqw; top: 0; height: 80cqh; opacity: .8; }
+.tp-aurora > svg { height: 100%; }
+.tp-card {
+  left: calc(50% - 56cqh); top: 18cqh; width: 50cqh; height: 64cqh; display: grid; align-content: center;
+  border: 2.5px solid #17324f; border-radius: 10px; background: #ffb765; transform: rotate(-7deg);
+}
+.tp-card-right { left: calc(50% + 6cqh); transform: rotate(7deg); }
+@media (prefers-reduced-motion: reduce) { .mini-tile:active { transform: none; } }

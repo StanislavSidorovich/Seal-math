@@ -1,7 +1,7 @@
 // The bonus mini-games and Lucky Catch.
 
 
-// ─── S2: Mini-games (5 games, Treasure Hunt removed) ─────────────────────────
+// ─── S2: Mini-games (the child picks one, Treasure Hunt removed) ─────────────
 // ─── Mini-game session plumbing ──────────────────────────────────────────────
 // Every mini-game runs open-ended async loops (rock/snowball spawn chains,
 // Web Animations onfinish callbacks) that live in their own closure and only
@@ -13,11 +13,6 @@
 // fresh one, and every loop checks it's still the current generation before
 // touching anything. Anything from a previous generation quietly no-ops.
 let miniGen = 0;
-// Rotation offset for the skip button. Deliberately NOT persisted and NOT
-// folded into state.miniGamesPlayed — that field is a lifetime stat feeding
-// achievements, so bumping it on a skip would award progress for a game the
-// child never actually played.
-let miniSkipOffset = 0;
 // Detaches whatever the running game hung outside its own DOM nodes.
 let _miniCleanup = null;
 
@@ -30,7 +25,21 @@ function stopMiniGame() {
   document.querySelectorAll(".pairs-info").forEach(el => el.remove());
 }
 
-function startMiniGame() {
+// The games on the choosing screen, in the order of their places. A child finds
+// a game by where it is, so a new one goes at the end. The id is what
+// finishMiniGame() is told, and the key of the counters in the save; each has a
+// picture in MINI_TILES (js/minigames-art.js).
+const MINI_GAMES = [
+  { id:"catchfish", name:"tileCatchFish", start:() => startCatchFish() },
+  { id:"penguin",   name:"tilePenguin",   start:() => startFindPenguin() },
+  { id:"slide",     name:"tileSlide",     start:() => startIceSlide() },
+  { id:"snowball",  name:"tileSnowball",  start:() => startSnowballCatch() },
+  { id:"pairs",     name:"tilePairs",     start:() => startMatchPairs() },
+];
+let _miniPicking = false;   // the choosing screen is up: Back goes to the map
+
+// The mini-game panel in place of the map, whatever it then shows.
+function openMiniPanel() {
   $("miniGame").hidden  = false;
   $("challenge").hidden = true;
   // Same treatment missions already get (P16): hide the map + seal card
@@ -42,12 +51,40 @@ function startMiniGame() {
   window.scrollTo({ top: 0, behavior: "smooth" });
   stopMiniGame();
   syncPlayMode();
-  const gameIndex = (state.miniGamesPlayed + miniSkipOffset) % 5;
-  if      (gameIndex === 0) startCatchFish();
-  else if (gameIndex === 1) startFindPenguin();
-  else if (gameIndex === 2) startIceSlide();
-  else if (gameIndex === 3) startSnowballCatch();
-  else                       startMatchPairs();
+}
+
+// The choosing screen: one tile per game.
+function startMiniGame() {
+  openMiniPanel();
+  _miniPicking = true;
+  miniGen++;
+  $("skipMiniBtn").hidden = true;
+  $("miniTitle").textContent = t("pickGame_title");
+  $("miniText").textContent  = t("pickGame_text");
+  const stage = $("miniStage");
+  stage.className = "mini-stage mini-pick";
+  stage.innerHTML = "";
+  MINI_GAMES.forEach(game => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "mini-tile";
+    tile.dataset.game = game.id;
+    tile.innerHTML = `<span class="mini-tile-pic mini-tile-${game.id}" aria-hidden="true">${miniTileArt(game.id)}</span><span class="mini-tile-name">${tLearn(game.name)}</span>`;
+    tile.addEventListener("click", () => playMiniGame(game.id));
+    stage.appendChild(tile);
+  });
+}
+
+// Opened from its tile, or again from its result card.
+function playMiniGame(id) {
+  const game = MINI_GAMES.find(g => g.id === id);
+  if (!game) return startMiniGame();
+  openMiniPanel();
+  _miniPicking = false;
+  $("skipMiniBtn").hidden = false;
+  state.miniOpens[id] = (state.miniOpens[id] || 0) + 1;
+  save();
+  game.start();
 }
 
 // Single exit path for the mini-game panel. There are three ways out (the
@@ -55,6 +92,7 @@ function startMiniGame() {
 // each one has to undo everything startMiniGame() did — most importantly
 // un-hide `.hero`, or the child lands on a page with no island map at all.
 function closeMiniGame() {
+  _miniPicking = false;
   $("miniGame").hidden = true;
   stopMiniGame();
   const heroEl = document.querySelector(".hero");
@@ -63,13 +101,10 @@ function closeMiniGame() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// "Not feeling this one" — jump straight to the next mini-game without
-// finishing or scoring the current one. Deliberately awards nothing: it's an
-// escape hatch, not a way to farm the completion rewards.
-function skipMiniGame() {
-  if (miniGameTimer) { clearTimeout(miniGameTimer); miniGameTimer = null; }
-  miniSkipOffset++;
-  startMiniGame();
+// Back, one level at a time: a game (or its result card), the choosing screen,
+// the map.
+function miniBack() {
+  if (_miniPicking) closeMiniGame(); else startMiniGame();
 }
 
 // Backgrounds, drawings and Sausage himself are in js/minigames-art.js:
@@ -602,6 +637,7 @@ function finishMiniGame(caught, type) {
   // (Catch Fish places its fish a frame after it starts).
   stopMiniGame();
   state.miniGamesPlayed++;
+  if (MINI_GAMES.some(g => g.id === type)) state.miniPlays[type] = (state.miniPlays[type] || 0) + 1;
   state.coins += Math.min(caught, 5);
   if (caught >= 5) {
     state.stars += 2;
@@ -634,13 +670,7 @@ function finishMiniGame(caught, type) {
       </div>
     </div>`;
   if (caught >= 5) miniSealReact(stage.querySelector(".mini-result-icon"), "happy");
-  stage.querySelector(".mini-retry-btn").addEventListener("click", () => {
-    const starters = {
-      catchfish: startCatchFish, treasure: startTreasureHunt, penguin: startFindPenguin,
-      slide: startIceSlide, snowball: startSnowballCatch, pairs: startMatchPairs
-    };
-    (starters[type] || startMiniGame)();
-  });
+  stage.querySelector(".mini-retry-btn").addEventListener("click", () => playMiniGame(type));
   stage.querySelector(".mini-play-again-btn").addEventListener("click", () => {
     startMiniGame();
   });
