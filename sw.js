@@ -16,7 +16,7 @@
 // changes any of these files. Online players get the new files either way, but
 // without a bump the offline copy stays at the version it was installed with.
 // The activate handler deletes every cache of another version.
-const CACHE_VERSION = "v33";
+const CACHE_VERSION = "v34";
 const CACHE_NAME = `sausage-seal-${CACHE_VERSION}`;
 
 // NOTE: cache.addAll() below is all-or-nothing — ONE missing file rejects the

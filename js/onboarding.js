@@ -111,11 +111,15 @@ let tourStep = 0;
 
 function tourStepsDef() {
   const ru = currentLang === "ru";
+  // On an upright phone the sections are in the bottom row, not in the menu.
+  const row = $("bottomNav");
+  const inRow = !!row && window.getComputedStyle?.(row)?.display === "grid";
+  const section = view => () => document.querySelector(inRow ? `.bnav-btn[data-view="${view}"]` : `.tab[data-view="${view}"]`);
   return [
-    { view:"adventure", openTabs:true,  target:() => document.querySelector('.tab[data-view="adventure"]'),
+    { view:"adventure", openTabs:!inRow, target:section("adventure"),
       text: ru ? "Здесь ты играешь и спасаешь друзей по островам! 🌊"
                : "Here you play and rescue friends across the islands! 🌊" },
-    { view:"seal", openTabs:true, target:() => document.querySelector('.tab[data-view="seal"]'),
+    { view:"seal", openTabs:!inRow, target:section("seal"),
       text: ru ? "Тут наряжаешь Сосиску — костюмы, друзья и питомцы. 🎨"
                : "Dress up your seal — costumes, friends and pets. 🎨" },
     { view:"town", openTabs:false, scroll:true, target:() => document.querySelector('.town-school'),

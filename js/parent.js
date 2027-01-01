@@ -155,6 +155,14 @@ function renderDashboard() {
     [t("strongTopics"),                    strong],
     [t("weakTopics"),                      weak],
   ].map(s => `<article class="stat-card"><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join("");
+  // Which mini-games the child likes: most opened first. Counted on this device only.
+  const favourites = MINI_GAMES
+    .map(g => ({ name: t(g.name), opened: state.miniOpens[g.id] || 0, played: state.miniPlays[g.id] || 0 }))
+    .filter(g => g.opened || g.played)
+    .sort((a, b) => b.opened - a.opened || b.played - a.played)
+    .map(g => `<li><b>${g.name}</b> ${g.opened} / ${g.played}</li>`).join("");
+  const favouritesCard = `<article class="stat-card fav-games"><h3>${t("favGames")}${favourites ? ` <small>${t("favGamesNote")}</small>` : ""}</h3>
+    ${favourites ? `<ol>${favourites}</ol>` : `<p>${t("favGamesNone")}</p>`}</article>`;
 
   $("dashboard").innerHTML = `
     <div class="dash-main">
@@ -164,7 +172,7 @@ function renderDashboard() {
     </div>
     <div class="dash-side">
     <p class="parent-section-title">${t("overview")}</p>
-    <div class="stat-grid">${statCards}</div>
+    <div class="stat-grid">${statCards}${favouritesCard}</div>
     </div>
   `;
 }
@@ -173,6 +181,7 @@ function resetStatistics() {
   if (!confirm(t("confirmResetStats"))) return;
   Object.keys(state.topics).forEach(t => state.topics[t] = { correct:0, wrong:0, time:0, fast:0 });
   state.solved = 0; state.correct = 0; state.wrong = 0;
+  state.miniOpens = {}; state.miniPlays = {};
   state.timePlayed = 0; state.startedAt = Date.now();
   save(); renderAll();
   toast(t("statsReset"));

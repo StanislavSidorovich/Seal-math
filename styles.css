@@ -110,6 +110,9 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .tab.active { background: var(--sun); }
+/* The bottom row of sections and what goes with it: off everywhere except an
+   upright phone (styles-mobile.css). */
+.bottom-nav, .mini-icon, .mini-short { display: none; }
 /* While the tab row has more to the right, its edge fades out. The scroll
    timeline does nothing when everything fits, or in an older browser. */
 @media (min-width: 561px) {
@@ -1574,6 +1577,7 @@ button { font: inherit; color: inherit; }
 .mini-top-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .mini-skip-btn { background: rgba(255, 244, 208, .95); }
 .mini-skip-btn:hover { background: #fff4d0; }
+.mini-back-btn[hidden] { display: none; }
 
 /* P6: challenge-scene bg is set inline per island, but ensure transition */
 .challenge-scene { transition: background .6s ease; }
@@ -2926,6 +2930,10 @@ body.learning-mode .problem-box h2 {
 }
 
 .stat-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+.fav-games { grid-column: 1 / -1; }
+.fav-games small { font-weight: 700; color: var(--muted); }
+.fav-games ol { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; padding: 0; list-style: none; }
+.fav-games li { white-space: nowrap; }
 
 /* Chart container */
 .parent-chart-area {

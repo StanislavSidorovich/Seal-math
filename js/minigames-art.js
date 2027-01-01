@@ -113,3 +113,22 @@ function miniSealReact(root, mood) {
   seal.classList.add(mood);
   _miniMoodTimers.set(seal, setTimeout(() => seal.classList.remove(mood), 900));
 }
+
+// ─── The choosing screen ─────────────────────────────────────────────────────
+// A small still scene per game, made of that game's own drawings and of Sausage
+// in what he is wearing. Places are in css/minigames.css (.mini-tile-<id>).
+const miniPiece = (cls, html) => `<span class="tp ${cls}">${html}</span>`;
+const miniSwimmer = (cls, i) =>
+  `<span class="tp ${cls}" style="--fish:${MINI_FISH_COLORS[i][0]};--fish-deep:${MINI_FISH_COLORS[i][1]}">${miniArt("fish")}</span>`;
+const MINI_TILES = {
+  catchfish: () => miniPiece("tp-floor", miniArt("sea-floor")) + [0, 1, 2].map(i => miniSwimmer(`tp-fish${i}`, i)).join(""),
+  penguin: () => miniPiece("tp-ridge", miniArt("ice-ridge")) + miniPiece("tp-penguin", animalSvg(1)) +
+    ["tp-berg", "tp-berg-left", "tp-berg-right"].map(c => miniPiece(c, miniArt("iceberg"))).join(""),
+  slide: () => miniPiece("tp-track", miniArt("slide-track")) + miniPiece("tp-bank", miniArt("slide-bank-a")) +
+    miniPiece("tp-bank tp-bank-right", miniArt("slide-bank-b")) + miniPiece("tp-rock", miniArt("rock")) + miniPiece("tp-seal", miniSealHtml()),
+  snowball: () => miniPiece("tp-hills", miniArt("snow-hills")) + [0, 1, 2].map(i => miniPiece(`tp-ball tp-ball${i}`, miniArt("snowball"))).join("") +
+    miniPiece("tp-seal", miniSealHtml()) + miniPiece("tp-bucket", miniArt("bucket")),
+  pairs: () => miniPiece("tp-aurora", miniArt("aurora")) +
+    ["tp-card", "tp-card tp-card-right"].map(c => miniPiece(c, animalSvg(6))).join(""),
+};
+function miniTileArt(id) { return MINI_TILES[id] ? MINI_TILES[id]() : ""; }

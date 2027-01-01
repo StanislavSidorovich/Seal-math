@@ -164,6 +164,7 @@ function setLang(lang) {
   if (btn) btn.textContent = langLabel(lang);
   applyLangToDOM();
   renderAll();
+  if (_miniPicking) startMiniGame();   // the choosing screen is drawn by hand
 }
 
 function applyLangToDOM() {
@@ -180,7 +181,7 @@ function applyLangToDOM() {
   });
   // Update buttons that are static
   const btnMap = {
-    miniGameBtn:       t("playBonus"),
+    miniGameLabel:     t("playBonus"),
     closeMiniBtn:      `← ${t("returnToMap")}`,
     skipMiniBtn:       `${t("miniSkip")} 🎮`,
     dailyBtn:          t("playDaily"),
