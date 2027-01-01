@@ -111,6 +111,9 @@ const SCREENS = {
   album:     { run: `state.animals = animals.map(a => a.id); state.animalFeeds = Object.fromEntries(animals.map(a => [a.id, 125])); switchView("album")`, need: ".topbar", wide: ".feed-btn, #albumGrid p" },
   daily:     { run: `state.specialCosmetics = [...dailySpecialNames]; state.streak = { count: 2, last: new Date(Date.now() - 864e5).toISOString().slice(0, 10), days: [], freezeTokens: 1, longestStreak: 2 }; switchView("daily")`,
                need: ".topbar", upright: "#dailyBtn, .daily-week span", wide: "#dailyBtn, .floe-label, .daily-badge" },
+  pick:      { run: `switchView("adventure"); startMiniGame()`, need: "#closeMiniBtn, .mini-tile" },
+  parentsfav:{ run: `MINI_GAMES.forEach((g, i) => { state.miniOpens[g.id] = 40 - i; state.miniPlays[g.id] = 30 - i; }); parentGateVerified = true; switchView("parent")`,
+               need: ".topbar", wide: "#parent button, #saveBox, .stat-card, .fav-games li" },
   parents:   { run: `Object.keys(state.topics).forEach((k, i) => state.topics[k] = { correct: 9, wrong: 3 + i, time: 0, fast: 0 }); parentGateVerified = true; switchView("parent")`,
                need: ".topbar", wide: "#parent button, #saveBox, .stat-card, .topic-bar-row" },
   mission:   { run: mission, need: "#backToMapBtn, #problemText, .answer, #hintBtn" },
@@ -248,6 +251,8 @@ function inspect([need, clear, apart, wide, upright]) {
       if (town && !open && town.getBoundingClientRect().bottom > row.getBoundingClientRect().top + 1) bad.push("town under the bottom row");
     }
   }
+  const other = document.querySelector("#miniStage.mini-pick") && document.getElementById("skipMiniBtn");
+  if (other && other.getClientRects().length) bad.push("Other game shown on the choice");
   for (const el of document.querySelectorAll(need)) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;

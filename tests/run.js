@@ -20,6 +20,7 @@ require("./surprise.test");
 require("./minigames.test");
 require("./minigames-art.test");
 require("./bottom-nav.test");
+require("./mini-pick.test");
 require("./saves.test");
 const later = require("./sw.test");   // this one and audio are asynchronous
 const sound = require("./audio.test");

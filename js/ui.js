@@ -75,7 +75,7 @@ function attachEvents() {
   $("dailyBtn").addEventListener("click",          () => startMission(true));
   $("miniGameBtn").addEventListener("click",       startMiniGame);
   $("closeMiniBtn").addEventListener("click",      closeMiniGame);
-  $("skipMiniBtn").addEventListener("click",       skipMiniGame);
+  $("skipMiniBtn").addEventListener("click",       startMiniGame);
   $("hintBtn").addEventListener("click",           showHint);
   $("rewardClose").addEventListener("click",       () => $("rewardModal").hidden = true);
   $("exportBtn").addEventListener("click",         exportProgress);
@@ -234,9 +234,9 @@ function handleBackRequest() {
   const tabsEl = $("tabs");
   if (tabsEl && tabsEl.classList.contains("open")) { tabsEl.classList.remove("open"); return "consumed"; }
 
-  // Bonus mini-game panel open.
+  // Bonus mini-game panel open: a game goes back to the choice, the choice to the map.
   const miniGameEl = $("miniGame");
-  if (miniGameEl && !miniGameEl.hidden) { closeMiniGame(); return "consumed"; }
+  if (miniGameEl && !miniGameEl.hidden) { miniBack(); return "consumed"; }
 
   // Mission in progress — same confirm dialog as the on-screen back-to-map button.
   if (trip && trip.active) { exitMission(); return "consumed"; }

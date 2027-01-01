@@ -133,10 +133,10 @@ const STRINGS = {
     penguinDiffEasy:"Easier", penguinDiffNormal:"Normal", penguinDiffHard:"Harder",
     penguinTimerToggle:"Toggle round timer",
     miniWellDone:"Well done!", miniGoodEffort:"Good effort!",
-    miniPlayAgain:"Play Again", miniNextGame:"Next Mini-game", miniReturnMap:"Return to Map",
+    miniPlayAgain:"Play Again", miniNextGame:"Other Game", miniReturnMap:"Return to Map",
     // In-stage HUD labels — these were hardcoded English and showed up
     // untranslated on a Russian device ("Dodge: 0", "Caught: 5/9").
-    miniDodged:"Dodged", miniCaught:"Caught", miniSkip:"Next game",
+    miniDodged:"Dodged", miniCaught:"Caught", miniSkip:"Other game",
     miniSlideWin:"Ice Slide! Dodged {n} rocks! +4 coins",
     miniSlideTry:"Rocks dodged: {n}. Nice try!",
     miniSlideOut:"Ouch! Out of hearts — try again!",
@@ -267,6 +267,9 @@ const STRINGS = {
     playerLabel:"Player", languageLabel:"Language",
     // Match Pairs mini-game
     matchPairs_title:"Match Pairs!", matchPairs_text:"Turn over two cards at a time and find the animals that match!",
+    pickGame_title:"What shall we play?", pickGame_text:"Tap a picture.",
+    tileCatchFish:"Catch Fish", tilePenguin:"Find the Penguin", tileSlide:"Ice Slide", tileSnowball:"Snowball Catch", tilePairs:"Match Pairs",
+    favGames:"Favourite mini-games", favGamesNote:"opened / finished", favGamesNone:"None played yet.",
     matchPairs_win:"All pairs matched! Great job!", matchPairs_moves:"Moves", matchPairs_found:"Found",
     // Onboarding
     onboard1_title:"Welcome to Arctic Adventure! 🦭",
@@ -425,7 +428,7 @@ const STRINGS = {
     penguinDiffEasy:"Полегче", penguinDiffNormal:"Обычно", penguinDiffHard:"Посложнее",
     penguinTimerToggle:"Таймер раунда",
     miniWellDone:"Отлично!", miniGoodEffort:"Хорошая попытка!",
-    miniPlayAgain:"Играть снова", miniNextGame:"Следующая игра", miniReturnMap:"На карту",
+    miniPlayAgain:"Играть снова", miniNextGame:"Другая игра", miniReturnMap:"На карту",
     miniDodged:"Мимо", miniCaught:"Поймано", miniSkip:"Другая игра",
     miniSlideWin:"Пролетело мимо: {n}! +4 монеты",
     miniSlideTry:"Камней мимо: {n}. Хорошая попытка!",
@@ -570,6 +573,9 @@ const STRINGS = {
     playerLabel:"Игрок", languageLabel:"Язык",
     // Match Pairs mini-game
     matchPairs_title:"Найди пару!", matchPairs_text:"Открывай по две карточки и ищи одинаковых зверей!",
+    pickGame_title:"Во что поиграем?", pickGame_text:"Нажми на картинку.",
+    tileCatchFish:"Поймай рыбу", tilePenguin:"Найди пингвина", tileSlide:"Ледяная горка", tileSnowball:"Лови снежки", tilePairs:"Найди пару",
+    favGames:"Любимые мини-игры", favGamesNote:"открыли / доиграли", favGamesNone:"Пока не играли.",
     matchPairs_win:"Все пары найдены! Молодец!", matchPairs_moves:"Ходов", matchPairs_found:"Найдено",
     // Onboarding
     onboard1_title:"Добро пожаловать в Арктику! 🦭",

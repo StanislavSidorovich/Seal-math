@@ -218,6 +218,15 @@
   .stat-grid .stat-card { grid-column: span 3; min-height: 0; padding: 7px 10px; border-radius: 14px; box-shadow: none; }
   .stat-grid .stat-card:nth-child(n+5) { grid-column: span 4; }
   .stat-grid .stat-card:nth-child(n+8) { grid-column: span 6; }
+  .stat-grid .fav-games.stat-card { grid-column: 1 / -1; }
+  .fav-games ol { font-size: clamp(.8rem, 1.8vh, 1rem); color: var(--deep); line-height: 1.25; }
+  /* A low laptop: the games on one line with their heading, the cards a bit tighter. */
+  @media (max-height: 640px) {
+    .stat-grid { gap: 5px; }
+    .stat-grid .stat-card { padding: 4px 10px; }
+    .stat-grid .fav-games.stat-card { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+    .stat-grid .fav-games h3, .stat-grid .fav-games p { margin: 0; }
+  }
   .stat-grid .stat-card h3 { margin: 0 0 1px; font-size: .8rem; color: var(--muted); }
   .stat-grid .stat-card p { font-size: clamp(.86rem, 2.1vh, 1.1rem); font-weight: 800; color: var(--deep); line-height: 1.2; }
   .parent-tools { grid-area: 3 / 2; margin: 0; gap: 8px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
