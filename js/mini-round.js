@@ -192,7 +192,7 @@ function startRoundGame(id) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = `level-btn level-${level}${level === last ? " last" : ""}`;
-    b.innerHTML = `<b>${tLearn(name)}</b><small aria-hidden="true">${level ? miniArt("heart").repeat(ROUND_HEARTS) : "∞"}</small>`;
+    b.innerHTML = `<b>${tLearn(name)}</b><small aria-hidden="true">${level ? miniArt("heart").repeat(ROUND_HEARTS) : miniArt("flag")}</small>`;
     b.setAttribute("aria-label", `${t(name)}. ${t(level ? "roundHearts" : "roundNoHearts")}`);
     b.addEventListener("click", () => playRound(id, level));
     row.appendChild(b);

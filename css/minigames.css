@@ -241,7 +241,7 @@
 
 .mini-tile-pic { position: relative; display: block; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size; }
 .tp { position: absolute; display: block; pointer-events: none; }
-.tp > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tp > svg, .tp .mr-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
 .tp-floor { width: max(100%, 260px); left: 50%; bottom: -3cqh; margin-left: calc(max(100%, 260px) / -2); }
 .mini-tile-catchfish { background: linear-gradient(#8fe6f5, #3fb7d8 45%, #1b86b0); }
 .tp-fish0 { left: 10cqw; top: 12cqh; width: min(46cqh, 44cqw); }
@@ -265,7 +265,7 @@
 .tp-swimmer .mini-face-happy { display: inline; }
 .mini-tile { position: relative; }
 .mini-tile-new {
-  position: absolute; right: 6px; top: 6px; padding: 2px 9px 3px; border: 2.5px solid #17324f; border-radius: 14px;
+  position: absolute; left: 6px; top: 6px; padding: 2px 9px 3px; border: 2.5px solid #17324f; border-radius: 14px;
   background: #ffdc5e; color: #17324f; font-size: .82rem; font-weight: 900; line-height: 1.2;
 }
 .mini-tile-snowball { background: linear-gradient(#5b9fdc, #cfe8fa 75%); }
@@ -297,11 +297,12 @@
 }
 .level-btn b { font-size: 1.25rem; font-weight: 900; text-align: left; }
 .level-btn small { display: flex; gap: 3px; font-size: 1.5rem; font-weight: 900; line-height: 1; }
-.level-btn small svg { width: 24px; height: 23px; }
+.level-btn small svg { width: 24px; height: 25px; overflow: visible; }
 .level-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(23,50,79,.18); }
 .level-0 { background: #c8f2dc; } .level-1 { background: #ffe38a; } .level-2 { background: #ffc0a6; }
 .level-btn.last { outline: 4px solid #1f7fd0; outline-offset: 2px; }
 @media (orientation: landscape) {
+  .level-pic { align-self: center; width: auto; max-width: 100%; aspect-ratio: 2 / 1; }
   .level-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .level-btn { flex-direction: column; justify-content: center; gap: 4px; }
   .level-btn b { text-align: center; }
@@ -323,6 +324,8 @@
 .mr-ring { position: absolute; left: 0; top: 0; width: 100%; }
 .mr-ring svg { height: auto; }
 .mr-rider { position: absolute; left: 9%; bottom: 14%; width: 86%; }
+/* His pet is drawn over the ring, not behind it. */
+.mr-rider .seal-torso use[href^="#pet-"] { display: none; }
 .mr-shadow { border-radius: 50%; background: #17324f; opacity: .24; }
 .mr-glint { border-radius: 5px; background: #fff; opacity: .85; }
 .mr-bubble { border-radius: 50%; border: 1.5px solid #ffffffcc; opacity: .7; box-sizing: border-box; }
@@ -359,6 +362,7 @@
 .mr-hearts { position: absolute; left: 10px; top: 42px; display: flex; gap: 4px; pointer-events: none; }
 .mr-hearts i { width: 26px; height: 25px; transition: transform .35s, opacity .35s; }
 .mr-hearts i.gone { transform: scale(.72); opacity: .28; }
-.mr-again { position: absolute; left: 50%; top: 50%; z-index: 2; min-width: 210px; min-height: 76px; transform: translate(-50%, -50%); font-size: 1.6rem; }
+/* Centred by margins: a pressed button has a transform of its own and would slip from under the finger. */
+.mr-again { position: absolute; inset: 0; margin: auto; z-index: 2; width: fit-content; height: 84px; min-width: 210px; font-size: 1.6rem; }
 .mr-again .learn-ru, .mr-say .learn-ru, .level-btn .learn-ru { margin: 0; line-height: 1.1; }
-@media (max-height: 420px) { .mr-say { font-size: 16px; padding: 3px 11px; } }
+@media (max-height: 420px) { .mr-again { bottom: 30%; height: 64px; } .mr-say { font-size: 16px; padding: 3px 11px; } }

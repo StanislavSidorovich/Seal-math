@@ -40,3 +40,8 @@ check("minigames: and in the two new games too", g.run("miniTubeHtml() + '@' + m
   const [back, front] = g.run('miniArts("tube-back", "tube-front")'), id = back.match(/<linearGradient id="([^"]+)"|<radialGradient id="([^"]+)"/).slice(1).find(Boolean);
   check("minigames art: both halves of the ring share one fresh gradient", front.includes(`url(#${id})`) && !g.run('miniArts("tube-back", "tube-front")')[0].includes(`"${id}"`), id);
 }
+// A cape and a pet stay on in both games; the pet is drawn over the ring and once more nowhere else.
+for (const [what, sym] of [["hero", "costume-superhero"], ["owl", "pet-owl"]]) {
+  const worn = g.run(`state.equipped = Object.fromEntries(EQUIP_ZONES.map(z => [z, null])); equipWithZoneCheck(shop.find(s => COSTUME_SYMBOLS[s.className]?.parts.includes("${sym}"))); [miniTubeHtml(), miniSwimHtml()]`);
+  check(`minigames: the ${what} thing is seen on the ring and in the water`, worn.every(h => h.includes(`#${sym}`)));
+}

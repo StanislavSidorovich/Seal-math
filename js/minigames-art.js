@@ -131,16 +131,22 @@ function miniSealReact(root, mood) {
 }
 
 // The same Sausage for Ice Slide (on his ring) and for Shark Tag (swimming: the
-// body is another drawing, the head his own, so hats, goggles and scarves stay on).
+// body is another drawing, the head his own). Everything he wears stays on: a pet
+// sits on the edge of the ring or on his back, a cape lies along the back.
+const wornBy = (pick, place = "") => equippedOverlayParts().filter(pick)
+  .map(p => `<use href="#${p}" width="260" height="220"${place && ` transform="${place}"`}/>`).join("");
+const isPet = part => OVERLAY_PARTS[part].anchor === "pet";
 function miniTubeHtml() {
   const [back, front] = miniArts("tube-back", "tube-front");
-  return `<div class="mr-ring">${back}</div><div class="mr-rider">${miniSealHtml()}</div><div class="mr-ring">${front}</div>`;
+  return `<div class="mr-ring">${back}</div><div class="mr-rider">${miniSealHtml()}</div><div class="mr-ring">${front}</div>
+    <div class="mr-rider mr-pet"><svg viewBox="0 0 260 220">${wornBy(isPet, "translate(2 -52)")}</svg></div>`;
 }
 function miniSwimHtml() {
   const whole = html => html.replace("<svg", '<svg width="260" height="220"');
-  const wear = equippedOverlayParts().filter(ridesHead).map(p => `<use href="#${p}" width="260" height="220"/>`).join("");
-  return `<svg viewBox="26 8 232 130" style="transform:scaleX(-1)">${whole(miniArt("seal-swim"))}<use href="#sausage-head" width="260" height="220"/>
-    <g class="mini-face-happy">${whole(miniArt("face-happy"))}</g><g class="mini-face-oops">${whole(miniArt("face-wince"))}</g>${wear}</svg>`;
+  return `<svg viewBox="26 8 232 130" style="transform:scaleX(-1)">${whole(miniArt("seal-swim"))}
+    ${wornBy(p => !ridesHead(p) && !isPet(p), "translate(6 -42) rotate(-16 110 100)")}${wornBy(isPet, "translate(-46 -134)")}
+    <use href="#sausage-head" width="260" height="220"/>
+    <g class="mini-face-happy">${whole(miniArt("face-happy"))}</g><g class="mini-face-oops">${whole(miniArt("face-wince"))}</g>${wornBy(ridesHead)}</svg>`;
 }
 // The shark with all three of her faces; .oops and .laugh on a parent show the other two.
 function miniSharkHtml() {

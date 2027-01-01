@@ -177,7 +177,7 @@ function sharkView(world, r, kit) {
       shark.put(x, sharkY * h + S * .04, 1, 1, wave * 1.5 - 3);
       if (gate > 1.3 && !stuck) { stuck = true; face("oops"); mood("happy", 9); kit.say("stuck", x + S * .3, mid - S * .32, 3); }
       for (const s of stars) if (caught) s.el.put(sealAt.x + s.x * W, sealAt.y + s.y * H, kit.calm ? 1 : .8 + .3 * Math.sin(r.time * 14 + s.x * 9)); else s.el.hide();
-      if (!greeted) { greeted = true; kit.say("sharkStart", x + S * .5, sharkY * h - S * .3, 1.8); }
+      if (!greeted) { greeted = true; kit.say("sharkStart", x + S * .5, sharkY * h + (h < 340 ? S * .5 : -S * .3), 1.8); }
     },
     event(name) {
       const y = sealAt.y - H * .6;
