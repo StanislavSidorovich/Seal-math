@@ -644,3 +644,62 @@
   .hint { font-size: 1.15rem; min-height: 56px; }
   .mini-stage { max-width: 960px; }
 }
+
+/* ═══════════════════════════════════════════════════════
+   UPRIGHT PHONES: the sections in a row along the bottom.
+   Wider or sideways screens show the tabs and are not touched.
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 560px) and (orientation: portrait) {
+  :root { --safe-bottom: env(safe-area-inset-bottom, 0px); --nav-h: calc(60px + var(--safe-bottom)); }
+
+  /* z-index 15: under every window (the lowest, the welcome slides, is 20). */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
+    box-sizing: border-box; height: var(--nav-h);
+    padding: 3px 4px calc(3px + var(--safe-bottom));
+    background: #fff; border-top: 2px solid #d8f0fa;
+  }
+  .bnav-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 14px; background: transparent;
+    color: var(--deep); font: inherit; font-size: 12px; font-weight: 900; line-height: 1.15; cursor: pointer;
+  }
+  .bnav-btn svg { width: 30px; height: 30px; }
+  .bnav-btn[aria-current] { background: var(--sun); box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+  /* EN·RU: two lines under a smaller picture. */
+  .learning-mode .bnav-btn { font-size: 11px; line-height: 1.1; }
+  .learning-mode .bnav-btn svg { width: 24px; height: 24px; }
+  body.in-mission .bottom-nav, body.in-mini .bottom-nav { display: none; }
+
+  /* The menu keeps what the row does not have. */
+  .tabs .tab:is([data-view="adventure"], [data-view="seal"], [data-view="town"], [data-view="album"], [data-view="rewards"]) { display: none; }
+
+  /* On the map the two quest buttons sit on the row, one panel of both. */
+  .quest-actions {
+    bottom: var(--nav-h); z-index: 15; padding: 6px 6px 2px; gap: 6px; border-radius: 18px 18px 0 0;
+  }
+  .quest-actions .primary { flex: 1 1 0; min-height: 48px; }
+  .quest-actions .secondary {
+    flex: 0 0 68px; min-height: 48px; padding: 0; font-size: 12px; line-height: 1.15;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .mini-icon { display: block; width: 28px; height: 24px; }
+  .mini-short { display: block; }
+  .mini-full { display: none; }
+  .learning-mode .mini-icon { display: none; }
+  body:has(#adventure.active > .hero:not([hidden])) .bottom-nav { border-top-color: transparent; }
+
+  /* Room under every section, and messages above whatever is pinned. */
+  .hero { padding-bottom: calc(126px + var(--safe-bottom)); }
+  .view:not(#adventure) { padding-bottom: calc(66px + var(--safe-bottom)); }
+  body:not(.in-mission, .in-mini):has(#adventure.active) .toast-stack { bottom: calc(124px + var(--safe-bottom)); }
+  body:has(.view.active:not(#adventure)) .toast-stack { bottom: calc(70px + var(--safe-bottom)); }
+}
+
+/* A short upright phone: a one-line header, and the whole town above the row. */
+@media (max-width: 560px) and (orientation: portrait) and (max-height: 720px) {
+  .brand p, .brand-mark { display: none; }
+  .brand h1 { font-size: .92rem; white-space: nowrap; }
+  .town-scene { max-width: calc((100dvh - 206px - var(--safe-bottom)) * 400 / 562); margin-inline: auto; }
+}

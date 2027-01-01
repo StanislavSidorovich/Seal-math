@@ -149,6 +149,9 @@ const SCREENS = {
   townfull:  { run: `${town(ALL(8), ALL(10), ALL(5))}; ALL_FED; showTownTab("decor")`.replace("ALL_FED", "state.animalFeeds = Object.fromEntries(state.animals.map(i => [i, 12])); renderTown()"),
                need: townTaps, apart: TOWN, wide: "#luckyCatchEntryBtn, #schoolEntryBtn, .town-buy" },
   towncard:  { run: `${town([0, 1, 2], [], [])}; pickBuilding(5)`, need: ".town-card-close", wide: ".town-school" },
+  rewards:   { run: `switchView("rewards")`, need: ".topbar" },
+  tour:      { run: `startTour()`, need: ".tour-tip", upright: "#tourNext, #tourSkip" },
+  title:     { run: `$("titleScreen").hidden = false`, need: "#titlePlayBtn" },
   closet:    { run: `switchView("seal")`, need: "#customSeal", wide: ".tile-pick, [data-closet-act], .equipped-summary-chip" },
   catchfish: { run: game("startCatchFish"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn" },
   penguin:   { run: game("startFindPenguin"), need: "#closeMiniBtn, #skipMiniBtn, .speed-btn, .penguin-hud" },
@@ -216,6 +219,33 @@ function inspect([need, clear, apart, wide, upright]) {
         if (r.height && (r.bottom > b.bottom + 4 || r.top < b.top - 4 || r.right > b.right + 4 || r.left < b.left - 4))
           bad.push(`${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" out of its card`);
       }
+    }
+  }
+  // The bottom row (upright phones): all five in reach on a section's screen,
+  // never over a window, never in a mission or a mini-game, nowhere else.
+  const row = document.getElementById("bottomNav");
+  if (row) {
+    const shown = getComputedStyle(row).display !== "none" && !document.getElementById("app").hidden;
+    const phone = vh > vw && vw <= 560, playing = document.body.matches(".in-mission, .in-mini");
+    const open = ["titleScreen", "profileScreen", "profileEditModal", "parentGateModal", "exitMissionModal", "briefingModal",
+      "onboardingModal", "luckyCatchModal", "schoolModal", "aboutModal", "rewardModal", "welcomeBackOverlay"]
+      .concat("tourOverlay").some(id => { const el = document.getElementById(id); return el && el.getClientRects().length > 0; });
+    if (shown && !phone) bad.push("bottom row on a screen that has tabs");
+    if (phone && !playing && !open && !document.getElementById("app").hidden && !shown) bad.push("bottom row missing");
+    if (shown && playing) bad.push("bottom row during play");
+    if (shown && !playing) {
+      const current = row.querySelectorAll("[aria-current]");
+      if (current.length > 1 || (current.length === 1 && current[0].dataset.view !== document.querySelector(".view.active").id)) bad.push("wrong section marked");
+      for (const b of row.querySelectorAll("button")) {
+        const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (open) { if (b.contains(hit)) bad.push(`${b.dataset.view} button above a window`); continue; }
+        if (r.width < 48 || r.height < 48) bad.push(`${b.dataset.view} button ${Math.round(r.width)}x${Math.round(r.height)}`);
+        if (!b.contains(hit)) bad.push(`${b.dataset.view} button covered`);
+        for (const t of b.querySelectorAll("span")) if (t.scrollWidth > b.clientWidth + 1 || t.getBoundingClientRect().bottom > r.bottom + 1) bad.push(`${b.dataset.view} label cut`);
+      }
+      // The town fits above the row.
+      const town = document.querySelector("#town.active .town-scene");
+      if (town && !open && town.getBoundingClientRect().bottom > row.getBoundingClientRect().top + 1) bad.push("town under the bottom row");
     }
   }
   for (const el of document.querySelectorAll(need)) {

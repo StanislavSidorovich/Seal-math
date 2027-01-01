@@ -139,6 +139,12 @@ function attachEvents() {
     if (ov && !ov.hidden) showTourStep();
   });
   document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+  // The bottom row is tapped from anywhere down a long page: the section opens at its top.
+  document.querySelectorAll(".bnav-btn").forEach(btn => btn.addEventListener("click", () => {
+    $("tabs").classList.remove("open");
+    switchView(btn.dataset.view);
+    window.scrollTo(0, 0);
+  }));
   // S5: Island briefing buttons
   const briefingNext = $("briefingNext");
   const briefingSkip = $("briefingSkip");
@@ -315,6 +321,9 @@ function switchView(id) {
   if (id === "parent" && !parentGateVerified) { showParentGate(); return; }
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === id));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
+  document.querySelectorAll(".bnav-btn").forEach(b => {
+    if (b.dataset.view === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
   if (id === "town") speak("town");
   renderHeader();
   const renderer = SECTION_RENDERERS[id];

@@ -105,6 +105,7 @@ const STRINGS = {
     // Nav
     adventure:"Adventure", mysSeal:"My Seal", town:"Town", album:"Album",
     rewards:"Rewards", daily:"Daily", parent:"Parent",
+    navHome:"Home", navSeal:"Seal", gameShort:"Game", mainSections:"Main sections",
     // Topbar
     fish:"fish", coins:"coins", stars:"stars",
     // Quest panel
@@ -397,6 +398,7 @@ const STRINGS = {
     // Nav
     adventure:"Приключение", mysSeal:"Мой Тюлень", town:"Город", album:"Альбом",
     rewards:"Награды", daily:"Каждый день", parent:"Родителям",
+    navHome:"Главная", navSeal:"Тюлень", gameShort:"Игра", mainSections:"Главные разделы",
     // Topbar
     fish:"рыбок", coins:"монет", stars:"звёзд",
     // Quest panel

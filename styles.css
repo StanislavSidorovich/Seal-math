@@ -110,6 +110,9 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .tab.active { background: var(--sun); }
+/* The bottom row of sections and what goes with it: off everywhere except an
+   upright phone (styles-mobile.css). */
+.bottom-nav, .mini-icon, .mini-short { display: none; }
 /* While the tab row has more to the right, its edge fades out. The scroll
    timeline does nothing when everything fits, or in an older browser. */
 @media (min-width: 561px) {

@@ -13,7 +13,7 @@ const SOUND_RANK = ["perfect","build","level","wrong","correct","achievement","f
 // that sound, because "tap" is last in the list above.
 const TAP_BUTTONS = "#startChallengeBtn, #dailyBtn, #miniGameBtn, #skipMiniBtn, #closeMiniBtn, " +
   "#luckyCatchEntryBtn, #schoolEntryBtn, #menuBtn, #muteBtn, #hintBtn, #continueBtn, #rewardClose, " +
-  "#goIslandBtn, .tab, .mini-retry-btn, .mini-play-again-btn, .mini-map-btn";
+  "#goIslandBtn, .tab, .bnav-btn, .mini-retry-btn, .mini-play-again-btn, .mini-map-btn";
 
 // audio/music/: each file is the loop with half a second of itself repeated at
 // both ends, so it loops without a gap whatever silence the decoder adds.
